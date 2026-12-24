@@ -66,7 +66,7 @@ Bu dosya, modüllere ayrılmış proje sürümünden derlenir: `/run/media/albas
 - **🌌 Kaos Çekirdeği (30. bölüm, final):** 110 canlı boss. Raketin yerini işaretleyip 1 sn sonra dikey **ışın** indirir (değerse sersemletir, işaretten kaç). Canı 2/3'e ve 1/3'e inince **kalkan** açar: altındaki 4 tuğlayı kırınca (ya da 20 sn sonra) düşer. Her boss'un kendi rengi ve başlığı vardır. Kampanyada Buz Kraliçesi kalkan, Kuzey Işığı ışın, Siber İmparator ikisini birden kullanır.
 - **Piksel duvarlar (12–29)** 🎯 Meydan panelindeki kendi düğmeleriyle her zaman pratik olarak oynanır; kazanınca toplar sahaya saçılır ve kariyerde **Yenilen duvar** sayacı artar.
 - **Modlar (Kolay/Orta/Zor):** menüden hapla seçilir. Kolay: 5 can, top ×0.85 · Orta: 3 can · Zor: 2 can, top ×1.15. Yalnız hız ve can değil — raket genişliği (kolayda ×1.12, zorda ×0.88), kapsül oranı, lanet sıklığı ve puan çarpanı (zorda ×1.35, kolayda ×0.75) da moda bağlıdır.
-- **🗺️ Kampanya — 8 Dünya Turu:** 40 bölüm (her dünyanın 5.'si boss), dünya temaları, bölüm başına 1-3 yıldız, kilitler ve kalıcı ilerleme; 8 yeni boss (final: SİBER İMPARATOR, mermi yağmurlu), kampanya liderlik tablosu ve 3 tur başarımı. 🎯 Meydan panelindeki **🗺️ Kampanya'yı aç** düğmesiyle açılır.
+- **🗺️ Kampanya — 8 Dünya Turu:** 40 bölüm (her dünyanın 5.'si boss), dünya temaları, bölüm başına 1-3 yıldız, kilitler ve kalıcı ilerleme; 8 yeni boss (final: SİBER İMPARATOR, mermi yağmurlu); boss canı dünya başına tanımdan +%20, kampanya liderlik tablosu ve 3 tur başarımı. 🎯 Meydan panelindeki **🗺️ Kampanya'yı aç** düğmesiyle açılır.
 
 ## Tünel Fırtınası (13. bölüm)
 
@@ -93,7 +93,7 @@ Oyun **25 dilde** oynanır: Türkçe, English, Deutsch, Français, Español, Ita
 
 - **Lanet Paktı:** 1. ve her 5. bölümün başında 3 risk/ödül paktı; koşu boyunca sürer, istersen seçmezsin.
 - **Son Top Bahsi:** Son can gidince bir kez 1 canla devam + lanet bedeli.
-- **Dramaturg:** Her bölüme isteğe bağlı görev (tuğla kır, combo yap, boss'u 30 sn'de yen…); zor anda nefes, uzun sessizlikte gösteri.
+- **Dramaturg:** Her bölüme isteğe bağlı görev (tuğla kır, combo yap, boss'u 30 sn'de yen…); hedefler bölümde gerçekten bulunan tuğlalara göre konur, 30 sn görevi yalnız canı 80'i geçmeyen kalkansız boss'larda çıkar; zor anda nefes, uzun sessizlikte gösteri.
 - **Koleksiyon:** 22 lanet + 14 tuğla + 3 boss + 16 kapsül kartı; kapsül kartları yakalanmadan da okunur, ilk yakalayışta ne yaptığı ekranda yazar; 1/5/15 eşiklerinde seviye, lanet kartı süreyi kısaltır.
 - **Hayalet Koşu:** En iyi klasik koşunun hayaleti yeni koşuda tempo tutar; `BBG1:` koduyla paylaşılır.
 - **Haftalık Kaos Tohumu:** Her hafta herkese aynı koşu: duvarlar, her bölümün kapsül ve lanet sırası tohumdan gelir, oynayışa göre kaymaz. Zorluk (Orta) ve lanet yoğunluğu (Normal) sabittir, ayarlardan etkilenmez. `BBW1:` sonuç kodu.
