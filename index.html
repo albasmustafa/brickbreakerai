@@ -11395,7 +11395,7 @@ function startGame() {
   if (typeof editor !== "undefined" && !editor.starting) stopEditorPlay();
   if (run.daily && typeof finishDaily === "function") finishDaily();
   resetRun();
-  const diff = DIFFICULTY[typeof weekly !== "undefined" && weekly.starting ? "normal" : settings.difficulty];   // haftalıkta herkes Orta oynar
+  const diff = DIFFICULTY[battle.active || (typeof weekly !== "undefined" && weekly.starting) ? "normal" : settings.difficulty];   // haftalıkta ve kapışmada herkes Orta oynar
   Object.assign(state, { level: 1, score: 0, diffSpeed: diff.speedMul, lives: diff.lives, combo: 0, startHigh: state.high,
                          diffPaddle: diff.paddleMul ?? 1, diffDrop: diff.dropMul ?? 1, diffCurseGap: diff.curseGap ?? 1, diffScoreMul: diff.scoreMul ?? 1,
                          newRecord: false, recordShown: false, time: 0, shake: 0, callout: null, cursesSurvived: 0, inset: 0, hurt: 0 });
@@ -16290,7 +16290,7 @@ const saveCodex = () => store.set("bb_codex", codex);
 const codexCard = id => codex.cards[id] || { count: 0 };
 const cardLevel = id => CODEX_LEVELS.filter(t => codexCard(id).count >= t).length - 1;
 const codexDiscovered = () => CODEX_CARDS.filter(c => codexCard(c.id).count > 0).length;
-const codexCurseResist = id => weekly.active ? 1 : 1 - 0.1 * Math.min(3, cardLevel("curse:" + id));
+const codexCurseResist = id => weekly.active || battle.active ? 1 : 1 - 0.1 * Math.min(3, cardLevel("curse:" + id));
 const flushCodex = () => saveCodex();
 
 // Kart kazanımı: seviye atlayınca (ve ilk keşifte) kaydet + duyur.
@@ -16810,7 +16810,7 @@ const daily = { date: "", used: false, score: 0, best: 0, streak: 0, last: "" };
 })();
 const saveDaily = () => store.set("bb_daily", daily);
 const dailyUsed = () => daily.date === localDate() && daily.used;
-const hazardLevel = () => (run.daily ? "kabus" : weekly.active ? "normal" : settings.hazards);   // haftalık koşu ayardan etkilenmez
+const hazardLevel = () => (run.daily ? "kabus" : weekly.active || battle.active ? "normal" : settings.hazards);   // haftalık koşu ve kapışma ayardan etkilenmez
 const currentStreak = () => {
   const today = localDate();
   return daily.last === today || daily.last === yesterdayOf(today) ? daily.streak : 0;
@@ -17153,7 +17153,7 @@ onClick("campaign-open", () => togglePanel(campaignPanel, renderCampaignUI));
 //     Ayrıca oyuncu zorlanınca "nefes" ve ara ara "gösteri" anları yaratır.
 // ======================================================================
 const director = { challenge: null, story: [], tick: 0, lastMercy: -99, lastSpectacle: -99, completed: 0 };
-const directorEnabled = () => settings.director !== "kapali" && !weekly.active;
+const directorEnabled = () => (battle.active && battle.online) || (settings.director !== "kapali" && !weekly.active);   // çevrim içi maçta görev puanı herkese açık
 function resetDirectorRun() {
   Object.assign(director, { challenge: null, story: [], tick: 0, lastMercy: -99, lastSpectacle: -99, completed: 0 });
 }
@@ -17327,8 +17327,7 @@ function startBattle(players, online, dur, ranked) {
   closePanels();
   startGame();
   setRecordBase();
-  Object.assign(state, { diffSpeed: 1, lives: 3, curseAt: Infinity });   // adil başlangıç: normal hız, 3 can
-  state.speed = levelSpeed(1);
+  Object.assign(state, { curseAt: Infinity });   // hız, can, raket ve puan çarpanı startGame'de Orta'ya sabitlenir
   oppPanel.hidden = false;
   careerBattleStart();
   callout(battle.ranked ? tr("🏅 DERECELİ!") : tr("⚔ KAPIŞMA!"), "#ff4d6d");
