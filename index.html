@@ -398,6 +398,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   <textarea id="weekly-codebox" placeholder="BBW1:... sonuç kodunu buraya yapıştır"></textarea>
   <div class="setnote" id="weekly-msg"></div>
   <div class="setnote">Her hafta aynı tohum: bölümler, kapsüller ve lanetler aynı sırayla gelir. Pakt, dramaturg, hayalet ve son top bahsi kapalıdır; herkes aynı koşuyu oynar.</div>
+  <div class="setnote">Zorluk ve lanet ayarın bu koşuyu etkilemez: herkes Orta zorlukta, Normal lanetlerle oynar.</div>
   <div class="sethead">🎵 Şarkıdan Bölüm</div>
   <div id="song-card" class="setnote"></div>
   <div class="setrow"><button id="song-pick">🎵 Şarkı seç</button><button id="song-start">▶ Şarkı bölümünü başlat</button><button id="song-code">📤 Bölüm kodu</button><button id="song-import">📥 Kodu yükle</button></div>
@@ -1463,6 +1464,7 @@ const I18N_KEYS = [
 "Toplar {n} sn hızlanır.", // 861
 "Hemen bir lanet çağırır.", // 862
 "Rastgele bir tuğlanın çevresini patlatır.", // 863
+"Zorluk ve lanet ayarın bu koşuyu etkilemez: herkes Orta zorlukta, Normal lanetlerle oynar.", // 864
 ];
 const I18N_DATA = {};
 
@@ -1827,6 +1829,7 @@ I18N_DATA.en = {
 861: "Balls speed up for {n}s.",
 862: "Summons a curse right away.",
 863: "Blows up the area around a random brick.",
+864: "Your difficulty and curse settings don't affect this run: everyone plays on Medium with Normal curses.",
 };
 
 // ======================================================================
@@ -2190,6 +2193,7 @@ I18N_DATA.de = {
 861: "Bälle sind {n} s schneller.",
 862: "Ruft sofort einen Fluch herbei.",
 863: "Sprengt die Umgebung eines zufälligen Steins.",
+864: "Deine Einstellungen für Schwierigkeit und Flüche gelten hier nicht: Alle spielen auf Mittel mit normalen Flüchen.",
 };
 
 // ======================================================================
@@ -2553,6 +2557,7 @@ I18N_DATA.fr = {
 861: "Les balles accélèrent pendant {n} s.",
 862: "Invoque aussitôt une malédiction.",
 863: "Fait exploser les alentours d'une brique au hasard.",
+864: "Tes réglages de difficulté et de malédictions ne comptent pas ici : tout le monde joue en Moyen avec des malédictions normales.",
 };
 
 // ======================================================================
@@ -2916,6 +2921,7 @@ I18N_DATA.es = {
 861: "Las bolas se aceleran {n} s.",
 862: "Invoca una maldición al instante.",
 863: "Explota la zona de un ladrillo al azar.",
+864: "Tus ajustes de dificultad y maldiciones no afectan a esta partida: todos juegan en Medio con maldiciones normales.",
 };
 
 // ======================================================================
@@ -3279,6 +3285,7 @@ I18N_DATA.it = {
 861: "Le palle accelerano per {n} s.",
 862: "Evoca subito una maledizione.",
 863: "Fa esplodere l'area di un mattone a caso.",
+864: "Le tue impostazioni di difficoltà e maledizioni non contano qui: tutti giocano a livello Medio con maledizioni normali.",
 };
 
 // ======================================================================
@@ -3642,6 +3649,7 @@ I18N_DATA.pt = {
 861: "As bolas aceleram por {n} s.",
 862: "Invoca uma maldição na hora.",
 863: "Explode a área de um tijolo aleatório.",
+864: "Seus ajustes de dificuldade e maldições não afetam esta partida: todos jogam no Médio com maldições normais.",
 };
 
 // ======================================================================
@@ -4005,6 +4013,7 @@ I18N_DATA.ru = {
 861: "Мячи ускоряются на {n} с.",
 862: "Сразу вызывает проклятие.",
 863: "Взрывает всё вокруг случайного кирпича.",
+864: "Твои настройки сложности и проклятий здесь не действуют: все играют на среднем уровне с обычными проклятиями.",
 };
 
 // ======================================================================
@@ -4368,6 +4377,7 @@ I18N_DATA.uk = {
 861: "М'ячі пришвидшуються на {n} с.",
 862: "Одразу викликає прокляття.",
 863: "Підриває все навколо випадкової цеглини.",
+864: "Твої налаштування складності й проклять тут не діють: усі грають на середньому рівні зі звичайними прокляттями.",
 };
 
 // ======================================================================
@@ -4731,6 +4741,7 @@ I18N_DATA.pl = {
 861: "Piłki przyspieszają na {n} s.",
 862: "Od razu przywołuje klątwę.",
 863: "Wysadza okolicę losowej cegły.",
+864: "Twoje ustawienia trudności i klątw nie wpływają na tę rozgrywkę: wszyscy grają na średnim poziomie z normalnymi klątwami.",
 };
 
 // ======================================================================
@@ -5094,6 +5105,7 @@ I18N_DATA.nl = {
 861: "Ballen zijn {n} s sneller.",
 862: "Roept meteen een vloek op.",
 863: "Blaast de omgeving van een willekeurige steen op.",
+864: "Je instellingen voor moeilijkheid en vloeken gelden hier niet: iedereen speelt op Gemiddeld met normale vloeken.",
 };
 
 // ======================================================================
@@ -5457,6 +5469,7 @@ I18N_DATA.sv = {
 861: "Bollarna går snabbare i {n} s.",
 862: "Framkallar en förbannelse direkt.",
 863: "Spränger området runt ett slumpat tegel.",
+864: "Dina inställningar för svårighet och förbannelser gäller inte här: alla spelar på Medel med normala förbannelser.",
 };
 
 // ======================================================================
@@ -5820,6 +5833,7 @@ I18N_DATA.el = {
 861: "Οι μπάλες επιταχύνονται για {n} δ.",
 862: "Καλεί αμέσως μια κατάρα.",
 863: "Ανατινάζει την περιοχή ενός τυχαίου τούβλου.",
+864: "Οι ρυθμίσεις δυσκολίας και κατάρων δεν ισχύουν εδώ: όλοι παίζουν στο Μεσαίο με κανονικές κατάρες.",
 };
 
 // ======================================================================
@@ -6183,6 +6197,7 @@ I18N_DATA.cs = {
 861: "Míčky na {n} s zrychlí.",
 862: "Hned přivolá kletbu.",
 863: "Odpálí okolí náhodné cihly.",
+864: "Tvé nastavení obtížnosti a kleteb tu neplatí: všichni hrají na střední obtížnost s normálními kletbami.",
 };
 
 // ======================================================================
@@ -6546,6 +6561,7 @@ I18N_DATA.ro = {
 861: "Mingile accelerează {n} s.",
 862: "Invocă imediat un blestem.",
 863: "Aruncă în aer zona unei cărămizi la întâmplare.",
+864: "Setările tale de dificultate și blesteme nu contează aici: toată lumea joacă pe Mediu cu blesteme normale.",
 };
 
 // ======================================================================
@@ -6909,6 +6925,7 @@ I18N_DATA.hu = {
 861: "A labdák {n} mp-ig gyorsabbak.",
 862: "Azonnal átkot idéz.",
 863: "Felrobbantja egy véletlen tégla környékét.",
+864: "A nehézség- és átokbeállításaid itt nem számítanak: mindenki közepes fokozaton, normál átkokkal játszik.",
 };
 
 // ======================================================================
@@ -7272,6 +7289,7 @@ I18N_DATA.az = {
 861: "Toplar {n} san sürətlənir.",
 862: "Dərhal bir lənət çağırır.",
 863: "Təsadüfi bir kərpicin ətrafını partladır.",
+864: "Çətinlik və lənət ayarların bu qaçışa təsir etmir: hamı Orta çətinlikdə, normal lənətlərlə oynayır.",
 };
 
 // ======================================================================
@@ -7635,6 +7653,7 @@ I18N_DATA.ar = {
 861: "تتسارع الكرات لمدة {n} ث.",
 862: "يستدعي لعنة فورًا.",
 863: "يفجّر ما حول طوبة عشوائية.",
+864: "إعدادات الصعوبة واللعنات لديك لا تؤثر في هذه الجولة: الجميع يلعب بالمستوى المتوسط وبلعنات عادية.",
 };
 
 // ======================================================================
@@ -7998,6 +8017,7 @@ I18N_DATA.fa = {
 861: "توپ‌ها {n} ثانیه تند می‌شوند.",
 862: "فوراً یک نفرین فرا می‌خواند.",
 863: "اطراف یک آجر تصادفی را منفجر می‌کند.",
+864: "تنظیمات سختی و نفرین تو روی این دور اثری ندارد: همه در سطح متوسط و با نفرین‌های معمولی بازی می‌کنند.",
 };
 
 // ======================================================================
@@ -8361,6 +8381,7 @@ I18N_DATA.hi = {
 861: "गेंदें {n} से. तेज़ होती हैं।",
 862: "तुरंत एक शाप बुलाता है।",
 863: "किसी एक ईंट के आसपास धमाका करता है।",
+864: "आपकी कठिनाई और श्राप की सेटिंग इस दौर पर असर नहीं करती: सभी मध्यम स्तर पर सामान्य श्रापों के साथ खेलते हैं।",
 };
 
 // ======================================================================
@@ -8724,6 +8745,7 @@ I18N_DATA.id = {
 861: "Bola makin cepat {n} dtk.",
 862: "Langsung memanggil kutukan.",
 863: "Meledakkan area sekitar bata acak.",
+864: "Setelan kesulitan dan kutukanmu tidak memengaruhi sesi ini: semua bermain di tingkat Sedang dengan kutukan normal.",
 };
 
 // ======================================================================
@@ -9087,6 +9109,7 @@ I18N_DATA.vi = {
 861: "Bóng nhanh hơn trong {n} giây.",
 862: "Gọi ngay một lời nguyền.",
 863: "Cho nổ khu vực quanh một viên gạch ngẫu nhiên.",
+864: "Cài đặt độ khó và lời nguyền của bạn không ảnh hưởng đến lượt này: mọi người đều chơi ở mức Vừa với lời nguyền bình thường.",
 };
 
 // ======================================================================
@@ -9450,6 +9473,7 @@ I18N_DATA.zh = {
 861: "球加速 {n} 秒。",
 862: "立即召来一个诅咒。",
 863: "炸开随机一块砖的周围。",
+864: "你的难度和诅咒设置不影响本局：所有人都以中等难度和普通诅咒游玩。",
 };
 
 // ======================================================================
@@ -9813,6 +9837,7 @@ I18N_DATA.ja = {
 861: "ボールが{n}秒間速くなる。",
 862: "すぐに呪いを呼び出す。",
 863: "ランダムなブロックの周囲を爆破する。",
+864: "難易度と呪いの設定はこのランに影響しません。全員が難易度「普通」、通常の呪いで遊びます。",
 };
 
 // ======================================================================
@@ -10176,6 +10201,7 @@ I18N_DATA.ko = {
 861: "공이 {n}초간 빨라져요.",
 862: "즉시 저주를 불러와요.",
 863: "무작위 벽돌 주변을 폭발시켜요.",
+864: "난이도와 저주 설정은 이 런에 영향을 주지 않습니다. 모두 보통 난이도와 일반 저주로 플레이합니다.",
 };
 
 // ======================================================================
@@ -10889,6 +10915,7 @@ function seedVirusBricks(n) {
 }
 
 function buildLevel(n) {
+  if (typeof weekly !== "undefined") weeklyLevelSeed(n);
   // KAMPANYA: dünyanın bölümü her şeyin önündedir
   const cdef = run.campaign && typeof campaignDef === "function" ? campaignDef() : null;
   // Şarkı bölümü ya da editörden test koşusu: hazır harita, döngü/tohum/piksel duvar yok
@@ -10978,7 +11005,7 @@ function startGame() {
   if (typeof editor !== "undefined" && !editor.starting) stopEditorPlay();
   if (run.daily && typeof finishDaily === "function") finishDaily();
   resetRun();
-  const diff = DIFFICULTY[settings.difficulty];
+  const diff = DIFFICULTY[typeof weekly !== "undefined" && weekly.starting ? "normal" : settings.difficulty];   // haftalıkta herkes Orta oynar
   Object.assign(state, { level: 1, score: 0, diffSpeed: diff.speedMul, lives: diff.lives, combo: 0, startHigh: state.high,
                          diffPaddle: diff.paddleMul ?? 1, diffDrop: diff.dropMul ?? 1, diffCurseGap: diff.curseGap ?? 1, diffScoreMul: diff.scoreMul ?? 1,
                          newRecord: false, recordShown: false, time: 0, shake: 0, callout: null, cursesSurvived: 0, inset: 0, hurt: 0 });
@@ -11432,7 +11459,17 @@ function bombBlast() {
 // Can doluyken +CAN, lanetler kapalıyken LANET düşmez
 const powerAllowed = k => !(k === "H" && state.lives >= MAX_LIVES) && !(k === "C" && hazardLevel() === "kapali");
 function pickPower(goodOnly) {
-  const entries = Object.entries(POWERS).filter(([k, p]) => !(goodOnly && (p.bad || k === "Q")) && powerAllowed(k));
+  const ok = ([k, p]) => !(goodOnly && (p.bad || k === "Q")) && powerAllowed(k), wr = weeklyRandom("kapsul");
+  if (wr) {                     // haftalık: bölümün n. kapsülü herkeste aynı; o an yasaksa aynı sıradan bir sonraki çekilir
+    const all = Object.entries(POWERS), sum = all.reduce((s, [, p]) => s + p.w, 0);
+    for (let i = 0; i < 40; i++) {
+      let r = wr() * sum;
+      const e = all.find(([, p]) => (r -= p.w) < 0);
+      if (e && ok(e)) return e[0];
+    }
+    return "W";
+  }
+  const entries = Object.entries(POWERS).filter(ok);
   let r = gameRandom() * entries.reduce((s, [, p]) => s + p.w, 0);
   for (const [k, p] of entries) if ((r -= p.w) < 0) return k;
   return "W";
@@ -13156,7 +13193,7 @@ function scheduleNextCurse(first) {
   const hz = HAZARD[hazardLevel()];
   if (!hz || battle.active || pactNoCurses()) { state.curseAt = Infinity; return; }   // kapışmada lanetler rakiplerden gelir
   const lvlMul = Math.max(0.55, 1 - (state.level - 1) * 0.04);       // bölüm ilerledikçe sıklaşır
-  state.curseAt = state.time + (first ? hz.grace : hz.every * lvlMul * (state.diffCurseGap ?? 1) * grnd(0.7, 1.3));   // mod: lanet sıklığı
+  state.curseAt = state.time + (first ? hz.grace : hz.every * lvlMul * (state.diffCurseGap ?? 1) * (0.7 + 0.6 * (weeklyRandom("ara") || gameRandom)()));   // mod: lanet sıklığı
 }
 function pickCurse() {
   const active = activeCurses(), used = new Set(active.map(k => CURSES[k].group).filter(Boolean));
@@ -13164,6 +13201,11 @@ function pickCurse() {
     const c = CURSES[id];
     return !active.includes(id) && !(hazardLevel() !== "kabus" && c.group && used.has(c.group)) && (!c.ok || c.ok());
   });
+  const wr = weeklyRandom("lanet");
+  if (wr) {                     // haftalık: n. lanetin öncelik sırası sabit, uygun olan ilki gelir
+    const order = Object.keys(CURSES).map(id => [wr(), id]).sort((a, b) => a[0] - b[0]);
+    return (order.find(([, id]) => ids.includes(id)) || [])[1] || null;
+  }
   return ids.length ? gpick(ids) : null;
 }
 // Duyuru: lanet 1.2 sn sonra başlar
@@ -15687,7 +15729,7 @@ const saveCodex = () => store.set("bb_codex", codex);
 const codexCard = id => codex.cards[id] || { count: 0 };
 const cardLevel = id => CODEX_LEVELS.filter(t => codexCard(id).count >= t).length - 1;
 const codexDiscovered = () => CODEX_CARDS.filter(c => codexCard(c.id).count > 0).length;
-const codexCurseResist = id => 1 - 0.1 * Math.min(3, cardLevel("curse:" + id));
+const codexCurseResist = id => weekly.active ? 1 : 1 - 0.1 * Math.min(3, cardLevel("curse:" + id));
 const flushCodex = () => saveCodex();
 
 // Kart kazanımı: seviye atlayınca (ve ilk keşifte) kaydet + duyur.
@@ -15865,7 +15907,7 @@ renderGhost();
 // 26. HAFTALIK KAOS TOHUMU: her hafta aynı tohumla klasik koşu.
 //     Oyun içi rastgelelik tohumlanır; skorlar aynı koşullarda karşılaştırılır.
 // ======================================================================
-const weekly = { active: false, starting: false, finished: false, key: "", seed: 0, best: 0, last: null, attempts: 0 };
+const weekly = { active: false, starting: false, finished: false, key: "", seed: 0, best: 0, last: null, attempts: 0, level: 1, seq: {} };
 const weekPad = n => String(n).padStart(2, "0");
 function weekKey(d = new Date()) {
   const x = new Date(d);
@@ -15877,6 +15919,19 @@ function weekHash(s) {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
   return h >>> 0;
+}
+// Kapsül, lanet ve lanet aralığı kendi sıralarından çekilir ve her bölümde baştan tohumlanır: tek ortak sıra olsaydı
+// fazladan bir duvar sekmesi bile sonraki her şeyi değiştirir, "herkes aynı koşuyu oynar" sözü tutulmazdı.
+function weeklyLevelSeed(n) {
+  if (!weekly.active || weekly.finished) return;
+  weekly.level = n;
+  weekly.seq = {};
+  gameRandom = seeded(weekHash(weekly.key + ":" + n));
+}
+function weeklyRandom(tag) {
+  if (typeof weekly === "undefined" || !weekly.active || weekly.finished) return null;
+  const i = weekly.seq[tag] = (weekly.seq[tag] || 0) + 1;
+  return seeded(weekHash(weekly.key + ":" + weekly.level + ":" + tag + ":" + i));
 }
 const weekSeed = () => { const key = weekKey(); return { key, seed: weekHash(key) }; };
 function loadWeekly() {
@@ -16180,7 +16235,7 @@ const daily = { date: "", used: false, score: 0, best: 0, streak: 0, last: "" };
 })();
 const saveDaily = () => store.set("bb_daily", daily);
 const dailyUsed = () => daily.date === localDate() && daily.used;
-const hazardLevel = () => (run.daily ? "kabus" : settings.hazards);
+const hazardLevel = () => (run.daily ? "kabus" : weekly.active ? "normal" : settings.hazards);   // haftalık koşu ayardan etkilenmez
 const currentStreak = () => {
   const today = localDate();
   return daily.last === today || daily.last === yesterdayOf(today) ? daily.streak : 0;

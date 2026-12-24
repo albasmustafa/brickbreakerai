@@ -95,7 +95,7 @@ Oyun **25 dilde** oynanır: Türkçe, English, Deutsch, Français, Español, Ita
 - **Dramaturg:** Her bölüme isteğe bağlı görev (tuğla kır, combo yap, boss'u 30 sn'de yen…); zor anda nefes, uzun sessizlikte gösteri.
 - **Koleksiyon:** 22 lanet + 14 tuğla + 3 boss + 16 kapsül kartı; kapsül kartları yakalanmadan da okunur, ilk yakalayışta ne yaptığı ekranda yazar; 1/5/15 eşiklerinde seviye, lanet kartı süreyi kısaltır.
 - **Hayalet Koşu:** En iyi klasik koşunun hayaleti yeni koşuda tempo tutar; `BBG1:` koduyla paylaşılır.
-- **Haftalık Kaos Tohumu:** Her hafta aynı tohumla deterministik koşu; `BBW1:` sonuç kodu.
+- **Haftalık Kaos Tohumu:** Her hafta herkese aynı koşu: duvarlar, her bölümün kapsül ve lanet sırası tohumdan gelir, oynayışa göre kaymaz. Zorluk (Orta) ve lanet yoğunluğu (Normal) sabittir, ayarlardan etkilenmez. `BBW1:` sonuç kodu.
 - **Şarkıdan Bölüm:** BPM/bas/tiz analiziyle 3 bölüm (+ boss); `BBS1:` koduyla paylaşılır.
 
 ## Lanetler (engeller)
