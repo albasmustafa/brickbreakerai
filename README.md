@@ -8,6 +8,8 @@ Tek dosya, sıfır bağımlılık — tarayıcıda aç, oyna. İstersen kendi vi
 xdg-open /run/media/albas/albas/brickbreakerai/index.html
 ```
 
+**Uygulama olarak yükleme:** oyun bir web adresinden (ör. GitHub Pages) açılınca ana ekrana yüklenebilir ve bir kez açıldıktan sonra internetsiz de çalışır. Tarayıcı izin verince ⚙️ Ayarlar'ın sonunda "📲 Uygulama olarak yükle" düğmesi çıkar; iPhone'da Paylaş → Ana Ekrana Ekle. İnternet varken hep en yeni sürüm açılır. Bunun için `sw.js`, `manifest.webmanifest` ve `icon-*.png` dosyaları `index.html` ile aynı klasörde durmalıdır; `index.html` tek başına diskten açılınca da eksiksiz oynanır.
+
 Bu dosya, modüllere ayrılmış proje sürümünden derlenir: `/run/media/albas/albas/brickbreaker-web` (kaynak kod, testler, uygulama olarak kurulabilen sürüm). Ayrıntılar en altta.
 
 ## Kontroller
