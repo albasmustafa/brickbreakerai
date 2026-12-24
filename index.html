@@ -185,6 +185,7 @@ body.focus.zonehint #touchhint { display: block; }
 /* Meydan okuma: günlük kart + bölüm ızgarası */
 #level-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; }
 #level-grid button { min-height: 42px; font-size: 14px; font-weight: bold; }
+#level-grid small { display: block; font-size: 10px; font-weight: normal; opacity: 0.8; }
 #level-grid button:not(:disabled):hover { transform: translateY(-2px); }
 #daily-card, #weekly-card { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: var(--panel2); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; font-size: 12px; }
 #daily-card strong, #weekly-card strong { font-size: 14px; color: var(--accent); }
@@ -1486,6 +1487,8 @@ const I18N_KEYS = [
 "3. yıldız: {n} sn içinde bitir", // 877
 "2. yıldız: can kaybetmeden bitir", // 878
 "Kampanya {n}-5 bossu · {hp} can", // 879
+"YENİ EN İYİ SÜRE: {t}", // 880
+"En iyi süre: {t}", // 881
 ];
 const I18N_DATA = {};
 
@@ -1866,6 +1869,8 @@ I18N_DATA.en = {
 877: "Star 3: finish within {n} s",
 878: "Star 2: finish without losing a life",
 879: "Campaign {n}-5 boss · {hp} HP",
+880: "NEW BEST TIME: {t}",
+881: "Best time: {t}",
 };
 
 // ======================================================================
@@ -2245,6 +2250,8 @@ I18N_DATA.de = {
 877: "Stern 3: in {n} s schaffen",
 878: "Stern 2: ohne Lebensverlust schaffen",
 879: "Boss von Kampagne {n}-5 · {hp} HP",
+880: "NEUE BESTZEIT: {t}",
+881: "Bestzeit: {t}",
 };
 
 // ======================================================================
@@ -2624,6 +2631,8 @@ I18N_DATA.fr = {
 877: "Étoile 3 : finis en {n} s",
 878: "Étoile 2 : finis sans perdre de vie",
 879: "Boss de campagne {n}-5 · {hp} PV",
+880: "NOUVEAU MEILLEUR TEMPS : {t}",
+881: "Meilleur temps : {t}",
 };
 
 // ======================================================================
@@ -3003,6 +3012,8 @@ I18N_DATA.es = {
 877: "Estrella 3: termina en {n} s",
 878: "Estrella 2: termina sin perder vidas",
 879: "Jefe de campaña {n}-5 · {hp} PV",
+880: "NUEVO MEJOR TIEMPO: {t}",
+881: "Mejor tiempo: {t}",
 };
 
 // ======================================================================
@@ -3382,6 +3393,8 @@ I18N_DATA.it = {
 877: "Stella 3: finisci entro {n} s",
 878: "Stella 2: finisci senza perdere vite",
 879: "Boss campagna {n}-5 · {hp} PV",
+880: "NUOVO MIGLIOR TEMPO: {t}",
+881: "Miglior tempo: {t}",
 };
 
 // ======================================================================
@@ -3761,6 +3774,8 @@ I18N_DATA.pt = {
 877: "Estrela 3: termine em {n} s",
 878: "Estrela 2: termine sem perder vidas",
 879: "Chefe da campanha {n}-5 · {hp} PV",
+880: "NOVO MELHOR TEMPO: {t}",
+881: "Melhor tempo: {t}",
 };
 
 // ======================================================================
@@ -4140,6 +4155,8 @@ I18N_DATA.ru = {
 877: "Звезда 3: пройди за {n} с",
 878: "Звезда 2: пройди без потери жизней",
 879: "Босс кампании {n}-5 · {hp} ОЗ",
+880: "НОВОЕ ЛУЧШЕЕ ВРЕМЯ: {t}",
+881: "Лучшее время: {t}",
 };
 
 // ======================================================================
@@ -4519,6 +4536,8 @@ I18N_DATA.uk = {
 877: "Зірка 3: пройди за {n} с",
 878: "Зірка 2: пройди без втрати життів",
 879: "Бос кампанії {n}-5 · {hp} ОЗ",
+880: "НОВИЙ НАЙКРАЩИЙ ЧАС: {t}",
+881: "Найкращий час: {t}",
 };
 
 // ======================================================================
@@ -4898,6 +4917,8 @@ I18N_DATA.pl = {
 877: "Gwiazdka 3: ukończ w {n} s",
 878: "Gwiazdka 2: ukończ bez straty życia",
 879: "Boss kampanii {n}-5 · {hp} PŻ",
+880: "NOWY NAJLEPSZY CZAS: {t}",
+881: "Najlepszy czas: {t}",
 };
 
 // ======================================================================
@@ -5277,6 +5298,8 @@ I18N_DATA.nl = {
 877: "Ster 3: haal het binnen {n} s",
 878: "Ster 2: haal het zonder leven te verliezen",
 879: "Campagnebaas {n}-5 · {hp} HP",
+880: "NIEUWE BESTE TIJD: {t}",
+881: "Beste tijd: {t}",
 };
 
 // ======================================================================
@@ -5656,6 +5679,8 @@ I18N_DATA.sv = {
 877: "Stjärna 3: klara på {n} s",
 878: "Stjärna 2: klara utan att förlora liv",
 879: "Kampanjboss {n}-5 · {hp} HP",
+880: "NY BÄSTA TID: {t}",
+881: "Bästa tid: {t}",
 };
 
 // ======================================================================
@@ -6035,6 +6060,8 @@ I18N_DATA.el = {
 877: "Αστέρι 3: τελείωσε σε {n} δ.",
 878: "Αστέρι 2: τελείωσε χωρίς να χάσεις ζωή",
 879: "Αρχηγός εκστρατείας {n}-5 · {hp} ΠΖ",
+880: "ΝΕΟΣ ΚΑΛΥΤΕΡΟΣ ΧΡΟΝΟΣ: {t}",
+881: "Καλύτερος χρόνος: {t}",
 };
 
 // ======================================================================
@@ -6414,6 +6441,8 @@ I18N_DATA.cs = {
 877: "Hvězda 3: dokonči do {n} s",
 878: "Hvězda 2: dokonči bez ztráty života",
 879: "Boss kampaně {n}-5 · {hp} ŽB",
+880: "NOVÝ NEJLEPŠÍ ČAS: {t}",
+881: "Nejlepší čas: {t}",
 };
 
 // ======================================================================
@@ -6793,6 +6822,8 @@ I18N_DATA.ro = {
 877: "Steaua 3: termină în {n} s",
 878: "Steaua 2: termină fără să pierzi vieți",
 879: "Șeful campaniei {n}-5 · {hp} PV",
+880: "NOU CEL MAI BUN TIMP: {t}",
+881: "Cel mai bun timp: {t}",
 };
 
 // ======================================================================
@@ -7172,6 +7203,8 @@ I18N_DATA.hu = {
 877: "3. csillag: teljesítsd {n} mp alatt",
 878: "2. csillag: teljesítsd életvesztés nélkül",
 879: "Kampány {n}-5 főellenség · {hp} ÉP",
+880: "ÚJ LEGJOBB IDŐ: {t}",
+881: "Legjobb idő: {t}",
 };
 
 // ======================================================================
@@ -7551,6 +7584,8 @@ I18N_DATA.az = {
 877: "3-cü ulduz: {n} san içində bitir",
 878: "2-ci ulduz: can itirmədən bitir",
 879: "Kampaniya {n}-5 bossu · {hp} can",
+880: "YENİ ƏN YAXŞI VAXT: {t}",
+881: "Ən yaxşı vaxt: {t}",
 };
 
 // ======================================================================
@@ -7930,6 +7965,8 @@ I18N_DATA.ar = {
 877: "النجمة 3: أنهِها خلال {n} ث",
 878: "النجمة 2: أنهِها دون خسارة حياة",
 879: "زعيم الحملة {n}-5 · الحياة {hp}",
+880: "أفضل وقت جديد: {t}",
+881: "أفضل وقت: {t}",
 };
 
 // ======================================================================
@@ -8309,6 +8346,8 @@ I18N_DATA.fa = {
 877: "ستارهٔ ۳: در {n} ثانیه تمام کن",
 878: "ستارهٔ ۲: بدون از دست دادن جان تمام کن",
 879: "غول کمپین {n}-5 · {hp} جان",
+880: "بهترین زمان جدید: {t}",
+881: "بهترین زمان: {t}",
 };
 
 // ======================================================================
@@ -8688,6 +8727,8 @@ I18N_DATA.hi = {
 877: "सितारा 3: {n} सेकंड में पूरा करें",
 878: "सितारा 2: जान गँवाए बिना पूरा करें",
 879: "अभियान {n}-5 का बॉस · {hp} जान",
+880: "नया सर्वश्रेष्ठ समय: {t}",
+881: "सर्वश्रेष्ठ समय: {t}",
 };
 
 // ======================================================================
@@ -9067,6 +9108,8 @@ I18N_DATA.id = {
 877: "Bintang 3: selesaikan dalam {n} dtk",
 878: "Bintang 2: selesaikan tanpa kehilangan nyawa",
 879: "Bos kampanye {n}-5 · {hp} HP",
+880: "WAKTU TERBAIK BARU: {t}",
+881: "Waktu terbaik: {t}",
 };
 
 // ======================================================================
@@ -9446,6 +9489,8 @@ I18N_DATA.vi = {
 877: "Sao 3: hoàn thành trong {n} giây",
 878: "Sao 2: hoàn thành mà không mất mạng",
 879: "Trùm chiến dịch {n}-5 · {hp} máu",
+880: "THỜI GIAN TỐT NHẤT MỚI: {t}",
+881: "Thời gian tốt nhất: {t}",
 };
 
 // ======================================================================
@@ -9825,6 +9870,8 @@ I18N_DATA.zh = {
 877: "第 3 颗星：{n} 秒内完成",
 878: "第 2 颗星：不丢生命完成",
 879: "战役 {n}-5 首领 · {hp} 生命",
+880: "新最佳时间：{t}",
+881: "最佳时间：{t}",
 };
 
 // ======================================================================
@@ -10204,6 +10251,8 @@ I18N_DATA.ja = {
 877: "星3：{n}秒以内にクリア",
 878: "星2：ライフを失わずにクリア",
 879: "キャンペーン{n}-5のボス · HP {hp}",
+880: "ベストタイム更新：{t}",
+881: "ベストタイム：{t}",
 };
 
 // ======================================================================
@@ -10583,6 +10632,8 @@ I18N_DATA.ko = {
 877: "별 3: {n}초 안에 클리어",
 878: "별 2: 목숨을 잃지 않고 클리어",
 879: "캠페인 {n}-5 보스 · HP {hp}",
+880: "최고 기록 시간 갱신: {t}",
+881: "최고 기록 시간: {t}",
 };
 
 // ======================================================================
@@ -11543,6 +11594,7 @@ function levelCleared() {
   state.mode = "levelclear";
   state.clearAt = state.time + 1.8;
   state.slowmo = Math.max(state.slowmo, 1.1);   // son tuğla ağır çekimde dağılsın
+  recordLevelTime();
   if (pxWall.active) pxWin();                  // Congratulations You win! + 3 yıldız
   sfx("level");
   battleCharge(6);
@@ -14928,6 +14980,13 @@ let pauseQuitBox = null;
 function drawMissedStars(y) {
   if (run.campaign) campaign.missed.forEach((t, i) => outlinedText("⭐ " + t, W / 2, y + i * 22, smallUi ? "bold 17px monospace" : "bold 14px monospace", "#ffd60a"));
 }
+// Klasik ve pratik: bölümün en iyi süresi, bölüm sonu kartının altında
+function drawBestTime(y) {
+  if (!lastTime) return;
+  const { t, best, isNew } = lastTime;
+  outlinedText("⏱ " + (isNew ? tr("YENİ EN İYİ SÜRE: {t}", { t: fmtTenths(t) }) + (best ? " (" + fmtTenths(best) + ")" : "") : tr("En iyi süre: {t}", { t: fmtTenths(best) })),
+               W / 2, y, smallUi ? "bold 20px monospace" : "bold 14px monospace", isNew ? "#ffd60a" : T().text);
+}
 let endBoxes = [];               // oyun sonu düğmeleri: { x, y, w, h, act }
 // Oyun sonu kartının dibi: "Tekrar oyna" + "Ana menü" (günlük ve çevrim içi maçta yalnız menü). Çağıran kartı k kat büyütmüş olabilir
 function drawEndButtons(y) {
@@ -15019,6 +15078,7 @@ function drawScreens() {
     cardIn();
     drawPixelWin();
     drawMissedStars(H / 2 + 164);
+    drawBestTime(H / 2 + 164);
     ctx.restore();
   } else if (m === "levelclear") {
     cardIn();
@@ -15034,6 +15094,7 @@ function drawScreens() {
     });
     ctx.globalAlpha = 1;
     drawMissedStars(H / 2 + 116);
+    drawBestTime(H / 2 + 116);
     ctx.restore();
   } else if (m === "paused") {
     overlay(0.35);
@@ -16145,7 +16206,7 @@ function renderCareer() {
 // --- İlerleme yedeği: bütün bb_* kayıtları tek dosyada; başka tarayıcıya/cihaza taşınır ---
 // Değerler burada tek tek denetlenmez: açılışta her modül kendi kaydını zaten doğruluyor
 const BACKUP_KEYS = ["campaign", "career", "codex", "custom_themes", "daily", "eddraft", "ghost", "highscore", "lang", "leaderboard", "muted", "mylevels", "run",
-                     "settings", "song_profiles", "theme", "theme_cur", "versus", "weekly", "zone"].map(k => "bb_" + k);
+                     "settings", "song_profiles", "times", "theme", "theme_cur", "versus", "weekly", "zone"].map(k => "bb_" + k);
 const makeBackup = () => {
   const data = {};
   for (const k of BACKUP_KEYS) { const v = store.get(k, null); if (v !== null) data[k] = v; }
@@ -16855,6 +16916,22 @@ function unlockedLevel() {
   return clamp(Math.max(1, Math.round(career.stats.bestLevel) || 0), 1, LEVELS.length);
 }
 
+// Bölüm başına en iyi süre (sn): klasik ve pratik koşuda, hazır 30 bölüm için. Pratiğe bir hedef verir
+const levelTimes = {};
+{
+  const v = store.get("bb_times", null);
+  if (v && typeof v === "object") for (let n = 1; n <= LEVELS.length; n++) if (Number.isFinite(v[n]) && v[n] > 0) levelTimes[n] = v[n];
+}
+const fmtTenths = t => Math.floor(t / 60) + ":" + (t % 60).toFixed(1).padStart(4, "0");
+let lastTime = null;               // bölüm sonu kartı: { t, best, isNew }
+function recordLevelTime() {
+  lastTime = null;
+  const n = state.level, counted = classicRun() || (run.practice && !run.custom);
+  if (!counted || n > LEVELS.length || state.lvStart == null) return;
+  const t = Math.max(0.1, Math.floor(stageTime() * 10) / 10), best = levelTimes[n] || 0, isNew = !best || t < best;
+  lastTime = { t, best, isNew };
+  if (isNew) { levelTimes[n] = t; store.set("bb_times", levelTimes); }
+}
 // Pratik koşu: rekor, liderlik tablosu, kariyer sayaçları ve başarımlar sayılmaz
 function startPractice(level, anyLevel) {
   level = Math.round(level);
@@ -16881,10 +16958,11 @@ function renderChallenge() {
                     def.pixel === "zikzak" ? "⚡ " : def.pixel === "bomba" ? "💥 " :
                     def.pixel === "kalp" ? "❤ " : def.pixel === "yilan" ? "🐍 " : def.pixel === "h" ? "🧱 " : def.pixel === "ejder" ? "🐉 " :
                     def.pixel === "damla" ? "💧 " : def.pixel ? "🌀 " : "") + n,
-      title: locked ? tr("Önce klasik oyunda {n}. bölüme ulaş", { n }) : tr("Bölüm {n} pratiği", { n }),
+      title: locked ? tr("Önce klasik oyunda {n}. bölüme ulaş", { n })
+                    : tr("Bölüm {n} pratiği", { n }) + (levelTimes[n] ? " · " + tr("En iyi süre: {t}", { t: fmtTenths(levelTimes[n]) }) : ""),
       disabled: locked,
       onclick: () => startPractice(n),
-    });
+    }, levelTimes[n] ? el("small", { textContent: fmtTenths(levelTimes[n]) }) : "");
   }));
   const used = dailyUsed();
   const todayLabel = new Date().toLocaleDateString(LOCALE, { day: "numeric", month: "long" });
