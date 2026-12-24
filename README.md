@@ -93,7 +93,7 @@ Oyun **25 dilde** oynanır: Türkçe, English, Deutsch, Français, Español, Ita
 - **Lanet Paktı:** 1. ve her 5. bölümün başında 3 risk/ödül paktı; koşu boyunca sürer, istersen seçmezsin.
 - **Son Top Bahsi:** Son can gidince bir kez 1 canla devam + lanet bedeli.
 - **Dramaturg:** Her bölüme isteğe bağlı görev (tuğla kır, combo yap, boss'u 30 sn'de yen…); zor anda nefes, uzun sessizlikte gösteri.
-- **Koleksiyon:** 22 lanet + 14 tuğla + 2 boss = 38 kart; 1/5/15 eşiklerinde seviye, lanet kartı süreyi kısaltır.
+- **Koleksiyon:** 22 lanet + 14 tuğla + 3 boss + 16 kapsül kartı; kapsül kartları yakalanmadan da okunur, ilk yakalayışta ne yaptığı ekranda yazar; 1/5/15 eşiklerinde seviye, lanet kartı süreyi kısaltır.
 - **Hayalet Koşu:** En iyi klasik koşunun hayaleti yeni koşuda tempo tutar; `BBG1:` koduyla paylaşılır.
 - **Haftalık Kaos Tohumu:** Her hafta aynı tohumla deterministik koşu; `BBW1:` sonuç kodu.
 - **Şarkıdan Bölüm:** BPM/bas/tiz analiziyle 3 bölüm (+ boss); `BBS1:` koduyla paylaşılır.

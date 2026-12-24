@@ -174,6 +174,7 @@ body.focus.zonehint #touchhint { display: block; }
 #codex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 7px; }
 .codex-card { display: flex; flex-direction: column; gap: 3px; padding: 8px 9px; background: var(--panel2); border: 1px solid var(--line);
   border-radius: 10px; opacity: 0.5; filter: grayscale(0.8); min-height: 92px; }
+.codex-card.open { opacity: 0.85; filter: none; }
 .codex-card.got { opacity: 1; filter: none; border-color: #c77dff; box-shadow: inset 3px 0 0 #c77dff; }
 .codex-card.got:hover { transform: translateY(-2px); box-shadow: inset 3px 0 0 #c77dff, 0 8px 18px -10px #c77dff; }
 .codex-icon { font-size: 24px; line-height: 1; }
@@ -380,6 +381,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
     <button data-codex="curse">🔮 Lanetler</button>
     <button data-codex="brick">🧱 Tuğlalar</button>
     <button data-codex="boss">👹 Bosslar</button>
+    <button data-codex="power">💊 Kapsüller</button>
   </div>
   <div id="codex-grid"></div>
   <div class="setnote" id="codex-note"></div>
@@ -1444,6 +1446,23 @@ const I18N_KEYS = [
 "Ana menü", // 844
 "Oyunu bitir", // 845
 "Raketi buradan da sürükleyebilirsin", // 846
+"💊 Kapsüller", // 847
+"Raket {n} sn genişler.", // 848
+"Her toptan iki kopya çıkar.", // 849
+"Toplar {n} sn yavaşlar.", // 850
+"Top {n} sn tuğlaları delip geçer.", // 851
+"Raket {n} sn kendiliğinden lazer atar.", // 852
+"Top {n} sn rakete yapışır; dokununca fırlar.", // 853
+"Top {n} sn büyür ve 2 hasar verir.", // 854
+"Kaçan topu 3 kez kurtarır.", // 855
+"Topları büken kara delik açar; sönerken tuğla yutar.", // 856
+"Bir can kazandırır.", // 857
+"Rastgele bir kapsül gibi davranır.", // 858
+"Kontroller {n} sn ters çalışır.", // 859
+"Raket {n} sn küçülür.", // 860
+"Toplar {n} sn hızlanır.", // 861
+"Hemen bir lanet çağırır.", // 862
+"Rastgele bir tuğlanın çevresini patlatır.", // 863
 ];
 const I18N_DATA = {};
 
@@ -1791,6 +1810,23 @@ I18N_DATA.en = {
 844: "Main menu",
 845: "End game",
 846: "You can steer the paddle from here too",
+847: "💊 Capsules",
+848: "Paddle grows for {n}s.",
+849: "Every ball splits off two copies.",
+850: "Balls slow down for {n}s.",
+851: "Ball burns through bricks for {n}s.",
+852: "Paddle fires lasers on its own for {n}s.",
+853: "Ball sticks to the paddle for {n}s; tap to launch.",
+854: "Ball grows for {n}s and deals 2 damage.",
+855: "Saves a missed ball 3 times.",
+856: "Opens a black hole that bends balls; swallows bricks as it fades.",
+857: "Gives you an extra life.",
+858: "Acts like a random capsule.",
+859: "Controls are reversed for {n}s.",
+860: "Paddle shrinks for {n}s.",
+861: "Balls speed up for {n}s.",
+862: "Summons a curse right away.",
+863: "Blows up the area around a random brick.",
 };
 
 // ======================================================================
@@ -2137,6 +2173,23 @@ I18N_DATA.de = {
 844: "Hauptmenü",
 845: "Spiel beenden",
 846: "Du kannst den Schläger auch hier steuern",
+847: "💊 Kapseln",
+848: "Schläger wird {n} s breiter.",
+849: "Aus jedem Ball entstehen zwei Kopien.",
+850: "Bälle sind {n} s langsamer.",
+851: "Ball durchschlägt {n} s lang Steine.",
+852: "Schläger feuert {n} s von selbst Laser.",
+853: "Ball klebt {n} s am Schläger; tippen zum Abschuss.",
+854: "Ball wächst {n} s und macht 2 Schaden.",
+855: "Rettet einen verlorenen Ball 3-mal.",
+856: "Öffnet ein Schwarzes Loch, das Bälle ablenkt und am Ende Steine verschluckt.",
+857: "Gibt ein Extraleben.",
+858: "Wirkt wie eine zufällige Kapsel.",
+859: "Steuerung ist {n} s vertauscht.",
+860: "Schläger schrumpft für {n} s.",
+861: "Bälle sind {n} s schneller.",
+862: "Ruft sofort einen Fluch herbei.",
+863: "Sprengt die Umgebung eines zufälligen Steins.",
 };
 
 // ======================================================================
@@ -2483,6 +2536,23 @@ I18N_DATA.fr = {
 844: "Menu principal",
 845: "Terminer la partie",
 846: "Tu peux aussi guider la raquette d'ici",
+847: "💊 Capsules",
+848: "La raquette s'élargit pendant {n} s.",
+849: "Chaque balle se dédouble en deux copies.",
+850: "Les balles ralentissent pendant {n} s.",
+851: "La balle traverse les briques pendant {n} s.",
+852: "La raquette tire des lasers toute seule pendant {n} s.",
+853: "La balle colle à la raquette pendant {n} s ; touche pour lancer.",
+854: "La balle grossit pendant {n} s et fait 2 dégâts.",
+855: "Rattrape 3 fois une balle perdue.",
+856: "Ouvre un trou noir qui dévie les balles et avale des briques en s'éteignant.",
+857: "Donne une vie.",
+858: "Agit comme une capsule au hasard.",
+859: "Commandes inversées pendant {n} s.",
+860: "La raquette rétrécit pendant {n} s.",
+861: "Les balles accélèrent pendant {n} s.",
+862: "Invoque aussitôt une malédiction.",
+863: "Fait exploser les alentours d'une brique au hasard.",
 };
 
 // ======================================================================
@@ -2829,6 +2899,23 @@ I18N_DATA.es = {
 844: "Menú principal",
 845: "Terminar partida",
 846: "También puedes mover la pala desde aquí",
+847: "💊 Cápsulas",
+848: "La pala se ensancha {n} s.",
+849: "De cada bola salen dos copias.",
+850: "Las bolas van más lentas {n} s.",
+851: "La bola atraviesa ladrillos {n} s.",
+852: "La pala dispara láseres sola {n} s.",
+853: "La bola se pega a la pala {n} s; toca para lanzar.",
+854: "La bola crece {n} s y hace 2 de daño.",
+855: "Salva 3 veces una bola perdida.",
+856: "Abre un agujero negro que desvía las bolas y traga ladrillos al apagarse.",
+857: "Da una vida.",
+858: "Actúa como una cápsula al azar.",
+859: "Controles invertidos {n} s.",
+860: "La pala encoge {n} s.",
+861: "Las bolas se aceleran {n} s.",
+862: "Invoca una maldición al instante.",
+863: "Explota la zona de un ladrillo al azar.",
 };
 
 // ======================================================================
@@ -3175,6 +3262,23 @@ I18N_DATA.it = {
 844: "Menu principale",
 845: "Termina partita",
 846: "Puoi muovere la racchetta anche da qui",
+847: "💊 Capsule",
+848: "La racchetta si allarga per {n} s.",
+849: "Da ogni palla nascono due copie.",
+850: "Le palle rallentano per {n} s.",
+851: "La palla attraversa i mattoni per {n} s.",
+852: "La racchetta spara laser da sola per {n} s.",
+853: "La palla si attacca alla racchetta per {n} s; tocca per lanciare.",
+854: "La palla cresce per {n} s e fa 2 danni.",
+855: "Salva 3 volte una palla persa.",
+856: "Apre un buco nero che devia le palle e inghiotte mattoni spegnendosi.",
+857: "Dà una vita.",
+858: "Agisce come una capsula a caso.",
+859: "Comandi invertiti per {n} s.",
+860: "La racchetta si restringe per {n} s.",
+861: "Le palle accelerano per {n} s.",
+862: "Evoca subito una maledizione.",
+863: "Fa esplodere l'area di un mattone a caso.",
 };
 
 // ======================================================================
@@ -3521,6 +3625,23 @@ I18N_DATA.pt = {
 844: "Menu principal",
 845: "Encerrar jogo",
 846: "Você também pode mover a raquete por aqui",
+847: "💊 Cápsulas",
+848: "A raquete alarga por {n} s.",
+849: "Cada bola gera duas cópias.",
+850: "As bolas ficam lentas por {n} s.",
+851: "A bola atravessa tijolos por {n} s.",
+852: "A raquete dispara lasers sozinha por {n} s.",
+853: "A bola gruda na raquete por {n} s; toque para lançar.",
+854: "A bola cresce por {n} s e causa 2 de dano.",
+855: "Salva 3 vezes uma bola perdida.",
+856: "Abre um buraco negro que desvia as bolas e engole tijolos ao se apagar.",
+857: "Dá uma vida.",
+858: "Age como uma cápsula aleatória.",
+859: "Controles invertidos por {n} s.",
+860: "A raquete encolhe por {n} s.",
+861: "As bolas aceleram por {n} s.",
+862: "Invoca uma maldição na hora.",
+863: "Explode a área de um tijolo aleatório.",
 };
 
 // ======================================================================
@@ -3867,6 +3988,23 @@ I18N_DATA.ru = {
 844: "Главное меню",
 845: "Завершить игру",
 846: "Ракеткой можно управлять и отсюда",
+847: "💊 Капсулы",
+848: "Ракетка шире на {n} с.",
+849: "Каждый мяч даёт две копии.",
+850: "Мячи замедляются на {n} с.",
+851: "Мяч {n} с пробивает кирпичи насквозь.",
+852: "Ракетка {n} с сама стреляет лазером.",
+853: "Мяч {n} с липнет к ракетке; коснись для запуска.",
+854: "Мяч растёт на {n} с и наносит 2 урона.",
+855: "Трижды спасает упущенный мяч.",
+856: "Открывает чёрную дыру: она отклоняет мячи и, угасая, глотает кирпичи.",
+857: "Даёт одну жизнь.",
+858: "Действует как случайная капсула.",
+859: "Управление наоборот на {n} с.",
+860: "Ракетка уменьшается на {n} с.",
+861: "Мячи ускоряются на {n} с.",
+862: "Сразу вызывает проклятие.",
+863: "Взрывает всё вокруг случайного кирпича.",
 };
 
 // ======================================================================
@@ -4213,6 +4351,23 @@ I18N_DATA.uk = {
 844: "Головне меню",
 845: "Завершити гру",
 846: "Ракеткою можна керувати й звідси",
+847: "💊 Капсули",
+848: "Ракетка ширша на {n} с.",
+849: "Кожен м'яч дає дві копії.",
+850: "М'ячі сповільнюються на {n} с.",
+851: "М'яч {n} с пробиває цеглу наскрізь.",
+852: "Ракетка {n} с сама стріляє лазером.",
+853: "М'яч {n} с липне до ракетки; торкнись для запуску.",
+854: "М'яч росте на {n} с і завдає 2 шкоди.",
+855: "Тричі рятує втрачений м'яч.",
+856: "Відкриває чорну діру: вона відхиляє м'ячі й, згасаючи, ковтає цеглу.",
+857: "Дає одне життя.",
+858: "Діє як випадкова капсула.",
+859: "Керування навпаки на {n} с.",
+860: "Ракетка зменшується на {n} с.",
+861: "М'ячі пришвидшуються на {n} с.",
+862: "Одразу викликає прокляття.",
+863: "Підриває все навколо випадкової цеглини.",
 };
 
 // ======================================================================
@@ -4559,6 +4714,23 @@ I18N_DATA.pl = {
 844: "Menu główne",
 845: "Zakończ grę",
 846: "Paletką możesz sterować także stąd",
+847: "💊 Kapsułki",
+848: "Paletka rośnie na {n} s.",
+849: "Z każdej piłki powstają dwie kopie.",
+850: "Piłki zwalniają na {n} s.",
+851: "Piłka przez {n} s przebija cegły.",
+852: "Paletka przez {n} s sama strzela laserem.",
+853: "Piłka przez {n} s klei się do paletki; dotknij, by wystrzelić.",
+854: "Piłka rośnie na {n} s i zadaje 2 obrażenia.",
+855: "Ratuje zgubioną piłkę 3 razy.",
+856: "Otwiera czarną dziurę, która zakrzywia tor piłek i gasnąc, połyka cegły.",
+857: "Daje dodatkowe życie.",
+858: "Działa jak losowa kapsułka.",
+859: "Sterowanie odwrócone na {n} s.",
+860: "Paletka maleje na {n} s.",
+861: "Piłki przyspieszają na {n} s.",
+862: "Od razu przywołuje klątwę.",
+863: "Wysadza okolicę losowej cegły.",
 };
 
 // ======================================================================
@@ -4905,6 +5077,23 @@ I18N_DATA.nl = {
 844: "Hoofdmenu",
 845: "Spel beëindigen",
 846: "Je kunt het batje ook hier besturen",
+847: "💊 Capsules",
+848: "Batje wordt {n} s breder.",
+849: "Uit elke bal komen twee kopieën.",
+850: "Ballen zijn {n} s trager.",
+851: "Bal gaat {n} s dwars door stenen.",
+852: "Batje schiet {n} s vanzelf lasers.",
+853: "Bal plakt {n} s aan het batje; tik om te lanceren.",
+854: "Bal groeit {n} s en doet 2 schade.",
+855: "Redt 3 keer een gemiste bal.",
+856: "Opent een zwart gat dat ballen afbuigt en bij het doven stenen opslokt.",
+857: "Geeft een extra leven.",
+858: "Werkt als een willekeurige capsule.",
+859: "Besturing is {n} s omgekeerd.",
+860: "Batje krimpt {n} s.",
+861: "Ballen zijn {n} s sneller.",
+862: "Roept meteen een vloek op.",
+863: "Blaast de omgeving van een willekeurige steen op.",
 };
 
 // ======================================================================
@@ -5251,6 +5440,23 @@ I18N_DATA.sv = {
 844: "Huvudmeny",
 845: "Avsluta spelet",
 846: "Du kan styra racket härifrån också",
+847: "💊 Kapslar",
+848: "Racket blir bredare i {n} s.",
+849: "Varje boll ger två kopior.",
+850: "Bollarna saktar ner i {n} s.",
+851: "Bollen går rakt genom tegel i {n} s.",
+852: "Racket skjuter laser av sig själv i {n} s.",
+853: "Bollen fastnar på racket i {n} s; tryck för att skjuta.",
+854: "Bollen växer i {n} s och gör 2 skada.",
+855: "Räddar en missad boll 3 gånger.",
+856: "Öppnar ett svart hål som böjer bollarnas bana och slukar tegel när det slocknar.",
+857: "Ger ett extra liv.",
+858: "Fungerar som en slumpad kapsel.",
+859: "Styrningen är omvänd i {n} s.",
+860: "Racket krymper i {n} s.",
+861: "Bollarna går snabbare i {n} s.",
+862: "Framkallar en förbannelse direkt.",
+863: "Spränger området runt ett slumpat tegel.",
 };
 
 // ======================================================================
@@ -5597,6 +5803,23 @@ I18N_DATA.el = {
 844: "Κύριο μενού",
 845: "Τέλος παιχνιδιού",
 846: "Μπορείς να κινείς τη ρακέτα και από εδώ",
+847: "💊 Κάψουλες",
+848: "Η ρακέτα μεγαλώνει για {n} δ.",
+849: "Κάθε μπάλα βγάζει δύο αντίγραφα.",
+850: "Οι μπάλες επιβραδύνονται για {n} δ.",
+851: "Η μπάλα διαπερνά τούβλα για {n} δ.",
+852: "Η ρακέτα ρίχνει λέιζερ μόνη της για {n} δ.",
+853: "Η μπάλα κολλά στη ρακέτα για {n} δ· πάτα για εκτόξευση.",
+854: "Η μπάλα μεγαλώνει για {n} δ και κάνει 2 ζημιά.",
+855: "Σώζει 3 φορές μια χαμένη μπάλα.",
+856: "Ανοίγει μαύρη τρύπα που εκτρέπει τις μπάλες και σβήνοντας καταπίνει τούβλα.",
+857: "Δίνει μία ζωή.",
+858: "Δρα σαν τυχαία κάψουλα.",
+859: "Αντίστροφος χειρισμός για {n} δ.",
+860: "Η ρακέτα μικραίνει για {n} δ.",
+861: "Οι μπάλες επιταχύνονται για {n} δ.",
+862: "Καλεί αμέσως μια κατάρα.",
+863: "Ανατινάζει την περιοχή ενός τυχαίου τούβλου.",
 };
 
 // ======================================================================
@@ -5943,6 +6166,23 @@ I18N_DATA.cs = {
 844: "Hlavní menu",
 845: "Ukončit hru",
 846: "Pálku můžeš ovládat i odtud",
+847: "💊 Kapsle",
+848: "Pálka se na {n} s rozšíří.",
+849: "Z každého míčku vzniknou dvě kopie.",
+850: "Míčky na {n} s zpomalí.",
+851: "Míček {n} s proráží cihly.",
+852: "Pálka {n} s sama střílí lasery.",
+853: "Míček se {n} s lepí na pálku; klepnutím ho vystřelíš.",
+854: "Míček na {n} s vyroste a dává 2 poškození.",
+855: "Třikrát zachrání ztracený míček.",
+856: "Otevře černou díru, která ohýbá dráhu míčků a při zániku pohltí cihly.",
+857: "Přidá život.",
+858: "Působí jako náhodná kapsle.",
+859: "Ovládání je {n} s obrácené.",
+860: "Pálka se na {n} s zmenší.",
+861: "Míčky na {n} s zrychlí.",
+862: "Hned přivolá kletbu.",
+863: "Odpálí okolí náhodné cihly.",
 };
 
 // ======================================================================
@@ -6289,6 +6529,23 @@ I18N_DATA.ro = {
 844: "Meniu principal",
 845: "Încheie jocul",
 846: "Poți mișca paleta și de aici",
+847: "💊 Capsule",
+848: "Paleta se lățește {n} s.",
+849: "Din fiecare minge ies două copii.",
+850: "Mingile încetinesc {n} s.",
+851: "Mingea trece prin cărămizi {n} s.",
+852: "Paleta trage singură cu laser {n} s.",
+853: "Mingea se lipește de paletă {n} s; atinge pentru lansare.",
+854: "Mingea crește {n} s și face 2 daune.",
+855: "Salvează de 3 ori o minge pierdută.",
+856: "Deschide o gaură neagră care deviază mingile și înghite cărămizi când se stinge.",
+857: "Oferă o viață.",
+858: "Se comportă ca o capsulă la întâmplare.",
+859: "Comenzi inversate {n} s.",
+860: "Paleta se micșorează {n} s.",
+861: "Mingile accelerează {n} s.",
+862: "Invocă imediat un blestem.",
+863: "Aruncă în aer zona unei cărămizi la întâmplare.",
 };
 
 // ======================================================================
@@ -6635,6 +6892,23 @@ I18N_DATA.hu = {
 844: "Főmenü",
 845: "Játék befejezése",
 846: "Az ütőt innen is irányíthatod",
+847: "💊 Kapszulák",
+848: "Az ütő {n} mp-re megnő.",
+849: "Minden labdából két másolat lesz.",
+850: "A labdák {n} mp-ig lassabbak.",
+851: "A labda {n} mp-ig átüti a téglákat.",
+852: "Az ütő {n} mp-ig magától lézert lő.",
+853: "A labda {n} mp-ig az ütőre tapad; koppints az indításhoz.",
+854: "A labda {n} mp-re megnő és 2-t sebez.",
+855: "Háromszor megmenti az elvesztett labdát.",
+856: "Fekete lyukat nyit, amely eltéríti a labdákat, és kihunyva téglákat nyel el.",
+857: "Ad egy életet.",
+858: "Véletlen kapszulaként hat.",
+859: "Az irányítás {n} mp-ig fordított.",
+860: "Az ütő {n} mp-re összemegy.",
+861: "A labdák {n} mp-ig gyorsabbak.",
+862: "Azonnal átkot idéz.",
+863: "Felrobbantja egy véletlen tégla környékét.",
 };
 
 // ======================================================================
@@ -6981,6 +7255,23 @@ I18N_DATA.az = {
 844: "Ana menyu",
 845: "Oyunu bitir",
 846: "Raketi buradan da sürüşdürə bilərsən",
+847: "💊 Kapsullar",
+848: "Raket {n} san genişlənir.",
+849: "Hər topdan iki nüsxə çıxır.",
+850: "Toplar {n} san yavaşlayır.",
+851: "Top {n} san kərpicləri deşib keçir.",
+852: "Raket {n} san özü lazer atır.",
+853: "Top {n} san raketə yapışır; toxunanda uçur.",
+854: "Top {n} san böyüyür və 2 zərər vurur.",
+855: "Qaçan topu 3 dəfə xilas edir.",
+856: "Topları əyən qara dəlik açır; sönəndə kərpic udur.",
+857: "Bir can verir.",
+858: "Təsadüfi kapsul kimi işləyir.",
+859: "İdarə {n} san tərsinə işləyir.",
+860: "Raket {n} san kiçilir.",
+861: "Toplar {n} san sürətlənir.",
+862: "Dərhal bir lənət çağırır.",
+863: "Təsadüfi bir kərpicin ətrafını partladır.",
 };
 
 // ======================================================================
@@ -7327,6 +7618,23 @@ I18N_DATA.ar = {
 844: "القائمة الرئيسية",
 845: "إنهاء اللعبة",
 846: "يمكنك تحريك المضرب من هنا أيضًا",
+847: "💊 الكبسولات",
+848: "يتسع المضرب لمدة {n} ث.",
+849: "تخرج نسختان من كل كرة.",
+850: "تتباطأ الكرات لمدة {n} ث.",
+851: "تخترق الكرة الطوب لمدة {n} ث.",
+852: "يطلق المضرب الليزر تلقائيًا لمدة {n} ث.",
+853: "تلتصق الكرة بالمضرب لمدة {n} ث؛ المس للإطلاق.",
+854: "تكبر الكرة لمدة {n} ث وتُحدث ضررين.",
+855: "ينقذ الكرة الضائعة 3 مرات.",
+856: "يفتح ثقبًا أسود يحرف الكرات ويبتلع الطوب عند انطفائه.",
+857: "يمنحك حياة إضافية.",
+858: "تعمل ككبسولة عشوائية.",
+859: "تنعكس أزرار التحكم لمدة {n} ث.",
+860: "يصغر المضرب لمدة {n} ث.",
+861: "تتسارع الكرات لمدة {n} ث.",
+862: "يستدعي لعنة فورًا.",
+863: "يفجّر ما حول طوبة عشوائية.",
 };
 
 // ======================================================================
@@ -7673,6 +7981,23 @@ I18N_DATA.fa = {
 844: "منوی اصلی",
 845: "پایان بازی",
 846: "راکت را از اینجا هم می‌توانی حرکت دهی",
+847: "💊 کپسول‌ها",
+848: "راکت {n} ثانیه پهن می‌شود.",
+849: "از هر توپ دو کپی بیرون می‌آید.",
+850: "توپ‌ها {n} ثانیه کند می‌شوند.",
+851: "توپ {n} ثانیه از آجرها رد می‌شود.",
+852: "راکت {n} ثانیه خودکار لیزر می‌زند.",
+853: "توپ {n} ثانیه به راکت می‌چسبد؛ برای پرتاب لمس کن.",
+854: "توپ {n} ثانیه بزرگ می‌شود و ۲ آسیب می‌زند.",
+855: "توپ ازدست‌رفته را ۳ بار نجات می‌دهد.",
+856: "سیاه‌چاله‌ای باز می‌کند که توپ‌ها را منحرف می‌کند و هنگام خاموشی آجر می‌بلعد.",
+857: "یک جان می‌دهد.",
+858: "مثل یک کپسول تصادفی عمل می‌کند.",
+859: "کنترل‌ها {n} ثانیه برعکس می‌شوند.",
+860: "راکت {n} ثانیه کوچک می‌شود.",
+861: "توپ‌ها {n} ثانیه تند می‌شوند.",
+862: "فوراً یک نفرین فرا می‌خواند.",
+863: "اطراف یک آجر تصادفی را منفجر می‌کند.",
 };
 
 // ======================================================================
@@ -8019,6 +8344,23 @@ I18N_DATA.hi = {
 844: "मुख्य मेनू",
 845: "खेल समाप्त करें",
 846: "पैडल को यहाँ से भी चला सकते हो",
+847: "💊 कैप्सूल",
+848: "पैडल {n} से. चौड़ा होता है।",
+849: "हर गेंद से दो प्रतियाँ निकलती हैं।",
+850: "गेंदें {n} से. धीमी होती हैं।",
+851: "गेंद {n} से. ईंटों के आर-पार जाती है।",
+852: "पैडल {n} से. अपने आप लेज़र दागता है।",
+853: "गेंद {n} से. पैडल से चिपकती है; छूकर छोड़ो।",
+854: "गेंद {n} से. बड़ी होकर 2 नुकसान करती है।",
+855: "छूटी गेंद को 3 बार बचाता है।",
+856: "ब्लैक होल खोलता है जो गेंदों को मोड़ता है और बुझते समय ईंटें निगलता है।",
+857: "एक जीवन देता है।",
+858: "किसी भी कैप्सूल की तरह काम करता है।",
+859: "नियंत्रण {n} से. उल्टे रहते हैं।",
+860: "पैडल {n} से. छोटा होता है।",
+861: "गेंदें {n} से. तेज़ होती हैं।",
+862: "तुरंत एक शाप बुलाता है।",
+863: "किसी एक ईंट के आसपास धमाका करता है।",
 };
 
 // ======================================================================
@@ -8365,6 +8707,23 @@ I18N_DATA.id = {
 844: "Menu utama",
 845: "Akhiri permainan",
 846: "Pemukul juga bisa digeser dari sini",
+847: "💊 Kapsul",
+848: "Pemukul melebar {n} dtk.",
+849: "Tiap bola menghasilkan dua salinan.",
+850: "Bola melambat {n} dtk.",
+851: "Bola menembus bata {n} dtk.",
+852: "Pemukul menembak laser sendiri {n} dtk.",
+853: "Bola menempel di pemukul {n} dtk; ketuk untuk meluncurkan.",
+854: "Bola membesar {n} dtk dan memberi 2 kerusakan.",
+855: "Menyelamatkan bola yang lolos 3 kali.",
+856: "Membuka lubang hitam yang membelokkan bola dan menelan bata saat padam.",
+857: "Memberi satu nyawa.",
+858: "Bekerja seperti kapsul acak.",
+859: "Kontrol terbalik {n} dtk.",
+860: "Pemukul mengecil {n} dtk.",
+861: "Bola makin cepat {n} dtk.",
+862: "Langsung memanggil kutukan.",
+863: "Meledakkan area sekitar bata acak.",
 };
 
 // ======================================================================
@@ -8711,6 +9070,23 @@ I18N_DATA.vi = {
 844: "Menu chính",
 845: "Kết thúc ván",
 846: "Bạn cũng có thể kéo vợt từ đây",
+847: "💊 Viên nang",
+848: "Vợt rộng ra trong {n} giây.",
+849: "Mỗi bóng tách thêm hai bản sao.",
+850: "Bóng chậm lại trong {n} giây.",
+851: "Bóng xuyên gạch trong {n} giây.",
+852: "Vợt tự bắn laser trong {n} giây.",
+853: "Bóng dính vào vợt trong {n} giây; chạm để phóng.",
+854: "Bóng to ra trong {n} giây và gây 2 sát thương.",
+855: "Cứu bóng rơi 3 lần.",
+856: "Mở hố đen bẻ cong đường bóng và nuốt gạch khi tắt.",
+857: "Cho thêm một mạng.",
+858: "Hoạt động như một viên ngẫu nhiên.",
+859: "Điều khiển bị ngược trong {n} giây.",
+860: "Vợt nhỏ lại trong {n} giây.",
+861: "Bóng nhanh hơn trong {n} giây.",
+862: "Gọi ngay một lời nguyền.",
+863: "Cho nổ khu vực quanh một viên gạch ngẫu nhiên.",
 };
 
 // ======================================================================
@@ -9057,6 +9433,23 @@ I18N_DATA.zh = {
 844: "主菜单",
 845: "结束游戏",
 846: "也可以在这里拖动球拍",
+847: "💊 胶囊",
+848: "球拍变宽 {n} 秒。",
+849: "每个球分裂出两个复制球。",
+850: "球减速 {n} 秒。",
+851: "球在 {n} 秒内穿透砖块。",
+852: "球拍自动发射激光 {n} 秒。",
+853: "球在 {n} 秒内会粘在球拍上；点击发射。",
+854: "球变大 {n} 秒，造成 2 点伤害。",
+855: "可救回漏掉的球 3 次。",
+856: "打开黑洞使球偏转，消失时吞掉砖块。",
+857: "获得一条生命。",
+858: "效果等同随机胶囊。",
+859: "操作反转 {n} 秒。",
+860: "球拍变小 {n} 秒。",
+861: "球加速 {n} 秒。",
+862: "立即召来一个诅咒。",
+863: "炸开随机一块砖的周围。",
 };
 
 // ======================================================================
@@ -9403,6 +9796,23 @@ I18N_DATA.ja = {
 844: "メインメニュー",
 845: "ゲームを終了",
 846: "ここからでもパドルを動かせます",
+847: "💊 カプセル",
+848: "パドルが{n}秒間広がる。",
+849: "各ボールから2つの分身が出る。",
+850: "ボールが{n}秒間遅くなる。",
+851: "ボールが{n}秒間ブロックを貫通する。",
+852: "パドルが{n}秒間自動でレーザーを撃つ。",
+853: "ボールが{n}秒間パドルにくっつく。タップで発射。",
+854: "ボールが{n}秒間巨大化し2ダメージを与える。",
+855: "落としたボールを3回救う。",
+856: "ボールを曲げるブラックホールが開き、消えるときにブロックを飲み込む。",
+857: "ライフが1つ増える。",
+858: "ランダムなカプセルとして働く。",
+859: "操作が{n}秒間逆になる。",
+860: "パドルが{n}秒間縮む。",
+861: "ボールが{n}秒間速くなる。",
+862: "すぐに呪いを呼び出す。",
+863: "ランダムなブロックの周囲を爆破する。",
 };
 
 // ======================================================================
@@ -9749,6 +10159,23 @@ I18N_DATA.ko = {
 844: "메인 메뉴",
 845: "게임 끝내기",
 846: "여기서도 패들을 움직일 수 있어요",
+847: "💊 캡슐",
+848: "패들이 {n}초간 넓어져요.",
+849: "공마다 복제본이 두 개 나와요.",
+850: "공이 {n}초간 느려져요.",
+851: "공이 {n}초간 벽돌을 관통해요.",
+852: "패들이 {n}초간 자동으로 레이저를 쏴요.",
+853: "공이 {n}초간 패들에 붙어요. 터치하면 발사돼요.",
+854: "공이 {n}초간 커지고 피해를 2 줘요.",
+855: "놓친 공을 3번 구해 줘요.",
+856: "공을 휘게 하는 블랙홀이 열리고, 사라질 때 벽돌을 삼켜요.",
+857: "목숨을 하나 줘요.",
+858: "무작위 캡슐처럼 작동해요.",
+859: "조작이 {n}초간 반대로 돼요.",
+860: "패들이 {n}초간 작아져요.",
+861: "공이 {n}초간 빨라져요.",
+862: "즉시 저주를 불러와요.",
+863: "무작위 벽돌 주변을 폭발시켜요.",
 };
 
 // ======================================================================
@@ -11477,6 +11904,7 @@ function updatePowerups(dt) {
       addShake(1.5);
       run.powers++;
       track("powers");
+      codexBump("power:" + p.type);
       applyPower(p.type);
       return false;
     }
@@ -14016,7 +14444,17 @@ function drawPauseChoice(y, label, main) {
   ctx.stroke();
   text(label, W / 2, y + 32, "bold 19px monospace", main ? T().bg : T().text, "center", 280);
 }
+function drawPowerHint() {
+  const h = powerHint;
+  if (!h || state.mode !== "playing") return;
+  if (state.time > h.until || state.time < h.until - 4.1) { powerHint = null; return; }   // süre doldu ya da yeni oyun başladı
+  ctx.textAlign = "center";
+  ctx.globalAlpha = clamp((h.until - state.time) * 2, 0, 1);
+  outlinedText(h.text, W / 2, H - 120, smallUi ? "bold 24px monospace" : "bold 15px monospace", h.bad ? "#ff4d6d" : "#ffffff");
+  ctx.globalAlpha = 1;
+}
 function drawScreens() {
+  drawPowerHint();
   const pulse = 0.65 + 0.35 * Math.sin(state.time * 4), m = state.mode;
   if (m !== modeSeen) { modeSeen = m; modeAt = performance.now(); }
   const cs = Math.max(0.01, easeOutBack(clamp((performance.now() - modeAt) / 300, 0, 1)));   // kartlar mod değişince büyüyerek belirir
@@ -15195,7 +15633,26 @@ const CODEX_BOSSES = LEVELS.filter(l => l.boss).map(l => ({
   id: "boss:" + l.boss.name, type: "boss", key: l.boss.name, name: tr(l.boss.name), icon: "👹",
   desc: tr("Bölüm {n} bossu · {hp} can", { n: LEVELS.indexOf(l) + 1, hp: l.boss.hp }), hint: tr("Boss'u yen."),
 }));
-const CODEX_CARDS = [...CODEX_CURSES, ...CODEX_BRICKS, ...CODEX_BOSSES];
+// Kapsül kartları açıklama içindir: yakalanmadan da okunur
+const CODEX_POWERS = [
+  { key: "W", icon: "↔️", desc: tr("Raket {n} sn genişler.", { n: WIDE_TIME }) },
+  { key: "M", icon: "🎱", desc: tr("Her toptan iki kopya çıkar.") },
+  { key: "S", icon: "🐌", desc: tr("Toplar {n} sn yavaşlar.", { n: SLOW_TIME }) },
+  { key: "F", icon: "🔥", desc: tr("Top {n} sn tuğlaları delip geçer.", { n: FX_TIME.fire }) },
+  { key: "L", icon: "🔫", desc: tr("Raket {n} sn kendiliğinden lazer atar.", { n: FX_TIME.laser }) },
+  { key: "Y", icon: "🧲", desc: tr("Top {n} sn rakete yapışır; dokununca fırlar.", { n: FX_TIME.magnet }) },
+  { key: "D", icon: "🔵", desc: tr("Top {n} sn büyür ve 2 hasar verir.", { n: FX_TIME.big }) },
+  { key: "K", icon: "🛟", desc: tr("Kaçan topu 3 kez kurtarır.") },
+  { key: "O", icon: "🕳️", desc: tr("Topları büken kara delik açar; sönerken tuğla yutar.") },
+  { key: "H", icon: "❤️", desc: tr("Bir can kazandırır.") },
+  { key: "Q", icon: "🎲", desc: tr("Rastgele bir kapsül gibi davranır.") },
+  { key: "R", icon: "🔀", desc: tr("Kontroller {n} sn ters çalışır.", { n: FX_TIME.reverse }) },
+  { key: "N", icon: "🤏", desc: tr("Raket {n} sn küçülür.", { n: FX_TIME.mini }) },
+  { key: "Z", icon: "⏩", desc: tr("Toplar {n} sn hızlanır.", { n: FX_TIME.haste }) },
+  { key: "C", icon: "🔮", desc: tr("Hemen bir lanet çağırır.") },
+  { key: "B", icon: "💣", desc: tr("Rastgele bir tuğlanın çevresini patlatır.") },
+].map(c => ({ id: "power:" + c.key, type: "power", name: POWERS[c.key].label, hint: c.desc, ...c }));
+const CODEX_CARDS = [...CODEX_CURSES, ...CODEX_BRICKS, ...CODEX_BOSSES, ...CODEX_POWERS];
 const CODEX_BY_ID = Object.fromEntries(CODEX_CARDS.map(c => [c.id, c]));
 const CODEX_LEVELS = [0, 1, 5, 15];
 const codex = { cards: {} };
@@ -15214,6 +15671,7 @@ const codexCurseResist = id => 1 - 0.1 * Math.min(3, cardLevel("curse:" + id));
 const flushCodex = () => saveCodex();
 
 // Kart kazanımı: seviye atlayınca (ve ilk keşifte) kaydet + duyur.
+let powerHint = null;            // ilk kez yakalanan kapsülün ne yaptığı, birkaç saniye raketin üstünde yazar
 function codexBump(id) {
   const card = CODEX_BY_ID[id];
   if (!card) return;
@@ -15223,7 +15681,8 @@ function codexBump(id) {
   const after = cardLevel(id);
   if (after > before || rec.count === 1) {
     saveCodex();
-    if (after > before) toast("📖 " + tr("{name} · SEVİYE {n}", { name: card.name, n: after }), "", "#c77dff");
+    if (card.type === "power" && rec.count === 1) powerHint = { text: card.icon + " " + card.name + ": " + card.desc, bad: !!POWERS[card.key].bad, until: state.time + 4 };
+    else if (after > before) toast("📖 " + tr("{name} · SEVİYE {n}", { name: card.name, n: after }), "", "#c77dff");
     else addFloater(W / 2, 132, "📖 " + tr("YENİ KART: {name}", { name: card.name }), "#c77dff");
   }
 }
@@ -15242,10 +15701,10 @@ function renderCodex() {
     ? tr("Bir laneti ne kadar çok atlatırsan kartı o kadar yükselir; her seviye o lanetin süresini %10 kısaltır.")
     : tr("Kartlar yalnızca bu cihazda saklanır. Seviye eşikleri: 1, 5 ve 15.")
   codexGrid.replaceChildren(...list.map(c => {
-    const st = codexCard(c.id), lvl = cardLevel(c.id), seen = st.count > 0;
-    return el("div", { className: "codex-card" + (seen ? " got" : ""), title: seen ? c.desc : c.hint },
-      el("span", { className: "codex-icon", textContent: seen ? c.icon : "❔" }),
-      el("strong", { textContent: seen ? c.name : "???" }),
+    const st = codexCard(c.id), lvl = cardLevel(c.id), seen = st.count > 0, open = seen || c.type === "power";
+    return el("div", { className: "codex-card" + (seen ? " got" : open ? " open" : ""), title: seen ? c.desc : c.hint },
+      el("span", { className: "codex-icon", textContent: open ? c.icon : "❔" }),
+      el("strong", { textContent: open ? c.name : "???" }),
       el("span", { className: "codex-count", textContent: seen ? tr("{n} kez · Sv.{lvl}", { n: st.count, lvl }) + (lvl === 3 ? " ★" : "") : tr("Keşfedilmedi") }),
       el("span", { className: "codex-desc", textContent: seen ? c.desc : c.hint }));
   }));
