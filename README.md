@@ -272,7 +272,7 @@ Arka plana müzik (ya da sesli video) koyunca ses gerçek zamanlı analiz edilir
 
 Her profile tohumdan bir ek efekt ve bir sıfat eklenir ("Antik Bas Fırtınası · 129 BPM" gibi), aynı karakterdeki şarkılar da birbirinden ayrışır. Profil kaydedilir (`bb_song_profiles`, en çok 60 şarkı); aynı şarkı tekrar açılınca anında gelir.
 
-**⚙️ Ayarlar → Müzik:** Müzik efektleri **Kapalı / Hafif / Tam** (vuruş flaşı yalnızca Tam'da ve düşük yoğunlukta; ışığa duyarlıysan Hafif) · **Şarkıya özel tema** (açıkken her şarkı kendi tohumundan bir tema üretir).
+**⚙️ Ayarlar → Müzik:** **Oyun müziği** Kapalı / Kısık / Normal (varsayılan kapalı): dosya gerektirmez, tarayıcıda sentezlenir; her bölümün kendi tonu, akorları ve ezgisi vardır, boss'ta hızlanır, duraklatınca ve kendi müziğin çalarken susar · Müzik efektleri **Kapalı / Hafif / Tam** (vuruş flaşı yalnızca Tam'da ve düşük yoğunlukta; ışığa duyarlıysan Hafif) · **Şarkıya özel tema** (açıkken her şarkı kendi tohumundan bir tema üretir).
 
 ## Temalar ve efektler
 
