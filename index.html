@@ -10754,7 +10754,7 @@ const state = {
   // Süreli efektler: bitiş zamanı (oyun saatiyle)
   slowUntil: 0, fireUntil: 0, laserUntil: 0, magnetUntil: 0, bigUntil: 0, reverseUntil: 0, miniUntil: 0, hasteUntil: 0,
   stunUntil: 0, feverUntil: 0, shield: 0, laserCd: 0,
-  aidAt: 0, progressAt: 0,                // son ilerleme anı (tuğla hasarı/kırılması): SON DARBE yardımı buna bakar
+  aidAt: 0, blowMark: -1, sealed: false, progressAt: 0,                // son ilerleme anı (tuğla hasarı/kırılması): SON DARBE yardımı buna bakar
   slowmo: 0, hitstop: 0,        // gerçek saniye: ağır çekim / an donması
   hurt: 0,                     // can kaybı vinyeti (cila)
   callout: null,                // ekran ortasında büyük yazı { text, color, life }
@@ -11772,17 +11772,27 @@ function updateAid() {
   powerups.push({ x: t.x + BRICK.w / 2 - 31, y: t.y + BRICK.h, w: 62, h: 18, vy: 150, type: gpick(["F", "L"]) });
   sfx("power");
 }
+// SEALED_AFTER sn hiçbir şeye değilmediyse kalanlar kapalı demektir (kırılmaz duvarın ardı): sayı kaç olursa olsun,
+// boss dahil, top yeniden bir şeye değene kadar yıldırım çalışır. Yoksa editör bölümleri kilitlenebilir.
+const SEALED_AFTER = 36, SEALED_BOSS_DMG = 4;
 function updateLastBlow() {
-  if (state.boss || pxWall.active || state.time - state.progressAt < LAST_BLOW_AFTER) return;
+  if (pxWall.active) return;
+  if (state.progressAt !== state.blowMark) state.sealed = false;      // araya gerçek bir vuruş girdi
+  const idle = state.time - state.progressAt, bo = state.boss;
+  if (idle < LAST_BLOW_AFTER) return;
   const left = bricks.filter(b => !b.dead && !b.unbreakable);
-  if (!left.length || left.length > LAST_BLOW_BRICKS) return;
-  const t = left.reduce((a, b) => (b.y > a.y ? b : a)), cx = t.x + BRICK.w / 2;
-  addBolt(cx, 0, cx, t.y + BRICK.h / 2);
+  if (!state.sealed && (bo || left.length > LAST_BLOW_BRICKS) && idle < SEALED_AFTER) return;
+  if (bo ? bo.dead || bossGuarded(bo) : !left.length) return;
+  const sealed = !!bo || left.length > LAST_BLOW_BRICKS;
+  const t = bo ? left.find(b => b.healer) : left.reduce((a, b) => (b.y > a.y ? b : a));   // boss'ta önce şifacı: yoksa canı hep dolar
+  const cx = !t ? bo.x + bo.w / 2 : t.x + BRICK.w / 2, cy = !t ? bo.y + bo.h / 2 : t.y + BRICK.h / 2;
+  addBolt(cx, 0, cx, cy);
   callout(tr("SON DARBE!"), "#c77dff");
   sfx("zap");
   addShake(3);
-  damageBrick(t, 1, 0, "laser");
-  state.progressAt = state.time - LAST_BLOW_AFTER + LAST_BLOW_REPEAT;   // hâlâ kaldıysa sıradaki daha çabuk gelir
+  if (!t) hitBoss(SEALED_BOSS_DMG, cx, cy); else damageBrick(t, 1, 0, "laser");
+  state.progressAt = state.blowMark = state.time - LAST_BLOW_AFTER + LAST_BLOW_REPEAT;   // hâlâ kaldıysa sıradaki daha çabuk gelir
+  state.sealed = sealed;
 }
 
 function moveBall(b, dt) {
@@ -12057,6 +12067,7 @@ function hitBoss(dmg, x, y) {
   bo.hp = Math.max(bo.hp - dmg, wall);   // tek vuruşla evre atlanmaz
   bo.flash = 1;
   bo.hits = (bo.hits || 0) + 1;
+  state.progressAt = state.time;
   sfx("bossHit");
   addShake(2);
   spawnParticles(x - 10, y - 10, "#ff4d6d", 8, 20, 20);

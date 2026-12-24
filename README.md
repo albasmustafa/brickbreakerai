@@ -32,7 +32,7 @@ Bu dosya, modüllere ayrılmış proje sürümünden derlenir: `/run/media/albas
 - **Duvar bölgeleri:** yan duvarlarda parlayan şeritler, bölüm ilerledikçe çoğalır (bölüm numarasıyla tohumlanır, her oynayışta aynı): **tampon** (pembe, oklu: pinball gibi fırlatır, ×1.6 hız + rastgele sapma) · **falso** (yeşil: topa sert kavis verir) · **portal** (mor, 3. bölümden itibaren: soldan giren top sağ duvardaki eşinden aynı yönde çıkar).
 - **Yatay sekme koruması:** top hiçbir zaman yataya 16°'den fazla yaklaşmaz, duvarlar arasında sonsuza dek sekmez.
 - **Kurtarma:** top 9 sn boyunca ne rakete ne kırılabilir bir şeye değerse (çelik cebe hapsolmuşsa) engellerin içinden süzülüp rakete döner.
-- **Son Darbe:** klasik bölümlerde en çok 4 tuğla kalmışsa ve 14 sn hiçbirine değilmediyse yıldırım birine vurur.
+- **Son Darbe:** klasik bölümlerde en çok 4 tuğla kalmışsa ve 14 sn hiçbirine değilmediyse yıldırım birine vurur. 36 sn hiçbir şeye değilmediyse kalanlar kapalı sayılır: sayıları kaç olursa olsun, boss dahil, yıldırım çalışır (editör bölümleri kilitlenmesin).
 - **Yardım kapsülü:** klasik bölümlerde 18 sn hiçbir tuğlaya değilmediyse ateş ya da lazer kapsülü düşer.
 - **Küp hediyesi:** piksel duvarlarda en çok 2 topla 25 sn küp düşmezse duvardaki +3 (yoksa ×3) küpü kendiliğinden düşer.
 - **Tuğla türleri:** 1–3 vuruş (mavi/sarı/kırmızı; hasar aldıkça renk yumuşar, çatlaklar ve kenar parçaları belirir), **X** kırılmaz, **E** patlayıcı (zincirlenir), **Z** elektrik (yakın 3 tuğlaya yıldırım), **$** altın (×10 puan + kesin iyi kapsül), **+** çoğaltan (yeni top).
