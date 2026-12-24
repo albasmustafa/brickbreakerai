@@ -15,6 +15,7 @@ Bu dosya, modüllere ayrılmış proje sürümünden derlenir: `/run/media/albas
 - **Fare / dokunma** veya **← → / A D**: raket hareketi
 - **Boşluk / tıklama / dokunma**: topu fırlat (YAPIŞ kapsülünde yakalanan topu bırak); menü, duraklatma ve oyun sonu ekranlarında ilerlet
 - **P / Esc**: duraklat (sekme değişince otomatik duraklar); bir panel açıksa **Esc** paneli kapatır
+- **Oyun sonu:** “Tekrar oyna” (boşluk / kolda A) aynı modu yeniden başlatır: klasik, hayatta kalma, haftalık, şarkı, editör, pratik ve kampanyada kaldığın bölüm, botlu ve dereceli kapışma. “Ana menü” **M** / kolda B. Günlük meydan okuma ve çevrim içi maçta yalnız “Ana menü” vardır.
 - **⏸ düğmesi (dokunmatik):** üstte, kalplerin solunda. Duraklatma kartından **M** / “Ana menü” ile çıkılır; kayıtlı klasik koşu menüde “Devam et” olarak bekler. Kaydı olmayan koşularda düğme “Oyunu bitir” olur: skor yazılır, özet gösterilir.
 - **Telefonda oyun görünümü:** oynarken alttaki çubuklar gizlenir; tuvalin dışındaki boşluktan da raket sürüklenir, parmak raketi örtmez. Telefon yan tutulunca oyun alanı ekranın tüm yüksekliğini kaplar. Çubuklar duraklatınca geri gelir. Panellerdeki düğmeler ve editör ızgarası dokunmatikte parmak boyuna büyür.
 - **N** (menüde): yarım koşu dururken yeni oyun başlatır (oyun kolunda **X**)
