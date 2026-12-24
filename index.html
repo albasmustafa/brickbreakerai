@@ -446,6 +446,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 </section>
 
 <section id="campaignpanel" class="panel" role="dialog" aria-label="Kampanya" hidden>
+  <div class="setnote">⭐ Bölümü bitir · ⭐ can kaybetme · ⭐ 8 combo yap. Boss ve piksel duvar bölümlerinde üçüncü yıldız süreyle kazanılır.</div>
   <div id="campaign-worlds"></div>
 </section>
 <input type="file" id="vidfile" accept="video/*" hidden>
@@ -1480,6 +1481,10 @@ const I18N_KEYS = [
 "⚠️ Bu dosya bir yedek değil ya da bozuk.", // 872
 "✅ Yedek yüklendi.", // 873
 "⚠️ Yüklenemedi: tarayıcı kayda izin vermiyor.", // 874
+"⭐ Bölümü bitir · ⭐ can kaybetme · ⭐ 8 combo yap. Boss ve piksel duvar bölümlerinde üçüncü yıldız süreyle kazanılır.", // 875
+"3. yıldız: 8 combo yap", // 876
+"3. yıldız: {n} sn içinde bitir", // 877
+"2. yıldız: can kaybetmeden bitir", // 878
 ];
 const I18N_DATA = {};
 
@@ -1855,6 +1860,10 @@ I18N_DATA.en = {
 872: "⚠️ This file is not a backup or is damaged.",
 873: "✅ Backup loaded.",
 874: "⚠️ Couldn't load: the browser doesn't allow saving.",
+875: "⭐ Finish the level · ⭐ lose no life · ⭐ make an 8 combo. In boss and pixel wall levels the third star is earned by time.",
+876: "Star 3: make an 8 combo",
+877: "Star 3: finish within {n} s",
+878: "Star 2: finish without losing a life",
 };
 
 // ======================================================================
@@ -2229,6 +2238,10 @@ I18N_DATA.de = {
 872: "⚠️ Diese Datei ist keine Sicherung oder beschädigt.",
 873: "✅ Sicherung geladen.",
 874: "⚠️ Laden fehlgeschlagen: Der Browser erlaubt kein Speichern.",
+875: "⭐ Level schaffen · ⭐ kein Leben verlieren · ⭐ 8er-Combo. In Boss- und Pixelwand-Leveln gibt es den dritten Stern für die Zeit.",
+876: "Stern 3: 8er-Combo schaffen",
+877: "Stern 3: in {n} s schaffen",
+878: "Stern 2: ohne Lebensverlust schaffen",
 };
 
 // ======================================================================
@@ -2603,6 +2616,10 @@ I18N_DATA.fr = {
 872: "⚠️ Ce fichier n'est pas une sauvegarde ou est abîmé.",
 873: "✅ Sauvegarde chargée.",
 874: "⚠️ Échec : le navigateur n'autorise pas l'enregistrement.",
+875: "⭐ Finis le niveau · ⭐ ne perds aucune vie · ⭐ fais un combo de 8. Aux niveaux de boss et de mur de pixels, la troisième étoile se gagne au temps.",
+876: "Étoile 3 : fais un combo de 8",
+877: "Étoile 3 : finis en {n} s",
+878: "Étoile 2 : finis sans perdre de vie",
 };
 
 // ======================================================================
@@ -2977,6 +2994,10 @@ I18N_DATA.es = {
 872: "⚠️ Este archivo no es una copia o está dañado.",
 873: "✅ Copia cargada.",
 874: "⚠️ No se pudo cargar: el navegador no permite guardar.",
+875: "⭐ Termina el nivel · ⭐ no pierdas vidas · ⭐ haz un combo de 8. En niveles de jefe y de muro de píxeles la tercera estrella se gana por tiempo.",
+876: "Estrella 3: haz un combo de 8",
+877: "Estrella 3: termina en {n} s",
+878: "Estrella 2: termina sin perder vidas",
 };
 
 // ======================================================================
@@ -3351,6 +3372,10 @@ I18N_DATA.it = {
 872: "⚠️ Questo file non è un backup o è danneggiato.",
 873: "✅ Backup caricato.",
 874: "⚠️ Caricamento non riuscito: il browser non consente di salvare.",
+875: "⭐ Finisci il livello · ⭐ non perdere vite · ⭐ fai una combo da 8. Nei livelli boss e muro di pixel la terza stella si vince a tempo.",
+876: "Stella 3: fai una combo da 8",
+877: "Stella 3: finisci entro {n} s",
+878: "Stella 2: finisci senza perdere vite",
 };
 
 // ======================================================================
@@ -3725,6 +3750,10 @@ I18N_DATA.pt = {
 872: "⚠️ Este arquivo não é um backup ou está danificado.",
 873: "✅ Backup carregado.",
 874: "⚠️ Não foi possível carregar: o navegador não permite salvar.",
+875: "⭐ Termine a fase · ⭐ não perca vidas · ⭐ faça um combo de 8. Nas fases de chefe e de muro de pixels a terceira estrela é por tempo.",
+876: "Estrela 3: faça um combo de 8",
+877: "Estrela 3: termine em {n} s",
+878: "Estrela 2: termine sem perder vidas",
 };
 
 // ======================================================================
@@ -4099,6 +4128,10 @@ I18N_DATA.ru = {
 872: "⚠️ Этот файл не копия или повреждён.",
 873: "✅ Копия загружена.",
 874: "⚠️ Не удалось загрузить: браузер не разрешает сохранение.",
+875: "⭐ Пройди уровень · ⭐ не теряй жизней · ⭐ сделай комбо 8. На уровнях с боссом и пиксельной стеной третья звезда даётся за время.",
+876: "Звезда 3: сделай комбо 8",
+877: "Звезда 3: пройди за {n} с",
+878: "Звезда 2: пройди без потери жизней",
 };
 
 // ======================================================================
@@ -4473,6 +4506,10 @@ I18N_DATA.uk = {
 872: "⚠️ Цей файл не копія або пошкоджений.",
 873: "✅ Прогрес відновлено.",
 874: "⚠️ Не вдалося відновити: браузер не дозволяє збереження.",
+875: "⭐ Пройди рівень · ⭐ не втрачай життів · ⭐ зроби комбо 8. На рівнях із босом і піксельною стіною третя зірка дається за час.",
+876: "Зірка 3: зроби комбо 8",
+877: "Зірка 3: пройди за {n} с",
+878: "Зірка 2: пройди без втрати життів",
 };
 
 // ======================================================================
@@ -4847,6 +4884,10 @@ I18N_DATA.pl = {
 872: "⚠️ Ten plik nie jest kopią lub jest uszkodzony.",
 873: "✅ Kopia wczytana.",
 874: "⚠️ Nie udało się wczytać: przeglądarka nie pozwala na zapis.",
+875: "⭐ Ukończ poziom · ⭐ nie strać życia · ⭐ zrób combo 8. Na poziomach z bossem i ścianą pikseli trzecia gwiazdka jest za czas.",
+876: "Gwiazdka 3: zrób combo 8",
+877: "Gwiazdka 3: ukończ w {n} s",
+878: "Gwiazdka 2: ukończ bez straty życia",
 };
 
 // ======================================================================
@@ -5221,6 +5262,10 @@ I18N_DATA.nl = {
 872: "⚠️ Dit bestand is geen back-up of is beschadigd.",
 873: "✅ Back-up geladen.",
 874: "⚠️ Laden mislukt: de browser staat opslaan niet toe.",
+875: "⭐ Haal het level · ⭐ verlies geen leven · ⭐ maak een combo van 8. In baas- en pixelmuurlevels verdien je de derde ster op tijd.",
+876: "Ster 3: maak een combo van 8",
+877: "Ster 3: haal het binnen {n} s",
+878: "Ster 2: haal het zonder leven te verliezen",
 };
 
 // ======================================================================
@@ -5595,6 +5640,10 @@ I18N_DATA.sv = {
 872: "⚠️ Filen är ingen säkerhetskopia eller är skadad.",
 873: "✅ Kopian har lästs in.",
 874: "⚠️ Kunde inte läsa in: webbläsaren tillåter inte sparande.",
+875: "⭐ Klara nivån · ⭐ förlora inget liv · ⭐ gör en 8-combo. På boss- och pixelväggsnivåer får du tredje stjärnan på tid.",
+876: "Stjärna 3: gör en 8-combo",
+877: "Stjärna 3: klara på {n} s",
+878: "Stjärna 2: klara utan att förlora liv",
 };
 
 // ======================================================================
@@ -5969,6 +6018,10 @@ I18N_DATA.el = {
 872: "⚠️ Το αρχείο δεν είναι αντίγραφο ή είναι κατεστραμμένο.",
 873: "✅ Το αντίγραφο φορτώθηκε.",
 874: "⚠️ Αποτυχία φόρτωσης: ο browser δεν επιτρέπει αποθήκευση.",
+875: "⭐ Τελείωσε το επίπεδο · ⭐ μη χάσεις ζωή · ⭐ κάνε κόμπο 8. Στα επίπεδα με αρχηγό ή τείχος pixel το τρίτο αστέρι κερδίζεται με τον χρόνο.",
+876: "Αστέρι 3: κάνε κόμπο 8",
+877: "Αστέρι 3: τελείωσε σε {n} δ.",
+878: "Αστέρι 2: τελείωσε χωρίς να χάσεις ζωή",
 };
 
 // ======================================================================
@@ -6343,6 +6396,10 @@ I18N_DATA.cs = {
 872: "⚠️ Tento soubor není záloha nebo je poškozený.",
 873: "✅ Záloha načtena.",
 874: "⚠️ Nelze načíst: prohlížeč nepovoluje ukládání.",
+875: "⭐ Dokonči úroveň · ⭐ neztrať život · ⭐ udělej kombo 8. V úrovních s bossem a pixelovou zdí se třetí hvězda získává na čas.",
+876: "Hvězda 3: udělej kombo 8",
+877: "Hvězda 3: dokonči do {n} s",
+878: "Hvězda 2: dokonči bez ztráty života",
 };
 
 // ======================================================================
@@ -6717,6 +6774,10 @@ I18N_DATA.ro = {
 872: "⚠️ Fișierul nu este o copie sau este deteriorat.",
 873: "✅ Copie încărcată.",
 874: "⚠️ Nu s-a putut încărca: browserul nu permite salvarea.",
+875: "⭐ Termină nivelul · ⭐ nu pierde vieți · ⭐ fă un combo de 8. La nivelurile cu boss și zid de pixeli a treia stea se câștigă la timp.",
+876: "Steaua 3: fă un combo de 8",
+877: "Steaua 3: termină în {n} s",
+878: "Steaua 2: termină fără să pierzi vieți",
 };
 
 // ======================================================================
@@ -7091,6 +7152,10 @@ I18N_DATA.hu = {
 872: "⚠️ Ez a fájl nem mentés, vagy sérült.",
 873: "✅ Mentés betöltve.",
 874: "⚠️ Nem sikerült betölteni: a böngésző nem engedi a mentést.",
+875: "⭐ Teljesítsd a pályát · ⭐ ne veszíts életet · ⭐ csinálj 8-as kombót. A főellenséges és pixelfalas pályákon a harmadik csillag időre jár.",
+876: "3. csillag: csinálj 8-as kombót",
+877: "3. csillag: teljesítsd {n} mp alatt",
+878: "2. csillag: teljesítsd életvesztés nélkül",
 };
 
 // ======================================================================
@@ -7465,6 +7530,10 @@ I18N_DATA.az = {
 872: "⚠️ Bu fayl nüsxə deyil və ya zədəlidir.",
 873: "✅ Nüsxə yükləndi.",
 874: "⚠️ Yüklənmədi: brauzer yaddaşa icazə vermir.",
+875: "⭐ Mərhələni bitir · ⭐ can itirmə · ⭐ 8 kombo et. Boss və piksel divar mərhələlərində üçüncü ulduz vaxtla qazanılır.",
+876: "3-cü ulduz: 8 kombo et",
+877: "3-cü ulduz: {n} san içində bitir",
+878: "2-ci ulduz: can itirmədən bitir",
 };
 
 // ======================================================================
@@ -7839,6 +7908,10 @@ I18N_DATA.ar = {
 872: "⚠️ هذا الملف ليس نسخة احتياطية أو أنه تالف.",
 873: "✅ تم تحميل النسخة الاحتياطية.",
 874: "⚠️ تعذر التحميل: المتصفح لا يسمح بالحفظ.",
+875: "⭐ أنهِ المرحلة · ⭐ لا تخسر أي حياة · ⭐ حقق كومبو 8. في مراحل الزعيم وجدار البكسل تُكسب النجمة الثالثة بالوقت.",
+876: "النجمة 3: حقق كومبو 8",
+877: "النجمة 3: أنهِها خلال {n} ث",
+878: "النجمة 2: أنهِها دون خسارة حياة",
 };
 
 // ======================================================================
@@ -8213,6 +8286,10 @@ I18N_DATA.fa = {
 872: "⚠️ این فایل پشتیبان نیست یا خراب است.",
 873: "✅ پشتیبان بارگذاری شد.",
 874: "⚠️ بارگذاری نشد: مرورگر اجازهٔ ذخیره نمی‌دهد.",
+875: "⭐ مرحله را تمام کن · ⭐ جان از دست نده · ⭐ کمبوی ۸ بزن. در مرحله‌های باس و دیوار پیکسلی ستارهٔ سوم با زمان به دست می‌آید.",
+876: "ستارهٔ ۳: کمبوی ۸ بزن",
+877: "ستارهٔ ۳: در {n} ثانیه تمام کن",
+878: "ستارهٔ ۲: بدون از دست دادن جان تمام کن",
 };
 
 // ======================================================================
@@ -8587,6 +8664,10 @@ I18N_DATA.hi = {
 872: "⚠️ यह फ़ाइल बैकअप नहीं है या ख़राब है।",
 873: "✅ बैकअप लोड हो गया।",
 874: "⚠️ लोड नहीं हुआ: ब्राउज़र सेव करने की अनुमति नहीं देता।",
+875: "⭐ लेवल पूरा करें · ⭐ कोई जान न गँवाएँ · ⭐ 8 का कॉम्बो बनाएँ। बॉस और पिक्सेल दीवार वाले लेवल में तीसरा सितारा समय से मिलता है।",
+876: "सितारा 3: 8 का कॉम्बो बनाएँ",
+877: "सितारा 3: {n} सेकंड में पूरा करें",
+878: "सितारा 2: जान गँवाए बिना पूरा करें",
 };
 
 // ======================================================================
@@ -8961,6 +9042,10 @@ I18N_DATA.id = {
 872: "⚠️ File ini bukan cadangan atau rusak.",
 873: "✅ Cadangan dimuat.",
 874: "⚠️ Gagal memuat: browser tidak mengizinkan penyimpanan.",
+875: "⭐ Selesaikan level · ⭐ jangan kehilangan nyawa · ⭐ buat combo 8. Di level bos dan dinding piksel, bintang ketiga didapat dari waktu.",
+876: "Bintang 3: buat combo 8",
+877: "Bintang 3: selesaikan dalam {n} dtk",
+878: "Bintang 2: selesaikan tanpa kehilangan nyawa",
 };
 
 // ======================================================================
@@ -9335,6 +9420,10 @@ I18N_DATA.vi = {
 872: "⚠️ Tệp này không phải bản sao lưu hoặc đã hỏng.",
 873: "✅ Đã nạp bản sao lưu.",
 874: "⚠️ Không nạp được: trình duyệt không cho phép lưu.",
+875: "⭐ Hoàn thành màn · ⭐ không mất mạng · ⭐ đạt combo 8. Ở màn trùm và tường pixel, sao thứ ba tính theo thời gian.",
+876: "Sao 3: đạt combo 8",
+877: "Sao 3: hoàn thành trong {n} giây",
+878: "Sao 2: hoàn thành mà không mất mạng",
 };
 
 // ======================================================================
@@ -9709,6 +9798,10 @@ I18N_DATA.zh = {
 872: "⚠️ 此文件不是备份或已损坏。",
 873: "✅ 备份已载入。",
 874: "⚠️ 无法载入：浏览器不允许保存。",
+875: "⭐ 完成关卡 · ⭐ 不丢生命 · ⭐ 打出 8 连击。首领关和像素墙关的第三颗星按时间获得。",
+876: "第 3 颗星：打出 8 连击",
+877: "第 3 颗星：{n} 秒内完成",
+878: "第 2 颗星：不丢生命完成",
 };
 
 // ======================================================================
@@ -10083,6 +10176,10 @@ I18N_DATA.ja = {
 872: "⚠️ このファイルはバックアップではないか、壊れています。",
 873: "✅ バックアップを読み込みました。",
 874: "⚠️ 読み込めません：ブラウザが保存を許可していません。",
+875: "⭐ ステージクリア · ⭐ ライフを失わない · ⭐ 8コンボ達成。ボスとピクセル壁のステージでは、3つ目の星はタイムで獲得します。",
+876: "星3：8コンボを達成",
+877: "星3：{n}秒以内にクリア",
+878: "星2：ライフを失わずにクリア",
 };
 
 // ======================================================================
@@ -10457,6 +10554,10 @@ I18N_DATA.ko = {
 872: "⚠️ 백업 파일이 아니거나 손상되었습니다.",
 873: "✅ 백업을 불러왔습니다.",
 874: "⚠️ 불러올 수 없음: 브라우저가 저장을 허용하지 않습니다.",
+875: "⭐ 스테이지 클리어 · ⭐ 목숨 잃지 않기 · ⭐ 8콤보 달성. 보스와 픽셀 벽 스테이지에서는 세 번째 별을 시간으로 얻습니다.",
+876: "별 3: 8콤보 달성",
+877: "별 3: {n}초 안에 클리어",
+878: "별 2: 목숨을 잃지 않고 클리어",
 };
 
 // ======================================================================
@@ -11035,7 +11136,7 @@ const state = {
   // Süreli efektler: bitiş zamanı (oyun saatiyle)
   slowUntil: 0, fireUntil: 0, laserUntil: 0, magnetUntil: 0, bigUntil: 0, reverseUntil: 0, miniUntil: 0, hasteUntil: 0,
   stunUntil: 0, feverUntil: 0, shield: 0, laserCd: 0,
-  aidAt: 0, blowMark: -1, resumeIn: 0, sealed: false, progressAt: 0,                // son ilerleme anı (tuğla hasarı/kırılması): SON DARBE yardımı buna bakar
+  aidAt: 0, blowMark: -1, resumeIn: 0, won: false, sealed: false, progressAt: 0,                // son ilerleme anı (tuğla hasarı/kırılması): SON DARBE yardımı buna bakar
   slowmo: 0, hitstop: 0,        // gerçek saniye: ağır çekim / an donması
   hurt: 0,                     // can kaybı vinyeti (cila)
   callout: null,                // ekran ortasında büyük yazı { text, color, life }
@@ -11272,6 +11373,7 @@ function startGame() {
   Object.assign(state, { level: 1, score: 0, diffSpeed: diff.speedMul, lives: diff.lives, combo: 0, startHigh: state.high,
                          diffPaddle: diff.paddleMul ?? 1, diffDrop: diff.dropMul ?? 1, diffCurseGap: diff.curseGap ?? 1, diffScoreMul: diff.scoreMul ?? 1,
                          newRecord: false, recordShown: false, time: 0, shake: 0, callout: null, cursesSurvived: 0, inset: 0, hurt: 0 });
+  state.won = false;            // tur, şarkı ya da editör bölümü tamamlandıysa oyun sonu kartı kutlar
   state.resumeIn = 0;
   shockAt = -1;                 // oyun saati sıfırlandı: eski damga kırılma halkalarını susturmasın
   state.speed = levelSpeed(1);
@@ -11397,7 +11499,7 @@ function gameOver() {
   if (run.song) stopSongLevel();
   flushCodex();
   state.mode = "gameover";
-  announce(tr("OYUN BİTTİ") + ". " + tr("Skor: {n}", { n: state.score }));
+  announce((state.won ? (LANG === "tr" ? "TEBRİKLER" : tr("Congratulations")) : tr("OYUN BİTTİ")) + ". " + tr("Skor: {n}", { n: state.score }));
   state.newRecord = !!recordKey() && state.score > state.startHigh && state.score > 0;
   if (state.newRecord) spawnConfetti(W / 2, H / 2 - 60, 60);   // cila: yeni rekor konfetisi
   sfx("gameover");
@@ -13396,7 +13498,7 @@ function drawPixelWin() {
     star5(sx, sy, 30);
     ctx.fillStyle = "rgba(255,255,255,0.12)";
     ctx.fill();
-    if (a <= 0) continue;
+    if (a <= 0 || (run.campaign && k >= campaign.lastStars)) continue;   // kampanyada gerçekten kazanılan kadar
     ctx.save();
     ctx.translate(sx, sy);
     const sc = Math.max(0.01, easeOutBack(a));
@@ -14548,6 +14650,10 @@ function drawHUD() {
   uiScaled(W - 6, 6, drawHudLives);
   uiScaled(W - 12, H - 8, drawHudChallenge);
   drawPauseButton();
+  if (run.campaign && state.mode === "playing" && starTime()) {       // süreli yıldız: kalan süre
+    const left = Math.ceil(starTime() - stageTime());
+    if (left > 0) text("⭐ " + fmtTime(left), W - 20, H - 34, smallUi ? "bold 20px monospace" : "bold 13px monospace", left <= 10 ? "#ff4d6d" : "#ffd60a", "right");
+  }
   const pn = pactNames();
   if (pn) text("📜 " + (smallUi ? pn.replace(/[^\p{Extended_Pictographic}]+/gu, " ") : pn), 20, H - 14, smallUi ? "bold 18px monospace" : "bold 10px monospace", T().dim, "left", smallUi ? 160 : W / 2 - 30);
   drawBattleHUD();
@@ -14763,6 +14869,10 @@ const NEW_TYPES = [
   ["H", N_("Yenilenen")], ["A", N_("Kalkanlı")], ["T", N_("İkiz")], ["I", N_("Buz")], ["V", N_("Virüs")], ["S", N_("Şifacı")],
 ];
 let pauseQuitBox = null;
+// Kampanya: kaçan yıldızların nasıl alınacağı bölüm sonu kartının altında
+function drawMissedStars(y) {
+  if (run.campaign) campaign.missed.forEach((t, i) => outlinedText("⭐ " + t, W / 2, y + i * 22, smallUi ? "bold 17px monospace" : "bold 14px monospace", "#ffd60a"));
+}
 let endBoxes = [];               // oyun sonu düğmeleri: { x, y, w, h, act }
 // Oyun sonu kartının dibi: "Tekrar oyna" + "Ana menü" (günlük ve çevrim içi maçta yalnız menü). Çağıran kartı k kat büyütmüş olabilir
 function drawEndButtons(y) {
@@ -14844,6 +14954,7 @@ function drawScreens() {
     ctx.globalAlpha = pulse;
     outlinedText(lastInputTouch ? tr("topu fırlat: dokun") : tr("topu fırlat: tıkla / boşluk"), W / 2, H - 90, smallUi ? "bold 30px monospace" : "bold 17px monospace", T().text);
     ctx.globalAlpha = 1;
+    if (run.campaign && state.lvStart == null) outlinedText("⭐ " + starGoal(), W / 2, H - (smallUi ? 134 : 122), smallUi ? "bold 24px monospace" : "bold 14px monospace", "#ffd60a");
     if (pxWall.tunnels.length) outlinedText(tr("Topu tünele sok · sarı +3 ve turuncu x3 küpleri raketle yakala"), W / 2, H - 62, smallUi ? "bold 20px monospace" : "bold 13px monospace", "#9fd3ff");   // yalnız tüneli olan modlarda
   } else if (m === "playing" && state.resumeIn > 0) {
     drawCountdown(state.resumeIn * 2, "");
@@ -14852,6 +14963,7 @@ function drawScreens() {
   } else if (m === "levelclear" && pxWall.won) {
     cardIn();
     drawPixelWin();
+    drawMissedStars(H / 2 + 164);
     ctx.restore();
   } else if (m === "levelclear") {
     cardIn();
@@ -14866,6 +14978,7 @@ function drawScreens() {
       text(t, W / 2 - 134 + i * 134, H / 2 + 50 + (1 - a) * 10, "bold 16px monospace", T().text, "center", 116);
     });
     ctx.globalAlpha = 1;
+    drawMissedStars(H / 2 + 116);
     ctx.restore();
   } else if (m === "paused") {
     overlay(0.35);
@@ -14904,7 +15017,8 @@ function drawScreens() {
     let ry = H / 2 - ch / 2 + 62;
     cardIn();
     drawCard(W / 2, H / 2, 520, ch);
-    titleText(tr("OYUN BİTTİ"), W / 2, ry, 44, T().ex, "#ff4d6d", GW);
+    if (state.won) titleText(LANG === "tr" ? "TEBRİKLER" : tr("Congratulations"), W / 2, ry, 44, "#ffd60a", T().accent, GW);
+    else titleText(tr("OYUN BİTTİ"), W / 2, ry, 44, T().ex, "#ff4d6d", GW);
     for (const [t, font, color, gap, blink] of rows) {
       ry += gap;
       ctx.globalAlpha = blink ? pulse : 1;
@@ -16537,6 +16651,7 @@ function stopSongLevel() {
   if (songLevel.playing) { songLevel.playing = false; try { bgmusic.pause(); } catch (e) {} }
 }
 function songComplete() {
+  state.won = true;
   songLevel.active = false;
   addScore(5000);
   callout(tr("🎵 ŞARKI TAMAM!"), "#ffd166");
@@ -16816,7 +16931,7 @@ const CAMPAIGN = [
 ];
 
 // --- Kalıcı ilerleme: yıldızlar ve açılan dünyalar ---
-const campaign = { world: 1, stage: 1, stageLost: 0, bestCombo: 0 };
+const campaign = { world: 1, stage: 1, stageLost: 0, bestCombo: 0, lastStars: 3, missed: [] };
 function campaignDef() { return CAMPAIGN[run.world - 1].levels[run.cstage - 1]; }
 let campSave = (() => {
   const v = store.get("bb_campaign", null);
@@ -16857,9 +16972,16 @@ function startCampaign(world, stage = 1) {
 }
 
 // Bölüm temizlendi: yıldızları hesapla, kaydet ve duyur (levelCleared çağırır)
+// 3. yıldız: tuğla bölümünde 8 combo; boss ve piksel duvarda (combo neredeyse yapılamaz) süre sınırı, sn. 0 = combo
+const starTime = () => (state.boss ? 30 + Math.round(state.boss.maxHp * 0.07) * 10 : pxWall.mode ? 60 : 0);
+const stageTime = () => (state.lvStart == null ? 0 : state.time - state.lvStart);
+const starGoal = () => { const n = starTime(); return n ? tr("3. yıldız: {n} sn içinde bitir", { n }) : tr("3. yıldız: 8 combo yap"); };
 function campaignStars() {
-  const w = campaign.world, s = campaign.stage;
-  const stars = 1 + (campaign.stageLost === 0 ? 1 : 0) + (campaign.bestCombo >= 8 ? 1 : 0);
+  const w = campaign.world, s = campaign.stage, lim = starTime();
+  const third = lim ? stageTime() <= lim : campaign.bestCombo >= 8;
+  const stars = 1 + (campaign.stageLost === 0 ? 1 : 0) + (third ? 1 : 0);
+  campaign.lastStars = stars;
+  campaign.missed = [campaign.stageLost ? tr("2. yıldız: can kaybetmeden bitir") : "", third ? "" : starGoal()].filter(Boolean);
   const row = campSave.stars[w] || (campSave.stars[w] = [0, 0, 0, 0, 0]);
   const gain = Math.max(0, stars - row[s - 1]);
   if (gain > 0) { row[s - 1] = stars; saveCampaign(); }
@@ -16902,6 +17024,7 @@ function advanceCampaign() {
 
 // Tur bitti (final: true) ya da yeniden oynanan dünya tamamlandı
 function campaignFinish(final = true) {
+  state.won = true;
   if (final) {
     campSave.done = true;
     saveCampaign();
@@ -17906,6 +18029,7 @@ function playEditorLevel() {
 }
 function stopEditorPlay() { editor.playing = false; }
 function editorComplete() {
+  state.won = true;
   stopEditorPlay();
   addScore(2000);
   callout(tr("✏️ BÖLÜM TAMAM!"), T().accent);
