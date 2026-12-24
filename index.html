@@ -10972,6 +10972,7 @@ function addScore(n) {
 }
 
 function startGame() {
+  if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();   // boşluk artık oyunun
   if (typeof weekly !== "undefined" && !weekly.starting) stopWeekly();
   if (typeof songLevel !== "undefined" && !songLevel.starting) stopSongLevel();
   if (typeof editor !== "undefined" && !editor.starting) stopEditorPlay();
@@ -15009,12 +15010,20 @@ function setupPanel(panel, title) {
     el("button", { className: "panel-x", textContent: "✕", title: tr("Kapat (Esc)"), onclick: closePanels })));
   panels.push(panel);
 }
+// Klavyeyle mi geziliyor? Fareyle basılan düğmede odak kalmaz: yoksa boşluk topu fırlatmak yerine o düğmeye yeniden basar
+let kbNav = false;
+document.addEventListener("pointerdown", () => { kbNav = false; }, true);
+document.addEventListener("keydown", e => { if (e.key === "Tab" || e.key === "Enter") kbNav = true; }, true);
+document.addEventListener("click", () => {
+  const a = document.activeElement;
+  if (!kbNav && a && a.tagName === "BUTTON" && !a.closest(".panel, #lastchance")) a.blur();
+});
 let panelOpener = null;          // paneli açan düğme: kapanınca odak oraya döner (klavye kullanıcısı)
 function closePanels() {
   const wasOpen = panels.some(p => !p.hidden);
   for (const p of panels) p.hidden = true;
   backdrop.hidden = true;
-  if (wasOpen && panelOpener && document.body.contains(panelOpener) && document.activeElement && document.activeElement !== document.body) panelOpener.focus();
+  if (wasOpen && kbNav && panelOpener && document.body.contains(panelOpener) && document.activeElement && document.activeElement !== document.body) panelOpener.focus();
   else if (wasOpen && document.activeElement && document.activeElement.closest && document.activeElement.closest(".panel")) document.activeElement.blur();
   panelOpener = null;
 }
@@ -16871,10 +16880,31 @@ function setupChannel(slot, dc) {
     chanSend(slot, { t: "hello", name: vsCfg.name, lp: career.lp });
     netStatus(tr("✅ Odaya bağlandın, oda sahibi başlatınca maç başlayacak."));
   };
-  dc.onmessage = e => { try { handleNet(slot, JSON.parse(e.data)); } catch (err) {} };
+  dc.onmessage = e => { slot.seen = performance.now(); try { handleNet(slot, JSON.parse(e.data)); } catch (err) {} };
   dc.onclose = () => onPeerClosed(slot);
 }
+// Kopma takibi: tarayıcı kopuşu geç (bazen hiç) bildirir. Herkes 2 sn'de bir "buradayım" der, sekmesini kapatan veda eder;
+// maç sırasında NET_SILENCE sn hiç ses gelmezse karşı taraf gitmiş sayılır. Lobide sayılmaz: kod göndermek için uygulama değiştirilir.
+const NET_SILENCE = 12;
+const netLinks = () => (net.role === "host" ? [...net.peers.values()] : net.role === "guest" && net.hostLink ? [net.hostLink] : []);
+let netTickAt = performance.now();
+setInterval(() => {
+  const now = performance.now(), dt = Math.min((now - netTickAt) / 1000, 2), slept = now - netTickAt > 5000;
+  netTickAt = now;
+  if (!net.role) return;
+  if (document.hidden && battle.active && battle.online) for (let t = 0; t < dt; t += 0.05) updateBattle(0.05);   // arka sekmede saat ve botlar durmasın
+  for (const s of netLinks()) {
+    if (slept) s.seen = now;                      // uyuyan bizdik: karşı tarafı suçlama
+    chanSend(s, { t: "ping" });
+    if (s.pings && battle.active && battle.online && !battle.over && now - s.seen > NET_SILENCE * 1000) onPeerClosed(s);
+  }
+}, 1000);
+const sayBye = () => { for (const s of netLinks()) try { chanSend(s, { t: "bye" }); } catch (e) {} };
+window.addEventListener("pagehide", sayBye);
 function onPeerClosed(slot) {
+  if (slot.gone) return;
+  slot.gone = true;
+  setTimeout(() => { try { slot.pc.close(); } catch (e) {} }, 0);
   if (net.role === "host" && slot.id) {
     net.peers.delete(slot.id);
     const p = pById(slot.id);
@@ -16882,7 +16912,11 @@ function onPeerClosed(slot) {
     netStatus(tr("⚠️ {name} ayrıldı.", { name: slot.name || tr("Bir oyuncu") }));
     broadcastLobby();
   } else if (net.role === "guest") {
+    if (slot !== net.hostLink) return;            // eski bağlantı
     netStatus(tr("⚠️ Oda sahibiyle bağlantı koptu."));
+    net.lobby = [];
+    renderLobby();
+    if (battle.active) toast(tr("⚠️ Oda sahibiyle bağlantı koptu."), "", "#ff4d6d");
     if (battle.active && !battle.over) { careerVoidMatch(); endBattle(); }
   }
 }
@@ -16912,7 +16946,8 @@ async function guestJoin(code) {
   return packCode("BBA1:", { sdp: pc.localDescription.sdp, slot });
 }
 function netLeave() {
-  for (const pc of [...net.slots.map(s => s.pc), net.hostLink && net.hostLink.pc]) try { if (pc) pc.close(); } catch (e) {}
+  sayBye();
+  for (const s of [...net.slots, net.hostLink]) if (s) { s.gone = true; setTimeout(() => { try { s.pc.close(); } catch (e) {} }, 300); }   // veda yola çıksın
   Object.assign(net, { role: null, myId: "me", slots: [], hostLink: null, lobby: [], nextGuest: 1 });
   net.peers.clear();
   if (battle.active && battle.online) closeBattle();
@@ -16948,6 +16983,8 @@ function netSync() {
 }
 function handleNet(slot, m) {
   const num = v => (Number.isFinite(+v) ? +v : 0);
+  if (m.t === "ping") { slot.pings = true; return; }
+  if (m.t === "bye") return onPeerClosed(slot);
   if (net.role === "host") {
     if (m.t === "hello" && !slot.id) {
       if (net.peers.size >= MAX_GUESTS) return slot.pc.close();
