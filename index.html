@@ -11633,6 +11633,7 @@ function startSurvival() {
 }
 function toMenu() {
   const backToEditor = run.custom;          // editör testinden dönünce editör yeniden açılır
+  if (!run.practice) saveCareer();
   if (run.daily && typeof finishDaily === "function") finishDaily();
   run.daily = false;
   run.dailyFinished = false;
@@ -11750,6 +11751,7 @@ function levelCleared() {
   if (pxWall.active) pxWin();                  // Congratulations You win! + 3 yıldız
   sfx("level");
   battleCharge(6);
+  if (!run.practice) saveCareer();             // sekme oyun ortasında kapanırsa sayaçlar kaybolmasın
 }
 function nextLevel() {
   if (run.campaign) return advanceCampaign();              // KAMPANYA: dünya içi ilerleme
@@ -11757,6 +11759,7 @@ function nextLevel() {
   if (typeof songLevel !== "undefined" && songLevel.active && state.level >= songLevel.levels.length) { songComplete(); return; }
   state.level++;
   trackBest("bestLevel", state.level);
+  if (!run.practice) saveCareer();
   state.speed = levelSpeed(state.level);
   clearEffects();
   buildLevel(state.level);
@@ -13803,7 +13806,7 @@ const CURSES = {
   bariyer:  { label: tr("GEZGİN BARİYERLER"),  short: tr("BARİYER"),  dur: 12, start: () => spawnBarriers(),
               end: () => { for (const o of obstacles) spawnParticles(o.x, o.y, "#ffd166", 10, o.w, o.h); obstacles = []; } },
   inis:     { label: tr("TAVAN ÇÖKÜYOR"), ok: () => wallCanDrop(1), start: () => {
-              for (const b of bricks) if (!b.dead) b.ty = (b.ty ?? b.y) + BRICK.h + BRICK.gap;   // tuğlalar bir sıra iner
+              lowerWall();
               addFloater(W / 2, 200, tr("TUĞLALAR İNİYOR!"), CURSE_COLOR);
             } },
   dusen:    { label: tr("DÜŞEN DUVAR"), short: tr("DÜŞEN"), dur: 12, group: "tavan",
@@ -13815,6 +13818,13 @@ const CURSES = {
 };
 // Duvarı indiren lanetler: inecek tuğla olmalı (piksel duvar inmez, boş yere duyurulmasın)
 const wallCanDrop = n => !state.boss && !pxWall.active && bricks.some(b => !b.dead) && lowestBrick() + n * (BRICK.h + BRICK.gap) < 400;
+// Duvar bir sıra iner. Kırılmışlar da iner: DİRİLİŞ'te kendi yerlerine dönsünler, inen tuğlanın üstüne binmesinler
+function lowerWall() {
+  for (const b of bricks) {
+    b.ty = (b.ty ?? b.y) + BRICK.h + BRICK.gap;
+    if (b.dead) b.y = b.ty;
+  }
+}
 let obstacles = [];
 const curseOn = k => (state.curses[k] || 0) > state.time;
 const activeCurses = () => Object.keys(state.curses).filter(curseOn);
@@ -13867,7 +13877,7 @@ function updateCurses(dt) {
   if (curseOn("dusen") && state.time >= (state.dusenNext || 0)) {   // DÜŞEN DUVAR: her nabızda bir sıra aşağı
     state.dusenNext = state.time + 4;
     if (lowestBrick() + BRICK.h + BRICK.gap < 400) {
-      for (const b of bricks) if (!b.dead) b.ty = (b.ty ?? b.y) + BRICK.h + BRICK.gap;
+      lowerWall();
       addFloater(W / 2, 200, tr("TUĞLALAR İNİYOR!"), CURSE_COLOR);
       addShake(2.5);
       sfx("clank");
@@ -13954,7 +13964,7 @@ function hitUfo() {
 }
 // DİRİLİŞ: kırılmış 3 tuğla geri gelir (içinde top olanlar hariç)
 function reviveBricks() {
-  const dead = bricks.filter(b => b.dead && !b.unbreakable &&
+  const dead = bricks.filter(b => b.dead && !b.unbreakable && b.y + BRICK.h < 400 &&   // inen duvarda rakete çok yakın olan dönmez
     !balls.some(ba => ba.x + ba.r > b.x && ba.x - ba.r < b.x + BRICK.w && ba.y + ba.r > b.y && ba.y - ba.r < b.y + BRICK.h));
   for (let i = 0; i < 3 && dead.length; i++) {
     const b = dead.splice((gameRandom() * dead.length) | 0, 1)[0];
@@ -16326,7 +16336,7 @@ resetCareer();
   for (const a of ACHIEVEMENTS) if (saved.ach && saved.ach[a.id]) career.ach[a.id] = saved.ach[a.id];
   if (saved.pending && num(saved.pending.delta) !== null) career.pending = saved.pending;
 }
-// Oyun sonunda, maç sonunda ve başarım açılınca kaydedilir (sayfa kapanırken değil: açık başka bir sekmenin kaydını ezmesin)
+// Bölüm bitince, menüye dönünce, oyun ve maç sonunda, başarım açılınca kaydedilir (sayfa kapanırken değil: açık başka bir sekmenin kaydını ezmesin)
 const saveCareer = () => store.set("bb_career", career);
 
 // --- Bildirimler: tuvalin üstünde sırayla, tek tek görünen kartlar (tam ekranda da) ---

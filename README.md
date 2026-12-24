@@ -128,7 +128,7 @@ Oyun sırasında rastgele aralıklarla bir **lanet** gelir: ekranın ortasında 
 | ZIK ZIK top | 8 sn | Topun uçuş yolu dalgalanır; nişan almak zorlaşır |
 | Tavan çöküyor | anlık | Tüm tuğlalar bir sıra aşağı iner (piksel duvarlarda çıkmaz) |
 | Düşen duvar | 12 sn | Duvar ~4 sn'de bir sıra iner; bitirmeden düşersek raket tehlikede (piksel duvarlarda çıkmaz) |
-| Diriliş | anlık | Kırılmış 3 tuğla geri gelir |
+| Diriliş | anlık | Kırılmış 3 tuğla geri gelir (duvar indiyse inmiş yerlerine) |
 | Zırhlanma | anlık | Tuğlalar +1 dayanıklılık kazanır (en çok 3) |
 | UFO baskını | anlık | Geçen UFO kötü kapsül bırakır; 2 vuruşta düşer, +750 ve iyi kapsül |
 
