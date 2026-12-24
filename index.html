@@ -264,6 +264,7 @@ select:hover { border-color: var(--accent); }
 @media (max-width: 560px) { #ed-grid { gap: 2px; padding: 5px; grid-template-columns: repeat(10, 1fr) 20px; } #ed-grid .ed-cell { font-size: 9px; aspect-ratio: auto; height: 24px; } }
 
 /* Erişilebilirlik: klavye odağı her düğmede görünür; ekran okuyucu için görünmez canlı bölge */
+body.padnav :focus { outline: 3px solid var(--accent); outline-offset: 2px; }
 button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 @media (prefers-reduced-motion: reduce) { .panel:not([hidden]) { animation: none; } *, *::before, *::after { transition-duration: 0.01ms !important; } }
@@ -1492,6 +1493,9 @@ const I18N_KEYS = [
 "Oyun müziği", // 882
 "Kısık", // 883
 "📲 Uygulama olarak yükle", // 884
+"Y: ayarlar ve modlar", // 885
+"topu fırlat: {k}", // 886
+"YAPIŞ: bırakmak için {k}", // 887
 ];
 const I18N_DATA = {};
 
@@ -1877,6 +1881,9 @@ I18N_DATA.en = {
 882: "Game music",
 883: "Quiet",
 884: "📲 Install as an app",
+885: "Y: settings and modes",
+886: "launch the ball: {k}",
+887: "STICKY: {k} to release",
 };
 
 // ======================================================================
@@ -2261,6 +2268,9 @@ I18N_DATA.de = {
 882: "Spielmusik",
 883: "Leise",
 884: "📲 Als App installieren",
+885: "Y: Einstellungen und Modi",
+886: "Ball abschießen: {k}",
+887: "KLEBER: {k} zum Lösen",
 };
 
 // ======================================================================
@@ -2645,6 +2655,9 @@ I18N_DATA.fr = {
 882: "Musique du jeu",
 883: "Faible",
 884: "📲 Installer comme application",
+885: "Y : réglages et modes",
+886: "lancer la balle : {k}",
+887: "COLLE : {k} pour lâcher",
 };
 
 // ======================================================================
@@ -3029,6 +3042,9 @@ I18N_DATA.es = {
 882: "Música del juego",
 883: "Baja",
 884: "📲 Instalar como aplicación",
+885: "Y: ajustes y modos",
+886: "lanza la bola: {k}",
+887: "PEGAJOSA: {k} para soltar",
 };
 
 // ======================================================================
@@ -3413,6 +3429,9 @@ I18N_DATA.it = {
 882: "Musica di gioco",
 883: "Bassa",
 884: "📲 Installa come app",
+885: "Y: impostazioni e modalità",
+886: "lancia la palla: {k}",
+887: "COLLA: {k} per staccare",
 };
 
 // ======================================================================
@@ -3797,6 +3816,9 @@ I18N_DATA.pt = {
 882: "Música do jogo",
 883: "Baixa",
 884: "📲 Instalar como aplicativo",
+885: "Y: ajustes e modos",
+886: "lance a bola: {k}",
+887: "GRUDE: {k} para soltar",
 };
 
 // ======================================================================
@@ -4181,6 +4203,9 @@ I18N_DATA.ru = {
 882: "Музыка игры",
 883: "Тихо",
 884: "📲 Установить как приложение",
+885: "Y: настройки и режимы",
+886: "запусти мяч: {k}",
+887: "ЛИПУЧКА: {k}, чтобы отпустить",
 };
 
 // ======================================================================
@@ -4565,6 +4590,9 @@ I18N_DATA.uk = {
 882: "Музика гри",
 883: "Тихо",
 884: "📲 Встановити як застосунок",
+885: "Y: налаштування та режими",
+886: "запусти м'яч: {k}",
+887: "ЛИПУЧКА: {k}, щоб відпустити",
 };
 
 // ======================================================================
@@ -4949,6 +4977,9 @@ I18N_DATA.pl = {
 882: "Muzyka w grze",
 883: "Cicho",
 884: "📲 Zainstaluj jako aplikację",
+885: "Y: ustawienia i tryby",
+886: "wystrzel piłkę: {k}",
+887: "KLEJ: {k}, aby puścić",
 };
 
 // ======================================================================
@@ -5333,6 +5364,9 @@ I18N_DATA.nl = {
 882: "Spelmuziek",
 883: "Zacht",
 884: "📲 Installeren als app",
+885: "Y: instellingen en modi",
+886: "lanceer de bal: {k}",
+887: "PLAKKER: {k} om los te laten",
 };
 
 // ======================================================================
@@ -5717,6 +5751,9 @@ I18N_DATA.sv = {
 882: "Spelmusik",
 883: "Låg",
 884: "📲 Installera som app",
+885: "Y: inställningar och lägen",
+886: "skjut ut bollen: {k}",
+887: "KLISTER: {k} för att släppa",
 };
 
 // ======================================================================
@@ -6101,6 +6138,9 @@ I18N_DATA.el = {
 882: "Μουσική παιχνιδιού",
 883: "Χαμηλά",
 884: "📲 Εγκατάσταση ως εφαρμογή",
+885: "Y: ρυθμίσεις και λειτουργίες",
+886: "εκτόξευσε τη μπάλα: {k}",
+887: "ΚΟΛΛΑ: {k} για αποδέσμευση",
 };
 
 // ======================================================================
@@ -6485,6 +6525,9 @@ I18N_DATA.cs = {
 882: "Hudba ve hře",
 883: "Potichu",
 884: "📲 Nainstalovat jako aplikaci",
+885: "Y: nastavení a režimy",
+886: "odpal míček: {k}",
+887: "LEPIDLO: {k} pro uvolnění",
 };
 
 // ======================================================================
@@ -6869,6 +6912,9 @@ I18N_DATA.ro = {
 882: "Muzica jocului",
 883: "Încet",
 884: "📲 Instalează ca aplicație",
+885: "Y: setări și moduri",
+886: "lansează mingea: {k}",
+887: "LIPICI: {k} pentru eliberare",
 };
 
 // ======================================================================
@@ -7253,6 +7299,9 @@ I18N_DATA.hu = {
 882: "Játékzene",
 883: "Halk",
 884: "📲 Telepítés alkalmazásként",
+885: "Y: beállítások és módok",
+886: "indítsd a labdát: {k}",
+887: "RAGACS: {k} az elengedéshez",
 };
 
 // ======================================================================
@@ -7637,6 +7686,9 @@ I18N_DATA.az = {
 882: "Oyun musiqisi",
 883: "Alçaq",
 884: "📲 Tətbiq kimi quraşdır",
+885: "Y: parametrlər və rejimlər",
+886: "topu at: {k}",
+887: "YAPIŞ: buraxmaq üçün {k}",
 };
 
 // ======================================================================
@@ -8021,6 +8073,9 @@ I18N_DATA.ar = {
 882: "موسيقى اللعبة",
 883: "منخفض",
 884: "📲 التثبيت كتطبيق",
+885: "Y: الإعدادات والأوضاع",
+886: "أطلق الكرة: {k}",
+887: "لاصق: {k} للإفلات",
 };
 
 // ======================================================================
@@ -8405,6 +8460,9 @@ I18N_DATA.fa = {
 882: "موسیقی بازی",
 883: "آرام",
 884: "📲 نصب به‌عنوان برنامه",
+885: "Y: تنظیمات و حالت‌ها",
+886: "پرتاب توپ: {k}",
+887: "چسبنده: برای رها کردن {k}",
 };
 
 // ======================================================================
@@ -8789,6 +8847,9 @@ I18N_DATA.hi = {
 882: "खेल संगीत",
 883: "धीमा",
 884: "📲 ऐप के रूप में इंस्टॉल करें",
+885: "Y: सेटिंग और मोड",
+886: "गेंद छोड़ो: {k}",
+887: "चिपकू: छोड़ने के लिए {k}",
 };
 
 // ======================================================================
@@ -9173,6 +9234,9 @@ I18N_DATA.id = {
 882: "Musik permainan",
 883: "Pelan",
 884: "📲 Pasang sebagai aplikasi",
+885: "Y: pengaturan dan mode",
+886: "luncurkan bola: {k}",
+887: "LENGKET: {k} untuk melepas",
 };
 
 // ======================================================================
@@ -9557,6 +9621,9 @@ I18N_DATA.vi = {
 882: "Nhạc trò chơi",
 883: "Nhỏ",
 884: "📲 Cài đặt như ứng dụng",
+885: "Y: cài đặt và chế độ",
+886: "phóng bóng: {k}",
+887: "DÍNH: {k} để thả",
 };
 
 // ======================================================================
@@ -9941,6 +10008,9 @@ I18N_DATA.zh = {
 882: "游戏音乐",
 883: "轻声",
 884: "📲 安装为应用",
+885: "Y：设置与模式",
+886: "发球：{k}",
+887: "粘球：{k} 松开",
 };
 
 // ======================================================================
@@ -10325,6 +10395,9 @@ I18N_DATA.ja = {
 882: "ゲーム音楽",
 883: "小さめ",
 884: "📲 アプリとしてインストール",
+885: "Y：設定とモード",
+886: "ボール発射：{k}",
+887: "キャッチ：{k}で放す",
 };
 
 // ======================================================================
@@ -10709,6 +10782,9 @@ I18N_DATA.ko = {
 882: "게임 음악",
 883: "작게",
 884: "📲 앱으로 설치",
+885: "Y: 설정 및 모드",
+886: "공 발사: {k}",
+887: "끈끈이: {k}로 놓기",
 };
 
 // ======================================================================
@@ -15142,14 +15218,14 @@ function drawScreens() {
     drawCountdown();
   } else if (m === "serve") {
     ctx.globalAlpha = pulse;
-    outlinedText(lastInputTouch ? tr("topu fırlat: dokun") : tr("topu fırlat: tıkla / boşluk"), W / 2, H - 90, smallUi ? "bold 30px monospace" : "bold 17px monospace", T().text);
+    outlinedText(lastInputPad ? tr("topu fırlat: {k}", { k: "A" }) : lastInputTouch ? tr("topu fırlat: dokun") : tr("topu fırlat: tıkla / boşluk"), W / 2, H - 90, smallUi ? "bold 30px monospace" : "bold 17px monospace", T().text);
     ctx.globalAlpha = 1;
     if (run.campaign && state.lvStart == null) outlinedText("⭐ " + starGoal(), W / 2, H - (smallUi ? 134 : 122), smallUi ? "bold 24px monospace" : "bold 14px monospace", "#ffd60a");
     if (pxWall.tunnels.length) outlinedText(tr("Topu tünele sok · sarı +3 ve turuncu x3 küpleri raketle yakala"), W / 2, H - 62, smallUi ? "bold 20px monospace" : "bold 13px monospace", "#9fd3ff");   // yalnız tüneli olan modlarda
   } else if (m === "playing" && state.resumeIn > 0) {
     drawCountdown(state.resumeIn * 2, "");
   } else if (m === "playing" && balls.some(b => b.stuck)) {
-    outlinedText(tr("YAPIŞ: bırakmak için tıkla / boşluk"), W / 2, H - 90, smallUi ? "bold 26px monospace" : "bold 15px monospace", POWERS.Y.color);
+    outlinedText(lastInputPad ? tr("YAPIŞ: bırakmak için {k}", { k: "A" }) : tr("YAPIŞ: bırakmak için tıkla / boşluk"), W / 2, H - 90, smallUi ? "bold 26px monospace" : "bold 15px monospace", POWERS.Y.color);
   } else if (m === "levelclear" && pxWall.won) {
     cardIn();
     drawPixelWin();
@@ -15311,6 +15387,7 @@ function draw() {
   if (state.mode !== "menu") drawHUD();
   drawCallout();
   drawScreens();
+  if (lastInputPad && !padBar && padIdle()) { ctx.textAlign = "center"; outlinedText("🎮 " + tr("Y: ayarlar ve modlar"), W / 2, H - 7, smallUi ? "bold 24px monospace" : "bold 14px monospace", T().text); }
   // Konfeti en üstte: oyun sonu / bölüm kartının arkasında kalmasın
   for (const p of confetti) { ctx.globalAlpha = clamp(p.life * 2.5, 0, 1); ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.size, p.size * 0.6); }
   ctx.globalAlpha = 1;
@@ -16058,24 +16135,100 @@ canvas.addEventListener("mousedown", () => { lastInputTouch = lastInputPad = fal
 document.addEventListener("keydown", () => { lastInputTouch = lastInputPad = false; });
 // Oyun kolu (standart düzen): sol çubuk / yön tuşları raket · A: ilerle · Start: duraklat · B: paneli kapat, duraklatılmışken menüye dön
 // Pakt kartları açıkken X / Y / B = 1. / 2. / 3. kart; Son Top Bahsi'nde A devam, B bitir
+// Menüde, duraklatınca ve oyun sonunda Y: düğme çubuğunda gezinme. Çubukta ve panellerde yön = gez, A = bas, B = geri
 const PAD_DEAD = 0.18;
 let padAxis = 0, padPrev = [], lastInputPad = false;
 const activePad = () => (navigator.getGamepads ? [...navigator.getGamepads()].find(g => g && g.connected) : null) || null;
+let padBar = false, padDir = "", padRepeat = 0, padSpot = null;   // çubukta mı, basılı yön, yinelenme anı, son odağın yeri
+const padIdle = () => state.mode === "menu" || state.mode === "paused" || state.mode === "gameover";
+const padRoot = () => panels.find(p => !p.hidden) || (padBar ? toolbar : null);
+// Dil listesi, dosya, yazı ve renk alanları kolla kullanılamaz: atlanır
+const padItems = root => focusables(root).filter(e => (e.tagName === "BUTTON" || e.type === "range") && e.offsetWidth > 0);
+function padFocus(e) {
+  if (!e) return;
+  e.focus({ preventScroll: true });
+  e.scrollIntoView({ block: "nearest" });
+  padSpot = e.getBoundingClientRect();
+}
+function padMove(root, dir) {
+  const items = padItems(root), a = document.activeElement, here = items.includes(a);
+  if (!items.length) return;
+  if (here && a.type === "range" && (dir === "l" || dir === "r")) {
+    a.value = +a.value + (dir === "r" ? 5 : -5);
+    a.dispatchEvent(new Event("input", { bubbles: true }));
+    return;
+  }
+  const mid = q => [q.left + q.width / 2, q.top + q.height / 2];
+  if (!here) {                      // liste yeniden çizildiyse eski yere en yakın düğmeden sürdür
+    if (!padSpot) return padFocus(items.find(e => !e.classList.contains("panel-x")) || items[0]);
+    const [x, y] = mid(padSpot), far = e => { const [u, v] = mid(e.getBoundingClientRect()); return Math.hypot(u - x, v - y); };
+    return padFocus(items.reduce((m, e) => (far(e) < far(m) ? e : m)));
+  }
+  const q = a.getBoundingClientRect(), vert = dir === "u" || dir === "d", sign = dir === "d" || dir === "r" ? 1 : -1;
+  let best = null, score = Infinity;
+  for (const e of items) {
+    if (e === a) continue;
+    const t = e.getBoundingClientRect(), [ax, ay] = mid(q), [bx, by] = mid(t);
+    const along = (vert ? by - ay : bx - ax) * sign;
+    // yana giderken yalnızca aynı satır; dikeyde satırlar arası yan uzaklık az sayılır
+    if (along < 4 || (vert ? Math.min(q.bottom, t.bottom) - Math.max(q.top, t.top) > q.height / 2 : t.bottom < q.top + 2 || t.top > q.bottom - 2)) continue;
+    const gap = vert ? Math.max(0, t.left - q.right, q.left - t.right) : 0;
+    const c = along + (vert ? gap * 0.6 + Math.abs(bx - ax) * 0.05 : 0);
+    if (c < score) { score = c; best = e; }
+  }
+  if (best) padFocus(best);
+  else if (!vert) padFocus(items[items.indexOf(a) + sign]);   // satır bitti: sıradaki / önceki düğme
+  else root.scrollBy({ top: sign * 120 });      // altta düğme yoksa yazıyı kaydır
+}
+function padNavigate(g, root, hit, on) {
+  kbNav = true;                     // odak klavyedeki gibi korunur
+  const x = g.axes[0] || 0, y = g.axes[1] || 0, now = performance.now();
+  const dir = on(12) ? "u" : on(13) ? "d" : on(14) ? "l" : on(15) ? "r"
+    : Math.max(Math.abs(x), Math.abs(y)) < 0.5 ? "" : Math.abs(y) > Math.abs(x) ? (y < 0 ? "u" : "d") : x < 0 ? "l" : "r";
+  if (dir && (dir !== padDir || now >= padRepeat)) {
+    padRepeat = now + (dir !== padDir ? 380 : 110);
+    padMove(root, dir);
+  }
+  padDir = dir;
+  if (hit(1)) { if (panelOpen()) closePanels(); else leavePadBar(); }
+  else if (hit(0)) {
+    const a = document.activeElement;
+    if (!padItems(root).includes(a)) return padMove(root, "d");
+    if (a.tagName !== "BUTTON") return;
+    padSpot = a.getBoundingClientRect();
+    a.click();
+  }
+}
+function leavePadBar() {
+  padBar = false;
+  if (document.activeElement && toolbar.contains(document.activeElement)) document.activeElement.blur();
+}
 function pollGamepad() {
   const g = activePad();
   padAxis = 0;
-  if (!g) { padPrev = []; return; }
+  if (!g) {
+    if (padPrev.length && lastInputPad) pauseGame();       // kolun pili bitti ya da bağlantı koptu: top düşmesin
+    if (padBar) leavePadBar();
+    padPrev = [];
+    document.body.classList.remove("padnav");
+    return;
+  }
   const on = i => !!(g.buttons[i] && g.buttons[i].pressed), now = g.buttons.map((_, i) => on(i));
   const hit = i => now[i] && !padPrev[i];
   const x = g.axes[0] || 0;
   if (Math.abs(x) > PAD_DEAD) padAxis = Math.sign(x) * (Math.abs(x) - PAD_DEAD) / (1 - PAD_DEAD);
   padAxis = clamp(padAxis + (on(15) ? 1 : 0) - (on(14) ? 1 : 0), -1, 1);
   if (padAxis || now.some(Boolean)) { lastInputPad = true; lastInputTouch = false; }
-  if (panelOpen()) { padAxis = 0; if (hit(1)) closePanels(); }
+  if (padBar && !padIdle()) leavePadBar();                 // panelden oyun başladı
+  const root = padRoot();
+  document.body.classList.toggle("padnav", !!root && lastInputPad);
+  if (!root) { padSpot = null; padDir = ""; }
+  if (root) { padAxis = 0; padNavigate(g, root, hit, on); }
   else if (state.mode === "lastchance") { if (hit(0)) lastContinue(); else if (hit(1)) lastEnd(); }
   else {
     const card = pactBar.hidden ? -1 : [2, 3, 1].findIndex(hit);
     if (card >= 0) { const c = pactCards.children[card]; if (c) c.click(); }
+    else if (hit(3) && padIdle()) { padBar = true; kbNav = true; padFocus(padItems(toolbar)[0]); }
     else if (hit(2) && state.mode === "menu") startGame();
     else if (hit(1) && state.mode === "paused") quitRun();
     else if (hit(1) && state.mode === "gameover") endToMenu();
