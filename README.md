@@ -95,7 +95,7 @@ Oyun **25 dilde** oynanır: Türkçe, English, Deutsch, Français, Español, Ita
 - **Son Top Bahsi:** Son can gidince bir kez 1 canla devam + lanet bedeli.
 - **Dramaturg:** Her bölüme isteğe bağlı görev (tuğla kır, combo yap, boss'u 30 sn'de yen…); hedefler bölümde gerçekten bulunan tuğlalara göre konur, 30 sn görevi yalnız canı 80'i geçmeyen kalkansız boss'larda çıkar; zor anda nefes, uzun sessizlikte gösteri.
 - **Koleksiyon:** 22 lanet + 14 tuğla + 11 boss (3 klasik, 8 kampanya) + 16 kapsül kartı; kapsül kartları yakalanmadan da okunur, ilk yakalayışta ne yaptığı ekranda yazar; 1/5/15 eşiklerinde seviye, lanet kartı süreyi kısaltır.
-- **Hayalet Koşu:** En iyi klasik koşunun hayaleti yeni koşuda tempo tutar; `BBG1:` koduyla paylaşılır.
+- **Hayalet Koşu:** En iyi klasik koşunun hayaleti yeni koşuda tempo tutar (yalnız klasik oyun; hayatta kalma ve kampanya kaydedilmez); `BBG1:` koduyla paylaşılır.
 - **Haftalık Kaos Tohumu:** Her hafta herkese aynı koşu: duvarlar, her bölümün kapsül ve lanet sırası tohumdan gelir, oynayışa göre kaymaz. Zorluk (Orta) ve lanet yoğunluğu (Normal) sabittir, ayarlardan etkilenmez. `BBW1:` sonuç kodu.
 - **Şarkıdan Bölüm:** BPM/bas/tiz analiziyle 3 bölüm (+ boss); `BBS1:` koduyla paylaşılır.
 
@@ -221,7 +221,7 @@ Araç çubuğundaki **🎯 Meydan** düğmesi şunları bir arada açar:
 Kendi bölümünü çiz, test et ve arkadaşınla paylaş.
 
 - 10 sütun × 12 sıralık ızgaraya paletten tuğla seçip tıkla ya da sürükle; sağ tık siler. Telefonda parmakla çizilir.
-- **↔** bir sırayı kayan sıra yapar · **🪞 Ayna** simetrik çizer · **↶ Geri al** · **🧹 Temizle** · **🎲 Rastgele** duvar.
+- **↔** bir sırayı kayan sıra yapar · **🪞 Ayna** simetrik çizer · **↶ Geri al** (başka bölüm açmayı da geri alır; kaydedilmemiş çizim sayfa kapansa da kalır) · **🧹 Temizle** · **🎲 Rastgele** duvar.
 - **Boss** seçebilir (ilk 5 sıra ona ayrılır) ya da oyundaki bir bölümü **şablon** olarak açıp değiştirebilirsin.
 - **▶ Test et** bölümü hemen oynatır. Test koşusu rekora ve kariyere sayılmaz; bitince editöre geri dönersin.
 - **💾 Kaydet** ile bu cihazda 30 bölüme kadar saklanır.

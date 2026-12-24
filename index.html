@@ -11629,6 +11629,7 @@ function resumeRun() {
   hudScore = state.score;
   nextLevel();
   ghost.runRec = v.ghost.slice();
+  ghost.recStep = ghostStep(ghost.runRec);
   saveRun();
   return true;
 }
@@ -14690,7 +14691,7 @@ function drawHudLeft() {
   const scoreW = ctx.measureText(String(Math.round(hudScore))).width;
   const recTxt = tr("REKOR {n}", { n: shownRecord() });
   if (smallUi) ctx.font = "11px monospace"; else text(recTxt, 20, 55, "11px monospace", T().dim, "left", 200);
-  if (ghost.play && ghost.best.rec.length) text("👻 " + ghost.scoreNow, W - 20, 56, "bold 11px monospace", "#9aa5b1", "right");
+  if (ghost.play && ghostEnabled() && ghost.best.rec.length) text("👻 " + ghost.scoreNow, W - 20, 56, "bold 11px monospace", "#9aa5b1", "right");
   const colX = smallUi ? 34 + scoreW : Math.max(160, 34 + Math.max(scoreW, ctx.measureText(recTxt).width));
   if (state.combo > comboSeen) { comboSeen = state.combo; comboPop = 1; }   // combo arttığı karede hap zıplar
   else if (state.combo < comboSeen) comboSeen = state.combo;
@@ -16115,7 +16116,7 @@ function renderCareer() {
 }
 // --- İlerleme yedeği: bütün bb_* kayıtları tek dosyada; başka tarayıcıya/cihaza taşınır ---
 // Değerler burada tek tek denetlenmez: açılışta her modül kendi kaydını zaten doğruluyor
-const BACKUP_KEYS = ["campaign", "career", "codex", "custom_themes", "daily", "ghost", "highscore", "lang", "leaderboard", "muted", "mylevels", "run",
+const BACKUP_KEYS = ["campaign", "career", "codex", "custom_themes", "daily", "eddraft", "ghost", "highscore", "lang", "leaderboard", "muted", "mylevels", "run",
                      "settings", "song_profiles", "theme", "theme_cur", "versus", "weekly", "zone"].map(k => "bb_" + k);
 const makeBackup = () => {
   const data = {};
@@ -16324,7 +16325,7 @@ onClick("codex-reset", e => {
 // ======================================================================
 const ghost = {
   best: { rec: [], score: 0, level: 1, date: 0 },
-  runRec: [], recAt: 0, idx: 0, play: false, x: W / 2, bx: -1, by: -1, scoreNow: 0,
+  runRec: [], recAt: 0, recStep: 0.2, idx: 0, play: false, x: W / 2, bx: -1, by: -1, scoreNow: 0,
 };
 { // Kayıtlı hayaleti yükle
   const v = store.get("bb_ghost", null);
@@ -16333,11 +16334,20 @@ const ghost = {
     if (rec.length) ghost.best = { rec, score: Math.max(0, Math.round(+v.score) || 0), level: Math.max(1, Math.round(+v.level) || 1), date: +v.date || 0 };
   }
 }
-const ghostEnabled = () => settings.ghost !== "kapali" && !battle.active && !run.daily && !run.practice && !weekly.active && !run.song && !songLevel.active;
+// Yalnızca klasik koşu: hayatta kalma ve kampanya başka duvarlarda geçer, kaydı klasik hayaletin yerine yazılmamalı
+const ghostEnabled = () => settings.ghost !== "kapali" && classicRun();
+const GHOST_MAX = 2400;            // dolunca kayıt yarıya seyreltilir, aralık iki katına çıkar: uzun koşu da sonuna kadar kaydedilir
 const saveGhost = () => store.set("bb_ghost", ghost.best);
 
+// Yarım koşuya dönünce kayıt aynı sıklıkta sürsün: ortanca örnek aralığı (sn)
+function ghostStep(rec) {
+  const d = rec.slice(1).map((x, i) => (x[0] - rec[i][0]) / 10).sort((a, b) => a - b);
+  let step = 0.2;
+  while (d.length && d[d.length >> 1] > step * 1.5) step *= 2;
+  return step;
+}
 function resetGhostRun() {
-  ghost.runRec = []; ghost.recAt = 0; ghost.idx = 0;
+  ghost.runRec = []; ghost.recAt = 0; ghost.recStep = 0.2; ghost.idx = 0;
   ghost.play = ghostEnabled() && ghost.best.rec.length > 0;
   ghost.x = W / 2; ghost.bx = -1; ghost.by = -1; ghost.scoreNow = 0;
 }
@@ -16346,10 +16356,12 @@ function updateGhost(dt) {
   // Kayıt: yalnızca klasik oyunda, saniyede 5 örnek.
   if (ghostEnabled() && state.mode === "playing") {
     ghost.recAt += dt;
-    if (ghost.recAt >= 0.2) {
+    const R = ghost.runRec, n = R.length;
+    if (n >= GHOST_MAX) { ghost.runRec = R.filter((_, i) => i % 2 === 0); ghost.recStep *= 2; }
+    if (ghost.recAt >= (n > 1 ? clamp(ghost.recStep, 0.2, 5) : 0.2)) {
       ghost.recAt = 0;
       const b = balls.find(x => !x.stuck && !x.decoy);
-      if (ghost.runRec.length < 2400) ghost.runRec.push([Math.round(state.time * 10), Math.round(paddle.x),
+      ghost.runRec.push([Math.round(state.time * 10), Math.round(paddle.x),
         b ? Math.round(b.x) : -1, b ? Math.round(b.y) : -1, Math.round(state.score)]);
     }
   }
@@ -16364,6 +16376,7 @@ function updateGhost(dt) {
 }
 function drawGhost() {
   if (!ghost.play || !ghostEnabled() || !ghost.best.rec.length) return;
+  if (state.time * 10 > ghost.best.rec[ghost.best.rec.length - 1][0] + 20) return;   // hayaletin koşusu bitti: ekranda donup kalmasın
   ctx.globalAlpha = 0.28;
   fillRR(ghost.x, paddle.y, paddle.w, paddle.h, 7, "#9aa5b1");
   if (ghost.bx >= 0 && ghost.by >= 0) {
@@ -17972,9 +17985,9 @@ const editor = {
 const edPanel = $("editorpanel"), edGrid = $("ed-grid"), edMsg = $("ed-msg"), edCode = $("ed-code"), edName = $("ed-name");
 
 // --- Model ---
-const edSnapshot = () => JSON.stringify({ rows: editor.rows, slide: editor.slide, boss: editor.boss });
-function edPushUndo() {
-  editor.undo.push(edSnapshot());
+const edSnapshot = withName => JSON.stringify({ rows: editor.rows, slide: editor.slide, boss: editor.boss, ...(withName && { name: editor.name }) });
+function edPushUndo(withName) {     // başka bir bölüm açılırken ad da saklanır: geri alınca eski çizim açılan bölümün üstüne kaydedilmesin
+  editor.undo.push(edSnapshot(withName));
   if (editor.undo.length > 60) editor.undo.shift();
 }
 function edUndo() {
@@ -18131,6 +18144,7 @@ function buildEditorGrid() {
     edGrid.append(s);
   }
 }
+const saveDraft = () => store.set("bb_eddraft", edData());
 function renderEditor() {
   if (!edPanel) return;
   if (document.activeElement !== edName) edName.value = editor.name;
@@ -18147,6 +18161,7 @@ function renderEditor() {
   for (const b of $("ed-palette").children) b.classList.toggle("active", b.dataset.ch === editor.brush);
   for (const b of $("ed-boss").children) b.classList.toggle("active", +b.dataset.boss === editor.boss);
   $("ed-mirror").classList.toggle("active", editor.mirror);
+  saveDraft();
   $("ed-undo").disabled = !editor.undo.length;
   $("ed-play").disabled = !edPlayable();
   const s = edStats();
@@ -18156,7 +18171,7 @@ function renderEditor() {
   const saved = edSaved();
   $("ed-saved").replaceChildren(...(saved.length ? saved.map(d => el("button", {
     type: "button", className: d.n === editor.name ? "active" : "", textContent: (d.b >= 0 ? "☠ " : "") + d.n,
-    onclick: () => { edLoad(d); renderEditor(); edMsg.textContent = tr("📂 {name} açıldı.", { name: d.n }); },
+    onclick: () => { edPushUndo(true); edLoad(d); renderEditor(); edMsg.textContent = tr("📂 {name} açıldı.", { name: d.n }); },
   })) : [el("span", { className: "setnote", textContent: tr("Henüz kayıtlı bölüm yok.") })]));
 }
 const openEditor = () => { if (edPanel.hidden) togglePanel(edPanel, renderEditor); };
@@ -18190,7 +18205,7 @@ function setupEditor() {
   $("ed-templates").replaceChildren(...LEVELS.map((def, i) => (def.pixel ? null : el("button", {
     type: "button", textContent: (def.boss ? "☠ " : "") + (i + 1), title: tr("{n}. bölümü şablon olarak aç", { n: i + 1 }),
     onclick: () => {
-      edPushUndo();
+      edPushUndo(true);
       const map = Array.isArray(def) ? def : def.map;
       const b = def.boss ? ED_BOSSES.findIndex(x => x.name === def.boss.name) : -1;
       edLoad({ n: tr("Bölüm {n}", { n: i + 1 }) + " +", b, m: map });
@@ -18214,7 +18229,7 @@ function setupEditor() {
   document.addEventListener("pointerup", () => { editor.painting = false; });
   document.addEventListener("pointercancel", () => { editor.painting = false; });
 
-  edName.addEventListener("input", () => { editor.name = edName.value.slice(0, 30); });
+  edName.addEventListener("input", () => { editor.name = edName.value.slice(0, 30); saveDraft(); });
   onClick("ed-mirror", () => { editor.mirror = !editor.mirror; renderEditor(); });
   onClick("ed-undo", edUndo);
   onClick("ed-clear", () => {
@@ -18252,16 +18267,20 @@ function setupEditor() {
   onClick("ed-export", () => { if (!edPlayable()) { edMsg.textContent = tr("⚠️ En az bir kırılabilir tuğla koy."); return; } copy(encodeEditorLevel(), tr("📋 Bölüm kodu panoya kopyalandı.")); });
   onClick("ed-link", () => { if (!edPlayable()) { edMsg.textContent = tr("⚠️ En az bir kırılabilir tuğla koy."); return; } copy(editorLink(), tr("🔗 Bağlantı panoya kopyalandı.")); });
   onClick("ed-import", () => {
-    edPushUndo();
+    edPushUndo(true);
     edMsg.textContent = importEditorLevel(edCode.value) ? tr("📥 Bölüm yüklendi — test edebilirsin.") : tr("⚠️ Geçersiz bölüm kodu.");
   });
 
   toolbar.insertBefore(el("button", { textContent: tr("✏️ Editör"), title: tr("Kendi bölümünü çiz, test et ve paylaş"),
     onclick: () => togglePanel(edPanel, renderEditor) }), careerBtn);
+  const draft = store.get("bb_eddraft", null), d = draft && decodeEditorLevel("BBL1:" + b64url(JSON.stringify(draft)));
+  if (d) edLoad(d);              // kaydedilmemiş çizim sayfa kapansa da kalır
   renderEditor();
 
   // Bağlantıyla gelen bölüm: #bbl=... → editöre yükle ve paneli aç
-  if (/#bbl=/.test(location.hash) && importEditorLevel(location.hash)) {
+  edPushUndo(true);
+  if (!(/#bbl=/.test(location.hash) && importEditorLevel(location.hash))) editor.undo.pop();
+  else {
     try { history.replaceState(null, "", location.href.split("#")[0]); } catch (e) {}
     openEditor();
     edMsg.textContent = tr("🔗 Paylaşılan bölüm yüklendi — ▶ Test et ile oyna.");
