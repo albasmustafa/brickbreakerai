@@ -14839,7 +14839,8 @@ function endRun() {
   if (run.practice || run.ended) return;
   run.ended = true;
   career.stats.time += Math.round(state.time);
-  trackBest("bestLevel", state.level);
+  // Kampanya 1–40 sayar ama klasik ilerleme değildir: pratik bölümlerini ve "N. bölüme ulaş" başarımlarını açmasın
+  if (!run.campaign) trackBest("bestLevel", state.level);
 }
 function careerGameEnd() {
   if (run.practice) return;
@@ -15676,7 +15677,7 @@ const CAMPAIGN = [
     ["IIII22IIII", "22II$$II22", "1II1111II1", "2H222222H2", "IIII33IIII"],
     ["3333333333", "III.33.III", "22EIIIIE22", "3II3HH3II3", "3333333333"],
     ["XII3333IIX", "3IIIIIIII3", "II3$$$$3II", "22IIIIII22", "3II3333II3"],
-    { boss: { name: N_("BUZ KRALİÇESİ"), hp: 65, speed: 130, shootEvery: 1.9, volley: 5 }, map: [...CAMPAIGN_BOSS_ROOM, "3.IIIIII.3", "..+.$$.+.."] },
+    { boss: { name: N_("BUZ KRALİÇESİ"), hp: 65, speed: 130, shootEvery: 1.9, volley: 5, guard: true }, map: [...CAMPAIGN_BOSS_ROOM, "3.IIIIII.3", "..+.$$.+.."] },
   ]},
   { name: N_("Vampir"), theme: 18, levels: [                                 // 5. DÜNYA — virüsler ve patlamalar
     ["V22222222V", "22E1111E22", "3V333333V3", "2222$$2222", "111V11V111"],
@@ -15690,7 +15691,7 @@ const CAMPAIGN = [
     ["33333T3333", "TT3HHHH3TT", "22T1111T22", "3TT3333TT3", "11TT$$TT11"],
     { pixel: "mozaik", map: [] },
     ["T33333333T", "2T2T1S1T2T", "333T11T333", "22T3$$3T22", "TT222222TT"],
-    { boss: { name: N_("KUZEY IŞIĞI"), hp: 85, speed: 150, shootEvery: 1.7, volley: 5 }, map: [...CAMPAIGN_BOSS_ROOM, "T.T3$$3T.T", "...TT.TT.."] },
+    { boss: { name: N_("KUZEY IŞIĞI"), hp: 85, speed: 150, shootEvery: 1.7, volley: 5, beam: true }, map: [...CAMPAIGN_BOSS_ROOM, "T.T3$$3T.T", "...TT.TT.."] },
   ]},
   { name: N_("Derin Deniz"), theme: 27, levels: [                            // 7. DÜNYA — adalar ziyareti; her şey karışır
     ["Z22XXX22Z2", "22V1TT1V22", "3333$$3333", "1ZA2222AZ1", "22..SS..22"],
@@ -15704,7 +15705,7 @@ const CAMPAIGN = [
     ["XX333333XX", "ZAZ1111ZAZ", "3T3VHHV3T3", "22$3TT3$22", "3333333333"],
     ["3333ZZ3333", "2V2T11T2V2", "3A3VSSV3A3", "11E3333E11", "2Z2$$$$2Z2"],
     { pixel: "koridor", map: [] },
-    { boss: { name: N_("SİBER İMPARATOR"), hp: 140, speed: 160, shootEvery: 1.4, minions: true, volley: 5, rain: true }, map: [...CAMPAIGN_BOSS_ROOM, "Z.3V$$V3.Z", ".E.T..T.E."] },
+    { boss: { name: N_("SİBER İMPARATOR"), hp: 140, speed: 160, shootEvery: 1.4, minions: true, volley: 5, rain: true, beam: true, guard: true }, map: [...CAMPAIGN_BOSS_ROOM, "Z.3V$$V3.Z", ".E.T..T.E."] },
   ]},
 ];
 
