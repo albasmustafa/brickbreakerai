@@ -155,7 +155,7 @@ Oda sahibi **Dereceli: Açık** seçerse (varsayılan) maç herkes için derecel
 
 En çok 4 insan (oda sahibi merkezdedir, botları da o çalıştırır). Skorlar saniyede 4 kez eşitlenir; çevrim içi maçta duraklatma yoktur; elenen oyuncu maç bitene kadar izler; bağlantısı kopan oyuncu elenmiş sayılır. Ayrılan anında, sessizce kopan 12 sn içinde fark edilir; oda sahibi giderse maç biter ve puan değişmez. Bağlantı kurulurken adres öğrenmek için Google'ın genel STUN sunucusu (`stun.l.google.com`) kullanılır, oyun verisi oradan geçmez. Çok sıkı ağlarda (simetrik NAT) doğrudan bağlantı kurulamayabilir.
 
-**Liderlik tablosu:** bu cihazda, **Klasik** ve **Kapışma** için ayrı ilk 10 (ad, skor, bölüm, kapışma sırası, tarih; `bb_leaderboard`). Oyun sonu ekranında tablodaki yerin gösterilir.
+**Liderlik tablosu:** bu cihazda, **Klasik**, **Hayatta Kalma**, **Kampanya** ve **Kapışma** için ayrı ilk 10 (ad, skor, bölüm, kapışma sırası, tarih; `bb_leaderboard`). Oyun sonu ekranında tablodaki yerin gösterilir. Rekor da moda göre ayrıdır: oyunda ve oyun sonunda o modun rekoru görünür, menüdeki rekoru yalnızca klasik ve günlük koşular yükseltir.
 
 ## Kariyer (🏅 Kariyer paneli)
 
