@@ -11606,7 +11606,7 @@ function buildLevel(n) {
   // KAMPANYA: dünyanın bölümü her şeyin önündedir
   const cdef = run.campaign && typeof campaignDef === "function" ? campaignDef() : null;
   // Şarkı bölümü ya da editörden test koşusu: hazır harita, döngü/tohum/piksel duvar yok
-  const song = !cdef && ((typeof songLevel !== "undefined" && songLevel.active && songLevel.levels[n - 1]) ||
+  const song = !cdef && ((typeof songLevel !== "undefined" && songLevel.active && songLevel.run[n - 1]) ||
                (typeof editorPlayDef === "function" && editorPlayDef(n)));
   const def = cdef || song || LEVELS[(n - 1) % LEVELS.length], cycle = cdef ? run.world - 1 : song ? 0 : Math.floor((n - 1) / LEVELS.length);
   // Günlük/haftalık koşuda bölümler tohumdan üretilir: aynı tohum = aynı simetrik duvar
@@ -11694,12 +11694,26 @@ function addScore(n) {
   }
 }
 
+// Yarıda bırakılan hayatta kalma / kampanya koşusu da tabloya girer (panelden başka mod başlatıldı)
+function bankRun() {
+  if ((run.survival || run.campaign) && !run.ended && !run.practice && state.score > 0) recordScore(run.survival ? "kalma" : "kampanya", { score: state.score, level: state.level });
+}
+// Günlük ve haftalık skor her bölüm sonunda yazılır: sekme kapanırsa koşu boşa gitmesin
+function checkpointRun() {
+  if (run.daily && !run.dailyFinished) {
+    daily.score = state.score;
+    daily.best = Math.max(daily.best, state.score);
+    saveDaily();
+  }
+  if (weekly.active && !weekly.finished) weeklyScore();
+}
 function startGame() {
   if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();   // boşluk artık oyunun
   if (typeof weekly !== "undefined" && !weekly.starting) stopWeekly();
   if (typeof songLevel !== "undefined" && !songLevel.starting) stopSongLevel();
   if (typeof editor !== "undefined" && !editor.starting) stopEditorPlay();
   if (run.daily && typeof finishDaily === "function") finishDaily();
+  bankRun();
   resetRun();
   const diff = DIFFICULTY[battle.active || (typeof weekly !== "undefined" && weekly.starting) ? "normal" : settings.difficulty];   // haftalıkta ve kapışmada herkes Orta oynar
   Object.assign(state, { level: 1, score: 0, diffSpeed: diff.speedMul, lives: diff.lives, combo: 0, startHigh: state.high,
@@ -11854,12 +11868,13 @@ function levelCleared() {
   if (pxWall.active) pxWin();                  // Congratulations You win! + 3 yıldız
   sfx("level");
   battleCharge(6);
+  checkpointRun();
   if (!run.practice) saveCareer();             // sekme oyun ortasında kapanırsa sayaçlar kaybolmasın
 }
 function nextLevel() {
   if (run.campaign) return advanceCampaign();              // KAMPANYA: dünya içi ilerleme
   if (run.custom) { editorComplete(); return; }   // editör bölümü tek bölümdür
-  if (typeof songLevel !== "undefined" && songLevel.active && state.level >= songLevel.levels.length) { songComplete(); return; }
+  if (typeof songLevel !== "undefined" && songLevel.active && state.level >= songLevel.run.length) { songComplete(); return; }
   state.level++;
   trackBest("bestLevel", state.level);
   if (!run.practice) saveCareer();
@@ -17002,16 +17017,20 @@ function startWeekly() {
   renderWeekly();
   return true;
 }
-function finishWeekly() {
-  if (!weekly.active || weekly.finished) return;
-  weekly.finished = true;
+function weeklyScore() {
   weekly.last = { score: state.score, level: state.level, date: Date.now() };
   weekly.best = Math.max(weekly.best, state.score);
   saveWeekly();
+}
+function finishWeekly() {
+  if (!weekly.active || weekly.finished) return;
+  weekly.finished = true;
+  weeklyScore();
   gameRandom = Math.random;
   renderWeekly();
 }
 function stopWeekly() {
+  if (state.score > 0) finishWeekly();       // koşu sürerken başka mod başlatıldı: skoru yaz (bittiyse etkisiz)
   weekly.active = false; weekly.finished = false; weekly.starting = false;
   gameRandom = Math.random;
 }
@@ -17047,7 +17066,7 @@ renderWeekly();
 // 27. ŞARKIDAN BÖLÜM: seçilen şarkının enerjisi, bası ve BPM'i analiz
 //     edilir; 3 bölüm + isteğe bağlı boss üretilir. Aynı şarkı aynı bölümü verir.
 // ======================================================================
-const songLevel = { active: false, starting: false, name: "", bpm: 0, duration: 0, levels: [], url: null, fileName: "", playing: false };
+const songLevel = { active: false, starting: false, name: "", bpm: 0, duration: 0, levels: [], run: [], url: null, fileName: "", playing: false };
 const songCard = $("song-card"), songCodeBox = $("song-codebox"), songMsg = $("song-msg"), songStartBtn = $("song-start");
 
 function generateSongLevels(info) {
@@ -17172,6 +17191,7 @@ function startSongLevel() {
   if (battle.active) closeBattle();
   stopWeekly();
   songLevel.starting = true; songLevel.active = true;
+  songLevel.run = songLevel.levels;          // koşu sürerken yeni şarkı seçilse de bölümler değişmez
   startGame();
   run.song = true;
   songLevel.starting = false;
