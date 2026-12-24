@@ -51,6 +51,17 @@ canvas {
 #stage:fullscreen { display: flex; align-items: center; justify-content: center; background: var(--panel2); border-radius: 0; }
 #stage:fullscreen canvas { width: min(100vw, 133.33vh); }
 
+/* Dokunmatikte oynarken (body.focus): çubuklar gizlenir, boşalan yer raketi sürükleme alanı olur. Dik tutuşta yer korunur ki tuval zıplamasın */
+body.focus #toolbar, body.focus #mediabar { visibility: hidden; }
+body.focus { touch-action: none; overscroll-behavior: none; }
+#touchhint { display: none; position: absolute; top: 100%; left: 0; right: 0; margin-top: 60px; text-align: center; font-size: 13px; color: var(--uidim); pointer-events: none; }
+body.focus.zonehint #touchhint { display: block; }
+@media (orientation: landscape) and (max-height: 540px) {     /* yan tutulan telefon: tuval tüm yüksekliği kaplar */
+  body.big { padding: 4px; }
+  body.focus #toolbar, body.focus #mediabar, body.focus.zonehint #touchhint { display: none; }
+  body.big canvas { width: min(calc(100vw - 8px), calc((100vh - 8px) * 4 / 3)); width: min(calc(100vw - 8px), calc((100dvh - 8px) * 4 / 3)); }
+}
+
 /* Araç çubuğu ve medya çubuğu */
 #toolbar, #mediabar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; width: 800px; max-width: calc(100vw - 32px); }
 #toolbar { width: max-content; max-width: calc(100vw - 32px); }   /* 9 düğme tek satıra sığsın */
@@ -258,6 +269,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   <div id="stage">
     <video id="bgvid" loop playsinline></video>
     <canvas id="game" width="800" height="600" aria-label="Brick Breaker oyun alanı"></canvas>
+    <div id="touchhint" aria-hidden="true"></div>
   </div>
   <aside id="opponents" hidden></aside>
 </div>
@@ -1420,6 +1432,7 @@ const I18N_KEYS = [
 "Devam et", // 843
 "Ana menü", // 844
 "Oyunu bitir", // 845
+"Raketi buradan da sürükleyebilirsin", // 846
 ];
 const I18N_DATA = {};
 
@@ -1766,6 +1779,7 @@ I18N_DATA.en = {
 843: "Resume",
 844: "Main menu",
 845: "End game",
+846: "You can steer the paddle from here too",
 };
 
 // ======================================================================
@@ -2111,6 +2125,7 @@ I18N_DATA.de = {
 843: "Weiter",
 844: "Hauptmenü",
 845: "Spiel beenden",
+846: "Du kannst den Schläger auch hier steuern",
 };
 
 // ======================================================================
@@ -2456,6 +2471,7 @@ I18N_DATA.fr = {
 843: "Reprendre",
 844: "Menu principal",
 845: "Terminer la partie",
+846: "Tu peux aussi guider la raquette d'ici",
 };
 
 // ======================================================================
@@ -2801,6 +2817,7 @@ I18N_DATA.es = {
 843: "Continuar",
 844: "Menú principal",
 845: "Terminar partida",
+846: "También puedes mover la pala desde aquí",
 };
 
 // ======================================================================
@@ -3146,6 +3163,7 @@ I18N_DATA.it = {
 843: "Riprendi",
 844: "Menu principale",
 845: "Termina partita",
+846: "Puoi muovere la racchetta anche da qui",
 };
 
 // ======================================================================
@@ -3491,6 +3509,7 @@ I18N_DATA.pt = {
 843: "Continuar",
 844: "Menu principal",
 845: "Encerrar jogo",
+846: "Você também pode mover a raquete por aqui",
 };
 
 // ======================================================================
@@ -3836,6 +3855,7 @@ I18N_DATA.ru = {
 843: "Продолжить",
 844: "Главное меню",
 845: "Завершить игру",
+846: "Ракеткой можно управлять и отсюда",
 };
 
 // ======================================================================
@@ -4181,6 +4201,7 @@ I18N_DATA.uk = {
 843: "Продовжити",
 844: "Головне меню",
 845: "Завершити гру",
+846: "Ракеткою можна керувати й звідси",
 };
 
 // ======================================================================
@@ -4526,6 +4547,7 @@ I18N_DATA.pl = {
 843: "Wznów",
 844: "Menu główne",
 845: "Zakończ grę",
+846: "Paletką możesz sterować także stąd",
 };
 
 // ======================================================================
@@ -4871,6 +4893,7 @@ I18N_DATA.nl = {
 843: "Verder",
 844: "Hoofdmenu",
 845: "Spel beëindigen",
+846: "Je kunt het batje ook hier besturen",
 };
 
 // ======================================================================
@@ -5216,6 +5239,7 @@ I18N_DATA.sv = {
 843: "Fortsätt",
 844: "Huvudmeny",
 845: "Avsluta spelet",
+846: "Du kan styra racket härifrån också",
 };
 
 // ======================================================================
@@ -5561,6 +5585,7 @@ I18N_DATA.el = {
 843: "Συνέχεια",
 844: "Κύριο μενού",
 845: "Τέλος παιχνιδιού",
+846: "Μπορείς να κινείς τη ρακέτα και από εδώ",
 };
 
 // ======================================================================
@@ -5906,6 +5931,7 @@ I18N_DATA.cs = {
 843: "Pokračovat",
 844: "Hlavní menu",
 845: "Ukončit hru",
+846: "Pálku můžeš ovládat i odtud",
 };
 
 // ======================================================================
@@ -6251,6 +6277,7 @@ I18N_DATA.ro = {
 843: "Continuă",
 844: "Meniu principal",
 845: "Încheie jocul",
+846: "Poți mișca paleta și de aici",
 };
 
 // ======================================================================
@@ -6596,6 +6623,7 @@ I18N_DATA.hu = {
 843: "Folytatás",
 844: "Főmenü",
 845: "Játék befejezése",
+846: "Az ütőt innen is irányíthatod",
 };
 
 // ======================================================================
@@ -6941,6 +6969,7 @@ I18N_DATA.az = {
 843: "Davam et",
 844: "Ana menyu",
 845: "Oyunu bitir",
+846: "Raketi buradan da sürüşdürə bilərsən",
 };
 
 // ======================================================================
@@ -7286,6 +7315,7 @@ I18N_DATA.ar = {
 843: "متابعة",
 844: "القائمة الرئيسية",
 845: "إنهاء اللعبة",
+846: "يمكنك تحريك المضرب من هنا أيضًا",
 };
 
 // ======================================================================
@@ -7631,6 +7661,7 @@ I18N_DATA.fa = {
 843: "ادامه",
 844: "منوی اصلی",
 845: "پایان بازی",
+846: "راکت را از اینجا هم می‌توانی حرکت دهی",
 };
 
 // ======================================================================
@@ -7976,6 +8007,7 @@ I18N_DATA.hi = {
 843: "जारी रखें",
 844: "मुख्य मेनू",
 845: "खेल समाप्त करें",
+846: "पैडल को यहाँ से भी चला सकते हो",
 };
 
 // ======================================================================
@@ -8321,6 +8353,7 @@ I18N_DATA.id = {
 843: "Lanjutkan",
 844: "Menu utama",
 845: "Akhiri permainan",
+846: "Pemukul juga bisa digeser dari sini",
 };
 
 // ======================================================================
@@ -8666,6 +8699,7 @@ I18N_DATA.vi = {
 843: "Tiếp tục",
 844: "Menu chính",
 845: "Kết thúc ván",
+846: "Bạn cũng có thể kéo vợt từ đây",
 };
 
 // ======================================================================
@@ -9011,6 +9045,7 @@ I18N_DATA.zh = {
 843: "继续",
 844: "主菜单",
 845: "结束游戏",
+846: "也可以在这里拖动球拍",
 };
 
 // ======================================================================
@@ -9356,6 +9391,7 @@ I18N_DATA.ja = {
 843: "再開",
 844: "メインメニュー",
 845: "ゲームを終了",
+846: "ここからでもパドルを動かせます",
 };
 
 // ======================================================================
@@ -9701,6 +9737,7 @@ I18N_DATA.ko = {
 843: "계속하기",
 844: "메인 메뉴",
 845: "게임 끝내기",
+846: "여기서도 패들을 움직일 수 있어요",
 };
 
 // ======================================================================
@@ -14776,7 +14813,7 @@ function touchNudge(clientX) {
   const px = clamp(base + dx, state.inset, W - state.inset - paddle.w);
   if (curseOn("buz")) paddle.aimX = px; else paddle.x = px;
 }
-canvas.addEventListener("touchstart", e => {
+function touchDown(e) {
   e.preventDefault();
   lastInputTouch = true;
   lastInputPad = false;
@@ -14784,12 +14821,34 @@ canvas.addEventListener("touchstart", e => {
   if (tryMenuModeClick(touchX, e.touches[0].clientY)) return;   // menü hapları dokunmatikte de seçilebilsin
   if (settings.touch !== "goreli") pointerAim(touchX);
   userAction();
-}, { passive: false });
-canvas.addEventListener("touchmove", e => {
+}
+function touchDrag(e) {
   e.preventDefault();
   if (settings.touch === "goreli" && touchX != null) touchNudge(e.touches[0].clientX); else pointerAim(e.touches[0].clientX);
+}
+canvas.addEventListener("touchstart", touchDown, { passive: false });
+canvas.addEventListener("touchmove", touchDrag, { passive: false });
+// Oynarken tuvalin dışındaki boşluk da raketi sürükler: parmak raketi örtmez. Düğme, rakip listesi ve paneller kendi işini görür
+const inTouchZone = e => touchFocus && e.target !== canvas && !(e.target.closest && e.target.closest("button, input, select, textarea, a, #opponents, .panel, #lastchance"));
+document.addEventListener("touchstart", e => {
+  if (!inTouchZone(e)) return;
+  touchDown(e);
+  if (document.body.classList.contains("zonehint")) { store.set("bb_zone", 1); document.body.classList.remove("zonehint"); }   // öğrendi
 }, { passive: false });
-canvas.addEventListener("touchend", e => { if (!e.touches.length) touchX = null; });
+document.addEventListener("touchmove", e => { if (inTouchZone(e)) touchDrag(e); }, { passive: false });
+document.addEventListener("touchend", e => { if (!e.touches.length) touchX = null; });
+let touchFocus = false, touchBig = false;
+$("touchhint").textContent = "👆 " + tr("Raketi buradan da sürükleyebilirsin");
+function updateTouchFocus() {   // her karede; sınıf yalnızca durum değişince yazılır
+  const base = lastInputTouch && pactBar.hidden, live = state.mode === "playing" || state.mode === "serve" || state.mode === "levelclear";
+  const big = base && (live || state.mode === "paused");      // duraklatınca tuval küçülüp düğmeler parmağın altından kaymasın
+  if (big !== touchBig) document.body.classList.toggle("big", touchBig = big);
+  const on = base && live && !panelOpen();
+  if (on === touchFocus) return;
+  touchFocus = on;
+  document.body.classList.toggle("focus", on);
+  document.body.classList.toggle("zonehint", on && !store.get("bb_zone", 0) && !battle.active);
+}
 canvas.addEventListener("mousedown", () => { lastInputTouch = lastInputPad = false; });
 document.addEventListener("keydown", () => { lastInputTouch = lastInputPad = false; });
 // Oyun kolu (standart düzen): sol çubuk / yön tuşları raket · A: ilerle · Start: duraklat · B: paneli kapat, duraklatılmışken menüye dön
@@ -17108,6 +17167,7 @@ function frame(now) {
   const dt = Math.min((now - last) / 1000, 0.05);
   last = now;
   pollGamepad();
+  updateTouchFocus();
   perfSample(dt);               // takılma izleyicisi: gerekirse düşük grafik kalitesine geçer
   // An donması (patlama) ve ağır çekim (son tuğla, boss ölümü) gerçek saatle işler
   let scale = 1;
