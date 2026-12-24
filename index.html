@@ -13618,6 +13618,8 @@ function pxBreak(i) {
   P.grid[i] = PX_EMPTY;
   P.left--;
   P.dirty.push(i);
+  if (i >= P.cols) P.dirty.push(i - P.cols);          // üst ve alt komşunun kenarı artık boşluğa bakıyor
+  if (i + P.cols < P.grid.length) P.dirty.push(i + P.cols);
   P.pend += 4 * (isFever() ? 2 : 1);
   if (P.mode === "ejder") P.ki = Math.min(1, P.ki + KI_PER_BRICK);
   if (++P.statAcc >= 20) { P.statAcc = 0; run.bricks++; track("bricks"); }   // 20 piksel = 1 tuğla (kariyer sayacı şişmesin)
@@ -13799,8 +13801,8 @@ function pxPaintCell(i) {
   if (t === PX_BLUE || t === PX_BURN) {               // piksel tuğla: üstü/solu parlak, altı/sağı gölgeli (büyük hücrede tam bevel)
     g.fillStyle = PX_COLORS()[pxWall.tone[i]];
     g.fillRect(x + 0.5, y + 0.5, s - 1, s - 1);
-    const openAbove = r > 0 && !pxSolid(g[i - cols]);
-    const openBelow = r < rows - 1 && !pxSolid(g[i + cols]);
+    const openAbove = r > 0 && !pxSolid(pxWall.grid[i - cols]);
+    const openBelow = r < rows - 1 && !pxSolid(pxWall.grid[i + cols]);
     g.fillStyle = openAbove ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.3)";   // AO: boşluğa bakan kenar daha belirgin
     g.fillRect(x + 0.5, y + 0.5, s - 1, 1);
     if (s >= 6) g.fillRect(x + 0.5, y + 0.5, 1, s - 1);
@@ -18566,6 +18568,8 @@ const ED_PALETTE = [
   ["A", N_("Kalkanlı")], ["T", N_("İkiz")], ["I", N_("Buz")], ["V", N_("Virüs")], ["S", N_("Şifacı")],
 ];
 
+const ED_NAMES = Object.fromEntries(ED_PALETTE);
+
 const editor = {
   name: "", rows: Array(ED_ROWS).fill(".........."), slide: Array(ED_ROWS).fill(false), boss: -1,
   brush: "1", mirror: false, undo: [], painting: false, playing: false, starting: false, playDef: null,
@@ -18741,6 +18745,7 @@ function renderEditor() {
       const b = edCells[r][c];
       edCellStyle(b, editor.rows[r][c]);
       b.classList.toggle("locked", edLocked(r));
+      b.setAttribute("aria-label", (r + 1) + "×" + (c + 1) + " " + (editor.rows[r][c] === "." ? "" : tr(ED_NAMES[editor.rows[r][c]])));
     }
     edSlides[r].classList.toggle("active", !!editor.slide[r]);
     edSlides[r].disabled = edLocked(r);
@@ -18812,6 +18817,18 @@ function setupEditor() {
     edPushUndo();
     editor.painting = e.button === 2 ? "erase" : "paint";
     edPaint(cell, editor.painting === "erase");
+  });
+  // Klavye ve oyun kolu: Enter / boşluk / A boyar (işaretçisiz tıklama, detail 0), oklar kareler arasında gezer
+  edGrid.addEventListener("click", e => {
+    const cell = e.detail === 0 && e.target.closest(".ed-cell");
+    if (!cell) return;
+    edPushUndo();
+    edPaint(cell);
+  });
+  edGrid.addEventListener("keydown", e => {
+    const cell = e.target.closest(".ed-cell"), d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+    const to = cell && d && edCells[+cell.dataset.r + d[0]] && edCells[+cell.dataset.r + d[0]][+cell.dataset.c + d[1]];
+    if (to) { e.preventDefault(); to.focus(); }
   });
   edGrid.addEventListener("pointermove", e => { if (editor.painting) edPaint(edCellAt(e.clientX, e.clientY), editor.painting === "erase"); });
   document.addEventListener("pointerup", () => { editor.painting = false; });
