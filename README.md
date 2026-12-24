@@ -1,6 +1,6 @@
 # Brick Breaker AI
 
-Tek dosya, sıfır bağımlılık — tarayıcıda aç, oyna. İstersen kendi video ve müziğini arka plana koy. Lanetler, boss'lar, 29 bölüm, 8 dünyalık kampanya, günlük meydan okuma, bölüm seçimi, bölüm editörü ve koşu özeti dahil.
+Tek dosya, sıfır bağımlılık — tarayıcıda aç, oyna. İstersen kendi video ve müziğini arka plana koy. Lanetler, boss'lar, 30 bölüm, 8 dünyalık kampanya, günlük meydan okuma, bölüm seçimi, bölüm editörü ve koşu özeti dahil.
 
 ## Çalıştırma
 
@@ -31,6 +31,7 @@ Bu dosya, modüllere ayrılmış proje sürümünden derlenir: `/run/media/albas
 - **Yatay sekme koruması:** top hiçbir zaman yataya 16°'den fazla yaklaşmaz, duvarlar arasında sonsuza dek sekmez.
 - **Kurtarma:** top 9 sn boyunca ne rakete ne kırılabilir bir şeye değerse (çelik cebe hapsolmuşsa) engellerin içinden süzülüp rakete döner.
 - **Son Darbe:** klasik bölümlerde en çok 4 tuğla kalmışsa ve 14 sn hiçbirine değilmediyse yıldırım birine vurur.
+- **Yardım kapsülü:** klasik bölümlerde 18 sn hiçbir tuğlaya değilmediyse ateş ya da lazer kapsülü düşer.
 - **Küp hediyesi:** piksel duvarlarda en çok 2 topla 25 sn küp düşmezse duvardaki +3 (yoksa ×3) küpü kendiliğinden düşer.
 - **Tuğla türleri:** 1–3 vuruş (mavi/sarı/kırmızı; hasar aldıkça renk yumuşar, çatlaklar ve kenar parçaları belirir), **X** kırılmaz, **E** patlayıcı (zincirlenir), **Z** elektrik (yakın 3 tuğlaya yıldırım), **$** altın (×10 puan + kesin iyi kapsül), **+** çoğaltan (yeni top).
 - **Yeni nesil tuğlalar:** **H** yenilenen (yarım kalırsa canını geri kazanır), **A** kalkanlı (topu 4 vuruşta aşındırır; ateş/lazer hemen söker), **T** ikiz (biri kırılınca eşi de dağılır), **I** buz (komşularını dondurur, ateşte erir), **V** virüs (komşularını güçlendirir), **S** şifacı (boss'u ve komşuları onarır). Günlük/haftalık koşularda bölümler tohumdan **simetrik yordamsal duvarlar** olarak üretilir; yeni **Düşen Duvar** laneti duvarı adım adım indirir, müzik vuruşuna denk kırışlar **RİTİM!** bonusu verir.
@@ -38,7 +39,7 @@ Bu dosya, modüllere ayrılmış proje sürümünden derlenir: `/run/media/albas
 - **Combo:** rakete dokunmadan üst üste kırılan her tuğla çarpanı büyütür (x8) ve kırılma sesi perde perde incelir. Skor = 10 × dayanıklılık × çarpan. 5/8/15/20/30 combo'da ekranda dev yazı çıkar.
 - **ÇILGIN MOD:** 10 combo'da 6 sn boyunca tüm toplar ateş topu olur, puanlar ×2, tahta gökkuşağına döner.
 - **Yarım kalan koşu:** klasik koşu 2. bölümden itibaren her bölüm başında bu cihaza kaydedilir (`bb_run`). Menüdeki **Devam et** o bölümün başından, aynı skor, can ve paktlarla sürdürür. Kaybedilen can kayda hemen işlenir; oyun bitince ya da yeni bir klasik koşuda top fırlatılınca kayıt silinir.
-- **Bölümler:** 29 bölüm (aşağıdaki *Bölümler* başlığında). Sonrası döngü, bölüm başına top hızı +%7, her turda boss canı +%50.
+- **Bölümler:** 30 bölüm (aşağıdaki *Bölümler* başlığında). Sonrası döngü, bölüm başına top hızı +%7, her turda boss canı +%50.
 - **Boss:** *Tuğla Kral* (40 can) ve *Demir İmparator* (70 can). Sağa sola gezer, gözleriyle topu izler, rakete nişanlı mermi atar (değerse raket 2.5 sn sersemler ve küçülür). Canı yarıya inince öfkelenir: hızlanır, üçlü yelpaze atar, altına yeni tuğlalar diker. Her 6 isabette iyi kapsül düşürür. Ölünce ağır çekim patlama + 5000 puan.
 - **Güç kapsülleri** (tuğla kırılınca %16 ihtimal): **BOMBA** anında rastgele bir hedefin çevresini patlatır (piksel duvarda 7×7 alan + zincir) · **GENİŞ** raket 10 sn · **ÇOKLU** her toptan 2 kopya (en çok 8 top) · **YAVAŞ** 8 sn · **ATEŞ** 6 sn top kırılabilir tuğlaları sekmeden deler · **LAZER** 8 sn raketten otomatik lazer (boss mermilerini de vurur) · **YAPIŞ** 10 sn top rakete yapışır, tıkla bırak (2.5 sn sonra kendisi kalkar) · **DEV** 10 sn kocaman top, 2 hasar · **KALKAN** alt kenarda 3 kurtarış · **DELİK** 7 sn topları büken kara delik; çok yaklaşan topu fırlatır, sonunda çöküp çevresindeki tuğlaları yutar · **+CAN** (en çok 9) · **KAOS?** rastgele herhangi biri.
 - **Kötü kapsüller** (kırmızı, kesikli çerçeve): **TERS** 6 sn kontroller ters · **MİNİ** 8 sn küçük raket · **HIZ** 6 sn top ×1.3 · **LANET** hemen bir lanet çağırır. Yakalamak cesaret ister: +250 puan.
@@ -59,6 +60,7 @@ Bu dosya, modüllere ayrılmış proje sürümünden derlenir: `/run/media/albas
 - **🧱 H Duvarı (27. bölüm):** yeşil tuğla ızgarası içinde gri çelik H; kolların arasındaki ceplerde zincir reaksiyonu. Altında siyah siluet düşmanlar devriye gezer, top değince paramparça olurlar. Turuncu raket, beyaz toplar; küpler ▲ +3 ×3 ↔ ★.
 - **🐉 Ejder Arenası (28. bölüm):** yeşil kareli zemin, kırmızı üst çizgi, üstte sarı tuğlalar, altta beyaz L duvarlı labirent. Sol altta SSJ Goku ile Frieza dövüşür; kırılan tuğlalar gökkuşağı Ki barını doldurur, dolunca Kamehameha bir şeridi yakar. Sarı toplar.
 - **🌀 Labirent (29. bölüm):** gri çerçeve ve sol altta tünel duvarları, içi kırmızı tuğla ızgarası. İnce turuncu raket, beyaz toplar. Alt kapıdan giren top yeşil ×3'ü düşürür ve zincir reaksiyonu başlar; bitince "Congratulations You win!" + 3 yıldız.
+- **🌌 Kaos Çekirdeği (30. bölüm, final):** 110 canlı boss. Raketin yerini işaretleyip 1 sn sonra dikey **ışın** indirir (değerse sersemletir, işaretten kaç). Canı 2/3'e ve 1/3'e inince **kalkan** açar: altındaki 4 tuğlayı kırınca (ya da 20 sn sonra) düşer. Her boss'un kendi rengi ve başlığı vardır.
 - **Piksel duvarlar (12–29)** 🎯 Meydan panelindeki kendi düğmeleriyle her zaman pratik olarak oynanır; kazanınca toplar sahaya saçılır ve kariyerde **Yenilen duvar** sayacı artar.
 - **Modlar (Kolay/Orta/Zor):** menüden hapla seçilir. Kolay: 5 can, top ×0.85 · Orta: 3 can · Zor: 2 can, top ×1.15. Yalnız hız ve can değil — raket genişliği (kolayda ×1.12, zorda ×0.88), kapsül oranı, lanet sıklığı ve puan çarpanı (zorda ×1.35, kolayda ×0.75) da moda bağlıdır.
 - **🗺️ Kampanya — 8 Dünya Turu:** 40 bölüm (her dünyanın 5.'si boss), dünya temaları, bölüm başına 1-3 yıldız, kilitler ve kalıcı ilerleme; 8 yeni boss (final: SİBER İMPARATOR, mermi yağmurlu), kampanya liderlik tablosu ve 3 tur başarımı. 🎯 Meydan panelindeki **🗺️ Kampanya'yı aç** düğmesiyle açılır.
@@ -160,7 +162,7 @@ Araç çubuğundaki **🏅 Kariyer** (ya da Rekabet panelindeki **📊 Kariyer v
 - **Rütbe kartı:** lig, LP, sonraki lige ilerleme çubuğu, yerleştirme durumu, zirve puan.
 - **21 sayaç:** klasik oyun, kırılan tuğla, en iyi combo, en uzak bölüm, yenilen boss, ÇILGIN MOD, atlatılan lanet, yakalanan kapsül, oynama süresi, kapışma, galibiyet (yüzdesiyle), podyum (ilk 3), en uzun galibiyet serisi (şu anki seriyle), dereceli maç ve galibiyet, çevrim içi maç, gönderilen saldırı, kalkanla engellenen saldırı, dramaturg görevi, yeni tür tuğla, yenilen piksel duvar. Sayaçlar oyun sırasında canlı artar; klasik oyunlar da kapışmalar da sayılır.
 - **Son maçlar:** son 20 kapışma: tarih, mod (🏅 dereceli / 🤖 botlar / 🌐 çevrim içi), sıra (🏆 kazandın, 🏳 yarıda kaldı), skor, LP değişimi.
-- **Başarımlar:** 32 başarım. Açıldığı anda tuvalin üstünde bildirim çıkar (tam ekranda da), kısa bir melodi çalar; birden çok başarım açılırsa bildirimler sırayla gelir. Kilitli başarımlar panelde soluk görünür, açılanın üstüne gelince açıldığı tarih yazar.
+- **Başarımlar:** 33 başarım. Açıldığı anda tuvalin üstünde bildirim çıkar (tam ekranda da), kısa bir melodi çalar; birden çok başarım açılırsa bildirimler sırayla gelir. Kilitli başarımlar panelde soluk görünür, açılanın üstüne gelince açıldığı tarih yazar.
 
 | | Başarım | Nasıl açılır |
 |---|---|---|
@@ -171,6 +173,7 @@ Araç çubuğundaki **🏅 Kariyer** (ya da Rekabet panelindeki **📊 Kariyer v
 | 👹 | Boss Avcısı | Bir boss yen |
 | ⚙️ | İmparator Düştü | Demir İmparator'u yenip 11. bölüme ulaş |
 | 🌀 | Labirentin Sonu | 11. bölümü de bitir |
+| 🌌 | Kaosun Sonu | Kaos Çekirdeği'ni yenip 31. bölüme ulaş |
 | 💯 | 50.000 Kulübü | Tek oyunda 50.000 puan topla |
 | 🔮 | Lanet Avcısı | Toplam 50 lanet atlat |
 | 💊 | Kapsül Bağımlısı | Toplam 100 kapsül yakala |
