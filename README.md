@@ -16,7 +16,7 @@ Bu dosya, modüllere ayrılmış proje sürümünden derlenir: `/run/media/albas
 - **Boşluk / tıklama / dokunma**: topu fırlat (YAPIŞ kapsülünde yakalanan topu bırak); menü, duraklatma ve oyun sonu ekranlarında ilerlet
 - **P / Esc**: duraklat (sekme değişince otomatik duraklar); bir panel açıksa **Esc** paneli kapatır
 - **⏸ düğmesi (dokunmatik):** üstte, kalplerin solunda. Duraklatma kartından **M** / “Ana menü” ile çıkılır; kayıtlı klasik koşu menüde “Devam et” olarak bekler. Kaydı olmayan koşularda düğme “Oyunu bitir” olur: skor yazılır, özet gösterilir.
-- **Telefonda oyun görünümü:** oynarken alttaki çubuklar gizlenir; tuvalin dışındaki boşluktan da raket sürüklenir, parmak raketi örtmez. Telefon yan tutulunca oyun alanı ekranın tüm yüksekliğini kaplar. Çubuklar duraklatınca geri gelir.
+- **Telefonda oyun görünümü:** oynarken alttaki çubuklar gizlenir; tuvalin dışındaki boşluktan da raket sürüklenir, parmak raketi örtmez. Telefon yan tutulunca oyun alanı ekranın tüm yüksekliğini kaplar. Çubuklar duraklatınca geri gelir. Panellerdeki düğmeler ve editör ızgarası dokunmatikte parmak boyuna büyür.
 - **N** (menüde): yarım koşu dururken yeni oyun başlatır (oyun kolunda **X**)
 - **T**: sıradaki tema · **R**: sonsuz rastgele tema · **F**: tam ekran (🖥️ düğmesi de)
 - **🎮 Oyun kolu:** sol çubuk / yön tuşları raket · **A** fırlat ve ilerle · **Start** duraklat · **B** açık paneli kapat, duraklatılmışken çık. Pakt kartlarında **X / Y / B** = 1. / 2. / 3. kart; Son Top Bahsi'nde **A** devam, **B** bitir.
