@@ -374,6 +374,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   <div id="cr-ach"></div>
   <div class="setnote">Kariyer bu cihazda saklanır. Sayaçlar her oyunda (klasik ve kapışma) canlı artar, başarımlar açıldığı anda tuvalin üstünde duyurulur.</div>
   <div class="setrow"><button id="open-codex">📖 Koleksiyon</button><button id="cr-reset">Kariyeri sıfırla</button></div>
+  <div class="sethead">İlerleme yedeği</div>
+  <div class="setrow"><button id="bk-save">💾 Yedek dosyası indir</button><button id="bk-load">📂 Yedekten yükle</button></div>
+  <div class="setnote">Rekorlar, kariyer, koleksiyon, kampanya, temalar ve bölümler yalnızca bu tarayıcıda durur. Kaybetmemek ya da başka cihaza taşımak için yedek dosyası indir.</div>
+  <div class="setnote" id="bk-msg" role="status"></div>
 </section>
 <section id="codexpanel" class="panel" role="dialog" aria-label="Koleksiyon" hidden>
   <div class="setrow"><span class="label">Koleksiyon</span><strong id="codex-progress"></strong></div>
@@ -446,6 +450,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 </section>
 <input type="file" id="vidfile" accept="video/*" hidden>
 <input type="file" id="audfile" accept="audio/*" hidden>
+<input type="file" id="bkfile" accept=".json,application/json" hidden>
 <input type="file" id="songfile" accept="audio/*" hidden>
 
 <script>
@@ -1466,6 +1471,15 @@ const I18N_KEYS = [
 "Rastgele bir tuğlanın çevresini patlatır.", // 863
 "Zorluk ve lanet ayarın bu koşuyu etkilemez: herkes Orta zorlukta, Normal lanetlerle oynar.", // 864
 "Tekrar oyna", // 865
+"İlerleme yedeği", // 866
+"💾 Yedek dosyası indir", // 867
+"📂 Yedekten yükle", // 868
+"Emin misin? Şu anki ilerleme silinir, yedek gelir — tekrar tıkla", // 869
+"Rekorlar, kariyer, koleksiyon, kampanya, temalar ve bölümler yalnızca bu tarayıcıda durur. Kaybetmemek ya da başka cihaza taşımak için yedek dosyası indir.", // 870
+"✅ Yedek indirildi.", // 871
+"⚠️ Bu dosya bir yedek değil ya da bozuk.", // 872
+"✅ Yedek yüklendi.", // 873
+"⚠️ Yüklenemedi: tarayıcı kayda izin vermiyor.", // 874
 ];
 const I18N_DATA = {};
 
@@ -1832,6 +1846,15 @@ I18N_DATA.en = {
 863: "Blows up the area around a random brick.",
 864: "Your difficulty and curse settings don't affect this run: everyone plays on Medium with Normal curses.",
 865: "Play again",
+866: "Progress backup",
+867: "💾 Download backup file",
+868: "📂 Load from backup",
+869: "Are you sure? Current progress is replaced by the backup — click again",
+870: "Records, career, collection, campaign, themes and levels live only in this browser. Download a backup file so you don't lose them or to move them to another device.",
+871: "✅ Backup downloaded.",
+872: "⚠️ This file is not a backup or is damaged.",
+873: "✅ Backup loaded.",
+874: "⚠️ Couldn't load: the browser doesn't allow saving.",
 };
 
 // ======================================================================
@@ -2197,6 +2220,15 @@ I18N_DATA.de = {
 863: "Sprengt die Umgebung eines zufälligen Steins.",
 864: "Deine Einstellungen für Schwierigkeit und Flüche gelten hier nicht: Alle spielen auf Mittel mit normalen Flüchen.",
 865: "Nochmal spielen",
+866: "Fortschritt sichern",
+867: "💾 Sicherungsdatei laden",
+868: "📂 Aus Sicherung laden",
+869: "Sicher? Der aktuelle Fortschritt wird durch die Sicherung ersetzt — nochmal klicken",
+870: "Rekorde, Karriere, Sammlung, Kampagne, Themes und Level liegen nur in diesem Browser. Lade eine Sicherungsdatei herunter, um nichts zu verlieren oder auf ein anderes Gerät umzuziehen.",
+871: "✅ Sicherung heruntergeladen.",
+872: "⚠️ Diese Datei ist keine Sicherung oder beschädigt.",
+873: "✅ Sicherung geladen.",
+874: "⚠️ Laden fehlgeschlagen: Der Browser erlaubt kein Speichern.",
 };
 
 // ======================================================================
@@ -2562,6 +2594,15 @@ I18N_DATA.fr = {
 863: "Fait exploser les alentours d'une brique au hasard.",
 864: "Tes réglages de difficulté et de malédictions ne comptent pas ici : tout le monde joue en Moyen avec des malédictions normales.",
 865: "Rejouer",
+866: "Sauvegarde de la progression",
+867: "💾 Télécharger la sauvegarde",
+868: "📂 Charger une sauvegarde",
+869: "Sûr ? La progression actuelle sera remplacée par la sauvegarde — clique encore",
+870: "Records, carrière, collection, campagne, thèmes et niveaux ne sont stockés que dans ce navigateur. Télécharge une sauvegarde pour ne pas les perdre ou pour changer d'appareil.",
+871: "✅ Sauvegarde téléchargée.",
+872: "⚠️ Ce fichier n'est pas une sauvegarde ou est abîmé.",
+873: "✅ Sauvegarde chargée.",
+874: "⚠️ Échec : le navigateur n'autorise pas l'enregistrement.",
 };
 
 // ======================================================================
@@ -2927,6 +2968,15 @@ I18N_DATA.es = {
 863: "Explota la zona de un ladrillo al azar.",
 864: "Tus ajustes de dificultad y maldiciones no afectan a esta partida: todos juegan en Medio con maldiciones normales.",
 865: "Jugar otra vez",
+866: "Copia del progreso",
+867: "💾 Descargar copia",
+868: "📂 Cargar copia",
+869: "¿Seguro? El progreso actual se reemplaza por la copia — haz clic otra vez",
+870: "Récords, carrera, colección, campaña, temas y niveles solo están en este navegador. Descarga una copia para no perderlos o para pasarlos a otro dispositivo.",
+871: "✅ Copia descargada.",
+872: "⚠️ Este archivo no es una copia o está dañado.",
+873: "✅ Copia cargada.",
+874: "⚠️ No se pudo cargar: el navegador no permite guardar.",
 };
 
 // ======================================================================
@@ -3292,6 +3342,15 @@ I18N_DATA.it = {
 863: "Fa esplodere l'area di un mattone a caso.",
 864: "Le tue impostazioni di difficoltà e maledizioni non contano qui: tutti giocano a livello Medio con maledizioni normali.",
 865: "Gioca ancora",
+866: "Backup dei progressi",
+867: "💾 Scarica il backup",
+868: "📂 Carica dal backup",
+869: "Sicuro? I progressi attuali saranno sostituiti dal backup — clicca di nuovo",
+870: "Record, carriera, collezione, campagna, temi e livelli sono solo in questo browser. Scarica un backup per non perderli o per spostarli su un altro dispositivo.",
+871: "✅ Backup scaricato.",
+872: "⚠️ Questo file non è un backup o è danneggiato.",
+873: "✅ Backup caricato.",
+874: "⚠️ Caricamento non riuscito: il browser non consente di salvare.",
 };
 
 // ======================================================================
@@ -3657,6 +3716,15 @@ I18N_DATA.pt = {
 863: "Explode a área de um tijolo aleatório.",
 864: "Seus ajustes de dificuldade e maldições não afetam esta partida: todos jogam no Médio com maldições normais.",
 865: "Jogar de novo",
+866: "Backup do progresso",
+867: "💾 Baixar backup",
+868: "📂 Carregar backup",
+869: "Tem certeza? O progresso atual será substituído pelo backup — clique de novo",
+870: "Recordes, carreira, coleção, campanha, temas e fases ficam só neste navegador. Baixe um backup para não perdê-los ou para levá-los a outro aparelho.",
+871: "✅ Backup baixado.",
+872: "⚠️ Este arquivo não é um backup ou está danificado.",
+873: "✅ Backup carregado.",
+874: "⚠️ Não foi possível carregar: o navegador não permite salvar.",
 };
 
 // ======================================================================
@@ -4022,6 +4090,15 @@ I18N_DATA.ru = {
 863: "Взрывает всё вокруг случайного кирпича.",
 864: "Твои настройки сложности и проклятий здесь не действуют: все играют на среднем уровне с обычными проклятиями.",
 865: "Играть снова",
+866: "Резервная копия прогресса",
+867: "💾 Скачать копию",
+868: "📂 Загрузить из копии",
+869: "Точно? Текущий прогресс заменится копией — нажми ещё раз",
+870: "Рекорды, карьера, коллекция, кампания, темы и уровни хранятся только в этом браузере. Скачай копию, чтобы не потерять их или перенести на другое устройство.",
+871: "✅ Копия скачана.",
+872: "⚠️ Этот файл не копия или повреждён.",
+873: "✅ Копия загружена.",
+874: "⚠️ Не удалось загрузить: браузер не разрешает сохранение.",
 };
 
 // ======================================================================
@@ -4387,6 +4464,15 @@ I18N_DATA.uk = {
 863: "Підриває все навколо випадкової цеглини.",
 864: "Твої налаштування складності й проклять тут не діють: усі грають на середньому рівні зі звичайними прокляттями.",
 865: "Грати знову",
+866: "Резервна копія прогресу",
+867: "💾 Завантажити копію",
+868: "📂 Відновити з копії",
+869: "Точно? Поточний прогрес заміниться копією — натисни ще раз",
+870: "Рекорди, кар'єра, колекція, кампанія, теми й рівні зберігаються лише в цьому браузері. Завантаж копію, щоб не втратити їх або перенести на інший пристрій.",
+871: "✅ Копію завантажено.",
+872: "⚠️ Цей файл не копія або пошкоджений.",
+873: "✅ Прогрес відновлено.",
+874: "⚠️ Не вдалося відновити: браузер не дозволяє збереження.",
 };
 
 // ======================================================================
@@ -4752,6 +4838,15 @@ I18N_DATA.pl = {
 863: "Wysadza okolicę losowej cegły.",
 864: "Twoje ustawienia trudności i klątw nie wpływają na tę rozgrywkę: wszyscy grają na średnim poziomie z normalnymi klątwami.",
 865: "Zagraj ponownie",
+866: "Kopia postępów",
+867: "💾 Pobierz kopię",
+868: "📂 Wczytaj z kopii",
+869: "Na pewno? Obecne postępy zostaną zastąpione kopią — kliknij ponownie",
+870: "Rekordy, kariera, kolekcja, kampania, motywy i poziomy są tylko w tej przeglądarce. Pobierz kopię, by ich nie stracić lub przenieść na inne urządzenie.",
+871: "✅ Kopia pobrana.",
+872: "⚠️ Ten plik nie jest kopią lub jest uszkodzony.",
+873: "✅ Kopia wczytana.",
+874: "⚠️ Nie udało się wczytać: przeglądarka nie pozwala na zapis.",
 };
 
 // ======================================================================
@@ -5117,6 +5212,15 @@ I18N_DATA.nl = {
 863: "Blaast de omgeving van een willekeurige steen op.",
 864: "Je instellingen voor moeilijkheid en vloeken gelden hier niet: iedereen speelt op Gemiddeld met normale vloeken.",
 865: "Opnieuw spelen",
+866: "Back-up van voortgang",
+867: "💾 Back-up downloaden",
+868: "📂 Back-up laden",
+869: "Zeker weten? Je huidige voortgang wordt vervangen door de back-up — klik nogmaals",
+870: "Records, carrière, collectie, campagne, thema's en levels staan alleen in deze browser. Download een back-up om ze niet kwijt te raken of naar een ander apparaat te verhuizen.",
+871: "✅ Back-up gedownload.",
+872: "⚠️ Dit bestand is geen back-up of is beschadigd.",
+873: "✅ Back-up geladen.",
+874: "⚠️ Laden mislukt: de browser staat opslaan niet toe.",
 };
 
 // ======================================================================
@@ -5482,6 +5586,15 @@ I18N_DATA.sv = {
 863: "Spränger området runt ett slumpat tegel.",
 864: "Dina inställningar för svårighet och förbannelser gäller inte här: alla spelar på Medel med normala förbannelser.",
 865: "Spela igen",
+866: "Säkerhetskopia",
+867: "💾 Ladda ner kopia",
+868: "📂 Läs in kopia",
+869: "Säker? Nuvarande framsteg ersätts av kopian — klicka igen",
+870: "Rekord, karriär, samling, kampanj, teman och nivåer finns bara i den här webbläsaren. Ladda ner en kopia för att inte förlora dem eller för att flytta till en annan enhet.",
+871: "✅ Kopian har laddats ner.",
+872: "⚠️ Filen är ingen säkerhetskopia eller är skadad.",
+873: "✅ Kopian har lästs in.",
+874: "⚠️ Kunde inte läsa in: webbläsaren tillåter inte sparande.",
 };
 
 // ======================================================================
@@ -5847,6 +5960,15 @@ I18N_DATA.el = {
 863: "Ανατινάζει την περιοχή ενός τυχαίου τούβλου.",
 864: "Οι ρυθμίσεις δυσκολίας και κατάρων δεν ισχύουν εδώ: όλοι παίζουν στο Μεσαίο με κανονικές κατάρες.",
 865: "Παίξε ξανά",
+866: "Αντίγραφο προόδου",
+867: "💾 Λήψη αντιγράφου",
+868: "📂 Φόρτωση αντιγράφου",
+869: "Σίγουρα; Η τωρινή πρόοδος θα αντικατασταθεί από το αντίγραφο — πάτα ξανά",
+870: "Ρεκόρ, καριέρα, συλλογή, εκστρατεία, θέματα και επίπεδα υπάρχουν μόνο σε αυτόν τον browser. Κατέβασε αντίγραφο για να μη χαθούν ή για να τα μεταφέρεις σε άλλη συσκευή.",
+871: "✅ Το αντίγραφο κατέβηκε.",
+872: "⚠️ Το αρχείο δεν είναι αντίγραφο ή είναι κατεστραμμένο.",
+873: "✅ Το αντίγραφο φορτώθηκε.",
+874: "⚠️ Αποτυχία φόρτωσης: ο browser δεν επιτρέπει αποθήκευση.",
 };
 
 // ======================================================================
@@ -6212,6 +6334,15 @@ I18N_DATA.cs = {
 863: "Odpálí okolí náhodné cihly.",
 864: "Tvé nastavení obtížnosti a kleteb tu neplatí: všichni hrají na střední obtížnost s normálními kletbami.",
 865: "Hrát znovu",
+866: "Záloha postupu",
+867: "💾 Stáhnout zálohu",
+868: "📂 Načíst ze zálohy",
+869: "Opravdu? Současný postup nahradí záloha — klikni znovu",
+870: "Rekordy, kariéra, sbírka, kampaň, motivy a úrovně jsou jen v tomto prohlížeči. Stáhni si zálohu, ať o ně nepřijdeš, nebo je přenes na jiné zařízení.",
+871: "✅ Záloha stažena.",
+872: "⚠️ Tento soubor není záloha nebo je poškozený.",
+873: "✅ Záloha načtena.",
+874: "⚠️ Nelze načíst: prohlížeč nepovoluje ukládání.",
 };
 
 // ======================================================================
@@ -6577,6 +6708,15 @@ I18N_DATA.ro = {
 863: "Aruncă în aer zona unei cărămizi la întâmplare.",
 864: "Setările tale de dificultate și blesteme nu contează aici: toată lumea joacă pe Mediu cu blesteme normale.",
 865: "Joacă din nou",
+866: "Copie a progresului",
+867: "💾 Descarcă copia",
+868: "📂 Încarcă din copie",
+869: "Sigur? Progresul actual va fi înlocuit de copie — apasă din nou",
+870: "Recordurile, cariera, colecția, campania, temele și nivelurile sunt doar în acest browser. Descarcă o copie ca să nu le pierzi sau ca să le muți pe alt dispozitiv.",
+871: "✅ Copie descărcată.",
+872: "⚠️ Fișierul nu este o copie sau este deteriorat.",
+873: "✅ Copie încărcată.",
+874: "⚠️ Nu s-a putut încărca: browserul nu permite salvarea.",
 };
 
 // ======================================================================
@@ -6942,6 +7082,15 @@ I18N_DATA.hu = {
 863: "Felrobbantja egy véletlen tégla környékét.",
 864: "A nehézség- és átokbeállításaid itt nem számítanak: mindenki közepes fokozaton, normál átkokkal játszik.",
 865: "Újra játszom",
+866: "Haladás mentése",
+867: "💾 Mentésfájl letöltése",
+868: "📂 Betöltés mentésből",
+869: "Biztos? A jelenlegi haladást lecseréli a mentés — kattints újra",
+870: "A rekordok, a karrier, a gyűjtemény, a kampány, a témák és a pályák csak ebben a böngészőben vannak. Tölts le mentést, hogy ne vesszenek el, vagy hogy másik eszközre vidd őket.",
+871: "✅ Mentés letöltve.",
+872: "⚠️ Ez a fájl nem mentés, vagy sérült.",
+873: "✅ Mentés betöltve.",
+874: "⚠️ Nem sikerült betölteni: a böngésző nem engedi a mentést.",
 };
 
 // ======================================================================
@@ -7307,6 +7456,15 @@ I18N_DATA.az = {
 863: "Təsadüfi bir kərpicin ətrafını partladır.",
 864: "Çətinlik və lənət ayarların bu qaçışa təsir etmir: hamı Orta çətinlikdə, normal lənətlərlə oynayır.",
 865: "Yenidən oyna",
+866: "İrəliləyiş nüsxəsi",
+867: "💾 Nüsxə faylını endir",
+868: "📂 Nüsxədən yüklə",
+869: "Əminsən? İndiki irəliləyiş silinir, nüsxə gəlir — yenidən kliklə",
+870: "Rekordlar, karyera, kolleksiya, kampaniya, mövzular və mərhələlər yalnız bu brauzerdədir. İtirməmək və ya başqa cihaza köçürmək üçün nüsxə faylı endir.",
+871: "✅ Nüsxə endirildi.",
+872: "⚠️ Bu fayl nüsxə deyil və ya zədəlidir.",
+873: "✅ Nüsxə yükləndi.",
+874: "⚠️ Yüklənmədi: brauzer yaddaşa icazə vermir.",
 };
 
 // ======================================================================
@@ -7672,6 +7830,15 @@ I18N_DATA.ar = {
 863: "يفجّر ما حول طوبة عشوائية.",
 864: "إعدادات الصعوبة واللعنات لديك لا تؤثر في هذه الجولة: الجميع يلعب بالمستوى المتوسط وبلعنات عادية.",
 865: "العب مجددًا",
+866: "نسخة احتياطية للتقدم",
+867: "💾 تنزيل النسخة الاحتياطية",
+868: "📂 تحميل من نسخة احتياطية",
+869: "هل أنت متأكد؟ ستحل النسخة محل تقدمك الحالي — انقر مرة أخرى",
+870: "الأرقام القياسية والمسيرة والمجموعة والحملة والسمات والمراحل محفوظة في هذا المتصفح فقط. نزّل نسخة احتياطية كي لا تفقدها أو لنقلها إلى جهاز آخر.",
+871: "✅ تم تنزيل النسخة الاحتياطية.",
+872: "⚠️ هذا الملف ليس نسخة احتياطية أو أنه تالف.",
+873: "✅ تم تحميل النسخة الاحتياطية.",
+874: "⚠️ تعذر التحميل: المتصفح لا يسمح بالحفظ.",
 };
 
 // ======================================================================
@@ -8037,6 +8204,15 @@ I18N_DATA.fa = {
 863: "اطراف یک آجر تصادفی را منفجر می‌کند.",
 864: "تنظیمات سختی و نفرین تو روی این دور اثری ندارد: همه در سطح متوسط و با نفرین‌های معمولی بازی می‌کنند.",
 865: "بازی دوباره",
+866: "پشتیبان پیشرفت",
+867: "💾 دانلود فایل پشتیبان",
+868: "📂 بارگذاری از پشتیبان",
+869: "مطمئنی؟ پیشرفت فعلی با پشتیبان جایگزین می‌شود — دوباره کلیک کن",
+870: "رکوردها، حرفه، مجموعه، کمپین، تم‌ها و مرحله‌ها فقط در همین مرورگرند. برای از دست ندادن یا انتقال به دستگاه دیگر، فایل پشتیبان دانلود کن.",
+871: "✅ پشتیبان دانلود شد.",
+872: "⚠️ این فایل پشتیبان نیست یا خراب است.",
+873: "✅ پشتیبان بارگذاری شد.",
+874: "⚠️ بارگذاری نشد: مرورگر اجازهٔ ذخیره نمی‌دهد.",
 };
 
 // ======================================================================
@@ -8402,6 +8578,15 @@ I18N_DATA.hi = {
 863: "किसी एक ईंट के आसपास धमाका करता है।",
 864: "आपकी कठिनाई और श्राप की सेटिंग इस दौर पर असर नहीं करती: सभी मध्यम स्तर पर सामान्य श्रापों के साथ खेलते हैं।",
 865: "फिर से खेलें",
+866: "प्रगति का बैकअप",
+867: "💾 बैकअप फ़ाइल डाउनलोड करें",
+868: "📂 बैकअप से लोड करें",
+869: "पक्का? मौजूदा प्रगति की जगह बैकअप आ जाएगा — फिर से क्लिक करें",
+870: "रिकॉर्ड, करियर, संग्रह, अभियान, थीम और लेवल सिर्फ़ इसी ब्राउज़र में हैं। इन्हें खोने से बचाने या दूसरे डिवाइस पर ले जाने के लिए बैकअप फ़ाइल डाउनलोड करें।",
+871: "✅ बैकअप डाउनलोड हो गया।",
+872: "⚠️ यह फ़ाइल बैकअप नहीं है या ख़राब है।",
+873: "✅ बैकअप लोड हो गया।",
+874: "⚠️ लोड नहीं हुआ: ब्राउज़र सेव करने की अनुमति नहीं देता।",
 };
 
 // ======================================================================
@@ -8767,6 +8952,15 @@ I18N_DATA.id = {
 863: "Meledakkan area sekitar bata acak.",
 864: "Setelan kesulitan dan kutukanmu tidak memengaruhi sesi ini: semua bermain di tingkat Sedang dengan kutukan normal.",
 865: "Main lagi",
+866: "Cadangan kemajuan",
+867: "💾 Unduh file cadangan",
+868: "📂 Muat dari cadangan",
+869: "Yakin? Kemajuan saat ini diganti dengan cadangan — klik lagi",
+870: "Rekor, karier, koleksi, kampanye, tema, dan level hanya ada di browser ini. Unduh file cadangan agar tidak hilang atau untuk pindah ke perangkat lain.",
+871: "✅ Cadangan diunduh.",
+872: "⚠️ File ini bukan cadangan atau rusak.",
+873: "✅ Cadangan dimuat.",
+874: "⚠️ Gagal memuat: browser tidak mengizinkan penyimpanan.",
 };
 
 // ======================================================================
@@ -9132,6 +9326,15 @@ I18N_DATA.vi = {
 863: "Cho nổ khu vực quanh một viên gạch ngẫu nhiên.",
 864: "Cài đặt độ khó và lời nguyền của bạn không ảnh hưởng đến lượt này: mọi người đều chơi ở mức Vừa với lời nguyền bình thường.",
 865: "Chơi lại",
+866: "Sao lưu tiến trình",
+867: "💾 Tải tệp sao lưu",
+868: "📂 Nạp từ bản sao lưu",
+869: "Chắc chứ? Tiến trình hiện tại sẽ bị thay bằng bản sao lưu — nhấp lần nữa",
+870: "Kỷ lục, sự nghiệp, bộ sưu tập, chiến dịch, giao diện và màn chơi chỉ nằm trong trình duyệt này. Hãy tải tệp sao lưu để không bị mất hoặc để chuyển sang thiết bị khác.",
+871: "✅ Đã tải bản sao lưu.",
+872: "⚠️ Tệp này không phải bản sao lưu hoặc đã hỏng.",
+873: "✅ Đã nạp bản sao lưu.",
+874: "⚠️ Không nạp được: trình duyệt không cho phép lưu.",
 };
 
 // ======================================================================
@@ -9497,6 +9700,15 @@ I18N_DATA.zh = {
 863: "炸开随机一块砖的周围。",
 864: "你的难度和诅咒设置不影响本局：所有人都以中等难度和普通诅咒游玩。",
 865: "再玩一次",
+866: "进度备份",
+867: "💾 下载备份文件",
+868: "📂 从备份载入",
+869: "确定吗？当前进度会被备份替换 — 再点一次",
+870: "纪录、生涯、收藏、战役、主题和关卡只保存在这个浏览器里。下载备份文件可防止丢失，也可转移到其他设备。",
+871: "✅ 备份已下载。",
+872: "⚠️ 此文件不是备份或已损坏。",
+873: "✅ 备份已载入。",
+874: "⚠️ 无法载入：浏览器不允许保存。",
 };
 
 // ======================================================================
@@ -9862,6 +10074,15 @@ I18N_DATA.ja = {
 863: "ランダムなブロックの周囲を爆破する。",
 864: "難易度と呪いの設定はこのランに影響しません。全員が難易度「普通」、通常の呪いで遊びます。",
 865: "もう一度プレイ",
+866: "進行状況のバックアップ",
+867: "💾 バックアップを保存",
+868: "📂 バックアップから読み込む",
+869: "本当に？今の進行状況はバックアップで置き換わります — もう一度クリック",
+870: "記録、キャリア、コレクション、キャンペーン、テーマ、ステージはこのブラウザにだけ保存されています。失わないため、または別の端末へ移すためにバックアップを保存してください。",
+871: "✅ バックアップを保存しました。",
+872: "⚠️ このファイルはバックアップではないか、壊れています。",
+873: "✅ バックアップを読み込みました。",
+874: "⚠️ 読み込めません：ブラウザが保存を許可していません。",
 };
 
 // ======================================================================
@@ -10227,6 +10448,15 @@ I18N_DATA.ko = {
 863: "무작위 벽돌 주변을 폭발시켜요.",
 864: "난이도와 저주 설정은 이 런에 영향을 주지 않습니다. 모두 보통 난이도와 일반 저주로 플레이합니다.",
 865: "다시 하기",
+866: "진행 상황 백업",
+867: "💾 백업 파일 내려받기",
+868: "📂 백업에서 불러오기",
+869: "정말요? 현재 진행 상황이 백업으로 바뀝니다 — 다시 클릭",
+870: "기록, 커리어, 컬렉션, 캠페인, 테마, 스테이지는 이 브라우저에만 저장됩니다. 잃어버리지 않거나 다른 기기로 옮기려면 백업 파일을 내려받으세요.",
+871: "✅ 백업을 내려받았습니다.",
+872: "⚠️ 백업 파일이 아니거나 손상되었습니다.",
+873: "✅ 백업을 불러왔습니다.",
+874: "⚠️ 불러올 수 없음: 브라우저가 저장을 허용하지 않습니다.",
 };
 
 // ======================================================================
@@ -15559,7 +15789,7 @@ resetCareer();
   if (num(saved.lp) !== null) career.lp = clamp(Math.round(saved.lp), 0, 5000);
   career.peak = Math.max(career.lp, num(saved.peak) || 0);
   for (const k in career.stats) if (num((saved.stats || {})[k]) !== null) career.stats[k] = saved.stats[k];
-  if (Array.isArray(saved.history)) career.history = saved.history.slice(0, MAX_HISTORY);
+  if (Array.isArray(saved.history)) career.history = saved.history.filter(h => h && typeof h === "object").slice(0, MAX_HISTORY);
   for (const a of ACHIEVEMENTS) if (saved.ach && saved.ach[a.id]) career.ach[a.id] = saved.ach[a.id];
   if (saved.pending && num(saved.pending.delta) !== null) career.pending = saved.pending;
 }
@@ -15700,7 +15930,7 @@ const renderRankCards = () => { for (const slot of document.querySelectorAll(".r
 
 const careerPanel = $("careerpanel");
 setupPanel(careerPanel, tr("🏅 Kariyer"));
-const careerBtn = el("button", { textContent: tr("🏅 Kariyer"), title: tr("Dereceli lig, istatistikler, maç geçmişi, başarımlar"), onclick: () => togglePanel(careerPanel, renderCareer) });
+const careerBtn = el("button", { textContent: tr("🏅 Kariyer"), title: tr("Dereceli lig, istatistikler, maç geçmişi, başarımlar"), onclick: () => { resetBackupUi(); togglePanel(careerPanel, renderCareer); } });
 toolbar.insertBefore(careerBtn, settingsBtn);
 const fmtNum = v => v.toLocaleString(LOCALE);
 const fmtDur = s => (s >= 3600 ? tr("{h} sa {m} dk", { h: Math.floor(s / 3600), m: Math.floor((s % 3600) / 60) }) : tr("{m} dk", { m: Math.floor((s % 3600) / 60) }));
@@ -15732,6 +15962,64 @@ function renderCareer() {
       el("span", { className: "ach-icon", textContent: a.icon }), el("div", {}, el("strong", { textContent: a.name }), el("span", { textContent: a.desc })));
   }));
 }
+// --- İlerleme yedeği: bütün bb_* kayıtları tek dosyada; başka tarayıcıya/cihaza taşınır ---
+// Değerler burada tek tek denetlenmez: açılışta her modül kendi kaydını zaten doğruluyor
+const BACKUP_KEYS = ["campaign", "career", "codex", "custom_themes", "daily", "ghost", "highscore", "lang", "leaderboard", "muted", "mylevels", "run",
+                     "settings", "song_profiles", "theme", "theme_cur", "versus", "weekly", "zone"].map(k => "bb_" + k);
+const makeBackup = () => {
+  const data = {};
+  for (const k of BACKUP_KEYS) { const v = store.get(k, null); if (v !== null) data[k] = v; }
+  if (data.bb_career) data.bb_career = { ...data.bb_career, pending: null };   // sürmekte olan maçın cezası taşınmasın
+  return { app: "brickbreaker", v: 1, date: new Date().toISOString(), data };
+};
+function parseBackup(text) {
+  try {
+    const o = JSON.parse(text), d = o && o.app === "brickbreaker" && o.v === 1 && o.data;
+    if (!d || typeof d !== "object" || Array.isArray(d)) return null;
+    const keys = BACKUP_KEYS.filter(k => d[k] != null);
+    return keys.length ? Object.fromEntries(keys.map(k => [k, d[k]])) : null;
+  } catch (e) { return null; }
+}
+// Ya hepsi yazılır ya hiçbiri: yer yetmezse eski kayıtlar geri konur
+function applyBackup(data) {
+  const old = {};
+  try {
+    for (const k of BACKUP_KEYS) old[k] = localStorage.getItem(k);
+    for (const k of BACKUP_KEYS) localStorage.removeItem(k);
+    for (const k in data) localStorage.setItem(k, JSON.stringify(data[k]));
+    return true;
+  } catch (e) {
+    try { for (const k in old) old[k] == null ? localStorage.removeItem(k) : localStorage.setItem(k, old[k]); } catch (e2) {}
+    return false;
+  }
+}
+const bkMsg = $("bk-msg"), bkLoad = $("bk-load");
+let bkReady = null;
+function resetBackupUi() { bkReady = null; bkLoad.textContent = tr("📂 Yedekten yükle"); bkMsg.textContent = ""; }
+onClick("bk-save", () => {
+  resetBackupUi();
+  const url = URL.createObjectURL(new Blob([JSON.stringify(makeBackup())], { type: "application/json" }));
+  el("a", { href: url, download: "brickbreaker-" + localDate() + ".json" }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+  bkMsg.textContent = tr("✅ Yedek indirildi.");
+});
+onClick("bk-load", () => {
+  if (!bkReady) { $("bkfile").click(); return; }
+  if (!applyBackup(bkReady)) { resetBackupUi(); bkMsg.textContent = tr("⚠️ Yüklenemedi: tarayıcı kayda izin vermiyor."); return; }
+  store.set = () => {};                          // açık oyunun eski durumu yeni kaydı ezmesin
+  try { sessionStorage.setItem("bb_restored", "1"); } catch (e) {}
+  location.reload();
+});
+$("bkfile").addEventListener("change", async e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if (!f) return;
+  resetBackupUi();
+  bkReady = f.size < 2e7 ? parseBackup(await f.text().catch(() => "")) : null;
+  if (bkReady) bkLoad.textContent = tr("Emin misin? Şu anki ilerleme silinir, yedek gelir — tekrar tıkla");
+  else bkMsg.textContent = tr("⚠️ Bu dosya bir yedek değil ya da bozuk.");
+});
+try { if (sessionStorage.getItem("bb_restored")) { sessionStorage.removeItem("bb_restored"); setTimeout(() => toast(tr("✅ Yedek yüklendi."), "", "#06d6a0"), 0); } } catch (e) {}
 onClick("cr-reset", e => {
   const b = e.currentTarget;
   if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = tr("Emin misin? Puan, istatistik ve başarımlar silinir — tekrar tıkla"); return; }
@@ -16987,7 +17275,7 @@ function updateBattle(dt) {
 
 // --- Liderlik tablosu (bu cihazda) ---
 const leaderboard = { klasik: [], kapisma: [], kalma: [], kampanya: [] };
-{ const l = store.get("bb_leaderboard", null); if (l) for (const k in leaderboard) if (Array.isArray(l[k])) leaderboard[k] = l[k].slice(0, 10); }
+{ const l = store.get("bb_leaderboard", null); if (l) for (const k in leaderboard) if (Array.isArray(l[k])) leaderboard[k] = l[k].filter(r => r && Number.isFinite(r.score)).slice(0, 10); }
 function recordScore(mode, entry) {
   if (!entry.score) return 0;
   const row = { name: vsCfg.name, date: Date.now(), ...entry }, list = leaderboard[mode];

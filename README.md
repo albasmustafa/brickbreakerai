@@ -160,6 +160,8 @@ En çok 4 insan (oda sahibi merkezdedir, botları da o çalıştırır). Skorlar
 
 ## Kariyer (🏅 Kariyer paneli)
 
+**İlerleme yedeği:** Kariyer panelinin altındaki **💾 Yedek dosyası indir** bütün `bb_*` kayıtlarını tek JSON dosyasına koyar; **📂 Yedekten yükle** (iki tıkla onaylı) başka tarayıcıda ya da cihazda geri getirir ve mevcut ilerlemenin yerine geçer.
+
 Araç çubuğundaki **🏅 Kariyer** (ya da Rekabet panelindeki **📊 Kariyer ve başarımlar**) açar. Hepsi bu cihazda saklanır (`bb_career`); **Kariyeri sıfırla** (iki tıkla onaylı) puanı, sayaçları, geçmişi ve başarımları siler.
 
 - **Rütbe kartı:** lig, LP, sonraki lige ilerleme çubuğu, yerleştirme durumu, zirve puan.
