@@ -11035,7 +11035,7 @@ const state = {
   // Süreli efektler: bitiş zamanı (oyun saatiyle)
   slowUntil: 0, fireUntil: 0, laserUntil: 0, magnetUntil: 0, bigUntil: 0, reverseUntil: 0, miniUntil: 0, hasteUntil: 0,
   stunUntil: 0, feverUntil: 0, shield: 0, laserCd: 0,
-  aidAt: 0, blowMark: -1, sealed: false, progressAt: 0,                // son ilerleme anı (tuğla hasarı/kırılması): SON DARBE yardımı buna bakar
+  aidAt: 0, blowMark: -1, resumeIn: 0, sealed: false, progressAt: 0,                // son ilerleme anı (tuğla hasarı/kırılması): SON DARBE yardımı buna bakar
   slowmo: 0, hitstop: 0,        // gerçek saniye: ağır çekim / an donması
   hurt: 0,                     // can kaybı vinyeti (cila)
   callout: null,                // ekran ortasında büyük yazı { text, color, life }
@@ -11271,6 +11271,7 @@ function startGame() {
   Object.assign(state, { level: 1, score: 0, diffSpeed: diff.speedMul, lives: diff.lives, combo: 0, startHigh: state.high,
                          diffPaddle: diff.paddleMul ?? 1, diffDrop: diff.dropMul ?? 1, diffCurseGap: diff.curseGap ?? 1, diffScoreMul: diff.scoreMul ?? 1,
                          newRecord: false, recordShown: false, time: 0, shake: 0, callout: null, cursesSurvived: 0, inset: 0, hurt: 0 });
+  state.resumeIn = 0;
   shockAt = -1;                 // oyun saati sıfırlandı: eski damga kırılma halkalarını susturmasın
   state.speed = levelSpeed(1);
   clearEffects();
@@ -11509,9 +11510,16 @@ function pauseGame() {
   if (battle.active && battle.online) return;   // çevrim içi maçta zaman durmaz
   if (state.mode !== "playing" && state.mode !== "serve") return;
   state.prevMode = state.mode;
+  state.resumeIn = 0;
   state.mode = "paused";
 }
-const resumeGame = () => { if (state.mode === "paused") state.mode = state.prevMode || "serve"; };
+// Top havadayken dönünce 3-2-1: oyun RESUME_TIME sn donuk bekler, raket fare/parmakla yerine götürülebilir (ana döngü sayar)
+const RESUME_TIME = 1.5;
+function resumeGame() {
+  if (state.mode !== "paused") return;
+  state.mode = state.prevMode || "serve";
+  if (state.mode === "playing" && balls.some(b => !b.stuck)) { state.resumeIn = RESUME_TIME; sfx("countdown"); }
+}
 const togglePause = () => (state.mode === "paused" ? resumeGame() : pauseGame());
 
 // Duraklatma ekranından çıkış. Kayıtlı klasik koşu "Devam et" için saklı kalır, pratik/editör doğrudan menüye döner;
@@ -14836,6 +14844,8 @@ function drawScreens() {
     outlinedText(lastInputTouch ? tr("topu fırlat: dokun") : tr("topu fırlat: tıkla / boşluk"), W / 2, H - 90, smallUi ? "bold 30px monospace" : "bold 17px monospace", T().text);
     ctx.globalAlpha = 1;
     if (pxWall.tunnels.length) outlinedText(tr("Topu tünele sok · sarı +3 ve turuncu x3 küpleri raketle yakala"), W / 2, H - 62, smallUi ? "bold 20px monospace" : "bold 13px monospace", "#9fd3ff");   // yalnız tüneli olan modlarda
+  } else if (m === "playing" && state.resumeIn > 0) {
+    drawCountdown(state.resumeIn * 2, "");
   } else if (m === "playing" && balls.some(b => b.stuck)) {
     outlinedText(tr("YAPIŞ: bırakmak için tıkla / boşluk"), W / 2, H - 90, smallUi ? "bold 26px monospace" : "bold 15px monospace", POWERS.Y.color);
   } else if (m === "levelclear" && pxWall.won) {
@@ -14906,7 +14916,7 @@ function drawScreens() {
 }
 function drawCallout() {
   const c = state.callout;
-  if (!c) return;
+  if (!c || state.resumeIn > 0) return;           // dönüş sayımıyla üst üste binmesin
   const age = 1.3 - c.life, s = age < 0.15 ? 0.4 + age / 0.15 * 0.8 : 1.2 - Math.min(0.2, (age - 0.15) * 0.8);
   ctx.save();
   ctx.globalAlpha = clamp(c.life / 0.3, 0, 1);
@@ -17567,8 +17577,8 @@ function drawBattleHUD() {
   fillRR(W - 140, 56, 120, 6, 3, "rgba(0,0,0,0.4)");                                   // saldırı enerjisi
   fillRR(W - 140, 56, 120 * clamp(battle.charge / ATTACK_COST, 0, 1), 6, 3, "#ff4d6d");
 }
-function drawCountdown() {
-  const n = Math.ceil(battle.countdown), f = battle.countdown - Math.floor(battle.countdown);
+function drawCountdown(left = battle.countdown, note = tr("rakiplerin hazır…")) {
+  const n = Math.ceil(left), f = left - Math.floor(left);
   if (n > 3) return;
   ctx.save();
   ctx.translate(W / 2, H / 2 + 20);
@@ -17577,7 +17587,7 @@ function drawCountdown() {
   titleText(String(n), 0, 0, 110, "#ff4d6d", "#ffd166");
   ctx.restore();
   ctx.textAlign = "center";
-  outlinedText(tr("rakiplerin hazır…"), W / 2, H / 2 + 90, "bold 16px monospace", T().text);
+  if (note) outlinedText(note, W / 2, H / 2 + 90, "bold 16px monospace", T().text);
 }
 function drawBattleResults() {
   const list = battle.over && battle.results ? battle.results : ranking(), rows = Math.min(list.length, 8), rated = battle.over && battle.rated;
@@ -18120,7 +18130,13 @@ function frame(now) {
   perfSample(dt);               // takılma izleyicisi: gerekirse düşük grafik kalitesine geçer
   // An donması (patlama) ve ağır çekim (son tuğla, boss ölümü) gerçek saatle işler
   let scale = 1;
-  if (state.hitstop > 0) { state.hitstop -= dt; scale = 0; }
+  if (state.resumeIn > 0) {
+    const n = Math.ceil(state.resumeIn * 2);
+    state.resumeIn -= dt;
+    scale = 0;
+    if (state.resumeIn <= 0) sfx("go"); else if (Math.ceil(state.resumeIn * 2) !== n) sfx("countdown");
+  }
+  else if (state.hitstop > 0) { state.hitstop -= dt; scale = 0; }
   else if (state.slowmo > 0) { state.slowmo -= dt; scale = 0.3; }
   if (state.mode === "playing" || state.mode === "serve" || state.mode === "levelclear") {
     for (acc += dt * scale; acc >= STEP; acc -= STEP) update(STEP);
@@ -18129,7 +18145,7 @@ function frame(now) {
     if (state.mode !== "paused") updateEffects(dt);   // menüde yıldızlar kayar, oyun sonunda parçacıklar donmaz
   }
   updateMusic(dt);
-  updateBattle(dt);
+  if (!(state.resumeIn > 0)) updateBattle(dt);
   draw();
   requestAnimationFrame(frame);
 }
