@@ -11851,7 +11851,11 @@ function bombBlast() {
     return;
   }
   const alive = bricks.filter(b => !b.dead && !b.unbreakable);
-  if (!alive.length) return;
+  if (!alive.length) {          // tuğla kalmadıysa bomba boss'ta patlar
+    const bo = state.boss;
+    if (bo && !bo.dead) hitBoss(4, bo.x + bo.w / 2, bo.y + bo.h);
+    return;
+  }
   const t = alive[(gameRandom() * alive.length) | 0];
   destroyBrick(t);
   explode(t);
@@ -12373,6 +12377,7 @@ function updateLasers(dt) {
     if (l.y < -12) return false;
     const br = bricks.find(br => !br.dead && laserHits(l, br.x, br.y, BRICK.w, BRICK.h));
     if (br) { damageBrick(br, 1, 0, "laser"); spawnParticles(l.x - 2, l.y, "#ff4d6d", 3, 4, 4); return false; }
+    if (pxWall.active && pxLaser(l, 760 * dt)) return false;
     const bo = state.boss, uf = state.ufo;
     if (bo && !bo.dead && laserHits(l, bo.x, bo.y, bo.w, bo.h)) { hitBoss(1, l.x, l.y); return false; }
     if (obstacles.some(o => laserHits(l, o.x, o.y, o.w, o.h))) return false;
@@ -12402,6 +12407,7 @@ function collapseHole(h) {
   for (const br of bricks) {
     if (!br.dead && !br.unbreakable && Math.hypot(br.x + BRICK.w / 2 - h.x, br.y + BRICK.h / 2 - h.y) < 95) { br.flash = 1; destroyBrick(br); }
   }
+  if (pxWall.active) pxSwallow(h.x, h.y, 60);
   const bo = state.boss;
   if (bo && !bo.dead && Math.hypot(bo.x + bo.w / 2 - h.x, bo.y + bo.h / 2 - h.y) < 140) hitBoss(5, h.x, h.y - 40);
   balls.forEach(fixAngle);
@@ -13247,6 +13253,26 @@ spawnParticles(PX.x + (i % pxWall.cols) * pxWall.s, PX.y + ((i / pxWall.cols) | 
   return true;
 }
 // Zincir reaksiyon: kırılan hücrenin komşuları tutuşur, kısa gecikmeyle kırılıp yayılır (çelik durdurur)
+// Lazer piksel duvarda ilk dolu hücrede patlar ve 9 px çevresini kırar; çelik ışını durdurur
+function pxLaser(l, travel) {
+  const P = pxWall, c = Math.floor((l.x - PX.x) / P.s);
+  if (c < 0 || c >= P.cols) return false;
+  for (let y = l.y + travel; y >= l.y; y -= P.s) {
+    const row = Math.floor((y - PX.y) / P.s), t = row >= 0 && row < P.rows ? P.grid[row * P.cols + c] : PX_EMPTY;
+    if (t !== PX_BLUE && t !== PX_BURN && t !== PX_STEEL) continue;
+    if (t !== PX_STEEL) pxSwallow(l.x, y, 9);
+    spawnParticles(l.x - 2, y, "#ff4d6d", 3, 4, 4);
+    return true;
+  }
+  return false;
+}
+// Sönen kara delik: çevresindeki pikselleri yutar
+function pxSwallow(x, y, rad) {
+  const s = pxWall.s, cx = (x - PX.x) / s - 0.5, cy = (y - PX.y) / s - 0.5, n = rad / s;
+  for (let r = Math.max(0, Math.ceil(cy - n)); r <= Math.min(pxWall.rows - 1, cy + n); r++)
+    for (let c = Math.max(0, Math.ceil(cx - n)); c <= Math.min(pxWall.cols - 1, cx + n); c++)
+      if (Math.hypot(c - cx, r - cy) <= n) pxBreak(r * pxWall.cols + c);
+}
 function pxIgnite(i, e) {
   const cols = pxWall.cols, g = pxWall.grid, c = i % cols;   // hücre sütunu (4 px'lik modlarda 189)
   for (const j of [i - cols, i + cols, c > 0 ? i - 1 : -1, c < cols - 1 ? i + 1 : -1]) {
@@ -13572,17 +13598,19 @@ const CURSES = {
   daralan:  { label: tr("DARALAN DUVARLAR"),   short: tr("DUVAR"),    dur: 10 },
   bariyer:  { label: tr("GEZGİN BARİYERLER"),  short: tr("BARİYER"),  dur: 12, start: () => spawnBarriers(),
               end: () => { for (const o of obstacles) spawnParticles(o.x, o.y, "#ffd166", 10, o.w, o.h); obstacles = []; } },
-  inis:     { label: tr("TAVAN ÇÖKÜYOR"), ok: () => !state.boss && lowestBrick() + BRICK.h + BRICK.gap < 400, start: () => {
+  inis:     { label: tr("TAVAN ÇÖKÜYOR"), ok: () => wallCanDrop(1), start: () => {
               for (const b of bricks) if (!b.dead) b.ty = (b.ty ?? b.y) + BRICK.h + BRICK.gap;   // tuğlalar bir sıra iner
               addFloater(W / 2, 200, tr("TUĞLALAR İNİYOR!"), CURSE_COLOR);
             } },
   dusen:    { label: tr("DÜŞEN DUVAR"), short: tr("DÜŞEN"), dur: 12, group: "tavan",
-              ok: () => !state.boss && lowestBrick() + 2 * (BRICK.h + BRICK.gap) < 400,
+              ok: () => wallCanDrop(2),
               start: () => (state.dusenNext = state.time + 3.5) },   // süre boyunca duvar ~4 sn'de bir sıra iner
   dirilis:  { label: tr("DİRİLİŞ"),   ok: () => !state.boss && bricks.some(b => b.dead && !b.unbreakable), start: () => reviveBricks() },
   zirh:     { label: tr("ZIRHLANMA"), ok: () => bricks.some(b => !b.dead && !b.unbreakable && !b.explosive && b.hp < 3), start: () => armorBricks() },
   ufo:      { label: tr("UFO BASKINI"), ok: () => !state.ufo, start: () => spawnUfo() },
 };
+// Duvarı indiren lanetler: inecek tuğla olmalı (piksel duvar inmez, boş yere duyurulmasın)
+const wallCanDrop = n => !state.boss && !pxWall.active && bricks.some(b => !b.dead) && lowestBrick() + n * (BRICK.h + BRICK.gap) < 400;
 let obstacles = [];
 const curseOn = k => (state.curses[k] || 0) > state.time;
 const activeCurses = () => Object.keys(state.curses).filter(curseOn);
@@ -13600,7 +13628,7 @@ function pickCurse() {
   const active = activeCurses(), used = new Set(active.map(k => CURSES[k].group).filter(Boolean));
   const ids = Object.keys(CURSES).filter(id => {
     const c = CURSES[id];
-    return !active.includes(id) && !(hazardLevel() !== "kabus" && c.group && used.has(c.group)) && (!c.ok || c.ok());
+    return !active.includes(id) && !(state.pendingCurse && state.pendingCurse.id === id) && !(hazardLevel() !== "kabus" && c.group && used.has(c.group)) && (!c.ok || c.ok());
   });
   const wr = weeklyRandom("lanet");
   if (wr) {                     // haftalık: n. lanetin öncelik sırası sabit, uygun olan ilki gelir

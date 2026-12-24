@@ -44,7 +44,7 @@ Bu dosya, modüllere ayrılmış proje sürümünden derlenir: `/run/media/albas
 - **Yarım kalan koşu:** klasik koşu 2. bölümden itibaren her bölüm başında bu cihaza kaydedilir (`bb_run`). Menüdeki **Devam et** o bölümün başından, aynı skor, can ve paktlarla sürdürür. Kaybedilen can kayda hemen işlenir; oyun bitince ya da yeni bir klasik koşuda top fırlatılınca kayıt silinir.
 - **Bölümler:** 30 bölüm (aşağıdaki *Bölümler* başlığında). Sonrası döngü, bölüm başına top hızı +%7, her turda boss canı +%50.
 - **Boss:** *Tuğla Kral* (40 can) ve *Demir İmparator* (70 can). Sağa sola gezer, gözleriyle topu izler, rakete nişanlı mermi atar (değerse raket 2.5 sn sersemler ve küçülür). Canı yarıya inince öfkelenir: hızlanır, üçlü yelpaze atar, altına yeni tuğlalar diker. Her 6 isabette iyi kapsül düşürür. Ölünce ağır çekim patlama + 5000 puan.
-- **Güç kapsülleri** (tuğla kırılınca %16 ihtimal): **BOMBA** anında rastgele bir hedefin çevresini patlatır (piksel duvarda 7×7 alan + zincir) · **GENİŞ** raket 10 sn · **ÇOKLU** her toptan 2 kopya (en çok 8 top) · **YAVAŞ** 8 sn · **ATEŞ** 6 sn top kırılabilir tuğlaları sekmeden deler · **LAZER** 8 sn raketten otomatik lazer (boss mermilerini de vurur) · **YAPIŞ** 10 sn top rakete yapışır, tıkla bırak (2.5 sn sonra kendisi kalkar) · **DEV** 10 sn kocaman top, 2 hasar · **KALKAN** alt kenarda 3 kurtarış · **DELİK** 7 sn topları büken kara delik; çok yaklaşan topu fırlatır, sonunda çöküp çevresindeki tuğlaları yutar · **+CAN** (en çok 9) · **KAOS?** rastgele herhangi biri.
+- **Güç kapsülleri** (tuğla kırılınca %16 ihtimal): **BOMBA** anında rastgele bir hedefin çevresini patlatır (piksel duvarda 7×7 alan + zincir; tuğla kalmadıysa boss'a 4 hasar) · **GENİŞ** raket 10 sn · **ÇOKLU** her toptan 2 kopya (en çok 8 top) · **YAVAŞ** 8 sn · **ATEŞ** 6 sn top kırılabilir tuğlaları sekmeden deler · **LAZER** 8 sn raketten otomatik lazer (boss mermilerini de vurur) · **YAPIŞ** 10 sn top rakete yapışır, tıkla bırak (2.5 sn sonra kendisi kalkar) · **DEV** 10 sn kocaman top, 2 hasar · **KALKAN** alt kenarda 3 kurtarış · **DELİK** 7 sn topları büken kara delik; çok yaklaşan topu fırlatır, sonunda çöküp çevresindeki tuğlaları yutar · **+CAN** (en çok 9) · **KAOS?** rastgele herhangi biri. LAZER ve sönen DELİK piksel duvarları da kırar.
 - **Kötü kapsüller** (kırmızı, kesikli çerçeve): **TERS** 6 sn kontroller ters · **MİNİ** 8 sn küçük raket · **HIZ** 6 sn top ×1.3 · **LANET** hemen bir lanet çağırır. Yakalamak cesaret ister: +250 puan.
 - **Ağır çekim:** son tuğla kırılınca ve boss ölünce zaman yavaşlar, ekran hafif yakınlaşır; büyük patlamalarda an donması.
 - **Efektler:** her isabette tuğla bir an parlar; kırılmada parçacık + dönen parçalar; kenar vuruşu/patlama/kayıp ekranı sarsar; top izi.
@@ -124,8 +124,8 @@ Oyun sırasında rastgele aralıklarla bir **lanet** gelir: ekranın ortasında 
 | Daralan duvarlar | 10 sn | Yan duvarlar 110 px içeri kapanır |
 | Gezgin bariyerler | 12 sn | Sahada kayan iki kırılmaz bariyer |
 | ZIK ZIK top | 8 sn | Topun uçuş yolu dalgalanır; nişan almak zorlaşır |
-| Tavan çöküyor | anlık | Tüm tuğlalar bir sıra aşağı iner |
-| Düşen duvar | 12 sn | Duvar ~4 sn'de bir sıra iner; bitirmeden düşersek raket tehlikede |
+| Tavan çöküyor | anlık | Tüm tuğlalar bir sıra aşağı iner (piksel duvarlarda çıkmaz) |
+| Düşen duvar | 12 sn | Duvar ~4 sn'de bir sıra iner; bitirmeden düşersek raket tehlikede (piksel duvarlarda çıkmaz) |
 | Diriliş | anlık | Kırılmış 3 tuğla geri gelir |
 | Zırhlanma | anlık | Tuğlalar +1 dayanıklılık kazanır (en çok 3) |
 | UFO baskını | anlık | Geçen UFO kötü kapsül bırakır; 2 vuruşta düşer, +750 ve iyi kapsül |
