@@ -15,9 +15,10 @@ Bu dosya, modüllere ayrılmış proje sürümünden derlenir: `/run/media/albas
 - **Fare / dokunma** veya **← → / A D**: raket hareketi
 - **Boşluk / tıklama / dokunma**: topu fırlat (YAPIŞ kapsülünde yakalanan topu bırak); menü, duraklatma ve oyun sonu ekranlarında ilerlet
 - **P / Esc**: duraklat (sekme değişince otomatik duraklar); bir panel açıksa **Esc** paneli kapatır
+- **⏸ düğmesi (dokunmatik):** üstte, kalplerin solunda. Duraklatma kartından **M** / “Ana menü” ile çıkılır; kayıtlı klasik koşu menüde “Devam et” olarak bekler. Kaydı olmayan koşularda düğme “Oyunu bitir” olur: skor yazılır, özet gösterilir.
 - **N** (menüde): yarım koşu dururken yeni oyun başlatır (oyun kolunda **X**)
 - **T**: sıradaki tema · **R**: sonsuz rastgele tema · **F**: tam ekran (🖥️ düğmesi de)
-- **🎮 Oyun kolu:** sol çubuk / yön tuşları raket · **A** fırlat ve ilerle · **Start** duraklat · **B** açık paneli kapat. Pakt kartlarında **X / Y / B** = 1. / 2. / 3. kart; Son Top Bahsi'nde **A** devam, **B** bitir.
+- **🎮 Oyun kolu:** sol çubuk / yön tuşları raket · **A** fırlat ve ilerle · **Start** duraklat · **B** açık paneli kapat, duraklatılmışken çık. Pakt kartlarında **X / Y / B** = 1. / 2. / 3. kart; Son Top Bahsi'nde **A** devam, **B** bitir.
 - **Araç çubuğu** (tuvalin altında): 🔊 sesler · 🎨 tema · 🎲 rastgele tema · 🖌️ tema stüdyosu · 🎯 meydan · ⚔ rekabet · ✏️ editör · 🏅 kariyer · ⚙️ ayarlar · 🖥️ tam ekran. Paneller ekranın ortasında açılır, aynı anda tek panel açık kalır; ✕, Esc ya da dışarı tıklamak kapatır, panel açıkken oyun arkada duraklar.
 - **⚙️ Ayarlar**: efekt ses seviyesi, raket sesi, ekran sarsıntısı (Açık/Azaltılmış/Kapalı — `prefers-reduced-motion` açıksa varsayılan Azaltılmış), **mod** (Kolay / Orta / Zor; yalnızca yeni oyunda uygulanır — menü ekranındaki haplardan da seçilir, ayrıntısı *Bölümler* başlığında), lanet yoğunluğu, **Lanet Paktı**, **Dramaturg**, **Hayalet koşu**, HP noktacıkları (tuğlada kalan can noktası; WCAG göreli parlaklığına göre temaya kontrastlı renk). Tümü kalıcı.
 
