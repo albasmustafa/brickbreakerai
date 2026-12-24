@@ -69,6 +69,7 @@ canvas {
   background: var(--panel2); border: 1px solid var(--c); border-left: 4px solid var(--c); border-radius: 9px; }
 .pact-card strong { color: var(--c); font-size: 12px; }
 .pact-card span { font-size: 11px; color: var(--uidim); line-height: 1.35; }
+#audiohint { flex: 1 0 100%; text-align: center; }   /* kendi satırında: düğmeler tek sırada kalsın */
 #audiohint, #mediastatus { font-size: 12px; color: var(--uidim); }
 #mediavol { width: 100px; }
 #beatdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); opacity: 0; }
@@ -177,6 +178,12 @@ canvas {
 #daily-card strong { font-size: 14px; color: var(--accent); }
 #daily-card span { color: var(--uidim); }
 #toasts { position: absolute; z-index: 5; top: 44px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; width: max-content; max-width: 90%; pointer-events: none; }
+/* Oyun sürerken bildirim tuğlaları örtmez: bölüm rozetiyle kalpler arasındaki boşlukta küçük durur */
+#toasts.play { top: 1.2%; left: auto; right: 14%; transform: none; width: 28%; align-items: flex-end; }
+#toasts.play.boss { width: 17%; }
+#toasts.play .toast { padding: 4px 10px; max-width: 100%; box-sizing: border-box; }
+#toasts.play .toast strong, #toasts.play .toast span { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; line-height: 1.3; }
+@media (max-width: 560px) { #toasts.play, #toasts.play.boss { right: 1%; width: 38%; } #toasts.play .toast { padding: 2px 6px; } #toasts.play .toast span { display: none; } }
 .toast {
   display: flex; flex-direction: column; gap: 2px; padding: 8px 16px; text-align: center; font-size: 13px;
   background: var(--panel); border: 1px solid var(--c); border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 18px -6px var(--c); animation: toast 2.6s forwards;
@@ -515,6 +522,14 @@ function lgrad(x0, y0, x1, y1, stops, g = ctx) {
   return gr;
 }
 // Yazı en çok maxW genişliğe sığar: çevirilerde uzun metin taşmaz, yazı boyutu küçülür
+// Telefonda tuval 370 px'e iner: yazılar okunmaz olmasın diye skor alanı ve kartlar büyütülür
+let smallUi = false;
+const measureUi = () => { smallUi = canvas.clientWidth > 0 && canvas.clientWidth < 520; };
+window.addEventListener("resize", measureUi);
+if (window.ResizeObserver) new ResizeObserver(measureUi).observe(canvas);
+const uiK = () => (smallUi ? 1.5 : 1);
+// f'yi (x, y) çevresinde arayüz ölçeğiyle çizer
+function uiScaled(x, y, f, k = uiK()) { ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.translate(-x, -y); f(); ctx.restore(); }
 function fitFont(s, font, maxW) {
   ctx.font = font;
   const w = ctx.measureText(s).width, m = font.match(/(\d+(?:\.\d+)?)px/);
@@ -534,7 +549,7 @@ function el(tag, props, ...kids) {
   for (const k in props || {}) {
     if (k === "dataset") Object.assign(e.dataset, props[k]);
     else if (k.startsWith("--")) e.style.setProperty(k, props[k]);
-    else if (k === "style") Object.assign(e.style, props[k]);
+    else if (k === "style") for (const n in props[k]) n.startsWith("--") ? e.style.setProperty(n, props[k][n]) : (e.style[n] = props[k][n]);
     else e[k] = props[k];
   }
   e.append(...kids);
@@ -10251,6 +10266,7 @@ function buildLevel(n) {
   buildPixelWall(!song && def.pixel);   // TÜNEL FIRTINASI duvarı (diğer bölümlerde kapanır)
   buildZones(n);
   state.buildFade = 0;          // tuğlalar satır satır belirsin
+  state.lvStart = null; state.lvCombo = 0;   // bölüm sonu kartı: süre ilk fırlatışta başlar
 }
 function makeBoss(spec, cycle) {
   const hp = Math.round(spec.hp * (1 + 0.5 * cycle) * pactBossHpMul());
@@ -10403,6 +10419,7 @@ function launchBall() {
   balls.filter(b => b.stuck).forEach(releaseBall);
   releasePendingMulti();
   state.progressAt = state.time;
+  state.lvStart ??= state.time;
   startBossClock();             // "Boss'u 30 sn içinde yen" süresi servis beklerken işlemesin
   scheduleNextCurse(true);      // bölüm/can başında lanetlerden önce nefes payı
   state.mode = "playing";
@@ -10810,6 +10827,7 @@ function destroyBrick(b) {
   codexBump("brick:" + brickCodexKey(b));
   track("bricks");
   run.bestCombo = Math.max(run.bestCombo, state.combo);
+  state.lvCombo = Math.max(state.lvCombo, state.combo);
   if (run.campaign) campaign.bestCombo = Math.max(campaign.bestCombo, state.combo);   // kampanya yıldız ölçütü
   trackBest("bestCombo", state.combo);
   const pts = Math.round(10 * b.maxHp * Math.min(state.combo, 8) * (b.gold ? 10 * pactGoldMul() : 1) * (isFever() ? 2 : 1) * curseBonus());
@@ -12321,8 +12339,8 @@ function drawPixelWin() {
   const t = (performance.now() - pxWall.wonAt) / 1000;
   overlay(0.25);
   drawCard(W / 2, H / 2, 540, 270);
-  titleText(tr("Congratulations"), W / 2, H / 2 - 66, 40, "#ffd60a", T().accent, 500);
-  titleText(tr("You win!"), W / 2, H / 2 - 20, 34, "#4cc9f0", "#ffffff", 500);
+  titleText(LANG === "tr" ? "TEBRİKLER" : tr("Congratulations"), W / 2, H / 2 - 66, 40, "#ffd60a", T().accent, 500);
+  titleText(LANG === "tr" ? "Kazandın!" : tr("You win!"), W / 2, H / 2 - 20, 34, "#4cc9f0", "#ffffff", 500);
   for (let k = 0; k < 3; k++) {                       // yıldızlar sırayla zıplayarak dolar
     const sx = W / 2 + (k - 1) * 82, sy = H / 2 + 50 - (k === 1 ? 10 : 0), a = clamp((t - 0.35 - k * 0.3) / 0.35, 0, 1);
     star5(sx, sy, 30);
@@ -13384,18 +13402,27 @@ function drawHUD() {
   if (state.score < hudScore) hudScore = state.score;            // yeni oyunda sayaç anında sıfırlanır
   else hudScore += (state.score - hudScore) * 0.25;              // yoksa gerçeğe doğru tık tık sayar
   if (state.score - hudScore < 1) hudScore = state.score;
+  uiScaled(8, 6, drawHudLeft);
+  uiScaled(W / 2, 6, drawHudCenter);
+  uiScaled(W - 6, 6, drawHudLives);
+  uiScaled(W - 12, H - 8, drawHudChallenge);
+  const pn = pactNames();
+  if (pn) text("📜 " + (smallUi ? pn.replace(/[^\p{Extended_Pictographic}]+/gu, " ") : pn), 20, H - 14, smallUi ? "bold 18px monospace" : "bold 10px monospace", T().dim, "left", smallUi ? 160 : W / 2 - 30);
+  drawBattleHUD();
+}
+function drawHudLeft() {
   text(tr("SKOR"), 20, 16, "bold 10px monospace", T().dim, "left", 130);
   text(String(Math.round(hudScore)), 20, 38, "bold 22px monospace", T().text, "left");
   const scoreW = ctx.measureText(String(Math.round(hudScore))).width;
   const recTxt = tr("REKOR {n}", { n: state.high });
-  text(recTxt, 20, 55, "11px monospace", T().dim, "left", 200);
+  if (smallUi) ctx.font = "11px monospace"; else text(recTxt, 20, 55, "11px monospace", T().dim, "left", 200);
   if (ghost.play && ghost.best.rec.length) text("👻 " + ghost.scoreNow, W - 20, 56, "bold 11px monospace", "#9aa5b1", "right");
-  const colX = Math.max(160, 34 + Math.max(scoreW, ctx.measureText(recTxt).width));
+  const colX = smallUi ? 34 + scoreW : Math.max(160, 34 + Math.max(scoreW, ctx.measureText(recTxt).width));
   if (state.combo > comboSeen) { comboSeen = state.combo; comboPop = 1; }   // combo arttığı karede hap zıplar
   else if (state.combo < comboSeen) comboSeen = state.combo;
   comboPop = Math.max(0, comboPop - 0.06);
   if (state.combo >= 2) {
-    const ccol = isFever() ? hslHex(state.time * 400, 90, 62) : T().b2, txt = tr("COMBO") + " ×" + state.combo;
+    const ccol = isFever() ? hslHex(state.time * 400, 90, 62) : T().b2, txt = (smallUi ? "" : tr("COMBO") + " ") + "×" + state.combo;
     ctx.font = "bold 13px monospace";
     const pw = ctx.measureText(txt).width + 18;
     ctx.save();
@@ -13410,11 +13437,13 @@ function drawHUD() {
   ctx.font = "bold 10px monospace";
   for (const e of activeEffects()) {
     const pw = ctx.measureText(e.text).width + 14;
-    if (ex + pw > (battle.active ? W - 160 : W - 20)) { ex = colX; ey += 19; }
+    if (ex + pw > (battle.active ? W - 160 : W - 20) / uiK()) { ex = colX; ey += 19; }
     drawPill(ex, ey, pw, 16, e.color, e.frac);
     text(e.text, ex + 7, ey + 11, "bold 10px monospace", e.color, "left");
     ex += pw + 6;
   }
+}
+function drawHudCenter() {
   const bo = state.boss;        // orta: boss can çubuğu ya da bölüm rozeti
   if (bo && !bo.dead) {
     const bx = W / 2 + 40;
@@ -13435,22 +13464,24 @@ function drawHUD() {
     ctx.stroke();
     text(txt, W / 2, 30, ctx.font, T().text);
   }
-  const n = Math.max(0, state.lives);   // sağ: kalpler (tek can kaldıysa nabız atar)
-  for (let i = 0; i < n; i++) {
-    const hx = W - 28 - i * 21, s = 16 * (n === 1 ? 1 + 0.12 * Math.sin(state.time * 8) : 1);
+}
+function drawHudLives() {
+  const n = Math.max(0, state.lives), wide = n > 5;   // sağ: kalpler (tek can kaldıysa nabız atar; 5'ten çoksa ♥×n)
+  if (wide) text("×" + n, W - 20, 29, "bold 16px monospace", T().text, "right");
+  const x0 = wide ? W - 24 - ctx.measureText("×" + n).width - 12 : W - 28;
+  for (let i = 0; i < (wide ? 1 : n); i++) {
+    const hx = x0 - i * 21, s = 16 * (n === 1 ? 1 + 0.12 * Math.sin(state.time * 8) : 1);
     drawHeart(hx + 1, 17, s, "rgba(0,0,0,0.35)");
     drawHeart(hx, 15, s, "#ff4d6d");
     circle(hx - s * 0.22, 15 + s * 0.28, s * 0.09, "rgba(255,255,255,0.6)");
   }
-  const pn = pactNames();
-  if (pn) text("📜 " + pn, 20, H - 14, "bold 10px monospace", T().dim, "left", W / 2 - 30);
+}
+function drawHudChallenge() {
   const dc = director.challenge;
-  if (dc) {
-    const [v, target] = directorProgress(dc);
-    const label = dc.done ? tr("🎬 TAMAM! +{n}", { n: dc.reward }) : "🎬 " + dc.text + (target ? " (" + v + "/" + target + ")" : "");
-    text(label, W - 20, H - 14, "bold 10px monospace", dc.done ? T().b2 : T().dim, "right", W / 2 - 30);
-  }
-  drawBattleHUD();
+  if (!dc) return;
+  const [v, target] = directorProgress(dc);
+  const label = dc.done ? tr("🎬 TAMAM! +{n}", { n: dc.reward }) : "🎬 " + dc.text + (target ? " (" + v + "/" + target + ")" : "");
+  text(label, W - 20, H - 14, "bold 10px monospace", dc.done ? T().b2 : T().dim, "right", smallUi ? 210 : W / 2 - 30);
 }
 function drawPowerups() {
   for (const p of powerups) {
@@ -13521,24 +13552,42 @@ const LEGEND = [
 let menuModeBoxes = [];
 // Yarım koşu varken ana eylem "devam et"tir; yeni oyun bu hapla ya da N tuşuyla başlar
 let menuNewBox = null;
-function drawMenuNew() {
+function drawMenuNew(top = H / 2 - 17, k = 1) {
   const label = tr("Yeni oyun") + (lastInputTouch ? "" : lastInputPad ? " (X)" : " (N)");
-  ctx.font = "bold 12px monospace";
-  const w = ctx.measureText(label).width + 28, h = 21, x = W / 2 - w / 2, y = H / 2 - 17;
+  const font = "bold " + 12 * k + "px monospace";
+  ctx.font = font;
+  const w = ctx.measureText(label).width + 28 * k, h = 21 * k, x = W / 2 - w / 2, y = top;
   fillRR(x, y, w, h, h / 2, hexToRgba(T().board, 0.9));
   ctx.strokeStyle = T().accent;
   ctx.lineWidth = 1;
   ctx.stroke();
-  text(label, W / 2, y + 14.5, "bold 12px monospace", T().accent, "center", w - 6);
+  text(label, W / 2, y + 14.5 * k, font, T().accent, "center", w - 6);
   menuNewBox = { x, y, w, h };
 }
-function drawMenuModes() {
+// Telefon menüsü: klavye yardımı ve tuğla açıklaması yok, kalan her şey parmakla basılacak boyda
+function drawSmallMenu(pulse) {
+  const more = canResume(), cx = W / 2;
+  drawCard(cx, H / 2, 740, 500);
+  titleText("BRICK BREAKER AI", cx, 150, 66, T().ex, T().accent, 690);
+  text(tr("★ KAOS SÜRÜMÜ ★"), cx, 192, "bold 24px monospace", "#ff5d8f", "center", 690);
+  menuNewBox = null;
+  ctx.globalAlpha = pulse;
+  text("▶ " + (more ? tr("Devam et: Bölüm {n} · {s} puan", { n: savedRun.level, s: fmtNum(savedRun.state.score) }) : tr("Yeni oyun için dokun")),
+       cx, more ? 262 : 290, "bold 38px monospace", T().text, "center", 690);
+  ctx.globalAlpha = 1;
+  if (more) drawMenuNew(286, 2.4);
+  const tier = tierOf(career.lp);
+  text("🏆 " + tr("REKOR {n}", { n: state.high }) + "   " + tier.icon + " " + tr(tier.name), cx, 398, "bold 28px monospace", T().b2, "center", 690);
+  drawMenuModes(446, 2.6);
+}
+function drawMenuModes(top = H / 2 + 182, k = 1) {   // k: telefonda büyük haplar
   const labels = { kolay: tr("Kolay"), normal: tr("Orta"), zor: tr("Zor") };
-  ctx.font = "bold 12px monospace";
-  const items = Object.entries(labels).map(([v, label]) => ({ v, label, w: ctx.measureText(label).width + 26 }));
-  const total = items.reduce((s2, it) => s2 + it.w, 0) + (items.length - 1) * 8;
+  const font = "bold " + 12 * k + "px monospace";
+  ctx.font = font;
+  const items = Object.entries(labels).map(([v, label]) => ({ v, label, w: ctx.measureText(label).width + 26 * k }));
+  const total = items.reduce((s2, it) => s2 + it.w, 0) + (items.length - 1) * 8 * k;
   let x = W / 2 - total / 2;
-  const y = H / 2 + 182, h = 21;
+  const y = top, h = 21 * k;
   menuModeBoxes = [];
   for (const it of items) {
     const on = settings.difficulty === it.v;
@@ -13547,9 +13596,9 @@ function drawMenuModes() {
     ctx.lineWidth = 1;
     rrPath(x + 0.5, y + 0.5, it.w - 1, h - 1, h / 2);
     ctx.stroke();
-    text((on ? "✓ " : "") + it.label, x + it.w / 2, y + 14.5, "bold 12px monospace", on ? T().board : T().dim, "center", it.w - 6);
+    text((on ? "✓ " : "") + it.label, x + it.w / 2, y + 14.5 * k, font, on ? T().board : T().text, "center", it.w - 6);
     menuModeBoxes.push({ x, y, w: it.w, h, v: it.v });
-    x += it.w + 8;
+    x += it.w + 8 * k;
   }
 }
 
@@ -13561,11 +13610,13 @@ function drawScreens() {
   const pulse = 0.65 + 0.35 * Math.sin(state.time * 4), m = state.mode;
   if (m !== modeSeen) { modeSeen = m; modeAt = performance.now(); }
   const cs = Math.max(0.01, easeOutBack(clamp((performance.now() - modeAt) / 300, 0, 1)));   // kartlar mod değişince büyüyerek belirir
-  const cardIn = () => { ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cs, cs); ctx.translate(-W / 2, -H / 2); };
+  const ck = cs * (smallUi && m !== "menu" ? 1.3 : 1);
+  const cardIn = () => { ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(ck, ck); ctx.translate(-W / 2, -H / 2); };
   ctx.textAlign = "center";
   if (m === "menu") {
     cardIn();
     overlay(0.2);
+    if (smallUi) { drawSmallMenu(pulse); ctx.restore(); return; }
     drawCard(W / 2, H / 2 + 5, 640, 420);
     const fy = Math.sin(state.time * 2) * 3, glow = 14 + 10 * (0.5 + 0.5 * Math.sin(state.time * 3));   // cila: nabız atan başlık parlaması
     titleText("BRICK BREAKER", W / 2, H / 2 - 130 + fy, 46, T().ex, T().accent, W - 40, glow);
@@ -13582,42 +13633,50 @@ function drawScreens() {
     const tier = tierOf(career.lp);
     text("🏆 " + tr("REKOR {n}", { n: state.high }) + "    " + tier.icon + " " + tr(tier.name) + " · " + career.lp + " LP", W / 2, H / 2 + 66, "bold 14px monospace", T().b2, "center", 610);
     LEGEND.forEach(([what, label], i) => {
-      const x = W / 2 - 272 + (i % 5) * 110, y = H / 2 + 84 + Math.floor(i / 5) * 26;
+      const x = W / 2 - 300 + (i % 5) * 122, y = H / 2 + 84 + Math.floor(i / 5) * 26;
       if (typeof what === "string") fillRR(x, y + 1, 44, 12, 6, ZONE_STYLE[what]);
       else { const b = { row: 0, col: 0, hp: 1, ...what }; blitBrick(brickSprite(brickColor(b), brickKind(b)), x, y, 44 / BRICK.w); }
-      text(tr(label), x + 50, y + 12, "12px monospace", T().text, "left", 58);
+      text(tr(label), x + 50, y + 12, "12px monospace", T().text, "left", 66);
     });
     NEW_TYPES.forEach(([ch, label], i) => {   // cila: yeni nesil türler menüde tanıtılır (kart içinde kalır: 600 px)
-      const x = W / 2 - 300 + i * 100, y = H / 2 + 138;
+      const x = W / 2 - 306 + i * 103, y = H / 2 + 136;
       const b = makeBrick(0, 0, ch);                 // oyundaki kurulumun aynısı (kalkan, ikiz rengi...)
       blitBrick(brickSprite(brickColor(b), brickKind(b)), x, y + 1, 34 / BRICK.w);
-      text(tr(label), x + 39, y + 12, "11px monospace", T().text, "left", 58);
+      text(tr(label), x + 39, y + 12, "11px monospace", T().text, "left", 57);
     });
-    if (settings.hazards !== "kapali") text(tr("⚠ Lanetler seni durdurmaya çalışacak — yoğunluk: Ayarlar → Lanetler"), W / 2, H / 2 + 168, "13px monospace", CURSE_COLOR, "center", 610);
+    if (settings.hazards !== "kapali") text(tr("⚠ Lanetler seni durdurmaya çalışacak — yoğunluk: Ayarlar → Lanetler"), W / 2, H / 2 + 168, "12px monospace", CURSE_COLOR, "center", 610);
     drawMenuModes();
     ctx.restore();
   } else if (m === "serve" && battle.active && battle.countdown > 0) {
     drawCountdown();
   } else if (m === "serve") {
     ctx.globalAlpha = pulse;
-    outlinedText(lastInputTouch ? tr("topu fırlat: dokun") : tr("topu fırlat: tıkla / boşluk"), W / 2, H - 90, "bold 17px monospace", T().text);
+    outlinedText(lastInputTouch ? tr("topu fırlat: dokun") : tr("topu fırlat: tıkla / boşluk"), W / 2, H - 90, smallUi ? "bold 30px monospace" : "bold 17px monospace", T().text);
     ctx.globalAlpha = 1;
-    if (pxWall.tunnels.length) outlinedText(tr("Topu tünele sok · sarı +3 ve turuncu x3 küpleri raketle yakala"), W / 2, H - 66, "bold 13px monospace", "#9fd3ff");   // yalnız tüneli olan modlarda
+    if (pxWall.tunnels.length) outlinedText(tr("Topu tünele sok · sarı +3 ve turuncu x3 küpleri raketle yakala"), W / 2, H - 62, smallUi ? "bold 20px monospace" : "bold 13px monospace", "#9fd3ff");   // yalnız tüneli olan modlarda
   } else if (m === "playing" && balls.some(b => b.stuck)) {
-    outlinedText(tr("YAPIŞ: bırakmak için tıkla / boşluk"), W / 2, H - 90, "bold 15px monospace", POWERS.Y.color);
+    outlinedText(tr("YAPIŞ: bırakmak için tıkla / boşluk"), W / 2, H - 90, smallUi ? "bold 26px monospace" : "bold 15px monospace", POWERS.Y.color);
   } else if (m === "levelclear" && pxWall.won) {
     cardIn();
     drawPixelWin();
     ctx.restore();
   } else if (m === "levelclear") {
     cardIn();
-    drawCard(W / 2, H / 2, 440, 130);
-    titleText(tr("BÖLÜM {n} TAMAM!", { n: state.level }), W / 2, H / 2 - 8, 32, T().b1, T().accent, 410);
-    text("+500", W / 2, H / 2 + 32, "bold 20px monospace", T().b2);
+    drawCard(W / 2, H / 2, 440, 170);
+    titleText(tr("BÖLÜM {n} TAMAM!", { n: state.level }), W / 2, H / 2 - 32, 32, T().b1, T().accent, 410);
+    text("+500", W / 2, H / 2 + 6, "bold 20px monospace", T().b2);
+    const stats = ["⏱ " + fmtTime(Math.round(state.clearAt - 1.8 - (state.lvStart ?? state.time))), "🔥 ×" + state.lvCombo, "❤ " + state.lives];
+    stats.forEach((t, i) => {     // süre, en iyi combo, kalan can: sırayla belirir
+      const a = clamp((performance.now() - modeAt - 250 - i * 140) / 220, 0, 1);
+      ctx.globalAlpha = a;
+      fillRR(W / 2 - 198 + i * 134, H / 2 + 28 + (1 - a) * 10, 128, 34, 10, hexToRgba(T().accent, 0.12));
+      text(t, W / 2 - 134 + i * 134, H / 2 + 50 + (1 - a) * 10, "bold 16px monospace", T().text, "center", 116);
+    });
+    ctx.globalAlpha = 1;
     ctx.restore();
   } else if (m === "paused") {
-    cardIn();
     overlay(0.35);
+    cardIn();
     drawCard(W / 2, H / 2, 380, 140);
     titleText(tr("DURAKLATILDI"), W / 2, H / 2 - 8, 34, T().text, T().accent, 350);
     text(tr("devam: P veya tıkla"), W / 2, H / 2 + 32, "16px monospace", T().dim, "center", 350);
@@ -13625,28 +13684,33 @@ function drawScreens() {
   } else if (m === "gameover" && battle.active) {
     drawBattleResults();
   } else if (m === "gameover") {
-    cardIn();
     overlay(0.45);
-    drawCard(W / 2, H / 2, 520, 400);
-    const GW = 490;   // oyun sonu kartının iç genişliği
-    titleText(tr("OYUN BİTTİ"), W / 2, H / 2 - 148, 44, T().ex, "#ff4d6d", GW);
     // cila: karttaki skor 0.7 sn'de yarısından yukarı sayar (zamana bağlı; köşedeki HUD skoruna dokunmaz)
-    const up = 1 - (1 - clamp((performance.now() - modeAt) / 700, 0, 1)) ** 3;
-    text(tr("Skor: {n}", { n: Math.round(state.score * (0.5 + 0.5 * up)) }), W / 2, H / 2 - 96, "bold 24px monospace", T().text, "center", GW);
-    if (state.newRecord) { ctx.globalAlpha = pulse; text(tr("🏆 YENİ REKOR!"), W / 2, H / 2 - 62, "bold 22px monospace", T().b2, "center", GW); ctx.globalAlpha = 1; }
-    else text(tr("Rekor: {n}", { n: state.high }), W / 2, H / 2 - 62, "18px monospace", T().dim, "center", GW);
-    text(tr("Bölüm {level} · Süre {time}", { level: state.level, time: fmtTime(Math.round(state.time)) }), W / 2, H / 2 - 28, "15px monospace", T().text, "center", GW);
-    text(tr("Tuğla {bricks} · En iyi combo ×{combo}", { bricks: run.bricks, combo: run.bestCombo }), W / 2, H / 2, "15px monospace", T().text, "center", GW);
-    text(tr("Kapsül {powers} · Lanet {curses} · Boss {bosses}", { powers: run.powers, curses: state.cursesSurvived, bosses: run.bosses }), W / 2, H / 2 + 28, "14px monospace", CURSE_COLOR, "center", GW);
-    if (run.pacts.length) text("📜 " + pactNames(), W / 2, H / 2 + 56, "bold 12px monospace", CURSE_COLOR, "center", GW);
-    const pactY = run.pacts.length ? 34 : 0;
-    if (run.song && typeof songLevel !== "undefined") text("🎵 " + songLevel.name + " · " + Math.round(songLevel.bpm) + " BPM", W / 2, H / 2 + 56 + pactY, "bold 12px monospace", "#ffd166", "center", GW);
-    else if (run.custom) text("✏️ " + (editor.name.trim() || tr("Benim bölümüm")), W / 2, H / 2 + 56 + pactY, "bold 12px monospace", T().accent, "center", GW);
-    const extraY = pactY + (run.song || run.custom ? 26 : 0);
-    if (run.daily && typeof daily !== "undefined") text(tr("GÜNLÜK · en iyi {best} · seri {n}", { best: daily.best, n: daily.streak }), W / 2, H / 2 + 62 + extraY, "bold 15px monospace", T().b2, "center", GW);
-    else if (run.practice) text(tr("PRATİK — rekor ve kariyer sayılmadı"), W / 2, H / 2 + 62 + extraY, "14px monospace", T().dim, "center", GW);
-    if (state.lbRank) text(tr("Liderlik tablosu: #{n} ({name})", { n: state.lbRank, name: vsCfg.name }), W / 2, H / 2 + 96 + extraY, "bold 15px monospace", T().b2, "center", GW);
-    text(tr("menü için tıkla veya boşluk"), W / 2, H / 2 + 158 + extraY, "15px monospace", T().dim, "center", GW);
+    const up = 1 - (1 - clamp((performance.now() - modeAt) / 700, 0, 1)) ** 3, GW = 490;   // GW: kartın iç genişliği
+    // Satırlar sırayla akar, kart boyu içeriğe uyar: [yazı, yazı tipi, renk, önceki satırdan uzaklık, nabız]
+    const rows = [[tr("Skor: {n}", { n: Math.round(state.score * (0.5 + 0.5 * up)) }), "bold 26px monospace", T().text, 50]];
+    rows.push(state.newRecord ? [tr("🏆 YENİ REKOR!"), "bold 22px monospace", T().b2, 34, true] : [tr("Rekor: {n}", { n: state.high }), "17px monospace", T().dim, 30]);
+    rows.push([tr("Bölüm {level} · Süre {time}", { level: state.level, time: fmtTime(Math.round(state.time)) }), "15px monospace", T().text, 40]);
+    rows.push([tr("Tuğla {bricks} · En iyi combo ×{combo}", { bricks: run.bricks, combo: run.bestCombo }), "15px monospace", T().text, 26]);
+    rows.push([tr("Kapsül {powers} · Lanet {curses} · Boss {bosses}", { powers: run.powers, curses: state.cursesSurvived, bosses: run.bosses }), "14px monospace", CURSE_COLOR, 26]);
+    if (run.pacts.length) rows.push(["📜 " + pactNames(), "bold 12px monospace", CURSE_COLOR, 26]);
+    if (run.song && typeof songLevel !== "undefined") rows.push(["🎵 " + songLevel.name + " · " + Math.round(songLevel.bpm) + " BPM", "bold 12px monospace", "#ffd166", 26]);
+    else if (run.custom) rows.push(["✏️ " + (editor.name.trim() || tr("Benim bölümüm")), "bold 12px monospace", T().accent, 26]);
+    if (run.daily && typeof daily !== "undefined") rows.push([tr("GÜNLÜK · en iyi {best} · seri {n}", { best: daily.best, n: daily.streak }), "bold 15px monospace", T().b2, 34]);
+    else if (run.practice) rows.push([tr("PRATİK — rekor ve kariyer sayılmadı"), "14px monospace", T().dim, 34]);
+    if (state.lbRank) rows.push([tr("Liderlik tablosu: #{n} ({name})", { n: state.lbRank, name: vsCfg.name }), "bold 15px monospace", T().b2, 34]);
+    rows.push([lastInputTouch ? "▶" : tr("menü için tıkla veya boşluk"), "15px monospace", T().dim, 42, true]);
+    const ch = rows.reduce((h2, q) => h2 + q[3], 0) + 62 + 26;
+    let ry = H / 2 - ch / 2 + 62;
+    cardIn();
+    drawCard(W / 2, H / 2, 520, ch);
+    titleText(tr("OYUN BİTTİ"), W / 2, ry, 44, T().ex, "#ff4d6d", GW);
+    for (const [t, font, color, gap, blink] of rows) {
+      ry += gap;
+      ctx.globalAlpha = blink ? pulse : 1;
+      text(t, W / 2, ry, font, color, "center", GW);
+    }
+    ctx.globalAlpha = 1;
     ctx.restore();
   }
 }
@@ -13656,7 +13720,7 @@ function drawCallout() {
   const age = 1.3 - c.life, s = age < 0.15 ? 0.4 + age / 0.15 * 0.8 : 1.2 - Math.min(0.2, (age - 0.15) * 0.8);
   ctx.save();
   ctx.globalAlpha = clamp(c.life / 0.3, 0, 1);
-  ctx.translate(W / 2, H / 2 - 80);
+  ctx.translate(W / 2, state.mode === "levelclear" ? H / 2 - 150 : H / 2 - 80);   // bölüm sonu kartının üstünde kalsın
   ctx.scale(s, s);
   ctx.rotate(Math.sin(age * 20) * 0.03);
   ctx.font = fitFont(c.text, "bold 44px monospace", (W - 60) / 1.2);   // en büyük ölçekte bile ekrana sığar
@@ -13718,7 +13782,7 @@ function draw() {
     ctx.globalAlpha = clamp(f.life / 0.8, 0, 1);
     ctx.save();
     ctx.translate(f.x, f.y);
-    ctx.scale(sc, sc);
+    ctx.scale(sc * (smallUi ? 1.4 : 1), sc * (smallUi ? 1.4 : 1));
     ctx.strokeText(f.text, 0, 0);
     ctx.fillStyle = f.color;
     ctx.fillText(f.text, 0, 0);
@@ -14332,7 +14396,7 @@ function tryMenuModeClick(clientX, clientY) {   // menüdeki mod hapları: tıkl
 }
 canvas.addEventListener("click", e => { if (!tryMenuModeClick(e.clientX, e.clientY)) userAction(); });
 // Mobil: parmak raketi götürür (mutlak) ya da kaydırdığı kadar iter (göreli); dokunuş aynı zamanda eylemdir
-let touchX = null, lastInputTouch = false;
+let touchX = null, lastInputTouch = matchMedia("(pointer: coarse)").matches;
 function touchNudge(clientX) {
   const rect = canvas.getBoundingClientRect();
   let dx = (clientX - touchX) * (W / rect.width) * 1.5;   // küçük ekranda kısa kaydırma yetsin
@@ -14487,6 +14551,8 @@ function toast(title, sub, color) {
 function nextToast() {
   const t = toastQueue.shift();
   if (!t) return;
+  const playing = state.mode === "playing" || state.mode === "serve";
+  toasts.className = playing ? "play" + (state.boss && !state.boss.dead ? " boss" : "") : "";
   toasts.replaceChildren(t);
   setTimeout(() => { t.remove(); nextToast(); }, TOAST_TIME);
 }
@@ -14714,7 +14780,7 @@ function codexBump(id) {
   const after = cardLevel(id);
   if (after > before || rec.count === 1) {
     saveCodex();
-    if (after > before) callout("📖 " + tr("{name} · SEVİYE {n}", { name: card.name, n: after }), "#c77dff");
+    if (after > before) toast("📖 " + tr("{name} · SEVİYE {n}", { name: card.name, n: after }), "", "#c77dff");
     else addFloater(W / 2, 132, "📖 " + tr("YENİ KART: {name}", { name: card.name }), "#c77dff");
   }
 }
