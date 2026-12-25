@@ -16553,7 +16553,24 @@ document.addEventListener("keydown", () => { lastInputTouch = lastInputPad = fal
 // Menüde, duraklatınca ve oyun sonunda Y: düğme çubuğunda gezinme. Çubukta ve panellerde yön = gez, A = bas, B = geri
 const PAD_DEAD = 0.18;
 let padAxis = 0, padPrev = [], lastInputPad = false;
-const activePad = () => (navigator.getGamepads ? [...navigator.getGamepads()].find(g => g && g.connected) : null) || null;
+const padList = () => (navigator.getGamepads ? [...navigator.getGamepads()].filter(g => g && g.connected) : []);
+let padIndex = -1, padSeen = {};                 // kullanılan kolun sırası, her kolun son basılı/itili hâli
+const activePad = () => { const l = padList(); return l.find(g => g.index === padIndex) || l[0] || null; };
+// Birden çok aygıt bağlıysa (ikinci kol, sanal kol) en son basılan ya da çubuğu itilen kol geçerlidir.
+// Yalnız yeni basış sayılır: düğmesi ya da ekseni takılı duran aygıt kontrolü kapamaz
+function choosePad() {
+  const l = padList(), seen = {};
+  if (padIndex >= 0 && !l.some(g => g.index === padIndex)) {     // kolun pili bitti ya da bağlantı koptu: top düşmesin
+    if (lastInputPad) pauseGame();
+    padIndex = -1; padPrev = [];
+  }
+  for (const g of l) {
+    const now = seen[g.index] = [...g.buttons.map(b => !!b.pressed), ...[0, 1].map(i => Math.abs(g.axes[i] || 0) > 0.5)], old = padSeen[g.index];
+    if (g.index !== padIndex && old && now.some((v, i) => v && !old[i])) { padIndex = g.index; padPrev = old.slice(0, g.buttons.length); }
+  }
+  padSeen = seen;
+  if (padIndex < 0 && l.length) padIndex = l[0].index;
+}
 let padBar = false, padDir = "", padRepeat = 0, padSpot = null;   // çubukta mı, basılı yön, yinelenme anı, son odağın yeri
 const padIdle = () => state.mode === "menu" || state.mode === "paused" || state.mode === "gameover";
 const padRoot = () => panels.find(p => !p.hidden) || (padBar ? toolbar : null);
@@ -16619,10 +16636,10 @@ function leavePadBar() {
   if (document.activeElement && toolbar.contains(document.activeElement)) document.activeElement.blur();
 }
 function pollGamepad() {
+  choosePad();
   const g = activePad();
   padAxis = 0;
   if (!g) {
-    if (padPrev.length && lastInputPad) pauseGame();       // kolun pili bitti ya da bağlantı koptu: top düşmesin
     if (padBar) leavePadBar();
     padPrev = [];
     document.body.classList.remove("padnav");
