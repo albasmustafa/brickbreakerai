@@ -444,7 +444,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   <div class="setnote" id="net-status"></div>
   <div id="net-players"></div>
   <div class="sethead">Liderlik tablosu</div>
-  <div class="setrow"><button data-lb="klasik">Klasik</button><button data-lb="kalma">🔥 Hayatta Kalma</button><button data-lb="kampanya">🗺️ Kampanya</button><button data-lb="boss">👹 Boss Koşusu</button><button data-lb="kapisma">Kapışma</button></div>
+  <div class="setrow"><button data-lb="klasik">Klasik</button><button data-lb="kalma">🔥 Hayatta Kalma</button><button data-lb="kampanya">🗺️ Kampanya</button><button data-lb="boss">👹 Boss Koşusu</button><button data-lb="ikili">👥 İki kişilik</button><button data-lb="kapisma">Kapışma</button></div>
   <table id="lb-table"></table>
   <div class="setrow"><button id="lb-clear">Bu tabloyu temizle</button></div>
 </section>
@@ -485,6 +485,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   <div class="sethead">🗺️ Kampanya</div>
   <div id="campaign-card"></div>
   <div class="setrow"><button id="campaign-next"></button><button id="campaign-open">🗺️ Kampanya'yı aç</button></div>
+  <div class="sethead">👥 İki kişilik</div>
+  <div class="setrow"><button id="duo-start">👥 İki kişi oyna</button><button id="duo-ai">🤖 Yapay zekâyla birlikte oyna</button></div>
+  <div class="setnote">Aynı ekranda iki raket, ortak skor ve can. Soldaki A ve D ile, sağdaki ← → ya da fareyle oynar. Telefonda herkes kendi raketini sürükler. İlk oyun kolu soldaki, ikincisi sağdaki raketi yönetir.</div>
+  <div class="setnote">Yapay zekâ soldaki raketi oynar; bu koşuda rekor ve kariyer sayılmaz.</div>
   <div class="sethead">👹 Boss Koşusu</div>
   <div id="rush-best" class="setnote"></div>
   <div class="setrow"><button id="rush-start">👹 Boss Koşusu</button></div>
@@ -1779,6 +1783,15 @@ const I18N_KEYS = [
 "📤 Paylaş", // 999
 "💾 İndir", // 1000
 "Skor kartı resmi de panoda", // 1001
+"👥 İki kişilik", // 1002
+"👥 İki kişi oyna", // 1003
+"🤖 Yapay zekâyla birlikte oyna", // 1004
+"Aynı ekranda iki raket, ortak skor ve can. Soldaki A ve D ile, sağdaki ← → ya da fareyle oynar. Telefonda herkes kendi raketini sürükler. İlk oyun kolu soldaki, ikincisi sağdaki raketi yönetir.", // 1005
+"Yapay zekâ soldaki raketi oynar; bu koşuda rekor ve kariyer sayılmaz.", // 1006
+"Sol: A D  ·  Sağ: ← → ya da fare", // 1007
+"Herkes kendi raketini sürükler", // 1008
+"Sağdaki raket senin", // 1009
+"Karşılanan top: sol {a} · sağ {b}", // 1010
 ];
 const I18N_DATA = {};
 
@@ -2280,6 +2293,15 @@ I18N_DATA.en = {
 999: "📤 Share",
 1000: "💾 Download",
 1001: "The score card image is on the clipboard too",
+1002: "👥 Two players",
+1003: "👥 Play with two",
+1004: "🤖 Play alongside the AI",
+1005: "Two paddles on one screen, shared score and lives. The left player uses A and D, the right one ← → or the mouse. On a phone each player drags their own paddle. The first gamepad controls the left paddle, the second the right.",
+1006: "The AI plays the left paddle; records and career don't count in this run.",
+1007: "Left: A D  ·  Right: ← → or mouse",
+1008: "Each player drags their own paddle",
+1009: "The right paddle is yours",
+1010: "Balls returned: left {a} · right {b}",
 };
 
 // ======================================================================
@@ -2780,6 +2802,15 @@ I18N_DATA.de = {
 999: "📤 Teilen",
 1000: "💾 Herunterladen",
 1001: "Das Bild der Punktekarte ist auch in der Zwischenablage",
+1002: "👥 Zwei Spieler",
+1003: "👥 Zu zweit spielen",
+1004: "🤖 Zusammen mit der KI spielen",
+1005: "Zwei Schläger auf einem Bildschirm, gemeinsame Punkte und Leben. Links spielt man mit A und D, rechts mit ← → oder der Maus. Am Handy zieht jeder seinen eigenen Schläger. Das erste Gamepad steuert den linken Schläger, das zweite den rechten.",
+1006: "Die KI spielt den linken Schläger; Rekorde und Karriere zählen in diesem Lauf nicht.",
+1007: "Links: A D  ·  Rechts: ← → oder Maus",
+1008: "Jeder zieht seinen eigenen Schläger",
+1009: "Der rechte Schläger gehört dir",
+1010: "Abgewehrte Bälle: links {a} · rechts {b}",
 };
 
 // ======================================================================
@@ -3280,6 +3311,15 @@ I18N_DATA.fr = {
 999: "📤 Partager",
 1000: "💾 Télécharger",
 1001: "L'image de ta carte de score est aussi copiée",
+1002: "👥 Deux joueurs",
+1003: "👥 Jouer à deux",
+1004: "🤖 Jouer avec l'IA",
+1005: "Deux raquettes sur un écran, score et vies partagés. À gauche on joue avec A et D, à droite avec ← → ou la souris. Sur téléphone, chacun fait glisser sa raquette. La première manette dirige la raquette de gauche, la seconde celle de droite.",
+1006: "L'IA joue la raquette de gauche ; records et carrière ne comptent pas dans cette partie.",
+1007: "Gauche : A D  ·  Droite : ← → ou souris",
+1008: "Chacun fait glisser sa raquette",
+1009: "La raquette de droite est à toi",
+1010: "Balles renvoyées : gauche {a} · droite {b}",
 };
 
 // ======================================================================
@@ -3780,6 +3820,15 @@ I18N_DATA.es = {
 999: "📤 Compartir",
 1000: "💾 Descargar",
 1001: "La imagen de tu puntuación también está copiada",
+1002: "👥 Dos jugadores",
+1003: "👥 Jugar de a dos",
+1004: "🤖 Jugar junto a la IA",
+1005: "Dos palas en una pantalla, puntos y vidas compartidos. A la izquierda se juega con A y D, a la derecha con ← → o el ratón. En el móvil cada uno arrastra su pala. El primer mando controla la pala izquierda y el segundo la derecha.",
+1006: "La IA juega con la pala izquierda; en esta partida no cuentan los récords ni la carrera.",
+1007: "Izquierda: A D  ·  Derecha: ← → o ratón",
+1008: "Cada uno arrastra su pala",
+1009: "La pala derecha es tuya",
+1010: "Bolas devueltas: izquierda {a} · derecha {b}",
 };
 
 // ======================================================================
@@ -4280,6 +4329,15 @@ I18N_DATA.it = {
 999: "📤 Condividi",
 1000: "💾 Scarica",
 1001: "Copiata anche l'immagine del punteggio",
+1002: "👥 Due giocatori",
+1003: "👥 Gioca in due",
+1004: "🤖 Gioca insieme all'IA",
+1005: "Due racchette su uno schermo, punti e vite in comune. A sinistra si gioca con A e D, a destra con ← → o il mouse. Sul telefono ognuno trascina la propria racchetta. Il primo gamepad guida la racchetta sinistra, il secondo la destra.",
+1006: "L'IA gioca con la racchetta sinistra; record e carriera non contano in questa partita.",
+1007: "Sinistra: A D  ·  Destra: ← → o mouse",
+1008: "Ognuno trascina la propria racchetta",
+1009: "La racchetta destra è tua",
+1010: "Palle respinte: sinistra {a} · destra {b}",
 };
 
 // ======================================================================
@@ -4780,6 +4838,15 @@ I18N_DATA.pt = {
 999: "📤 Compartilhar",
 1000: "💾 Baixar",
 1001: "A imagem da pontuação também foi copiada",
+1002: "👥 Dois jogadores",
+1003: "👥 Jogar em dupla",
+1004: "🤖 Jogar junto com a IA",
+1005: "Duas raquetes em uma tela, pontos e vidas compartilhados. À esquerda joga-se com A e D, à direita com ← → ou o mouse. No celular cada um arrasta a sua raquete. O primeiro controle comanda a raquete da esquerda, o segundo a da direita.",
+1006: "A IA joga com a raquete da esquerda; recordes e carreira não contam nesta partida.",
+1007: "Esquerda: A D  ·  Direita: ← → ou mouse",
+1008: "Cada um arrasta a sua raquete",
+1009: "A raquete da direita é sua",
+1010: "Bolas rebatidas: esquerda {a} · direita {b}",
 };
 
 // ======================================================================
@@ -5280,6 +5347,15 @@ I18N_DATA.ru = {
 999: "📤 Поделиться",
 1000: "💾 Скачать",
 1001: "Картинка со счётом тоже в буфере обмена",
+1002: "👥 Два игрока",
+1003: "👥 Играть вдвоём",
+1004: "🤖 Играть вместе с ИИ",
+1005: "Две ракетки на одном экране, общие очки и жизни. Слева играют клавишами A и D, справа ← → или мышью. На телефоне каждый тянет свою ракетку. Первый геймпад управляет левой ракеткой, второй — правой.",
+1006: "ИИ играет левой ракеткой; рекорды и карьера в этой игре не засчитываются.",
+1007: "Слева: A D  ·  Справа: ← → или мышь",
+1008: "Каждый тянет свою ракетку",
+1009: "Правая ракетка твоя",
+1010: "Отбито мячей: слева {a} · справа {b}",
 };
 
 // ======================================================================
@@ -5780,6 +5856,15 @@ I18N_DATA.uk = {
 999: "📤 Поділитися",
 1000: "💾 Завантажити",
 1001: "Картинка з рахунком теж у буфері обміну",
+1002: "👥 Два гравці",
+1003: "👥 Грати вдвох",
+1004: "🤖 Грати разом зі ШІ",
+1005: "Дві ракетки на одному екрані, спільні очки й життя. Ліворуч грають клавішами A і D, праворуч ← → або мишею. На телефоні кожен тягне свою ракетку. Перший геймпад керує лівою ракеткою, другий — правою.",
+1006: "ШІ грає лівою ракеткою; рекорди й кар'єра в цій грі не зараховуються.",
+1007: "Ліворуч: A D  ·  Праворуч: ← → або миша",
+1008: "Кожен тягне свою ракетку",
+1009: "Права ракетка твоя",
+1010: "Відбито м'ячів: ліворуч {a} · праворуч {b}",
 };
 
 // ======================================================================
@@ -6280,6 +6365,15 @@ I18N_DATA.pl = {
 999: "📤 Udostępnij",
 1000: "💾 Pobierz",
 1001: "Obrazek z wynikiem też jest w schowku",
+1002: "👥 Dwóch graczy",
+1003: "👥 Graj we dwoje",
+1004: "🤖 Graj razem z SI",
+1005: "Dwie paletki na jednym ekranie, wspólne punkty i życia. Po lewej gra się klawiszami A i D, po prawej ← → lub myszą. Na telefonie każdy przesuwa swoją paletkę. Pierwszy pad steruje lewą paletką, drugi prawą.",
+1006: "SI gra lewą paletką; rekordy i kariera nie liczą się w tej grze.",
+1007: "Lewo: A D  ·  Prawo: ← → lub mysz",
+1008: "Każdy przesuwa swoją paletkę",
+1009: "Prawa paletka jest twoja",
+1010: "Odbite piłki: lewo {a} · prawo {b}",
 };
 
 // ======================================================================
@@ -6780,6 +6874,15 @@ I18N_DATA.nl = {
 999: "📤 Delen",
 1000: "💾 Downloaden",
 1001: "De afbeelding van je score staat ook op het klembord",
+1002: "👥 Twee spelers",
+1003: "👥 Met z'n tweeën spelen",
+1004: "🤖 Samen met de AI spelen",
+1005: "Twee batjes op één scherm, gedeelde score en levens. Links speel je met A en D, rechts met ← → of de muis. Op een telefoon sleept ieder het eigen batje. De eerste gamepad bestuurt het linkerbatje, de tweede het rechter.",
+1006: "De AI speelt het linkerbatje; records en carrière tellen niet mee in deze ronde.",
+1007: "Links: A D  ·  Rechts: ← → of muis",
+1008: "Ieder sleept het eigen batje",
+1009: "Het rechterbatje is van jou",
+1010: "Ballen teruggeslagen: links {a} · rechts {b}",
 };
 
 // ======================================================================
@@ -7280,6 +7383,15 @@ I18N_DATA.sv = {
 999: "📤 Dela",
 1000: "💾 Ladda ner",
 1001: "Bilden med din poäng finns också i urklipp",
+1002: "👥 Två spelare",
+1003: "👥 Spela på två",
+1004: "🤖 Spela ihop med AI:n",
+1005: "Två racketar på en skärm, gemensamma poäng och liv. Till vänster spelar man med A och D, till höger med ← → eller musen. På mobilen drar var och en sin egen racket. Den första handkontrollen styr vänster racket, den andra höger.",
+1006: "AI:n spelar vänster racket; rekord och karriär räknas inte i den här omgången.",
+1007: "Vänster: A D  ·  Höger: ← → eller mus",
+1008: "Var och en drar sin egen racket",
+1009: "Den högra racketen är din",
+1010: "Returnerade bollar: vänster {a} · höger {b}",
 };
 
 // ======================================================================
@@ -7780,6 +7892,15 @@ I18N_DATA.el = {
 999: "📤 Κοινοποίηση",
 1000: "💾 Λήψη",
 1001: "Και η εικόνα του σκορ είναι στο πρόχειρο",
+1002: "👥 Δύο παίκτες",
+1003: "👥 Παίξτε δύο μαζί",
+1004: "🤖 Παίξε μαζί με την ΤΝ",
+1005: "Δύο ρακέτες σε μία οθόνη, κοινοί πόντοι και ζωές. Αριστερά παίζεις με A και D, δεξιά με ← → ή το ποντίκι. Στο κινητό ο καθένας σέρνει τη δική του ρακέτα. Το πρώτο χειριστήριο κινεί την αριστερή ρακέτα, το δεύτερο τη δεξιά.",
+1006: "Η ΤΝ παίζει την αριστερή ρακέτα· ρεκόρ και καριέρα δεν μετράνε σε αυτό το παιχνίδι.",
+1007: "Αριστερά: A D  ·  Δεξιά: ← → ή ποντίκι",
+1008: "Ο καθένας σέρνει τη δική του ρακέτα",
+1009: "Η δεξιά ρακέτα είναι δική σου",
+1010: "Μπάλες που γύρισαν: αριστερά {a} · δεξιά {b}",
 };
 
 // ======================================================================
@@ -8280,6 +8401,15 @@ I18N_DATA.cs = {
 999: "📤 Sdílet",
 1000: "💾 Stáhnout",
 1001: "Ve schránce je i obrázek se skóre",
+1002: "👥 Dva hráči",
+1003: "👥 Hrát ve dvou",
+1004: "🤖 Hrát společně s AI",
+1005: "Dvě pálky na jedné obrazovce, společné skóre a životy. Vlevo se hraje klávesami A a D, vpravo ← → nebo myší. Na telefonu každý táhne svou pálku. První gamepad ovládá levou pálku, druhý pravou.",
+1006: "AI hraje levou pálkou; rekordy a kariéra se v této hře nepočítají.",
+1007: "Vlevo: A D  ·  Vpravo: ← → nebo myš",
+1008: "Každý táhne svou pálku",
+1009: "Pravá pálka je tvoje",
+1010: "Odražené míčky: vlevo {a} · vpravo {b}",
 };
 
 // ======================================================================
@@ -8780,6 +8910,15 @@ I18N_DATA.ro = {
 999: "📤 Distribuie",
 1000: "💾 Descarcă",
 1001: "Și imaginea cu scorul e în clipboard",
+1002: "👥 Doi jucători",
+1003: "👥 Joacă în doi",
+1004: "🤖 Joacă împreună cu IA",
+1005: "Două palete pe un ecran, scor și vieți comune. În stânga se joacă cu A și D, în dreapta cu ← → sau mouse-ul. Pe telefon fiecare își trage paleta. Primul gamepad mișcă paleta din stânga, al doilea pe cea din dreapta.",
+1006: "IA joacă paleta din stânga; recordurile și cariera nu se pun la socoteală în acest joc.",
+1007: "Stânga: A D  ·  Dreapta: ← → sau mouse",
+1008: "Fiecare își trage paleta",
+1009: "Paleta din dreapta e a ta",
+1010: "Mingi returnate: stânga {a} · dreapta {b}",
 };
 
 // ======================================================================
@@ -9280,6 +9419,15 @@ I18N_DATA.hu = {
 999: "📤 Megosztás",
 1000: "💾 Letöltés",
 1001: "Az eredménykártya képe is a vágólapon van",
+1002: "👥 Két játékos",
+1003: "👥 Játsszatok ketten",
+1004: "🤖 Játssz együtt az MI-vel",
+1005: "Két ütő egy képernyőn, közös pontok és életek. Bal oldalon az A és D billentyű, jobb oldalon a ← → vagy az egér irányít. Telefonon mindenki a saját ütőjét húzza. Az első kontroller a bal, a második a jobb ütőt mozgatja.",
+1006: "Az MI a bal ütővel játszik; ebben a játékban a rekord és a karrier nem számít.",
+1007: "Bal: A D  ·  Jobb: ← → vagy egér",
+1008: "Mindenki a saját ütőjét húzza",
+1009: "A jobb ütő a tiéd",
+1010: "Visszaütött labdák: bal {a} · jobb {b}",
 };
 
 // ======================================================================
@@ -9780,6 +9928,15 @@ I18N_DATA.az = {
 999: "📤 Paylaş",
 1000: "💾 Endir",
 1001: "Xal kartının şəkli də buferdədir",
+1002: "👥 İki nəfərlik",
+1003: "👥 İki nəfər oyna",
+1004: "🤖 Süni intellektlə birlikdə oyna",
+1005: "Bir ekranda iki raket, ortaq xal və can. Soldakı A və D ilə, sağdakı ← → və ya siçanla oynayır. Telefonda hər kəs öz raketini sürüşdürür. Birinci oyun pultu soldakı, ikincisi sağdakı raketi idarə edir.",
+1006: "Süni intellekt soldakı raketlə oynayır; bu oyunda rekord və karyera sayılmır.",
+1007: "Sol: A D  ·  Sağ: ← → və ya siçan",
+1008: "Hər kəs öz raketini sürüşdürür",
+1009: "Sağdakı raket sənindir",
+1010: "Qaytarılan toplar: sol {a} · sağ {b}",
 };
 
 // ======================================================================
@@ -10280,6 +10437,15 @@ I18N_DATA.ar = {
 999: "📤 مشاركة",
 1000: "💾 تنزيل",
 1001: "صورة بطاقة النتيجة في الحافظة أيضًا",
+1002: "👥 لاعبان",
+1003: "👥 العبا معًا",
+1004: "🤖 العب مع الذكاء الاصطناعي",
+1005: "مضربان على شاشة واحدة، والنقاط والأرواح مشتركة. اللاعب الأيسر يستخدم A وD، والأيمن ← → أو الفأرة. على الهاتف يسحب كل لاعب مضربه. ذراع التحكم الأولى للمضرب الأيسر والثانية للأيمن.",
+1006: "الذكاء الاصطناعي يلعب بالمضرب الأيسر؛ ولا تُحتسب الأرقام القياسية والمسيرة في هذه الجولة.",
+1007: "اليسار: A D  ·  اليمين: ← → أو الفأرة",
+1008: "كل لاعب يسحب مضربه",
+1009: "المضرب الأيمن لك",
+1010: "الكرات المردودة: يسار {a} · يمين {b}",
 };
 
 // ======================================================================
@@ -10780,6 +10946,15 @@ I18N_DATA.fa = {
 999: "📤 اشتراک‌گذاری",
 1000: "💾 دانلود",
 1001: "تصویر کارت امتیاز هم در کلیپ‌بورد است",
+1002: "👥 دونفره",
+1003: "👥 دونفره بازی کنید",
+1004: "🤖 همراه هوش مصنوعی بازی کن",
+1005: "دو راکت روی یک صفحه، امتیاز و جان مشترک. بازیکن چپ با A و D و بازیکن راست با ← → یا موس بازی می‌کند. در گوشی هر کس راکت خودش را می‌کشد. دستهٔ اول راکت چپ و دستهٔ دوم راکت راست را هدایت می‌کند.",
+1006: "هوش مصنوعی راکت چپ را بازی می‌کند؛ رکورد و کارنامه در این بازی حساب نمی‌شود.",
+1007: "چپ: A D  ·  راست: ← → یا موس",
+1008: "هر کس راکت خودش را می‌کشد",
+1009: "راکت راست مال توست",
+1010: "توپ‌های برگردانده: چپ {a} · راست {b}",
 };
 
 // ======================================================================
@@ -11280,6 +11455,15 @@ I18N_DATA.hi = {
 999: "📤 साझा करो",
 1000: "💾 डाउनलोड करो",
 1001: "स्कोर कार्ड की तस्वीर भी क्लिपबोर्ड पर है",
+1002: "👥 दो खिलाड़ी",
+1003: "👥 दोनों मिलकर खेलो",
+1004: "🤖 AI के साथ मिलकर खेलो",
+1005: "एक स्क्रीन पर दो पैडल, स्कोर और जान साझा। बायाँ खिलाड़ी A और D से, दायाँ ← → या माउस से खेलता है। फ़ोन पर हर कोई अपना पैडल खींचता है। पहला गेमपैड बाएँ पैडल को, दूसरा दाएँ को चलाता है।",
+1006: "AI बायाँ पैडल खेलता है; इस खेल में रिकॉर्ड और करियर नहीं गिने जाते।",
+1007: "बायाँ: A D  ·  दायाँ: ← → या माउस",
+1008: "हर कोई अपना पैडल खींचे",
+1009: "दायाँ पैडल तुम्हारा है",
+1010: "लौटाई गेंदें: बायाँ {a} · दायाँ {b}",
 };
 
 // ======================================================================
@@ -11780,6 +11964,15 @@ I18N_DATA.id = {
 999: "📤 Bagikan",
 1000: "💾 Unduh",
 1001: "Gambar kartu skor juga ada di papan klip",
+1002: "👥 Dua pemain",
+1003: "👥 Main berdua",
+1004: "🤖 Main bersama AI",
+1005: "Dua pemukul di satu layar, skor dan nyawa bersama. Pemain kiri memakai A dan D, pemain kanan ← → atau mouse. Di ponsel masing-masing menyeret pemukulnya. Gamepad pertama untuk pemukul kiri, yang kedua untuk kanan.",
+1006: "AI memainkan pemukul kiri; rekor dan karier tidak dihitung di permainan ini.",
+1007: "Kiri: A D  ·  Kanan: ← → atau mouse",
+1008: "Masing-masing menyeret pemukulnya",
+1009: "Pemukul kanan milikmu",
+1010: "Bola dikembalikan: kiri {a} · kanan {b}",
 };
 
 // ======================================================================
@@ -12280,6 +12473,15 @@ I18N_DATA.vi = {
 999: "📤 Chia sẻ",
 1000: "💾 Tải xuống",
 1001: "Ảnh thẻ điểm cũng đã có trong bộ nhớ tạm",
+1002: "👥 Hai người chơi",
+1003: "👥 Chơi hai người",
+1004: "🤖 Chơi cùng AI",
+1005: "Hai vợt trên một màn hình, chung điểm và mạng. Người bên trái dùng A và D, bên phải dùng ← → hoặc chuột. Trên điện thoại mỗi người kéo vợt của mình. Tay cầm thứ nhất điều khiển vợt trái, tay cầm thứ hai điều khiển vợt phải.",
+1006: "AI chơi vợt bên trái; lượt này không tính kỷ lục và sự nghiệp.",
+1007: "Trái: A D  ·  Phải: ← → hoặc chuột",
+1008: "Mỗi người kéo vợt của mình",
+1009: "Vợt bên phải là của bạn",
+1010: "Bóng đỡ được: trái {a} · phải {b}",
 };
 
 // ======================================================================
@@ -12780,6 +12982,15 @@ I18N_DATA.zh = {
 999: "📤 分享",
 1000: "💾 下载",
 1001: "得分卡图片也已复制到剪贴板",
+1002: "👥 双人",
+1003: "👥 两人一起玩",
+1004: "🤖 和 AI 一起玩",
+1005: "同一屏幕两个球拍，共享分数和生命。左边用 A 和 D，右边用 ← → 或鼠标。在手机上各自拖动自己的球拍。第一个手柄控制左球拍，第二个控制右球拍。",
+1006: "AI 控制左球拍；这一局不计纪录和生涯。",
+1007: "左：A D  ·  右：← → 或鼠标",
+1008: "各自拖动自己的球拍",
+1009: "右边的球拍是你的",
+1010: "接球数：左 {a} · 右 {b}",
 };
 
 // ======================================================================
@@ -13280,6 +13491,15 @@ I18N_DATA.ja = {
 999: "📤 共有",
 1000: "💾 ダウンロード",
 1001: "スコアカードの画像もコピーした",
+1002: "👥 ふたりプレイ",
+1003: "👥 ふたりで遊ぶ",
+1004: "🤖 AIと一緒に遊ぶ",
+1005: "1つの画面にパドルが2本、スコアとライフは共有。左はAとD、右は← →かマウスで操作。スマホではそれぞれ自分のパドルをドラッグ。1台目のコントローラーが左、2台目が右のパドルを動かす。",
+1006: "AIが左のパドルを担当。このプレイでは記録とキャリアは数えない。",
+1007: "左：A D  ·  右：← →かマウス",
+1008: "それぞれ自分のパドルをドラッグ",
+1009: "右のパドルがきみ",
+1010: "返したボール：左 {a} · 右 {b}",
 };
 
 // ======================================================================
@@ -13780,6 +14000,15 @@ I18N_DATA.ko = {
 999: "📤 공유",
 1000: "💾 다운로드",
 1001: "점수 카드 이미지도 클립보드에 있어",
+1002: "👥 2인 플레이",
+1003: "👥 둘이서 하기",
+1004: "🤖 AI와 함께 하기",
+1005: "한 화면에 패들 두 개, 점수와 목숨은 함께 써. 왼쪽은 A와 D, 오른쪽은 ← → 또는 마우스로 조종해. 휴대폰에서는 각자 자기 패들을 끌어. 첫 번째 게임패드는 왼쪽, 두 번째는 오른쪽 패들을 움직여.",
+1006: "AI가 왼쪽 패들을 맡아. 이 게임에서는 기록과 커리어가 집계되지 않아.",
+1007: "왼쪽: A D  ·  오른쪽: ← → 또는 마우스",
+1008: "각자 자기 패들을 끌어",
+1009: "오른쪽 패들이 네 거야",
+1010: "받아낸 공: 왼쪽 {a} · 오른쪽 {b}",
 };
 
 // ======================================================================
@@ -14430,6 +14659,26 @@ const paddle = {
   iceV: 0, aimX: null,                  // BUZLU RAKET: kayma hızı ve fare hedefi
 };
 
+// İKİ KİŞİLİK: soldaki raket. onPad2(f), f sürerken iki raketin yerini değiştirir: "paddle" diyen her kod soldakine de aynen işler
+const pad2 = { x: 0, w: PADDLE_W, vx: 0, lastX: 0, flash: 0, iceV: 0, aimX: null }, DUO_GAP = 6;
+let onTwo = false;
+const swapPads = () => { for (const k in pad2) [paddle[k], pad2[k]] = [pad2[k], paddle[k]]; onTwo = !onTwo; };
+function onPad2(f) {
+  if (onTwo) return f();
+  swapPads();
+  try { return f(); } finally { swapPads(); }
+}
+const eachPad = f => f() || (run.duo && onPad2(f));               // ilk "evet" diyen rakette durur
+// Raketler birbirinin içinden geçemez: soldaki hep solda kalır
+const padLo = () => (run.duo && !onTwo ? pad2.x + pad2.w + DUO_GAP : state.inset);
+const padHi = () => (run.duo && onTwo ? pad2.x - DUO_GAP : W - state.inset);
+function settlePads() {                                           // genişleyen raket ya da daralan saha iç içe geçirmesin
+  paddle.x = Math.min(paddle.x, W - state.inset - paddle.w);
+  pad2.x = Math.max(state.inset, Math.min(pad2.x, paddle.x - DUO_GAP - pad2.w));
+  paddle.x = Math.max(paddle.x, padLo());
+}
+const bossPrey = () => (run.duo && Math.random() < 0.5 ? pad2 : paddle);
+
 let balls = [];                         // çoklu top: hepsi aynı anda yaşayabilir
 let bricks = [], powerups = [], particles = [], fragments = [], floaters = [], stars = [], matrixCols = [];
 let confetti = [];                      // kutlama konfetisi: kartların ÜSTÜNDE çizilir
@@ -14625,10 +14874,10 @@ function clearEffects() {
   lasers = []; bullets = []; holes = []; bolts = []; obstacles = [];
   if (state.boss) { state.boss.ray = null; state.boss.beamAt = 6; }   // can kaybından sonra ışın hemen gelmesin
   state.curses = {}; state.pendingCurse = null; state.ufo = null;
-  paddle.iceV = 0; paddle.aimX = null;
+  paddle.iceV = pad2.iceV = 0; paddle.aimX = pad2.aimX = null;
 }
 // Koşunun liderlik tablosu
-const boardKey = () => (run.survival ? "kalma" : run.campaign ? "kampanya" : run.rush ? "boss" : "klasik");
+const boardKey = () => (run.duo ? "ikili" : run.survival ? "kalma" : run.campaign ? "kampanya" : run.rush ? "boss" : "klasik");
 // Her modun rekoru ayrı: hayatta kalma ×1.5 puan, kampanya ve kapışma başka oyunlar; klasik rekorun üstüne yazmasınlar
 const recordKey = () => (battle.active ? "kapisma" : weekly.active ? "hafta" : run.practice || run.song ? null : boardKey());
 liveLoad("bb_highscore", () => { state.high = parseInt(store.get("bb_highscore", 0)) || 0; });
@@ -14649,7 +14898,7 @@ function addScore(n) {
 }
 
 // Yarıda bırakılan hayatta kalma / kampanya koşusu da tabloya girer (panelden başka mod başlatıldı)
-const unbanked = () => (run.survival || run.campaign || run.rush) && !run.ended && !run.practice && state.score > 0;
+const unbanked = () => (run.survival || run.campaign || run.rush || run.duo) && !run.ended && !run.practice && state.score > 0;
 function bankRun() {
   if (!unbanked()) return;
   recordScore(boardKey(), { score: state.score, level: state.level });
@@ -14716,6 +14965,22 @@ function startSurvival() {
   callout(tr("🔥 HAYATTA KALMA"), "#ff9f1c");
   return true;
 }
+// İKİ KİŞİLİK: aynı ekranda iki raket, ortak skor ve can. ai: soldaki raketi yapay zekâ oynar (pratik sayılır)
+function startDuo(ai) {
+  closePanels();
+  if (battle.active) closeBattle();
+  startGame();
+  run.duo = true;
+  run.duoAi = run.practice = ai;
+  setRecordBase();
+  stopGhost();
+  hidePactOffer();
+  paddle.x = paddle.lastX = W * 0.75 - paddle.w / 2;
+  Object.assign(pad2, { x: W * 0.25 - paddle.w / 2, lastX: W * 0.25 - paddle.w / 2, w: paddle.w, vx: 0, flash: 0 });
+  auto.ball = null;
+  callout(tr("👥 İki kişilik").toLocaleUpperCase(LOCALE), T().accent);
+  return true;
+}
 function toMenu() {
   const backToEditor = run.custom;          // editör testinden dönünce editör yeniden açılır
   if (!run.practice) saveCareer();
@@ -14723,7 +14988,7 @@ function toMenu() {
   run.daily = false;
   run.dailyFinished = false;
   run.practice = run.auto = false;
-  run.survival = run.rush = false;
+  run.survival = run.rush = run.duo = run.duoAi = false;
   run.campaign = false;
   restoreTheme();
   hidePactOffer();
@@ -14748,6 +15013,7 @@ function serveBall() {
   state.mode = "serve";
   state.combo = 0;              // top yeniden rakette: geçen bölümün combosu yeni bölümün görevini ve yıldızını bedava vermesin
   balls = [newBall(true)];
+  if (run.duo && !run.duoAi) balls[0].p2 = run.duoServe = !run.duoServe;      // servis sırayla
   powerups = []; bullets = []; lasers = [];   // düşen kapsüller bölüm/can geçişinde taşınmaz
   showPactOffer();                            // bölüm başında risk/ödül seçenekleri
 }
@@ -14914,7 +15180,7 @@ function nextLevel() {
   if (run.custom) { editorComplete(); return; }   // editör bölümü tek bölümdür
   if (typeof songLevel !== "undefined" && songLevel.active && state.level >= songLevel.run.length) { songComplete(); return; }
   state.level++;
-  if (!run.song && !run.rush) trackBest("bestLevel", state.level);
+  if (!run.song && !run.rush && !run.duo) trackBest("bestLevel", state.level);
   if (!run.practice) saveCareer();
   state.speed = levelSpeed(state.level);
   clearEffects();
@@ -14948,11 +15214,11 @@ function nextLevel() {
 
 // YARIM KALAN KOŞU: klasik koşu her bölüm başında kaydedilir, menüden o bölümün başından sürer.
 // Kaybedilen can kayda hemen işlenir (sayfayı yenilemek can kazandırmaz); skor bölüm başındaki skordur.
-const classicRun = () => !battle.active && !run.daily && !run.practice && !run.survival && !run.campaign && !run.rush && !run.song && !run.custom &&
+const classicRun = () => !battle.active && !run.daily && !run.practice && !run.duo && !run.survival && !run.campaign && !run.rush && !run.song && !run.custom &&
                          !weekly.active && !songLevel.active && !editor.playing;
 // Klasikte her 3. bölümü bitirmek can verir: canlar yalnız azalınca botun yarısı 6. bölümü geçemiyordu, piksel duvarları (12+) görmüyordu
 const LIFE_EVERY = 3;
-const lifeLevel = () => classicRun() && state.level % LIFE_EVERY === 0;
+const lifeLevel = () => (classicRun() || run.duo) && state.level % LIFE_EVERY === 0;
 const RUN_FIELDS = ["lifeLost", "bricks", "goldBricks", "powers", "bosses", "bestCombo", "zapBricks", "twinBricks", "virusBricks", "specials", "beats", "walls", "cubes", "pactOfferLevel"];
 const SAVED_STATE = ["score", "time", "startHigh", "diffSpeed", "diffPaddle", "diffDrop", "diffCurseGap", "diffScoreMul", "cursesSurvived"];
 const readRun = () => {         // bozuk ya da elle değiştirilmiş kayıt oyunu bozmasın
@@ -15564,6 +15830,8 @@ function paddleHit(b) {
   state.speed = Math.min(state.speed * 1.015, levelSpeed(state.level) * 1.3, MAX_SPEED);   // vuruş başı hızlanma
   state.combo = 0;
   b.usefulAt = state.time;
+  b.p2 = onTwo;
+  if (run.duo) run.duoHits[onTwo ? 0 : 1]++;
   playPaddleSound();
   paddle.flash = 1;
   spawnParticles(b.x, paddle.y, T().pad, 6, 24, 8);
@@ -15652,7 +15920,8 @@ function updateLastBlow() {
 function moveBall(b, dt) {
   b.r += ((fxOn("big") ? 15 : 8) - b.r) * Math.min(1, dt * 8);
   if (b.stuck) {
-    b.x = paddle.x + paddle.w / 2 + clamp(b.stuckOff, -paddle.w / 2, paddle.w / 2);
+    const q = b.p2 ? pad2 : paddle;
+    b.x = q.x + q.w / 2 + clamp(b.stuckOff, -q.w / 2, q.w / 2);
     b.y = paddle.y - b.r - 1;
     // Mıknatısla yakalanan top 2.5 sn sonra kendiliğinden kalkar
     if (state.mode === "playing" && b.caughtAt && state.time - b.caughtAt > 2.5) { releaseBall(b); sfx("launch"); releasePendingMulti(); }
@@ -15699,11 +15968,11 @@ function moveBall(b, dt) {
       sfx("ceiling");
     }
     // Sahte toplar raketten geçer; YARIK RAKET'in ortasından gerçek top da geçer
-    if (!b.decoy && b.dy > 0 && !(curseOn("yarik") && Math.abs(b.x - (paddle.x + paddle.w / 2)) < SPLIT_GAP / 2) &&
-        b.y + b.r >= paddle.y && b.y - b.r <= paddle.y + paddle.h && b.x >= paddle.x - b.r && b.x <= paddle.x + paddle.w + b.r) {
+    if (!b.decoy && b.dy > 0 && b.y + b.r >= paddle.y && b.y - b.r <= paddle.y + paddle.h && eachPad(() => {
+      if (b.x < paddle.x - b.r || b.x > paddle.x + paddle.w + b.r || (curseOn("yarik") && Math.abs(b.x - (paddle.x + paddle.w / 2)) < SPLIT_GAP / 2)) return false;
       paddleHit(b);
-      if (b.stuck) return;
-    }
+      return true;
+    }) && b.stuck) return;
     const bo = state.boss;
     if (bo && !bo.dead && collideRect(b, bo.x, bo.y, bo.w, bo.h, true) && !b.decoy) { b.usefulAt = state.time; hitBoss(fire ? 3 : ballDamage(), b.x, b.y); }
     // Tuğlalar (adım başına tek tuğla); ateş topu kırılabilenleri sekmeden deler; sahte top kırmaz
@@ -15765,14 +16034,16 @@ function updatePowerups(dt) {
   for (const p of powerups) {
     p.y += p.vy * dt;
     if (p.y > H + 30) p.gone = true;
-    else if (p.y + p.h >= paddle.y && p.y <= paddle.y + paddle.h && p.x + p.w >= paddle.x && p.x <= paddle.x + paddle.w) {
+    else if (p.y + p.h >= paddle.y && p.y <= paddle.y + paddle.h) eachPad(() => {
+      if (p.x + p.w < paddle.x || p.x > paddle.x + paddle.w) return false;
       p.gone = true;
       addShake(1.5);
       run.powers++;
       track("powers");
       codexBump("power:" + p.type);
       applyPower(p.type);
-    }
+      return true;
+    });
   }
   powerups = powerups.filter(p => !p.gone);    // döngüden sonra: BOMBA'nın kırdığı tuğlalardan düşen kapsüller kaybolmasın
 }
@@ -15781,7 +16052,7 @@ function updatePowerups(dt) {
 function updateLasers(dt) {
   if (fxOn("laser") && (state.laserCd -= dt) <= 0) {
     state.laserCd = 0.28;
-    lasers.push({ x: paddle.x + 6, y: paddle.y - 4 }, { x: paddle.x + paddle.w - 6, y: paddle.y - 4 });
+    for (const q of run.duo ? [paddle, pad2] : [paddle]) lasers.push({ x: q.x + 6, y: paddle.y - 4 }, { x: q.x + q.w - 6, y: paddle.y - 4 });
     sfx("laser");
   }
   lasers = lasers.filter(l => {
@@ -15847,7 +16118,7 @@ function updateBoss(dt) {
   if ((bo.shootAt -= dt) <= 0) {   // öfkeliyken yelpaze (kampanya boss'ları daha geniş açar)
     bo.shootAt = bo.shootEvery;
     const n = bo.enraged ? bo.spread || 3 : 1, sx = bo.x + bo.w / 2, sy = bo.y + bo.h;
-    const base = Math.atan2(paddle.y - sy, paddle.x + paddle.w / 2 - sx);
+    const prey = bossPrey(), base = Math.atan2(paddle.y - sy, prey.x + prey.w / 2 - sx);
     for (let i = 0; i < n; i++) {
       const a = base + (i - (n - 1) / 2) * 0.28;
       bullets.push({ x: sx, y: sy, vx: Math.cos(a) * 250, vy: Math.sin(a) * 250, r: 7, dead: false });
@@ -15863,17 +16134,20 @@ const RAY_WARN = 0.95, RAY_ON = 0.45, RAY_HALF = 13;
 function updateBossRay(bo, dt) {
   if (!bo.ray) {
     if ((bo.beamAt -= dt) > 0) return;
-    bo.ray = { x: paddle.x + paddle.w / 2, t: 0, hit: false };
+    const prey = bossPrey();
+    bo.ray = { x: prey.x + prey.w / 2, t: 0, hit: false };
     sfx("fever");
     return;
   }
   const ray = bo.ray, was = ray.t;
   ray.t += dt;
   if (was < RAY_WARN && ray.t >= RAY_WARN) { sfx("boom"); addShake(4); }
-  if (ray.t >= RAY_WARN && !ray.hit && ray.x + RAY_HALF >= paddle.x && ray.x - RAY_HALF <= paddle.x + paddle.w) {
+  if (ray.t >= RAY_WARN && !ray.hit) eachPad(() => {
+    if (ray.x + RAY_HALF < paddle.x || ray.x - RAY_HALF > paddle.x + paddle.w) return false;
     ray.hit = true;
     stunPaddle(ray.x);
-  }
+    return true;
+  });
   if (ray.t >= RAY_WARN + RAY_ON) { bo.ray = null; bo.beamAt = bo.enraged ? 4.5 : 7; }
 }
 // TUĞLA KALKANI: canı 2/3'e ve 1/3'e inince boss korunur; altına dikilen 4 tuğla kırılınca (ya da GUARD_TIME sonunda) kalkan düşer
@@ -15986,11 +16260,11 @@ function updateBullets(dt) {
     u.x += u.vx * dt;
     u.y += u.vy * dt;
     if (u.dead || u.y > H + 20 || u.x < -20 || u.x > W + 20) return false;
-    if (u.y + u.r >= paddle.y && u.y - u.r <= paddle.y + paddle.h && u.x >= paddle.x - u.r && u.x <= paddle.x + paddle.w + u.r) {
+    return !(u.y + u.r >= paddle.y && u.y - u.r <= paddle.y + paddle.h && eachPad(() => {
+      if (u.x < paddle.x - u.r || u.x > paddle.x + paddle.w + u.r) return false;
       stunPaddle(u.x);
-      return false;
-    }
-    return true;
+      return true;
+    }));
   });
 }
 
@@ -16824,10 +17098,12 @@ function pxUpdate(dt) {
       q.rot += dt * 5;
       const h = CUBE / 2;
       if (state.mode !== "playing") Object.assign(q, { st: "wait", at: state.time + 1 });
-      else if (q.y + h >= paddle.y && q.y - h <= paddle.y + paddle.h && q.x + h >= paddle.x && q.x - h <= paddle.x + paddle.w) {
+      else if (q.y + h >= paddle.y && q.y - h <= paddle.y + paddle.h && eachPad(() => {
+        if (q.x + h < paddle.x || q.x - h > paddle.x + paddle.w) return false;
         pxCatch(q);
-        Object.assign(q, { st: "wait", at: state.time + 3.5 });
-      } else if (q.y > H + 20) Object.assign(q, { st: "wait", at: state.time + 2 });
+        return true;
+      })) Object.assign(q, { st: "wait", at: state.time + 3.5 });
+      else if (q.y > H + 20) Object.assign(q, { st: "wait", at: state.time + 2 });
     } else if (q.st === "wait" && state.time >= q.at) Object.assign(q, { st: "idle", pop: 1 });
   }
   P.peak = Math.max(P.peak, balls.length);
@@ -17299,7 +17575,7 @@ function drawDarkness(m) {
   dctx.fillStyle = "rgba(0,0,0,0.96)";
   dctx.fillRect(0, 0, W, H);
   dctx.globalCompositeOperation = "destination-out";
-  for (const [x, y, r] of balls.map(b => [b.x, b.y, 105]).concat([[paddle.x + paddle.w / 2, paddle.y, 85]])) {
+  for (const [x, y, r] of balls.map(b => [b.x, b.y, 105]).concat([[paddle.x + paddle.w / 2, paddle.y, 85]], run.duo ? [[pad2.x + pad2.w / 2, paddle.y, 85]] : [])) {
     const q = m.transformPoint(new DOMPoint(x, y)), px = q.x / DPR, py = q.y / DPR;   // dönüşüm DPR içerir
     const g = dctx.createRadialGradient(px, py, 10, px, py, r);
     g.addColorStop(0, "rgba(0,0,0,1)");
@@ -17319,30 +17595,37 @@ function drawBlackout() {     // ELEKTRİK KESİNTİSİ: uzun karartı + kısa g
 // ======================================================================
 // 11. GÜNCELLEME: sabit adımlı (120 Hz) dünya güncellemesi
 // ======================================================================
-function update(dt) {
-  state.time += dt;
-  if (run.auto) autoPlay(dt);
-  // Raket: klavye (TERS'te yönler yer değiştirir); DARALAN DUVARLAR sahayı kısar
-  const dir = run.auto ? 0 : clamp((keys.ArrowRight || keys.d ? 1 : 0) - (keys.ArrowLeft || keys.a ? 1 : 0) + padAxis, -1, 1) * (fxOn("reverse") ? -1 : 1);
-  state.inset += ((curseOn("daralan") ? 110 : 0) - state.inset) * Math.min(1, dt * 2);
-  const wl = state.inset, wr = W - state.inset;
+function movePaddle(dt, dir) {
+  const lo = padLo(), hi = padHi();
   if (curseOn("buz")) {          // BUZLU RAKET: yay + sürtünme ile kayar
     if (dir) { paddle.iceV += dir * 2200 * padSpeedMul() * dt; paddle.aimX = null; }
     else if (paddle.aimX != null) paddle.iceV += (paddle.aimX - paddle.x) * 10 * dt;
     paddle.iceV *= Math.exp(-dt * 1.5);
     paddle.x += paddle.iceV * dt;
-    if (paddle.x < wl || paddle.x > wr - paddle.w) paddle.iceV *= -0.4;
-    paddle.x = clamp(paddle.x, wl, wr - paddle.w);
-  } else paddle.x = clamp(paddle.x + dir * paddle.speed * padSpeedMul() / gameSpeed() * dt, wl, wr - paddle.w);   // yavaş oyunda raket yavaşlamaz
+    if (paddle.x < lo || paddle.x > hi - paddle.w) paddle.iceV *= -0.4;
+    paddle.x = clamp(paddle.x, lo, hi - paddle.w);
+  } else paddle.x = clamp(paddle.x + dir * paddle.speed * padSpeedMul() / gameSpeed() * dt, lo, hi - paddle.w);   // yavaş oyunda raket yavaşlamaz
   // Genişlik animasyonu: GENİŞ büyütür, MİNİ ve sersemleme küçültür
   paddle.targetW = PADDLE_W * (state.time < paddle.wideUntil ? PADDLE_WIDE / PADDLE_W : 1) * (fxOn("mini") || fxOn("stun") ? 0.6 : 1)
                        * (pxWall.mode === "koridor" ? 0.82 : 1) * (curseOn("yarik") ? 1.25 : 1) * (state.diffPaddle ?? 1);   // koridor dar raket + mod genişliği
   const newW = paddle.w + (paddle.targetW - paddle.w) * Math.min(1, dt * 8);
-  paddle.x = clamp(paddle.x - (newW - paddle.w) / 2, wl, Math.max(wl, wr - newW));
+  paddle.x = clamp(paddle.x - (newW - paddle.w) / 2, lo, Math.max(lo, hi - newW));
   paddle.w = newW;
   // Falso için raket hızı (fare kare başına sıçradığından yumuşatılır)
   paddle.vx += ((paddle.x - paddle.lastX) / dt * gameSpeed() - paddle.vx) * (1 - Math.exp(-dt / 0.06));
   paddle.lastX = paddle.x;
+}
+function update(dt) {
+  state.time += dt;
+  if (run.auto) autoPlay(dt);
+  // Raket: klavye ve kol (TERS'te yönler yer değiştirir); DARALAN DUVARLAR sahayı kısar
+  const two = run.duo && !run.duoAi, way = (right, left, axis) => clamp((right ? 1 : 0) - (left ? 1 : 0) + axis, -1, 1) * (fxOn("reverse") ? -1 : 1);
+  state.inset += ((curseOn("daralan") ? 110 : 0) - state.inset) * Math.min(1, dt * 2);
+  movePaddle(dt, run.auto ? 0 : way(keys.ArrowRight || (keys.d && !two), keys.ArrowLeft || (keys.a && !two), padAxis));
+  if (run.duo) {                 // q: Fransızca klavyede A'nın yeri
+    onPad2(() => { if (run.duoAi) autoDuo(dt); movePaddle(dt, two ? way(keys.d, keys.a || keys.q, padAxis2) : 0); });
+    settlePads();
+  }
 
   for (const mr of movingRows) {  // kayan sıralar
     const off = Math.sin(state.time * mr.speed + mr.phase) * mr.amp;
@@ -17389,22 +17672,23 @@ function autoScore(b) {
   return v + (state.boss && !state.boss.dead ? 8 : 1);
 }
 const AUTO_OFFS = [-0.72, -0.55, -0.4, -0.25, -0.1, 0.1, 0.25, 0.4, 0.55, 0.72];
+const autoMine = x => !run.duo || x < (paddle.x + paddle.w / 2 + pad2.x + pad2.w / 2) / 2;      // ortak oyunda kendi raketine yakın düşenler
 function autoTarget() {                          // raketin ortasının gitmesi gereken x
   const half = paddle.w / 2, mid = paddle.x + half, bo = state.boss;
-  const held = balls.find(b => b.stuck);
+  const held = balls.find(b => b.stuck && (!run.duo || b.p2));
   if (held) {                                    // YAPIŞ: en iyi vuruşun yerine kay, sonra bırak
     if (auto.ball !== held) {
       let best = -1;
-      for (let x = state.inset + half; x <= W - state.inset - half; x += 24) {
+      for (let x = padLo() + half; x <= padHi() - half; x += 24) {
         const v = autoScore({ x: x + held.stuckOff, y: held.y, r: held.r, stuckOff: held.stuckOff }) - Math.abs(x - mid) * 0.004;
         if (v > best) { best = v; auto.off = x; }
       }
       auto.ball = held;
     }
-    if (Math.abs(auto.off - mid) < 3) releaseCaught();
+    if (Math.abs(auto.off - mid) < 3) { if (run.duo) { releaseBall(held); sfx("launch"); releasePendingMulti(); } else releaseCaught(); }
     return auto.off;
   }
-  const falling = balls.filter(b => !b.decoy && b.dy > 0 && b.y < paddle.y && !b.tun).map(b => ({ b, ...landing(b) })).sort((a, b) => a.t - b.t);
+  const falling = balls.filter(b => !b.decoy && b.dy > 0 && b.y < paddle.y && !b.tun).map(b => ({ b, ...landing(b) })).filter(q => autoMine(q.x)).sort((a, b) => a.t - b.t);
   const next = falling[0], free = next ? next.t : 9;
   const inTime = (x, t) => t > 0 && Math.abs(x - mid) / AUTO_SPEED + 0.25 < free && t < free - 0.12;
   if (free > 0.4) {                              // vakit var: tehlikeden kaç, yoksa düşen küpü/kapsülü al
@@ -17413,12 +17697,12 @@ function autoTarget() {                          // raketin ortasının gitmesi 
     if (shot) return shot.x + shot.vx * (paddle.y - shot.y) / shot.vy + (mid < W / 2 ? 1 : -1) * (half + 30);
     const goods = [...pxWall.cubes.filter(q => q.st === "fall" && q.kind !== "eksi").map(q => [q.x, (paddle.y - q.y) / Math.max(120, q.vy)]),
                    ...powerups.filter(q => !POWERS[q.type].bad).map(q => [q.x + q.w / 2, (paddle.y - q.y) / Math.max(60, q.vy || 150)])]
-      .filter(([x, t]) => inTime(x, t)).sort((a, b) => a[1] - b[1])[0];
+      .filter(([x, t]) => autoMine(x) && inTime(x, t)).sort((a, b) => a[1] - b[1])[0];
     if (goods) return goods[0];
   }
   if (!next) {                                   // top yukarıda: altında gevşekçe dolan
     const up = balls.find(b => !b.decoy);
-    return up ? mid + (up.x - mid) * 0.35 : mid;
+    return up ? mid + ((run.duo ? Math.min(up.x, W * 0.4) : up.x) - mid) * 0.35 : mid;
   }
   if (auto.ball !== next.b) {                    // bu iniş için vuruş noktasını bir kez seç
     let best = -1;
@@ -17440,12 +17724,18 @@ function autoPlay(dt) {
   }
   auto.serve = 0;
   if (state.mode !== "playing") return;
+  autoStep(dt, AUTO_SPEED);
+}
+function autoStep(dt, speed) {
   if (auto.ball && !auto.ball.stuck && auto.ball.dy < 0) auto.ball = null;      // vurdu: sıradaki iniş yeniden düşünülür
-  const px = clamp(autoTarget() - paddle.w / 2, state.inset, W - state.inset - paddle.w);
+  const px = clamp(autoTarget() - paddle.w / 2, padLo(), padHi() - paddle.w);
   if (curseOn("buz")) { paddle.aimX = px; return; }
-  const d = px - paddle.x, step = AUTO_SPEED * dt;
+  const d = px - paddle.x, step = speed * dt;
   paddle.x += clamp(d * Math.min(1, dt * 16), -step, step);
 }
+// Yapay zekâ ortak (onPad2 içinde çalışır): insan hızında, yalnız kendi tarafına düşenlere gider
+const DUO_SPEED = 800;
+const autoDuo = dt => { if (state.mode === "playing") autoStep(dt, DUO_SPEED); };
 // Devral: kısa sayımla raket oyuncuya geçer, koşu pratik olarak sürer
 function takeOver() {
   run.auto = false;
@@ -18053,6 +18343,7 @@ function drawCr7() {
   }
 }
 
+const pad2Color = () => (colorGap(T().accent, T().pad) > 25 ? T().accent : T().ex);
 function drawPaddle() {
   const { x, y, w, h } = paddle;
   // Cila: raket hızına göre hafif eğilir, top değince squash yapar (canlı hissi)
@@ -18068,18 +18359,18 @@ function drawPaddle() {
   // GÖRÜNMEZ RAKET: yalnızca vuruşta ve ara ara bir anlık belirir
   if (curseOn("gorunmez")) ctx.globalAlpha = Math.max(paddle.flash * 0.9, (state.time % 1.6) < 0.1 ? 0.45 : 0.03);
   const kor = pxWall.mode === "koridor";   // CR7 koridoru: turuncu raket
-  const blink = fxOn("stun") && (calmFx() || Math.floor(state.time * 12) % 2), pcol = pxSkin() ? pxSkin().pad : kor ? "#ff9f1c" : blink ? "#ff4d6d" : T().pad, ps = settings.paddleStyle;   // 27–29: turuncu raket
+  const blink = fxOn("stun") && (calmFx() || Math.floor(state.time * 12) % 2), pcol = onTwo && !blink ? pad2Color() : pxSkin() ? pxSkin().pad : kor ? "#ff9f1c" : blink ? "#ff4d6d" : T().pad, ps = settings.paddleStyle;   // 27–29: turuncu raket
   if (ps === "koseli") { ctx.fillStyle = pcol; ctx.fillRect(x, y, w, h); }
   else if (ps === "neon") {
     fillRR(x, y, w, h, 6, hexToRgba(pcol, 0.18));
     for (const [lw, c] of [[6, hexToRgba(pcol, 0.35)], [2, pcol]]) { ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.strokeRect(x + 1, y + 1, w - 2, h - 2); }
-  } else if (ps === "gokkusagi" && !kor) {   // koridorda gökkuşağı yerine turuncu parlak raket
+  } else if (ps === "gokkusagi" && !kor && !onTwo) {   // koridorda gökkuşağı yerine turuncu parlak raket
     const h0 = state.time * 120;
     fillRR(x, y, w, h, 6, blink ? "#ff4d6d" : lgrad(x, 0, x + w, 0, [0, 1, 2, 3, 4].map(i => `hsl(${(h0 + i * 70) % 360},90%,62%)`)));
   } else {                      // parlak: gölge + dikey degrade + vurgu renginde uç kapakları + üst parlama
     fillRR(x + 2, y + 4, w, h, 7, "rgba(0,0,0,0.3)");
     fillRR(x, y, w, h, 7, lgrad(0, y, 0, y + h, [shade(pcol, 0.45), pcol, shade(pcol, -0.35)]));
-    fillRR(x, y, 9, h, [7, 0, 0, 7], pxSkin() ? pxSkin().cap : T().accent);
+    fillRR(x, y, 9, h, [7, 0, 0, 7], onTwo ? T().b2 : pxSkin() ? pxSkin().cap : T().accent);
     fillRR(x + w - 9, y, 9, h, [0, 7, 7, 0]);
     fillRR(x + 8, y + 2, w - 16, 3, 2, "rgba(255,255,255,0.45)");
   }
@@ -18096,7 +18387,7 @@ function drawPaddle() {
   ctx.globalAlpha = 1;
   ctx.restore();                // raket eğim/squash dönüşümü sonu
   if (fxOn("reverse")) text("⇄ " + tr("TERS") + " ⇄", x + w / 2, y + h + 14, "bold 12px monospace", "#ff4d6d");   // yazı eğilmez
-  if (state.shield > 0) {       // kalkan çizgisi
+  if (state.shield > 0 && !onTwo) {       // kalkan çizgisi
     ctx.globalAlpha = 0.6 + 0.3 * Math.sin(state.time * 8);
     ctx.fillStyle = "#64dfdf";
     ctx.fillRect(0, H - 6, W, 3);
@@ -18385,7 +18676,7 @@ function drawHudChallenge() {
   const label = dc.done ? tr("🎬 TAMAM! +{n}", { n: dc.reward })
     : (missed ? "✗ " : "🎬 ") + dc.text + (target && !missed ? " (" + v + "/" + target + (dc.limit ? " ⏱ " + left : "") + ")" : "");
   ctx.globalAlpha = missed ? 0.55 : 1;
-  text(label, W - 20, H - 14, "bold 10px monospace", dc.done ? T().b2 : T().dim, "right", smallUi ? 210 : W / 2 - 30);
+  text(label, run.duo ? W / 2 : W - 20, H - 14, "bold 10px monospace", dc.done ? T().b2 : T().dim, run.duo ? "center" : "right", smallUi ? 210 : W / 2 - 30);   // iki kişilikte raketlerin arasında
   ctx.globalAlpha = 1;
 }
 function drawPowerups() {
@@ -18651,6 +18942,8 @@ function drawScreens() {
     ctx.globalAlpha = pulse;
     if (!run.auto) outlinedText(lastInputPad ? tr("topu fırlat: {k}", { k: "A" }) : lastInputTouch ? tr("topu fırlat: dokun") : tr("topu fırlat: tıkla / boşluk"), W / 2, H - 90, smallUi ? "bold 30px monospace" : "bold 17px monospace", T().text);
     ctx.globalAlpha = 1;
+    if (run.duo && state.level === 1 && state.lvStart == null) outlinedText("👥 " + (run.duoAi ? tr("Sağdaki raket senin") : lastInputTouch ? tr("Herkes kendi raketini sürükler") : tr("Sol: A D  ·  Sağ: ← → ya da fare")),
+                                                                              W / 2, H - (smallUi ? 134 : 122), smallUi ? "bold 24px monospace" : "bold 15px monospace", "#ffd60a");
     if (run.campaign && state.lvStart == null) outlinedText("⭐ " + starGoal(), W / 2, H - (smallUi ? 134 : 122), smallUi ? "bold 24px monospace" : "bold 14px monospace", "#ffd60a");
     if (pxWall.tunnels.length) outlinedText(tr("Topu tünele sok · sarı +3 ve turuncu x3 küpleri raketle yakala"), W / 2, H - 62, smallUi ? "bold 20px monospace" : "bold 13px monospace", "#9fd3ff");   // yalnız tüneli olan modlarda
   } else if (m === "playing" && state.resumeIn > 0) {
@@ -18709,6 +19002,7 @@ function drawScreens() {
     rows.push([run.rush ? "👹 " + rushCount() + " · ⏱ " + fmtTime(Math.round(state.time)) : tr("Bölüm {level} · Süre {time}", { level: state.level, time: fmtTime(Math.round(state.time)) }), "15px monospace", T().text, 40]);
     rows.push([tr("Tuğla {bricks} · En iyi combo ×{combo}", { bricks: run.bricks, combo: run.bestCombo }), "15px monospace", T().text, 26]);
     rows.push([tr("Kapsül {powers} · Lanet {curses} · Boss {bosses}", { powers: run.powers, curses: state.cursesSurvived, bosses: run.bosses }), "14px monospace", CURSE_COLOR, 26]);
+    if (run.duo) rows.push(["👥 " + tr("Karşılanan top: sol {a} · sağ {b}", { a: run.duoHits[0], b: run.duoHits[1] }), "bold 15px monospace", T().accent, 28]);
     if (run.pacts.length) rows.push(["📜 " + pactNames(), "bold 12px monospace", CURSE_COLOR, 26]);
     if (run.song && typeof songLevel !== "undefined") rows.push(["🎵 " + songLevel.name + " · " + Math.round(songLevel.bpm) + " BPM", "bold 12px monospace", "#ffd166", 26]);
     else if (run.custom) rows.push(["✏️ " + (editor.name.trim() || tr("Benim bölümüm")), "bold 12px monospace", T().accent, 26]);
@@ -18793,7 +19087,7 @@ function draw() {
     ctx.restore();
   }
   ctx.globalAlpha = 1;
-  drawBolts(); drawMusicMid(); drawLasersAndBullets(); drawGhost(); drawCr7(); drawPaddle(); drawAim(); drawBalls();
+  drawBolts(); drawMusicMid(); drawLasersAndBullets(); drawGhost(); drawCr7(); drawPaddle(); if (run.duo) onPad2(drawPaddle); drawAim(); drawBalls();
   ctx.font = "bold 14px monospace";   // skor yazıları: kenarlıklı, büyüyerek belirir
   ctx.textAlign = "center";
   ctx.lineWidth = 3;
@@ -19116,7 +19410,7 @@ function drawMusicMid() {
       g.addColorStop(1, hexToRgba(col, 0));
       circle(b.x, b.y, rr, g);
     }
-    fillRR(paddle.x - 6, paddle.y - 5, paddle.w + 12, paddle.h + 10, 12, hexToRgba(col, (0.12 + 0.3 * music.beat) * k));
+    for (const q of run.duo ? [paddle, pad2] : [paddle]) fillRR(q.x - 6, paddle.y - 5, q.w + 12, paddle.h + 10, 12, hexToRgba(col, (0.12 + 0.3 * music.beat) * k));
   }
 }
 // Ekran düzleminde: vuruş flaşı (yalnızca "Tam" ayarında, düşük yoğunlukta)
@@ -19469,8 +19763,8 @@ function pointerAim(clientX) {
   if (run.auto) return;
   const rect = canvas.getBoundingClientRect();
   let x = (clientX - rect.left) * (W / rect.width);
-  if (fxOn("reverse")) x = W - x;                  // TERS kapsülü: fare aynalanır
-  const px = clamp(x - paddle.w / 2, state.inset, W - state.inset - paddle.w);
+  if (fxOn("reverse")) x = (run.duo ? W * (onTwo ? 0.5 : 1.5) : W) - x;   // TERS kapsülü: fare aynalanır (iki kişilikte herkes kendi yarısında)
+  const px = clamp(x - paddle.w / 2, padLo(), padHi() - paddle.w);
   if (curseOn("buz")) paddle.aimX = px; else paddle.x = px;   // buzda raket hedefe kayarak gider
 }
 // Tam ekran: tuval değil bütün sayfa büyür; yoksa paneller, pakt kartları ve Son Top Bahsi görünmez, oyun donmuş gibi durur
@@ -19606,6 +19900,7 @@ function replayPlan() {
   if (run.daily) return null;
   if (weekly.active) return startWeekly;
   if (run.song) return songLevel.levels.length ? startSongLevel : null;
+  if (run.duo) { const ai = run.duoAi; return () => startDuo(ai); }
   if (run.custom) { const ai = run.auto; return () => playEditorLevel(ai); }
   if (run.campaign) { const w = run.world, s = run.cstage; return () => startCampaign(w, s); }
   if (run.practice) { const l = (state.level - 1) % LEVELS.length + 1; const ai = run.auto; return () => startPractice(l, true, ai); }
@@ -19620,6 +19915,7 @@ function shareParts() {
     : run.custom ? "✏️ " + (editor.name.trim() || tr("Benim bölümüm"))
     : run.campaign ? tr("Kampanya") + " " + run.world + "-" + run.cstage
     : run.rush ? tr("👹 Boss Koşusu") + " · " + rushCount()
+    : run.duo ? tr("👥 İki kişilik") + (run.duoAi ? " 🤖" : "") + " · " + lvl
     : run.practice ? tr("Bölüm {n} pratiği", { n: (state.level - 1) % LEVELS.length + 1 })
     : (run.survival ? tr("🔥 HAYATTA KALMA") : tr("Klasik")) + " · " + lvl;
   const web = /^https?:$/.test(location.protocol), level = web && run.custom && editor.playKey === edKey() ? editorLink() : "";   // level: bölümün kendisi bağlantıda
@@ -19707,9 +20003,27 @@ function touchNudge(clientX) {
   touchX = clientX;
   if (fxOn("reverse")) dx = -dx;
   const base = curseOn("buz") && paddle.aimX != null ? paddle.aimX : paddle.x;
-  const px = clamp(base + dx, state.inset, W - state.inset - paddle.w);
+  const px = clamp(base + dx, padLo(), padHi() - paddle.w);
   if (curseOn("buz")) paddle.aimX = px; else paddle.x = px;
 }
+// İki kişilikte her parmak, değdiği yere yakın raketi yönetir; o raketi tutan başka parmak varsa öbürünü
+const duoFingers = new Map(), duoTouch = () => run.duo && !run.duoAi;      // parmak → { two: soldaki raket mi, x }
+function duoGrab(t) {
+  const rect = canvas.getBoundingClientRect(), x = (t.clientX - rect.left) * (W / rect.width);
+  let two = x < (paddle.x + paddle.w / 2 + pad2.x + pad2.w / 2) / 2;
+  const held = side => [...duoFingers.values()].some(f => f.two === side);
+  if (held(two) && !held(!two)) two = !two;
+  duoFingers.set(t.identifier, { two, x: t.clientX });
+  if (settings.touch !== "goreli") duoDrag(t);
+}
+function duoDrag(t) {
+  const f = duoFingers.get(t.identifier);
+  if (!f) return;
+  const go = () => { if (settings.touch === "goreli") { touchX = f.x; touchNudge(t.clientX); } else pointerAim(t.clientX); };
+  if (f.two) onPad2(go); else go();
+  f.x = t.clientX;
+}
+for (const ev of ["touchend", "touchcancel"]) document.addEventListener(ev, e => { for (const t of e.changedTouches) duoFingers.delete(t.identifier); });
 function touchDown(e) {
   e.preventDefault();
   lastInputTouch = true;
@@ -19718,11 +20032,13 @@ function touchDown(e) {
   const tap = e.changedTouches[0], first = e.touches.length === 1;
   if (first) touchX = tap.clientX;
   if (tryMenuModeClick(tap.clientX, tap.clientY)) return;   // menü hapları dokunmatikte de seçilebilsin
-  if (first && settings.touch !== "goreli") pointerAim(touchX);
+  if (duoTouch()) for (const t of e.changedTouches) duoGrab(t);
+  else if (first && settings.touch !== "goreli") pointerAim(touchX);
   userAction();
 }
 function touchDrag(e) {
   e.preventDefault();
+  if (duoTouch()) { for (const t of e.changedTouches) duoDrag(t); return; }
   if (settings.touch === "goreli" && touchX != null) touchNudge(e.touches[0].clientX); else pointerAim(e.touches[0].clientX);
 }
 canvas.addEventListener("touchstart", touchDown, { passive: false });
@@ -19759,7 +20075,7 @@ document.addEventListener("keydown", () => { lastInputTouch = lastInputPad = fal
 // Pakt kartları açıkken X / Y / B = 1. / 2. / 3. kart; Son Top Bahsi'nde A devam, B bitir
 // Menüde, duraklatınca ve oyun sonunda Y: düğme çubuğunda gezinme. Çubukta ve panellerde yön = gez, A = bas, B = geri
 const PAD_DEAD = 0.18;
-let padAxis = 0, padPrev = [], lastInputPad = false;
+let padAxis = 0, padAxis2 = 0, padPrev = [], lastInputPad = false;
 const padList = () => (navigator.getGamepads ? [...navigator.getGamepads()].filter(g => g && g.connected) : []);
 let padIndex = -1, padSeen = {};                 // kullanılan kolun sırası, her kolun son basılı/itili hâli
 const activePad = () => { const l = padList(); return l.find(g => g.index === padIndex) || l[0] || null; };
@@ -19842,10 +20158,14 @@ function leavePadBar() {
   padBar = false;
   if (document.activeElement && toolbar.contains(document.activeElement)) document.activeElement.blur();
 }
+function stickOf(g) {                             // çubuk ve yön tuşları: -1..1
+  const x = g.axes[0] || 0, on = i => (g.buttons[i] && g.buttons[i].pressed ? 1 : 0);
+  return clamp((Math.abs(x) > PAD_DEAD ? Math.sign(x) * (Math.abs(x) - PAD_DEAD) / (1 - PAD_DEAD) : 0) + on(15) - on(14), -1, 1);
+}
 function pollGamepad() {
   choosePad();
   const g = activePad();
-  padAxis = 0;
+  padAxis = padAxis2 = 0;
   if (!g) {
     if (padBar) leavePadBar();
     padPrev = [];
@@ -19854,9 +20174,7 @@ function pollGamepad() {
   }
   const on = i => !!(g.buttons[i] && g.buttons[i].pressed), now = g.buttons.map((_, i) => on(i));
   const hit = i => now[i] && !padPrev[i];
-  const x = g.axes[0] || 0;
-  if (Math.abs(x) > PAD_DEAD) padAxis = Math.sign(x) * (Math.abs(x) - PAD_DEAD) / (1 - PAD_DEAD);
-  padAxis = clamp(padAxis + (on(15) ? 1 : 0) - (on(14) ? 1 : 0), -1, 1);
+  padAxis = stickOf(g);
   if (padAxis || now.some(Boolean)) { lastInputPad = true; lastInputTouch = false; }
   if (padBar && !padIdle()) leavePadBar();                 // panelden oyun başladı
   const root = padRoot();
@@ -19873,6 +20191,11 @@ function pollGamepad() {
     else if (hit(1) && state.mode === "gameover") endToMenu();
     else if (hit(0)) userAction(true);
     if (hit(9)) togglePause();
+  }
+  if (duoTouch() && !root) {                       // iki kişilikte ilk kol soldaki, ikinci kol sağdaki raket
+    const l = padList();
+    padAxis2 = stickOf(l[0]);
+    padAxis = l[1] ? stickOf(l[1]) : 0;
   }
   padPrev = now;
 }
@@ -20030,10 +20353,12 @@ function nextToast() {
 // --- Sayaçlar ve başarımlar: oyun içi olaylar sayaçları canlı artırır, başarım anında açılır ---
 const run = { lifeLost: 0, ended: false, practice: false, daily: false, dailyFinished: false, survival: false, campaign: false, rush: false, world: 1, cstage: 1, bricks: 0, goldBricks: 0, powers: 0, bosses: 0, bestCombo: 0,
               zapBricks: 0, twinBricks: 0, virusBricks: 0, specials: 0, beats: 0, walls: 0, cubes: 0,
-              pacts: [], pactOfferLevel: 0, lastChanceUsed: false, song: false, custom: false, auto: false, noTime: 0, slowed: false };
+              pacts: [], pactOfferLevel: 0, lastChanceUsed: false, song: false, custom: false, auto: false, noTime: 0, slowed: false,
+              duo: false, duoAi: false, duoServe: false, duoHits: [0, 0] };
 const resetRun = () => Object.assign(run, { lifeLost: 0, ended: false, practice: false, daily: false, dailyFinished: false, survival: false, campaign: false, rush: false, world: 1, cstage: 1, bricks: 0, goldBricks: 0, powers: 0, bosses: 0, bestCombo: 0,
               zapBricks: 0, twinBricks: 0, virusBricks: 0, specials: 0, beats: 0, walls: 0, cubes: 0,
-              pacts: [], pactOfferLevel: 0, lastChanceUsed: false, song: false, custom: false, auto: false, noTime: 0, slowed: false });
+              pacts: [], pactOfferLevel: 0, lastChanceUsed: false, song: false, custom: false, auto: false, noTime: 0, slowed: false,
+              duo: false, duoAi: false, duoServe: false, duoHits: [0, 0] });
 function track(key, n = 1) {
   if (run.practice) return;
   career.stats[key] += n;
@@ -20055,7 +20380,7 @@ function endRun() {
   run.ended = true;
   career.stats.time += Math.round(state.time);
   // Kampanya 1–40 sayar, şarkı da kendi bölümlerini; klasik ilerleme değildir: pratik bölümlerini ve "N. bölüme ulaş" başarımlarını açmasın
-  if (!run.campaign && !run.song && !run.rush) trackBest("bestLevel", state.level);
+  if (!run.campaign && !run.song && !run.rush && !run.duo) trackBest("bestLevel", state.level);
 }
 function careerGameEnd() {
   if (run.practice) return;
@@ -20423,6 +20748,7 @@ $("help-grid").append(...[
   ["🔮", tr("Lanetler"), tr("Ara ara gelen süreli engellerdir. Lanet sürerken kırdığın her tuğla bir buçuk kat puan verir.")],
   ["👹", bare(tr("👹 Bosslar")), tr("Mermilerinden kaç: değerse raket kısa süre sersemler. Canı yarıya inince öfkelenir ve hızlanır.")],
   ["🟦", tr("Piksel duvarlar"), tr("12. bölümden sonra binlerce minik tuğla gelir. Düşen küpleri raketle yakala: +3 ve ×3 topları çoğaltır.")],
+  ["👥", bare(tr("👥 İki kişilik")), tr("Aynı ekranda iki raket, ortak skor ve can. Soldaki A ve D ile, sağdaki ← → ya da fareyle oynar. Telefonda herkes kendi raketini sürükler. İlk oyun kolu soldaki, ikincisi sağdaki raketi yönetir.")],
   ["💾", tr("Kaldığın yerden"), tr("Klasik oyun 2. bölümden itibaren her bölüm başında kaydedilir. Uzun süre tuğla kıramazsan oyun kapsül, küp ya da yıldırımla yardım eder.")],
 ].map(([icon, name, desc]) => el("div", { className: "help-card" }, el("strong", { textContent: icon + " " + name }), el("p", { textContent: desc }))));
 setupPanel(helpPanel, tr("❓ Nasıl oynanır"));
@@ -21047,7 +21373,7 @@ let lastTime = null;               // bölüm sonu kartı: { t, best, isNew }
 function recordLevelTime() {
   lastTime = null;
   if (run.custom && run.auto) { lastTime = { t: stageTime(), ai: true }; return; }     // yapay zekânın süresi: yalnız kartta görünür
-  const n = state.level, counted = (classicRun() || run.practice) && run.noTime !== n;   // noTime: yapay zekâ oynadı ya da oyun yavaştı
+  const n = state.level, counted = (classicRun() || run.practice) && !run.duo && run.noTime !== n;   // noTime: yapay zekâ oynadı ya da oyun yavaştı
   if (!counted || n > LEVELS.length || state.lvStart == null) return;
   const t = Math.max(0.1, Math.floor(stageTime() * 10) / 10);
   if (run.custom) { lastTime = recordEditorTime(t); return; }
@@ -21128,6 +21454,8 @@ setInterval(renderDailyBadge, 5000);     // gece yarısı ve ilk biten oyun
 toolbar.insertBefore(challengeBtn, careerBtn);
 onClick("daily-start", startDaily);
 onClick("survival-start", startSurvival);
+onClick("duo-start", () => startDuo(false));
+onClick("duo-ai", () => startDuo(true));
 onClick("ai-start", watchAi);
 onClick("ai-pick", () => {
   autoPick = !autoPick;
@@ -21835,7 +22163,7 @@ function updateBattle(dt) {
 }
 
 // --- Liderlik tablosu (bu cihazda) ---
-const leaderboard = { klasik: [], kapisma: [], kalma: [], kampanya: [], boss: [] };
+const leaderboard = { klasik: [], kapisma: [], kalma: [], kampanya: [], boss: [], ikili: [] };
 liveLoad("bb_leaderboard", () => { const l = store.get("bb_leaderboard", null); if (l) for (const k in leaderboard) if (Array.isArray(l[k])) leaderboard[k] = l[k].filter(r => r && Number.isFinite(r.score)).slice(0, 10); });
 function recordScore(mode, entry) {
   if (!entry.score) return 0;
@@ -22253,7 +22581,7 @@ function pactLines() {
 const pactNames = () => run.pacts.map(id => PACT_BY_ID[id] && (PACT_BY_ID[id].icon + " " + PACT_BY_ID[id].name)).filter(Boolean).join(" · ");
 
 // Paktlar yalnızca klasik koşuda, 1. ve her 5. bölümün başında sunulur.
-const pactEnabled = () => settings.pacts !== "kapali" && !battle.active && !run.daily && !run.practice && !run.survival && !run.rush && !weekly.active;
+const pactEnabled = () => settings.pacts !== "kapali" && !battle.active && !run.daily && !run.practice && !run.survival && !run.rush && !run.duo && !weekly.active;
 const pactOfferDue = level => level === 1 || level % 5 === 0;
 
 // Bu bölümle birlikte gelecek beş bölüm: bir sonraki pakt teklifine kadar olanlar (şarkı ve editör tek bölümdür, kampanya dünyanın sonunda biter)
@@ -22332,7 +22660,7 @@ onClick("pact-skip", skipPact);
 //     Günlük, pratik ve kapışmada teklif edilmez.
 // ======================================================================
 const lastChanceEl = $("lastchance");
-const lastChanceAvailable = () => !run.daily && !run.practice && !run.survival && !run.rush && !battle.active && !run.lastChanceUsed && !weekly.active;
+const lastChanceAvailable = () => !run.daily && !run.practice && !run.survival && !run.rush && !run.duo && !battle.active && !run.lastChanceUsed && !weekly.active;
 
 function showLastChance() {
   if (!lastChanceAvailable()) return false;
