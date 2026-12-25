@@ -114,7 +114,8 @@ body.focus.zonehint #touchhint { display: block; }
 #backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(2px); }
 .panel {
   position: fixed; z-index: 21; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(820px, calc(100vw - 24px));
-  max-height: calc(100vh - 32px); overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 0 18px 16px;
+  max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);   /* dvh: telefonda adres çubuğu açıkken ✕ ekrandan taşmasın */
+  overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 0 18px 16px;
   background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
 }
 /* Açılış cila: karartma yumuşak iner, panel hafif büyüyerek yerleşir */
