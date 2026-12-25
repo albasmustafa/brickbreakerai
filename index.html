@@ -191,9 +191,9 @@ body.focus.zonehint #touchhint { display: block; }
 #codex-tabs button.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 #codex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 7px; }
 .codex-card { display: flex; flex-direction: column; gap: 3px; padding: 8px 9px; background: var(--panel2); border: 1px solid var(--line);
-  border-radius: 10px; opacity: 0.5; filter: grayscale(0.8); min-height: 92px; }
-.codex-card.open { opacity: 0.85; filter: none; }
-.codex-card.got { opacity: 1; filter: none; border-color: #c77dff; box-shadow: inset 3px 0 0 #c77dff; }
+  border-radius: 10px; min-height: 92px; }
+.codex-card:not(.open):not(.got) .codex-icon { opacity: 0.5; filter: grayscale(0.8); }   /* yalnız simge soluk: ipucu okunsun */
+.codex-card.got { border-color: #c77dff; box-shadow: inset 3px 0 0 #c77dff; }
 .codex-card.got:hover { transform: translateY(-2px); box-shadow: inset 3px 0 0 #c77dff, 0 8px 18px -10px #c77dff; }
 .codex-icon { font-size: 24px; line-height: 1; }
 .codex-card strong { font-size: 12px; color: var(--uitext); }
@@ -628,6 +628,13 @@ function ink(color, board = theme.board) {
   for (let k = 0.08; contrast(c, board) < INK_MIN && k < 1; k += 0.08) c = "#" + from.map(v => Math.round(v + (to - v) * k).toString(16).padStart(2, "0")).join("");
   return (inkCache[color] = c);
 }
+// Sayfa arayüzü: yazı hem panelin (board) hem kartların (bg) üstünde okunur olmalı (WCAG AA 4,5)
+function uiInk(color) {
+  const { board, bg } = theme, to = relLum(board) > 0.25 ? 0 : 255, from = rgbOf(color);
+  let c = color;
+  for (let k = 0.06; Math.min(contrast(c, board), contrast(c, bg)) < 4.6 && k < 1; k += 0.06) c = "#" + from.map(v => Math.round(v + (to - v) * k).toString(16).padStart(2, "0")).join("");
+  return c;
+}
 const textInk = c => { if (c[0] !== "#" || c.length !== 7 || c === theme.bg || c === theme.board) return c; const l = relLum(c); return l < 0.03 || l > 0.85 ? c : ink(c); };
 function text(s, x, y, font, color, align = "center", maxW = W - 24) { ctx.font = fitFont(s, font, maxW); ctx.fillStyle = textInk(color); ctx.textAlign = align; ctx.fillText(s, x, y); }
 // Bir noktanın çevresinde ölçekle (yakınlaşma efektleri)
@@ -636,6 +643,18 @@ function zoomAt(z, cx = W / 2, cy = H / 2) { ctx.translate(cx, cy); ctx.scale(z,
 // --- DOM ---
 const $ = id => document.getElementById(id);
 // el("button", { className, textContent, onclick, dataset: {...}, "--c": renk }, ...çocuklar)
+// Seçili düğme: renk görmeyen ekran okuyucuya da söylenir
+function setActive(b, on) { b.classList.toggle("active", on); b.setAttribute("aria-pressed", on); }
+// Ayar satırındaki etiket, satırdaki kutunun / sürgünün ya da düğme grubunun adıdır
+function nameRows() {
+  for (const row of document.querySelectorAll(".setrow")) {
+    const label = row.querySelector(":scope > .label"), name = label && label.textContent.trim();
+    if (!name) continue;
+    const boxes = row.querySelectorAll("input, select, textarea");
+    for (const b of boxes) if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", name);
+    if (!boxes.length && row.querySelector("button")) { row.setAttribute("role", "group"); row.setAttribute("aria-label", name); }
+  }
+}
 function el(tag, props, ...kids) {
   const e = document.createElement(tag);
   for (const k in props || {}) {
@@ -12593,8 +12612,8 @@ function applyTheme() {
   document.body.style.background = r.background = t.bg;
   if (themeColorMeta) themeColorMeta.content = t.bg;
   const vars = {
-    "--board": hexToRgba(t.board, 0.8), "--boardvid": hexToRgba(t.board, 0.62), "--uitext": t.text, "--uidim": ink(t.dim), "--accent-text": ink(t.accent), "--inkmix": relLum(t.board) > 0.25 ? "50%" : "0%",
-    "--accent": t.accent, "--accent-ink": relLum(t.accent) > 0.35 ? "#111111" : "#ffffff", "--panel": t.board,
+    "--board": hexToRgba(t.board, 0.8), "--boardvid": hexToRgba(t.board, 0.62), "--uitext": t.text, "--uidim": uiInk(t.dim), "--accent-text": uiInk(t.accent), "--inkmix": relLum(t.board) > 0.25 ? "50%" : "24%",
+    "--accent": t.accent, "--accent-ink": contrast(t.accent, "#111111") > contrast(t.accent, "#ffffff") ? "#111111" : "#ffffff", "--panel": t.board,
     "--panel2": t.bg, "--panel-soft": hexToRgba(t.board, 0.6), "--line": hexToRgba(t.un, 0.7),
   };
   for (const k in vars) r.setProperty(k, vars[k]);
@@ -17711,7 +17730,7 @@ function buildRows(container, rows, target, onChange) {
   refreshRows(container, target);
 }
 const refreshRows = (container, target) => {
-  for (const b of container.querySelectorAll("[data-opt]")) b.classList.toggle("active", String(target[b.dataset.opt]) === b.dataset.val);
+  for (const b of container.querySelectorAll("[data-opt]")) setActive(b, String(target[b.dataset.opt]) === b.dataset.val);
 };
 
 // --- Araç çubuğu ---
@@ -18699,7 +18718,7 @@ function renderCodex() {
       el("span", { className: "codex-count", textContent: seen ? tr("{n} kez · Sv.{lvl}", { n: st.count, lvl }) + (lvl === 3 ? " ★" : "") : tr("Keşfedilmedi") }),
       el("span", { className: "codex-desc", textContent: seen ? c.desc : c.hint }));
   }));
-  for (const b of codexPanel.querySelectorAll("[data-codex]")) b.classList.toggle("active", b.dataset.codex === codexTab);
+  for (const b of codexPanel.querySelectorAll("[data-codex]")) setActive(b, b.dataset.codex === codexTab);
 }
 for (const b of codexPanel.querySelectorAll("[data-codex]")) b.addEventListener("click", () => { codexTab = b.dataset.codex; renderCodex(); });
 calmAsks.push(askTwice("codex-reset", tr("Emin misin? Tüm kartlar silinir — tekrar tıkla"), () => {
@@ -20316,7 +20335,7 @@ toolbar.insertBefore(versusBtn, careerBtn);
 function refreshVersusUI() {
   vsName.value = vsCfg.name;
   refreshRows(versusPanel, vsCfg);
-  for (const b of versusPanel.querySelectorAll("[data-lb]")) b.classList.toggle("active", b.dataset.lb === lbMode);
+  for (const b of versusPanel.querySelectorAll("[data-lb]")) setActive(b, b.dataset.lb === lbMode);
   $("net-hostbox").hidden = net.role !== "host";
   $("net-joinbox").hidden = net.role !== "guest";
   renderRankCards();
@@ -20834,13 +20853,13 @@ function renderEditor() {
       b.classList.toggle("locked", edLocked(r));
       b.setAttribute("aria-label", (r + 1) + "×" + (c + 1) + " " + (editor.rows[r][c] === "." ? "" : tr(ED_NAMES[editor.rows[r][c]])));
     }
-    edSlides[r].classList.toggle("active", !!editor.slide[r]);
+    setActive(edSlides[r], !!editor.slide[r]);
     edSlides[r].disabled = edLocked(r);
   }
   edGrid.classList.toggle("boss", editor.boss >= 0);
-  for (const b of $("ed-palette").children) b.classList.toggle("active", b.dataset.ch === editor.brush);
-  for (const b of $("ed-boss").children) b.classList.toggle("active", +b.dataset.boss === editor.boss);
-  $("ed-mirror").classList.toggle("active", editor.mirror);
+  for (const b of $("ed-palette").children) setActive(b, b.dataset.ch === editor.brush);
+  for (const b of $("ed-boss").children) setActive(b, +b.dataset.boss === editor.boss);
+  setActive($("ed-mirror"), editor.mirror);
   saveDraft();
   $("ed-undo").disabled = !editor.undo.length;
   $("ed-play").disabled = !edPlayable();
@@ -21085,6 +21104,7 @@ function frame(now) {
   updateCursor();
   requestAnimationFrame(frame);
 }
+nameRows();                      // bütün paneller kuruldu
 requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
 // Uygulama olarak kurulabilir ve çevrim dışı çalışır (yalnızca http/https üzerinden; dosyadan açınca gerekmez).
 // Bağlantılar buradan eklenir: tek dosya diskten açılınca tarayıcı eksik dosya hatası vermesin

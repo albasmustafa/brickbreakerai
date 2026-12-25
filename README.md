@@ -248,7 +248,8 @@ Kendi bölümünü çiz, test et ve arkadaşınla paylaş.
 ## Erişilebilirlik ve performans
 
 - **Klavyeyle oyna:** tüm menüler Tab ve Enter ile gezilir, Esc paneli kapatır. Lanet Paktı kartları **1 / 2 / 3** ile seçilir, **0** pakt yok.
-- **Ekran okuyucu:** bölüm, boss ve oyun sonu duyuruları okunur.
+- **Ekran okuyucu:** bölüm, boss ve oyun sonu duyuruları okunur. Her ayarın adı ve hangi seçeneğin açık olduğu da söylenir.
+- **Okunur yazı:** panellerdeki yazılar 28 hazır temanın hepsinde WCAG AA karşıtlığını (4,5:1) tutar; soluk kalan renk kendiliğinden koyulaşır ya da açılır.
 - **⚙️ Ayarlar → Renk körü dostu:** tuğla renkleri renk körlüğünde de ayırt edilen bir palete geçer ve her tuğlada kalan vuruş noktacıkları çıkar.
 - **⚙️ Ayarlar → Parlama ve yanıp sönme: Azaltılmış:** müzik flaşı kapanır, hızlı yanıp sönmeler durur (ışığa duyarlıysan bunu seç).
 - **⚙️ Ayarlar → Grafik kalitesi:** Otomatik (oyun takılırsa kendiliğinden düşük kaliteye geçer), Yüksek ya da Düşük (yavaş cihaz). 300 topluk fırtına artık eskisinin yaklaşık iki katı hızlı çiziliyor.
