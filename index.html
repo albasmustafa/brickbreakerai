@@ -48,8 +48,14 @@ canvas {
   background: var(--board); border-radius: 14px; touch-action: none;
 }
 #stage.hasbg canvas { background: var(--boardvid); }
-#stage:fullscreen { display: flex; align-items: center; justify-content: center; background: var(--panel2); border-radius: 0; }
-#stage:fullscreen canvas { width: min(100vw, 133.33vh); }
+/* Tam ekran: bütün sayfa büyür (paneller, pakt kartları ve bildirimler görünür kalsın). Oynarken (fsplay) tuval ekranı kaplar, durunca çubuklar gelir */
+body.fs canvas { width: min(calc(100vw - 32px), calc((100vh - 150px) * 4 / 3)); }
+body.fsplay { padding: 0; gap: 0; height: 100vh; overflow: hidden; }
+body.fsplay #toolbar, body.fsplay #mediabar { display: none; }
+body.fsplay #stage, body.fsplay canvas, body.fsplay #bgvid { border-radius: 0; }
+body.fsplay canvas { width: min(100vw, 133.33vh); }
+@media (min-aspect-ratio: 4/3) { body.fsplay.fsvs canvas { width: min(calc(100vw - 230px), 133.33vh); } body.fsplay.fsvs #opponents { max-height: 100vh; } }
+body.fsplay #pactbar { position: fixed; z-index: 15; left: 50%; top: 56%; transform: translate(-50%, -50%); background: var(--panel); }
 
 /* Dokunmatikte oynarken (body.focus): çubuklar gizlenir, boşalan yer raketi sürükleme alanı olur. Dik tutuşta yer korunur ki tuval zıplamasın */
 body.focus #toolbar, body.focus #mediabar { visibility: hidden; }
@@ -1523,6 +1529,8 @@ const I18N_KEYS = [
 "📋 Skorun panoya kopyalandı", // 897
 "⚠️ Skor kopyalanamadı", // 898
 "⚠️ “{name}” adında başka bir bölümün var. Üstüne yazmak için yeniden kaydet.", // 899
+"📱 Tam ekran için", // 900
+"Paylaş → Ana Ekrana Ekle", // 901
 ];
 const I18N_DATA = {};
 
@@ -1923,6 +1931,7 @@ I18N_DATA.en = {
 897: "📋 Score copied to clipboard",
 898: "⚠️ Could not copy the score",
 899: "⚠️ You already have another level named “{name}”. Save again to overwrite it.",
+900: "📱 For full screen", 901: "Share → Add to Home Screen",
 };
 
 // ======================================================================
@@ -2322,6 +2331,7 @@ I18N_DATA.de = {
 897: "📋 Punktzahl in die Zwischenablage kopiert",
 898: "⚠️ Punktzahl konnte nicht kopiert werden",
 899: "⚠️ Du hast schon ein anderes Level namens „{name}“. Zum Überschreiben erneut speichern.",
+900: "📱 Für Vollbild", 901: "Teilen → Zum Home-Bildschirm",
 };
 
 // ======================================================================
@@ -2721,6 +2731,7 @@ I18N_DATA.fr = {
 897: "📋 Score copié dans le presse-papiers",
 898: "⚠️ Impossible de copier le score",
 899: "⚠️ Tu as déjà un autre niveau nommé « {name} ». Enregistre à nouveau pour le remplacer.",
+900: "📱 Pour le plein écran", 901: "Partager → Sur l’écran d’accueil",
 };
 
 // ======================================================================
@@ -3120,6 +3131,7 @@ I18N_DATA.es = {
 897: "📋 Puntuación copiada al portapapeles",
 898: "⚠️ No se pudo copiar la puntuación",
 899: "⚠️ Ya tienes otro nivel llamado «{name}». Guarda de nuevo para sobrescribirlo.",
+900: "📱 Para pantalla completa", 901: "Compartir → Añadir a pantalla de inicio",
 };
 
 // ======================================================================
@@ -3519,6 +3531,7 @@ I18N_DATA.it = {
 897: "📋 Punteggio copiato negli appunti",
 898: "⚠️ Impossibile copiare il punteggio",
 899: "⚠️ Hai già un altro livello chiamato “{name}”. Salva di nuovo per sovrascriverlo.",
+900: "📱 Per lo schermo intero", 901: "Condividi → Aggiungi alla schermata Home",
 };
 
 // ======================================================================
@@ -3918,6 +3931,7 @@ I18N_DATA.pt = {
 897: "📋 Pontuação copiada para a área de transferência",
 898: "⚠️ Não foi possível copiar a pontuação",
 899: "⚠️ Você já tem outra fase chamada “{name}”. Salve de novo para substituí-la.",
+900: "📱 Para tela cheia", 901: "Compartilhar → Adicionar à Tela de Início",
 };
 
 // ======================================================================
@@ -4317,6 +4331,7 @@ I18N_DATA.ru = {
 897: "📋 Счёт скопирован в буфер обмена",
 898: "⚠️ Не удалось скопировать счёт",
 899: "⚠️ У тебя уже есть другой уровень «{name}». Сохрани ещё раз, чтобы заменить его.",
+900: "📱 Для полного экрана", 901: "Поделиться → На экран «Домой»",
 };
 
 // ======================================================================
@@ -4716,6 +4731,7 @@ I18N_DATA.uk = {
 897: "📋 Рахунок скопійовано в буфер обміну",
 898: "⚠️ Не вдалося скопіювати рахунок",
 899: "⚠️ У тебе вже є інший рівень «{name}». Збережи ще раз, щоб замінити його.",
+900: "📱 Для повного екрана", 901: "Поширити → На початковий екран",
 };
 
 // ======================================================================
@@ -5115,6 +5131,7 @@ I18N_DATA.pl = {
 897: "📋 Wynik skopiowany do schowka",
 898: "⚠️ Nie udało się skopiować wyniku",
 899: "⚠️ Masz już inny poziom o nazwie „{name}”. Zapisz ponownie, aby go nadpisać.",
+900: "📱 Aby włączyć pełny ekran", 901: "Udostępnij → Do ekranu początkowego",
 };
 
 // ======================================================================
@@ -5514,6 +5531,7 @@ I18N_DATA.nl = {
 897: "📋 Score gekopieerd naar klembord",
 898: "⚠️ Score kon niet worden gekopieerd",
 899: "⚠️ Je hebt al een ander level met de naam “{name}”. Sla opnieuw op om het te overschrijven.",
+900: "📱 Voor volledig scherm", 901: "Deel → Zet op beginscherm",
 };
 
 // ======================================================================
@@ -5913,6 +5931,7 @@ I18N_DATA.sv = {
 897: "📋 Poängen kopierades till urklipp",
 898: "⚠️ Det gick inte att kopiera poängen",
 899: "⚠️ Du har redan en annan bana som heter ”{name}”. Spara igen för att skriva över den.",
+900: "📱 För helskärm", 901: "Dela → Lägg till på hemskärmen",
 };
 
 // ======================================================================
@@ -6312,6 +6331,7 @@ I18N_DATA.el = {
 897: "📋 Το σκορ αντιγράφηκε στο πρόχειρο",
 898: "⚠️ Δεν ήταν δυνατή η αντιγραφή του σκορ",
 899: "⚠️ Έχεις ήδη άλλη πίστα με όνομα «{name}». Αποθήκευσε ξανά για να την αντικαταστήσεις.",
+900: "📱 Για πλήρη οθόνη", 901: "Κοινή χρήση → Προσθήκη στην οθόνη Αφετηρίας",
 };
 
 // ======================================================================
@@ -6711,6 +6731,7 @@ I18N_DATA.cs = {
 897: "📋 Skóre zkopírováno do schránky",
 898: "⚠️ Skóre se nepodařilo zkopírovat",
 899: "⚠️ Už máš jinou úroveň s názvem „{name}“. Ulož znovu, chceš-li ji přepsat.",
+900: "📱 Pro celou obrazovku", 901: "Sdílet → Přidat na plochu",
 };
 
 // ======================================================================
@@ -7110,6 +7131,7 @@ I18N_DATA.ro = {
 897: "📋 Scorul a fost copiat în clipboard",
 898: "⚠️ Scorul nu a putut fi copiat",
 899: "⚠️ Ai deja alt nivel numit „{name}”. Salvează din nou ca să-l suprascrii.",
+900: "📱 Pentru ecran complet", 901: "Partajați → Adăugați la ecranul principal",
 };
 
 // ======================================================================
@@ -7509,6 +7531,7 @@ I18N_DATA.hu = {
 897: "📋 Pontszám a vágólapra másolva",
 898: "⚠️ A pontszámot nem sikerült másolni",
 899: "⚠️ Már van egy másik „{name}” nevű pályád. A felülíráshoz mentsd el újra.",
+900: "📱 Teljes képernyőhöz", 901: "Megosztás → Főképernyőhöz adás",
 };
 
 // ======================================================================
@@ -7908,6 +7931,7 @@ I18N_DATA.az = {
 897: "📋 Xalın buferə kopyalandı",
 898: "⚠️ Xalı kopyalamaq olmadı",
 899: "⚠️ “{name}” adlı başqa bir bölümün var. Üstünə yazmaq üçün yenidən yadda saxla.",
+900: "📱 Tam ekran üçün", 901: "Paylaş → Əsas ekrana əlavə et",
 };
 
 // ======================================================================
@@ -8307,6 +8331,7 @@ I18N_DATA.ar = {
 897: "📋 تم نسخ نتيجتك إلى الحافظة",
 898: "⚠️ تعذّر نسخ النتيجة",
 899: "⚠️ لديك بالفعل مرحلة أخرى باسم «{name}». احفظ مرة أخرى لاستبدالها.",
+900: "📱 لملء الشاشة", 901: "مشاركة ← إضافة إلى الشاشة الرئيسية",
 };
 
 // ======================================================================
@@ -8706,6 +8731,7 @@ I18N_DATA.fa = {
 897: "📋 امتیازت در کلیپ‌بورد کپی شد",
 898: "⚠️ کپی امتیاز ممکن نشد",
 899: "⚠️ مرحلهٔ دیگری با نام «{name}» داری. برای جایگزینی دوباره ذخیره کن.",
+900: "📱 برای تمام‌صفحه", 901: "هم‌رسانی ← افزودن به صفحهٔ اصلی",
 };
 
 // ======================================================================
@@ -9105,6 +9131,7 @@ I18N_DATA.hi = {
 897: "📋 आपका स्कोर क्लिपबोर्ड पर कॉपी हुआ",
 898: "⚠️ स्कोर कॉपी नहीं हो सका",
 899: "⚠️ “{name}” नाम का एक और लेवल पहले से है। उसे बदलने के लिए फिर से सहेजें।",
+900: "📱 फ़ुल स्क्रीन के लिए", 901: "शेयर करें → होम स्क्रीन में जोड़ें",
 };
 
 // ======================================================================
@@ -9504,6 +9531,7 @@ I18N_DATA.id = {
 897: "📋 Skor disalin ke papan klip",
 898: "⚠️ Skor tidak dapat disalin",
 899: "⚠️ Kamu sudah punya level lain bernama “{name}”. Simpan lagi untuk menimpanya.",
+900: "📱 Untuk layar penuh", 901: "Bagikan → Tambah ke Layar Utama",
 };
 
 // ======================================================================
@@ -9903,6 +9931,7 @@ I18N_DATA.vi = {
 897: "📋 Đã sao chép điểm vào bộ nhớ tạm",
 898: "⚠️ Không thể sao chép điểm",
 899: "⚠️ Bạn đã có màn khác tên “{name}”. Lưu lại lần nữa để ghi đè.",
+900: "📱 Để xem toàn màn hình", 901: "Chia sẻ → Thêm vào MH chính",
 };
 
 // ======================================================================
@@ -10302,6 +10331,7 @@ I18N_DATA.zh = {
 897: "📋 得分已复制到剪贴板",
 898: "⚠️ 无法复制得分",
 899: "⚠️ 你已有另一个名为“{name}”的关卡。再次保存即可覆盖。",
+900: "📱 全屏游玩方法", 901: "共享 → 添加到主屏幕",
 };
 
 // ======================================================================
@@ -10701,6 +10731,7 @@ I18N_DATA.ja = {
 897: "📋 スコアをクリップボードにコピーしました",
 898: "⚠️ スコアをコピーできませんでした",
 899: "⚠️ 「{name}」という別のステージがすでにあります。上書きするにはもう一度保存してください。",
+900: "📱 全画面で遊ぶには", 901: "共有 → ホーム画面に追加",
 };
 
 // ======================================================================
@@ -11100,6 +11131,7 @@ I18N_DATA.ko = {
 897: "📋 점수가 클립보드에 복사되었습니다",
 898: "⚠️ 점수를 복사할 수 없습니다",
 899: "⚠️ ‘{name}’(이)라는 다른 레벨이 이미 있어요. 덮어쓰려면 다시 저장하세요.",
+900: "📱 전체 화면으로 하려면", 901: "공유 → 홈 화면에 추가",
 };
 
 // ======================================================================
@@ -16253,7 +16285,7 @@ const refreshThemeButton = () => { themeBtn.textContent = "🎨 " + themeName(T(
 toolBtn(tr("🎲 Tema"), tr("Sonsuz rastgele tema (R)"), () => { pauseGame(); randomTheme(); });
 const studioBtn = toolBtn(tr("🖌️ Tema stüdyosu"), tr("Temaları gez, düzenle, kaydet, paylaş"), () => togglePanel(themePanel, refreshThemeUI));
 const settingsBtn = toolBtn(tr("⚙️ Ayarlar"), tr("Ses, zorluk, lanetler, görünüm, müzik"), () => togglePanel(settingsPanel));
-toolBtn("🖥️", tr("Tam ekran (F)"), () => toggleFullscreen());
+const fsBtn = toolBtn("🖥️", tr("Tam ekran (F)"), () => toggleFullscreen());
 refreshMuteButton();
 refreshThemeButton();
 
@@ -16359,9 +16391,30 @@ function pointerAim(clientX) {
   const px = clamp(x - paddle.w / 2, state.inset, W - state.inset - paddle.w);
   if (curseOn("buz")) paddle.aimX = px; else paddle.x = px;   // buzda raket hedefe kayarak gider
 }
+// Tam ekran: tuval değil bütün sayfa büyür; yoksa paneller, pakt kartları ve Son Top Bahsi görünmez, oyun donmuş gibi durur
+const fsElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;   // webkit: eski Safari
+const fsRoot = document.documentElement, fsEnter = fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen;
+const isIOS = /iPhone|iPod/.test(navigator.userAgent), isInstalled = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+let fsLeaving = false, fsPlay = false;
+if (!fsEnter && !(isIOS && !isInstalled)) fsBtn.hidden = true;     // işe yaramayan düğme durmasın
 function toggleFullscreen() {
-  if (document.fullscreenElement) document.exitFullscreen();
-  else if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
+  if (fsElement()) { fsLeaving = true; (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+  if (fsEnter) { const q = fsEnter.call(fsRoot); if (q && q.catch) q.catch(() => {}); }
+  else if (isIOS && !isInstalled) toast(tr("📱 Tam ekran için"), tr("Paylaş → Ana Ekrana Ekle"), "#4cc9f0");   // iPhone sayfaları tam ekran yapamaz
+}
+for (const ev of ["fullscreenchange", "webkitfullscreenchange"]) document.addEventListener(ev, () => {
+  const on = !!fsElement();
+  document.body.classList.toggle("fs", on);
+  if (!on && !fsLeaving) pauseGame();              // Esc tam ekrandan çıkarır ama tuş oyuna gelmez: top düşmesin
+  fsLeaving = false;
+  updateFullscreen();
+  applyGfx();
+});
+// Her karede; sınıf yalnız değişince yazılır. Dokunmatikte duraklatınca tuval küçülmez (düğmeler parmağın altından kaymasın)
+function updateFullscreen() {
+  const m = state.mode, on = !!fsElement() && (["serve", "playing", "levelclear", "lastchance"].includes(m) || (m === "paused" && lastInputTouch));
+  if (on) document.body.classList.toggle("fsvs", !$("opponents").hidden);
+  if (on !== fsPlay) document.body.classList.toggle("fsplay", fsPlay = on);
 }
 // Harf tuşları: Latin olmayan düzende (Kiril, Yunan, Arap, Kore…) ve giriş yöntemi açıkken tuşun yerine bakılır; Latin düzenlerde yazılan harf geçerli
 const keyName = e => {
@@ -19189,8 +19242,10 @@ const perf = { auto: false, ema: 1 / 60, slowFor: 0, fps: 60 };
 const PERF_SLOW_DT = 1 / 45, PERF_SLOW_TIME = 2.5;
 const lowGfx = () => settings.gfx === "dusuk" || (settings.gfx === "oto" && perf.auto);
 // Kaliteyi uygula: piksel yoğunluğu değişince sprite önbellekleri ve piksel duvar yeniden çizilir
+// Tam ekranda tuval büyür: bulanık görünmesin diye ekrandaki boyuna göre (çeyrek adımlarla, en çok 2×) daha sık çizilir
+const fsScale = () => (fsElement() ? Math.max(1, Math.min(innerWidth, innerHeight * W / H) / W) : 1);
 function applyGfx() {
-  const want = lowGfx() ? 1 : NATIVE_DPR;
+  const want = lowGfx() ? 1 : Math.min(2, Math.ceil(NATIVE_DPR * fsScale() * 4) / 4);
   if (want === DPR) return false;
   setRenderScale(want);
   brickSprites.clear();
@@ -19212,6 +19267,7 @@ function perfSample(dt) {
   }
 }
 applyGfx();
+window.addEventListener("resize", applyGfx);
 
 // ======================================================================
 // js/main.js
@@ -19261,6 +19317,7 @@ function frame(now) {
   if (!(state.resumeIn > 0)) updateBattle(dt);
   draw();
   updateAwake();
+  updateFullscreen();
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
