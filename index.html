@@ -17131,7 +17131,10 @@ function drawHUD() {
     if (left > 0) text("⭐ " + fmtTime(left), W - 20, H - 34, smallUi ? "bold 20px monospace" : "bold 13px monospace", left <= 10 ? "#ff4d6d" : "#ffd60a", "right");
   }
   const pn = pactNames();
-  if (pn) text("📜 " + (smallUi ? pn.replace(/[^\p{Extended_Pictographic}]+/gu, " ") : pn), 20, H - 14, smallUi ? "bold 18px monospace" : "bold 10px monospace", T().dim, "left", smallUi ? 160 : W / 2 - 30);
+  // Çok paktta adlar sağdaki görev yazısına taşar: yalnız simgeleri kalır (etkileri duraklatma kartında yazar)
+  ctx.font = "bold 10px monospace";
+  const icons = smallUi || (pn && ctx.measureText(pn).width > W / 2 - 60);
+  if (pn) text("📜 " + (icons ? pn.replace(/[^\p{Extended_Pictographic}]+/gu, " ") : pn), 20, H - 14, smallUi ? "bold 18px monospace" : icons ? "bold 13px monospace" : "bold 10px monospace", T().dim, "left", smallUi ? 160 : W / 2 - 30);
   drawBattleHUD();
 }
 function drawHudLeft() {
@@ -17506,7 +17509,10 @@ function drawScreens() {
   } else if (m === "paused") {
     overlay(0.35);
     cardIn();
-    drawCard(W / 2, H / 2, 380, 230);
+    // Etkin paktlar düğmelerin altında: 5'e kadar etkisiyle, fazlası ikişerli yalnız adıyla
+    const pacts = pactLines(), lh = smallUi && pacts.length > 4 ? 19 : 22, ph = pacts.length ? 10 + pacts.length * lh : 0;
+    drawCard(W / 2, H / 2 + ph / 2, ph ? 570 : 380, 230 + ph);
+    pacts.forEach((s, i) => text(s, W / 2, H / 2 + 116 + i * lh, (smallUi ? 17 : 14) + "px monospace", CURSE_COLOR, "center", 540));
     titleText(tr("DURAKLATILDI"), W / 2, H / 2 - 56, 34, T().text, T().accent, 350);
     const key = k => (lastInputTouch ? "" : " (" + k + ")");
     drawPauseChoice(H / 2 - 28, "▶ " + tr("Devam et") + key(lastInputPad ? "A" : "P"), true);
@@ -20936,6 +20942,13 @@ const pactCurseDurMul = () => pactMods().curseDurMul;
 const pactCurseBonusAdd = () => pactMods().curseBonusAdd;
 const pactGoldMul = () => pactMods().goldMul;
 const pactNoCurses = () => pactMods().noCurses;
+function pactLines() {
+  const list = run.pacts.map(id => PACT_BY_ID[id]).filter(Boolean);
+  if (list.length <= 5) return list.map(p => p.icon + " " + p.name + ": " + p.desc);
+  const out = [];
+  for (let i = 0; i < list.length; i += 2) out.push(list.slice(i, i + 2).map(p => p.icon + " " + p.name).join("  ·  "));
+  return out;
+}
 const pactNames = () => run.pacts.map(id => PACT_BY_ID[id] && (PACT_BY_ID[id].icon + " " + PACT_BY_ID[id].name)).filter(Boolean).join(" · ");
 
 // Paktlar yalnızca klasik koşuda, 1. ve her 5. bölümün başında sunulur.
