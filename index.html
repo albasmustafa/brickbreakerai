@@ -14505,7 +14505,7 @@ function killBoss() {
   addScore(bonus);
   addFloater(cx, cy, "+" + bonus, "#ffd166");
   callout(tr("{name} YENİLDİ!", { name: tr(bo.name) }), "#ffd166");
-  codexBump("boss:" + bo.name);
+  if (!run.custom) codexBump("boss:" + bo.name);   // editörde boss seçip yenmek kartını açmaz
   run.bosses++;
   track("bosses");
   battleCharge(12);
@@ -20588,7 +20588,8 @@ const ED_BOSS_ROWS = 5;
 const ED_CHARS = ".123XEZ$+HATIVS";
 const ED_CHAR_RE = /^[.123XEZ$+HATIVS]{10}>?$/;
 const ED_MAX_SAVED = 30;
-const ED_BOSSES = LEVELS.filter(l => l.boss).map(l => l.boss);
+// Paylaşım kodunda sıra numarası durur: yeni boss sona eklenir, sıra değişmez (klasik 3 + kampanya 8)
+const ED_BOSSES = [...LEVELS, ...CAMPAIGN.flatMap(w => w.levels)].filter(l => l.boss).map(l => l.boss);
 // Palet: karakter → kısa ad (koleksiyon ve harita açıklamasıyla aynı adlar)
 const ED_PALETTE = [
   [".", N_("Silgi")], ["1", N_("1 vuruş")], ["2", N_("2 vuruş")], ["3", N_("3 vuruş")], ["X", N_("Kırılmaz")],
@@ -20881,7 +20882,7 @@ function setupEditor() {
   }));
   $("ed-boss").replaceChildren(
     el("button", { type: "button", dataset: { boss: -1 }, textContent: tr("Yok"), onclick: () => { edPushUndo(); editor.boss = -1; renderEditor(); } }),
-    ...ED_BOSSES.map((spec, i) => el("button", { type: "button", dataset: { boss: i }, textContent: "☠ " + tr(spec.name),
+    ...ED_BOSSES.map((spec, i) => el("button", { type: "button", dataset: { boss: i }, textContent: tr(spec.name) + " ❤" + spec.hp,
       onclick: () => { edPushUndo(); editor.boss = i; edClearBossRows(); renderEditor(); } })));
   $("ed-templates").replaceChildren(...LEVELS.map((def, i) => (def.pixel ? null : el("button", {
     type: "button", textContent: (def.boss ? "☠ " : "") + (i + 1), title: tr("{n}. bölümü şablon olarak aç", { n: i + 1 }),

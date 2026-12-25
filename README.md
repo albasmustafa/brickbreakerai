@@ -237,7 +237,7 @@ Kendi bölümünü çiz, test et ve arkadaşınla paylaş.
 
 - 10 sütun × 12 sıralık ızgaraya paletten tuğla seçip tıkla ya da sürükle; sağ tık siler. Telefonda parmakla çizilir.
 - **↔** bir sırayı kayan sıra yapar · **🪞 Ayna** simetrik çizer · **↶ Geri al** (başka bölüm açmayı da geri alır; kaydedilmemiş çizim sayfa kapansa da kalır) · **🧹 Temizle** · **🎲 Rastgele** duvar.
-- **Boss** seçebilir (ilk 5 sıra ona ayrılır) ya da oyundaki bir bölümü **şablon** olarak açıp değiştirebilirsin.
+- Oyundaki 11 **boss'tan** birini seçebilir (düğmede canı yazar; saldırıları da gelir; ilk 5 sıra ona ayrılır; editörde yenmek koleksiyon kartını açmaz) ya da oyundaki bir bölümü **şablon** olarak açıp değiştirebilirsin.
 - **Klavye ve oyun kolu:** oklar kareler arasında gezer, Enter / boşluk (kolda A) seçili tuğlayı koyar; silmek için Silgi seçilir.
 - **Paylaşılan bağlantı** oyun zaten açıkken de çalışır: bölüm editöre yüklenir, oyun duraklar, yarım kalan çizimin “Geri al” ile döner. Bozuk bağlantıda uyarı çıkar.
 - **▶ Test et** bölümü hemen oynatır. Test koşusu rekora ve kariyere sayılmaz; bitince editöre geri dönersin.
