@@ -227,7 +227,7 @@ Kendi bölümünü çiz, test et ve arkadaşınla paylaş.
 - **Boss** seçebilir (ilk 5 sıra ona ayrılır) ya da oyundaki bir bölümü **şablon** olarak açıp değiştirebilirsin.
 - **Klavye ve oyun kolu:** oklar kareler arasında gezer, Enter / boşluk (kolda A) seçili tuğlayı koyar; silmek için Silgi seçilir.
 - **▶ Test et** bölümü hemen oynatır. Test koşusu rekora ve kariyere sayılmaz; bitince editöre geri dönersin.
-- **💾 Kaydet** ile bu cihazda 30 bölüme kadar saklanır.
+- **💾 Kaydet** ile bu cihazda 30 bölüme kadar saklanır. Aynı adda başka bir bölümün varsa üstüne yazmadan önce sorar; **🗑 Sil** iki dokunuşla onaylıdır (tema ve hayalet silmede de öyle).
 - **📤 Kodu al** `BBL1:` kodu, **🔗 Bağlantı** tıklanınca bölümü açan bir adres verir. Gelen kodu kutuya yapıştırıp **📥 Yükle**.
 
 ## Erişilebilirlik ve performans

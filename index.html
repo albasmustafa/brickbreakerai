@@ -590,12 +590,13 @@ function el(tag, props, ...kids) {
   return e;
 }
 const onClick = (id, fn) => $(id).addEventListener("click", fn);
-// Silme düğmesi: ilk dokunuş sorar, ikincisi siler. 5 sn içinde ya da panel kapanınca onay düşer (eski onayla kazara silinmesin)
-const askTwice = (id, warn, fn) => {
+// Silme düğmesi: ilk dokunuş sorar, ikincisi siler (has: silinecek bir şey yoksa sorulmaz). 5 sn içinde ya da panel kapanınca onay düşer (eski onayla kazara silinmesin)
+const askTwice = (id, warn, fn, has) => {
   const b = $(id);
   let label = null, timer = 0, at = 0;
   const calm = () => { clearTimeout(timer); if (label !== null) b.textContent = label; label = null; };
   b.addEventListener("click", () => {
+    if (label === null && has && !has()) return fn();
     if (label === null) { label = b.textContent; b.textContent = warn; at = performance.now(); timer = setTimeout(calm, 5000); return; }
     if (performance.now() - at < 400) return;      // çift tıklama onay sayılmaz
     calm();
@@ -603,7 +604,7 @@ const askTwice = (id, warn, fn) => {
   });
   return calm;
 };
-const calmAsks = [];
+const calmAsks = [], calmAll = () => { for (const calm of calmAsks) calm(); };
 // Tıklanan düğme odakta kalmasın: boşluk tuşu onu yeniden tetiklemesin
 // (klavyeyle basılan düğmede odak kalır: e.detail 0 → klavye kullanıcısı yerini kaybetmesin)
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("button"); if (b && e.detail > 0) b.blur(); });
@@ -1521,6 +1522,7 @@ const I18N_KEYS = [
 "🏁 Arkadaşının hayaletini geçtin!", // 896
 "📋 Skorun panoya kopyalandı", // 897
 "⚠️ Skor kopyalanamadı", // 898
+"⚠️ “{name}” adında başka bir bölümün var. Üstüne yazmak için yeniden kaydet.", // 899
 ];
 const I18N_DATA = {};
 
@@ -1920,6 +1922,7 @@ I18N_DATA.en = {
 896: "🏁 You beat your friend's ghost!",
 897: "📋 Score copied to clipboard",
 898: "⚠️ Could not copy the score",
+899: "⚠️ You already have another level named “{name}”. Save again to overwrite it.",
 };
 
 // ======================================================================
@@ -2318,6 +2321,7 @@ I18N_DATA.de = {
 896: "🏁 Du hast den Geist deines Freundes geschlagen!",
 897: "📋 Punktzahl in die Zwischenablage kopiert",
 898: "⚠️ Punktzahl konnte nicht kopiert werden",
+899: "⚠️ Du hast schon ein anderes Level namens „{name}“. Zum Überschreiben erneut speichern.",
 };
 
 // ======================================================================
@@ -2716,6 +2720,7 @@ I18N_DATA.fr = {
 896: "🏁 Tu as battu le fantôme de ton ami !",
 897: "📋 Score copié dans le presse-papiers",
 898: "⚠️ Impossible de copier le score",
+899: "⚠️ Tu as déjà un autre niveau nommé « {name} ». Enregistre à nouveau pour le remplacer.",
 };
 
 // ======================================================================
@@ -3114,6 +3119,7 @@ I18N_DATA.es = {
 896: "🏁 ¡Superaste al fantasma de tu amigo!",
 897: "📋 Puntuación copiada al portapapeles",
 898: "⚠️ No se pudo copiar la puntuación",
+899: "⚠️ Ya tienes otro nivel llamado «{name}». Guarda de nuevo para sobrescribirlo.",
 };
 
 // ======================================================================
@@ -3512,6 +3518,7 @@ I18N_DATA.it = {
 896: "🏁 Hai battuto il fantasma del tuo amico!",
 897: "📋 Punteggio copiato negli appunti",
 898: "⚠️ Impossibile copiare il punteggio",
+899: "⚠️ Hai già un altro livello chiamato “{name}”. Salva di nuovo per sovrascriverlo.",
 };
 
 // ======================================================================
@@ -3910,6 +3917,7 @@ I18N_DATA.pt = {
 896: "🏁 Você venceu o fantasma do seu amigo!",
 897: "📋 Pontuação copiada para a área de transferência",
 898: "⚠️ Não foi possível copiar a pontuação",
+899: "⚠️ Você já tem outra fase chamada “{name}”. Salve de novo para substituí-la.",
 };
 
 // ======================================================================
@@ -4308,6 +4316,7 @@ I18N_DATA.ru = {
 896: "🏁 Ты обогнал призрака друга!",
 897: "📋 Счёт скопирован в буфер обмена",
 898: "⚠️ Не удалось скопировать счёт",
+899: "⚠️ У тебя уже есть другой уровень «{name}». Сохрани ещё раз, чтобы заменить его.",
 };
 
 // ======================================================================
@@ -4706,6 +4715,7 @@ I18N_DATA.uk = {
 896: "🏁 Ти випередив привида друга!",
 897: "📋 Рахунок скопійовано в буфер обміну",
 898: "⚠️ Не вдалося скопіювати рахунок",
+899: "⚠️ У тебе вже є інший рівень «{name}». Збережи ще раз, щоб замінити його.",
 };
 
 // ======================================================================
@@ -5104,6 +5114,7 @@ I18N_DATA.pl = {
 896: "🏁 Pokonujesz ducha znajomego!",
 897: "📋 Wynik skopiowany do schowka",
 898: "⚠️ Nie udało się skopiować wyniku",
+899: "⚠️ Masz już inny poziom o nazwie „{name}”. Zapisz ponownie, aby go nadpisać.",
 };
 
 // ======================================================================
@@ -5502,6 +5513,7 @@ I18N_DATA.nl = {
 896: "🏁 Je hebt de geest van je vriend verslagen!",
 897: "📋 Score gekopieerd naar klembord",
 898: "⚠️ Score kon niet worden gekopieerd",
+899: "⚠️ Je hebt al een ander level met de naam “{name}”. Sla opnieuw op om het te overschrijven.",
 };
 
 // ======================================================================
@@ -5900,6 +5912,7 @@ I18N_DATA.sv = {
 896: "🏁 Du slog din väns spöke!",
 897: "📋 Poängen kopierades till urklipp",
 898: "⚠️ Det gick inte att kopiera poängen",
+899: "⚠️ Du har redan en annan bana som heter ”{name}”. Spara igen för att skriva över den.",
 };
 
 // ======================================================================
@@ -6298,6 +6311,7 @@ I18N_DATA.el = {
 896: "🏁 Ξεπέρασες το φάντασμα του φίλου σου!",
 897: "📋 Το σκορ αντιγράφηκε στο πρόχειρο",
 898: "⚠️ Δεν ήταν δυνατή η αντιγραφή του σκορ",
+899: "⚠️ Έχεις ήδη άλλη πίστα με όνομα «{name}». Αποθήκευσε ξανά για να την αντικαταστήσεις.",
 };
 
 // ======================================================================
@@ -6696,6 +6710,7 @@ I18N_DATA.cs = {
 896: "🏁 Duch kamaráda je poražen!",
 897: "📋 Skóre zkopírováno do schránky",
 898: "⚠️ Skóre se nepodařilo zkopírovat",
+899: "⚠️ Už máš jinou úroveň s názvem „{name}“. Ulož znovu, chceš-li ji přepsat.",
 };
 
 // ======================================================================
@@ -7094,6 +7109,7 @@ I18N_DATA.ro = {
 896: "🏁 Ai învins fantoma prietenului!",
 897: "📋 Scorul a fost copiat în clipboard",
 898: "⚠️ Scorul nu a putut fi copiat",
+899: "⚠️ Ai deja alt nivel numit „{name}”. Salvează din nou ca să-l suprascrii.",
 };
 
 // ======================================================================
@@ -7492,6 +7508,7 @@ I18N_DATA.hu = {
 896: "🏁 Legyőzted a barátod szellemét!",
 897: "📋 Pontszám a vágólapra másolva",
 898: "⚠️ A pontszámot nem sikerült másolni",
+899: "⚠️ Már van egy másik „{name}” nevű pályád. A felülíráshoz mentsd el újra.",
 };
 
 // ======================================================================
@@ -7890,6 +7907,7 @@ I18N_DATA.az = {
 896: "🏁 Dostunun kabusunu keçdin!",
 897: "📋 Xalın buferə kopyalandı",
 898: "⚠️ Xalı kopyalamaq olmadı",
+899: "⚠️ “{name}” adlı başqa bir bölümün var. Üstünə yazmaq üçün yenidən yadda saxla.",
 };
 
 // ======================================================================
@@ -8288,6 +8306,7 @@ I18N_DATA.ar = {
 896: "🏁 تغلبت على شبح صديقك!",
 897: "📋 تم نسخ نتيجتك إلى الحافظة",
 898: "⚠️ تعذّر نسخ النتيجة",
+899: "⚠️ لديك بالفعل مرحلة أخرى باسم «{name}». احفظ مرة أخرى لاستبدالها.",
 };
 
 // ======================================================================
@@ -8686,6 +8705,7 @@ I18N_DATA.fa = {
 896: "🏁 از روح دوستت جلو زدی!",
 897: "📋 امتیازت در کلیپ‌بورد کپی شد",
 898: "⚠️ کپی امتیاز ممکن نشد",
+899: "⚠️ مرحلهٔ دیگری با نام «{name}» داری. برای جایگزینی دوباره ذخیره کن.",
 };
 
 // ======================================================================
@@ -9084,6 +9104,7 @@ I18N_DATA.hi = {
 896: "🏁 आपने दोस्त के भूत को हरा दिया!",
 897: "📋 आपका स्कोर क्लिपबोर्ड पर कॉपी हुआ",
 898: "⚠️ स्कोर कॉपी नहीं हो सका",
+899: "⚠️ “{name}” नाम का एक और लेवल पहले से है। उसे बदलने के लिए फिर से सहेजें।",
 };
 
 // ======================================================================
@@ -9482,6 +9503,7 @@ I18N_DATA.id = {
 896: "🏁 Kamu mengalahkan hantu temanmu!",
 897: "📋 Skor disalin ke papan klip",
 898: "⚠️ Skor tidak dapat disalin",
+899: "⚠️ Kamu sudah punya level lain bernama “{name}”. Simpan lagi untuk menimpanya.",
 };
 
 // ======================================================================
@@ -9880,6 +9902,7 @@ I18N_DATA.vi = {
 896: "🏁 Bạn đã vượt qua bóng ma của bạn bè!",
 897: "📋 Đã sao chép điểm vào bộ nhớ tạm",
 898: "⚠️ Không thể sao chép điểm",
+899: "⚠️ Bạn đã có màn khác tên “{name}”. Lưu lại lần nữa để ghi đè.",
 };
 
 // ======================================================================
@@ -10278,6 +10301,7 @@ I18N_DATA.zh = {
 896: "🏁 你超过了好友的幽灵！",
 897: "📋 得分已复制到剪贴板",
 898: "⚠️ 无法复制得分",
+899: "⚠️ 你已有另一个名为“{name}”的关卡。再次保存即可覆盖。",
 };
 
 // ======================================================================
@@ -10676,6 +10700,7 @@ I18N_DATA.ja = {
 896: "🏁 友だちのゴーストに勝った！",
 897: "📋 スコアをクリップボードにコピーしました",
 898: "⚠️ スコアをコピーできませんでした",
+899: "⚠️ 「{name}」という別のステージがすでにあります。上書きするにはもう一度保存してください。",
 };
 
 // ======================================================================
@@ -11074,6 +11099,7 @@ I18N_DATA.ko = {
 896: "🏁 친구의 고스트를 이겼습니다!",
 897: "📋 점수가 클립보드에 복사되었습니다",
 898: "⚠️ 점수를 복사할 수 없습니다",
+899: "⚠️ ‘{name}’(이)라는 다른 레벨이 이미 있어요. 덮어쓰려면 다시 저장하세요.",
 };
 
 // ======================================================================
@@ -16154,7 +16180,7 @@ document.addEventListener("click", () => {
 });
 let panelOpener = null;          // paneli açan düğme: kapanınca odak oraya döner (klavye kullanıcısı)
 function closePanels() {
-  for (const calm of calmAsks) calm();
+  calmAll();
   const wasOpen = panels.some(p => !p.hidden);
   for (const p of panels) p.hidden = true;
   backdrop.hidden = true;
@@ -16274,6 +16300,7 @@ for (const k of THEME_KEYS) {
 }
 function refreshThemeUI() {
   if (themePanel.hidden) return;
+  calmAll();                     // onay başka bir temaya geçmesin
   themeGrid.replaceChildren(...THEMES.concat(customThemes).map(makeSwatch));
   suggestGrid.replaceChildren(...suggestions.map(makeSwatch));
   for (const inp of thColors.querySelectorAll("input")) inp.value = theme[inp.dataset.key];
@@ -16292,14 +16319,14 @@ onClick("th-save", () => {
   setTheme(customThemes[ix >= 0 ? ix : customThemes.length - 1]);
   themeMsg(tr("💾 \"{name}\" kaydedildi.", { name }));
 });
-thDelete.addEventListener("click", () => {
+calmAsks.push(askTwice("th-delete", tr("Emin misin? Tekrar tıkla"), () => {
   const ix = customThemes.findIndex(t => t.id === theme.id);
   if (ix < 0) return;
   const [gone] = customThemes.splice(ix, 1);
   saveCustomThemes();
   setTheme(THEMES[0]);
   themeMsg(tr("🗑 \"{name}\" silindi.", { name: gone.name }));
-});
+}));
 thName.addEventListener("input", () => { theme.name = thName.value.slice(0, 30) || theme.name; applyTheme(); refreshThemeButton(); });
 // Paylaşım kodu: "BB1:" + base64(JSON) — Türkçe karakterler için UTF-8 kodlanır
 onClick("th-export", () => {
@@ -17200,7 +17227,7 @@ onClick("ghost-import", () => {
   if (importGhost(ghostCode.value)) ghostMsg.textContent = tr("📥 Hayalet yüklendi — bir sonraki klasik koşuda yarışır.");
   else ghostMsg.textContent = tr("⚠️ Geçersiz hayalet kodu.");
 });
-onClick("ghost-clear", () => {
+calmAsks.push(askTwice("ghost-clear", tr("Emin misin? Tekrar tıkla"), () => {
   if (ghost.rival) {                 // önce arkadaşınki kalkar, kendi kaydın durur
     setRival(null); renderGhost();
     ghostMsg.textContent = tr("🗑 Arkadaşının hayaleti kaldırıldı; yine kendi hayaletin yarışır.");
@@ -17209,7 +17236,7 @@ onClick("ghost-clear", () => {
   ghost.best = { rec: [], score: 0, level: 1, date: 0 };
   saveGhost(); renderGhost();
   ghostMsg.textContent = tr("🗑 Hayalet silindi.");
-});
+}, () => ghost.rival || ghost.best.rec.length));
 renderGhost();
 
 // ======================================================================
@@ -18506,7 +18533,7 @@ function renderLeaderboard() {
   lbTable.replaceChildren(row("th", ["#", tr("Oyuncu"), tr("Skor"), tr("Bölüm"), kap ? tr("Sıra") : "", tr("Tarih")]), ...rows);
 }
 vsName.addEventListener("input", () => { vsCfg.name = vsName.value.trim().slice(0, 16) || tr("Oyuncu"); saveVs(); });
-for (const b of versusPanel.querySelectorAll("[data-lb]")) b.addEventListener("click", () => { for (const calm of calmAsks) calm(); lbMode = b.dataset.lb; refreshVersusUI(); });
+for (const b of versusPanel.querySelectorAll("[data-lb]")) b.addEventListener("click", () => { calmAll(); lbMode = b.dataset.lb; refreshVersusUI(); });
 onClick("vs-start", startBotBattle);
 onClick("rank-start", startRankedBattle);
 onClick("rank-career", () => togglePanel(careerPanel, renderCareer));
@@ -18773,12 +18800,13 @@ const ED_NAMES = Object.fromEntries(ED_PALETTE);
 
 const editor = {
   name: "", rows: Array(ED_ROWS).fill(".........."), slide: Array(ED_ROWS).fill(false), boss: -1,
+  own: "", over: "",             // own: çizimin kayıtlı adı · over: üstüne yazma onayı beklenen ad
   brush: "1", mirror: false, undo: [], painting: false, playing: false, starting: false, playDef: null,
 };
 const edPanel = $("editorpanel"), edGrid = $("ed-grid"), edMsg = $("ed-msg"), edCode = $("ed-code"), edName = $("ed-name");
 
 // --- Model ---
-const edSnapshot = withName => JSON.stringify({ rows: editor.rows, slide: editor.slide, boss: editor.boss, ...(withName && { name: editor.name }) });
+const edSnapshot = withName => JSON.stringify({ rows: editor.rows, slide: editor.slide, boss: editor.boss, ...(withName && { name: editor.name, own: editor.own }) });
 function edPushUndo(withName) {     // başka bir bölüm açılırken ad da saklanır: geri alınca eski çizim açılan bölümün üstüne kaydedilmesin
   editor.undo.push(edSnapshot(withName));
   if (editor.undo.length > 60) editor.undo.shift();
@@ -18786,6 +18814,7 @@ function edPushUndo(withName) {     // başka bir bölüm açılırken ad da sak
 function edUndo() {
   const s = editor.undo.pop();
   if (!s) return false;
+  calmAll();
   Object.assign(editor, JSON.parse(s));
   renderEditor();
   return true;
@@ -18817,6 +18846,8 @@ function edStats() {
   return { bricks: all.replace(/\./g, "").length, specials: all.replace(/[.123]/g, "").length };
 }
 function edLoad(d) {
+  calmAll();
+  editor.own = editor.over = "";
   editor.name = String(d.n || "").slice(0, 30);
   editor.boss = Number.isInteger(d.b) && d.b >= 0 && d.b < ED_BOSSES.length ? d.b : -1;
   editor.rows = Array(ED_ROWS).fill("..........");
@@ -18869,10 +18900,13 @@ function saveEditorLevel() {
   const name = editor.name.trim();
   if (!name) return "noname";
   if (!edPlayable()) return "empty";
-  const list = edSaved().filter(x => x.n !== name);
+  const all = edSaved(), list = all.filter(x => x.n !== name);
+  // Bağlantıyla gelen ya da yeni adlandırılan çizim, aynı adlı başka bir bölümü sormadan ezmesin
+  if (list.length < all.length && editor.own !== name && editor.over !== name) { editor.over = name; return "exists"; }
   if (list.length >= ED_MAX_SAVED) return "full";
   list.unshift({ ...edData(), n: name });
   store.set("bb_mylevels", list);
+  editor.own = name; editor.over = "";
   return "ok";
 }
 function deleteEditorLevel(name) {
@@ -18937,7 +18971,7 @@ function buildEditorGrid() {
     edGrid.append(s);
   }
 }
-const saveDraft = () => store.set("bb_eddraft", edData());
+const saveDraft = () => store.set("bb_eddraft", { ...edData(), o: editor.own });
 function renderEditor() {
   if (!edPanel) return;
   if (document.activeElement !== edName) edName.value = editor.name;
@@ -18965,7 +18999,7 @@ function renderEditor() {
   const saved = edSaved();
   $("ed-saved").replaceChildren(...(saved.length ? saved.map(d => el("button", {
     type: "button", className: d.n === editor.name ? "active" : "", textContent: (d.b >= 0 ? "☠ " : "") + d.n,
-    onclick: () => { edPushUndo(true); edLoad(d); renderEditor(); edMsg.textContent = tr("📂 {name} açıldı.", { name: d.n }); },
+    onclick: () => { edPushUndo(true); edLoad(d); editor.own = d.n; renderEditor(); edMsg.textContent = tr("📂 {name} açıldı.", { name: d.n }); },
   })) : [el("span", { className: "setnote", textContent: tr("Henüz kayıtlı bölüm yok.") })]));
 }
 const openEditor = () => { if (edPanel.hidden) togglePanel(edPanel, renderEditor); };
@@ -19035,7 +19069,7 @@ function setupEditor() {
   document.addEventListener("pointerup", () => { editor.painting = false; });
   document.addEventListener("pointercancel", () => { editor.painting = false; });
 
-  edName.addEventListener("input", () => { editor.name = edName.value.slice(0, 30); saveDraft(); });
+  edName.addEventListener("input", () => { calmAll(); editor.name = edName.value.slice(0, 30); saveDraft(); });
   onClick("ed-mirror", () => { editor.mirror = !editor.mirror; renderEditor(); });
   onClick("ed-undo", edUndo);
   onClick("ed-clear", () => {
@@ -19057,14 +19091,15 @@ function setupEditor() {
     const r = saveEditorLevel();
     edMsg.textContent = r === "ok" ? tr("💾 {name} kaydedildi.", { name: editor.name.trim() })
       : r === "noname" ? tr("⚠️ Önce bölüme bir ad ver.")
+      : r === "exists" ? tr("⚠️ “{name}” adında başka bir bölümün var. Üstüne yazmak için yeniden kaydet.", { name: editor.name.trim() })
       : r === "empty" ? tr("⚠️ En az bir kırılabilir tuğla koy.")
       : tr("⚠️ En çok {n} bölüm kaydedilebilir; önce birini sil.", { n: ED_MAX_SAVED });
     renderEditor();
   });
-  onClick("ed-delete", () => {
+  calmAsks.push(askTwice("ed-delete", tr("Emin misin? Tekrar tıkla"), () => {
     edMsg.textContent = deleteEditorLevel(editor.name.trim()) ? tr("🗑 {name} silindi.", { name: editor.name.trim() }) : tr("⚠️ Bu adla kayıtlı bölüm yok.");
     renderEditor();
-  });
+  }, () => edSaved().some(x => x.n === editor.name.trim())));
   const copy = (text, okMsg) => {
     edCode.value = text; edCode.select();
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => (edMsg.textContent = okMsg), () => (edMsg.textContent = tr("Kodu kutudan kopyala.")));
@@ -19080,7 +19115,7 @@ function setupEditor() {
   toolbar.insertBefore(el("button", { textContent: tr("✏️ Editör"), title: tr("Kendi bölümünü çiz, test et ve paylaş"),
     onclick: () => togglePanel(edPanel, renderEditor) }), careerBtn);
   const draft = store.get("bb_eddraft", null), d = draft && decodeEditorLevel("BBL1:" + b64url(JSON.stringify(draft)));
-  if (d) edLoad(d);              // kaydedilmemiş çizim sayfa kapansa da kalır
+  if (d) { edLoad(d); editor.own = String(draft.o || ""); }   // kaydedilmemiş çizim sayfa kapansa da kalır
   renderEditor();
 
   // Bağlantıyla gelen bölüm: #bbl=... → editöre yükle ve paneli aç
