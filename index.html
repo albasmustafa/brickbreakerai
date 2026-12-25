@@ -16363,7 +16363,12 @@ function toggleFullscreen() {
   if (document.fullscreenElement) document.exitFullscreen();
   else if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
 }
-const keyName = e => (e.key.length === 1 ? e.key.toLowerCase() : e.key);
+// Harf tuşları: Latin olmayan düzende (Kiril, Yunan, Arap, Kore…) ve giriş yöntemi açıkken tuşun yerine bakılır; Latin düzenlerde yazılan harf geçerli
+const keyName = e => {
+  const key = e.key || "", code = /^(?:Key|Digit)(.)$/.exec(e.code || "");
+  if (code && (key === "Process" || (key.length === 1 && key > "\u024f"))) return code[1].toLowerCase();
+  return key.length === 1 ? key.toLowerCase() : key;
+};
 document.addEventListener("keydown", e => {
   if (e.target.matches && e.target.matches("input[type=text], textarea")) return;   // yazı yazarken oyun tuşları çalışmasın
   const k = keyName(e);
@@ -16372,6 +16377,7 @@ document.addEventListener("keydown", e => {
   if (e.target.matches && e.target.matches("button, select, a[href], input[type=range]") && (k === " " || k === "Enter")) return;
   // Klavyeyle gezilen sürgü ve liste oklarla değişir (fareyle bırakılan sürgü oyunda raketi engellemez)
   if (/^Arrow/.test(k) && (kbNav || panelOpen()) && e.target.matches && e.target.matches("select, input[type=range]")) return;
+  if (k.length === 1 && (kbNav || panelOpen()) && e.target.matches && e.target.matches("select")) return;   // listede harfle arama
   // Açık panelde Tab panelin içinde döner (odak arkadaki oyuna kaçmaz)
   if (k === "Tab" && panelOpen()) {
     const open = panels.find(p => !p.hidden), f = focusables(open);
@@ -16383,8 +16389,9 @@ document.addEventListener("keydown", e => {
     return;
   }
   // Lanet Paktı klavyeyle: 1/2/3 seç, 0 pakt yok
-  if (!pactBar.hidden && !panelOpen() && /^[0-3]$/.test(k)) {
-    if (k === "0") skipPact(); else { const c = pactCards.children[+k - 1]; if (c) c.click(); }
+  const num = /^[0-3]$/.test(k) ? k : (/^Digit([0-3])$/.exec(e.code || "") || [])[1];   // Fransızca, Çekçe… düzende rakam Shift ister: tuşun yeri de sayılır
+  if (!pactBar.hidden && !panelOpen() && num) {
+    if (num === "0") skipPact(); else { const c = pactCards.children[num - 1]; if (c) c.click(); }
     return;
   }
   if (["ArrowLeft", "ArrowRight", " "].includes(e.key)) e.preventDefault();
