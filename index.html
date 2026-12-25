@@ -13512,7 +13512,7 @@ const state = {
   // Süreli efektler: bitiş zamanı (oyun saatiyle)
   slowUntil: 0, fireUntil: 0, laserUntil: 0, magnetUntil: 0, bigUntil: 0, reverseUntil: 0, miniUntil: 0, hasteUntil: 0,
   stunUntil: 0, feverUntil: 0, shield: 0, laserCd: 0,
-  aidAt: 0, blowMark: -1, resumeIn: 0, won: false, sealed: false, progressAt: 0,                // son ilerleme anı (tuğla hasarı/kırılması): SON DARBE yardımı buna bakar
+  aidAt: 0, brokeAt: 0, blowMark: -1, resumeIn: 0, won: false, sealed: false, progressAt: 0,                // son ilerleme anı (tuğla hasarı/kırılması): SON DARBE yardımı buna bakar
   slowmo: 0, hitstop: 0,        // gerçek saniye: ağır çekim / an donması
   hurt: 0,                     // can kaybı vinyeti (cila)
   callout: null,                // ekran ortasında büyük yazı { text, color, life }
@@ -13680,7 +13680,7 @@ function buildLevel(n) {
   buildPixelWall(!song && def.pixel, cdef || song ? 0 : cycle);   // TÜNEL FIRTINASI duvarı (diğer bölümlerde kapanır)
   buildZones(n);
   state.buildFade = 0;          // tuğlalar satır satır belirsin
-  state.lvStart = null; state.lvCombo = 0;   // bölüm sonu kartı: süre ilk fırlatışta başlar
+  state.lvStart = null; state.lvCombo = state.brokeAt = 0;   // bölüm sonu kartı: süre ilk fırlatışta başlar
 }
 const CAMPAIGN_BOSS_GROW = 0.2;   // kampanyada boss canı dünya başına +%20
 function makeBoss(spec, cycle) {
@@ -14354,7 +14354,7 @@ const COMBO_CALLS = { 5: tr("SÜPER!"), 8: tr("MUHTEŞEM!"), 15: tr("EFSANE!"), 
 function destroyBrick(b) {
   if (b.dead) return;
   b.dead = true;
-  state.progressAt = state.time;
+  state.progressAt = state.brokeAt = state.time;
   state.combo++;
   run.bricks++;
   if (b.gold) run.goldBricks++;
@@ -14648,22 +14648,28 @@ function updateAid() {
 // SEALED_AFTER sn hiçbir şeye değilmediyse kalanlar kapalı demektir (kırılmaz duvarın ardı): sayı kaç olursa olsun,
 // boss dahil, top yeniden bir şeye değene kadar yıldırım çalışır. Yoksa editör bölümleri kilitlenebilir.
 const SEALED_AFTER = 36, SEALED_BOSS_DMG = 4;
+// Editör bölümlerinde top değse de şifacı/yenilenen tuğla her vuruşu geri alabilir: STALLED_AFTER sn tek tuğla kırılmadıysa
+// yıldırım birini tek vuruşta kırar, tıkanıklık sürerse STALLED_REPEAT sn'de bir yineler.
+const STALLED_AFTER = 60, STALLED_REPEAT = 15;
 function updateLastBlow() {
   if (pxWall.active) return;
   if (state.progressAt !== state.blowMark) state.sealed = false;      // araya gerçek bir vuruş girdi
   const idle = state.time - state.progressAt, bo = state.boss;
-  if (idle < LAST_BLOW_AFTER) return;
+  const stalled = run.custom && !bo && state.time - Math.max(state.brokeAt, state.lvStart || 0) >= STALLED_AFTER;
+  if (idle < LAST_BLOW_AFTER && !stalled) return;
   const left = bricks.filter(b => !b.dead && !b.unbreakable);
-  if (!state.sealed && (bo || left.length > LAST_BLOW_BRICKS) && idle < SEALED_AFTER) return;
+  if (!stalled && !state.sealed && (bo || left.length > LAST_BLOW_BRICKS) && idle < SEALED_AFTER) return;
   if (bo ? bo.dead || bossGuarded(bo) : !left.length) return;
   const sealed = !!bo || left.length > LAST_BLOW_BRICKS;
-  const t = bo ? left.find(b => b.healer) : left.reduce((a, b) => (b.y > a.y ? b : a));   // boss'ta önce şifacı: yoksa canı hep dolar
+  // Önce şifacı, o da tek vuruşta: yoksa birbirlerini ve boss'u bu yıldırımdan hızlı iyileştirirler, kapalı bölüm hiç bitmez
+  const healer = left.find(b => b.healer), t = healer || (bo ? null : left.reduce((a, b) => (b.y > a.y ? b : a)));
   const cx = !t ? bo.x + bo.w / 2 : t.x + BRICK.w / 2, cy = !t ? bo.y + bo.h / 2 : t.y + BRICK.h / 2;
   addBolt(cx, 0, cx, cy);
   callout(tr("SON DARBE!"), "#c77dff");
   sfx("zap");
   addShake(3);
-  if (!t) hitBoss(SEALED_BOSS_DMG, cx, cy); else damageBrick(t, 1, 0, "laser");
+  if (!t) hitBoss(SEALED_BOSS_DMG, cx, cy); else damageBrick(t, healer || stalled ? t.hp : 1, 0, "laser");
+  if (stalled) state.brokeAt = state.time - STALLED_AFTER + STALLED_REPEAT;
   state.progressAt = state.blowMark = state.time - LAST_BLOW_AFTER + LAST_BLOW_REPEAT;   // hâlâ kaldıysa sıradaki daha çabuk gelir
   state.sealed = sealed;
 }
@@ -18413,9 +18419,9 @@ const back = { on: window.top === window, armed: false, busy: false };
 function setupBack() {
   if (!back.on) return;
   try {
-    // Oyun ortasında yenilenen sayfa. Tam eklenirken yenilendiyse işaret kalır ama adım yoktur: uzunluk tutmazsa geri gidilmez
-    back.armed = !!history.state && history.state.bb === 1 && history.length >= history.state.n;
-    if (!back.armed) history.replaceState({ bb: 0 }, "");
+    // Oyun ortasında yenilenen sayfada eklenen adımın durduğuna güvenilmez (kaybolmuşsa geri gitmek sayfadan çıkarır):
+    // bulunulan yer yeni taban sayılır. Bedeli, menüden çıkarken bir fazla geri basış.
+    history.replaceState({ bb: 0 }, "");
   } catch (e) { back.on = false; return; }
   window.addEventListener("popstate", e => {
     const ours = back.busy;
@@ -18434,7 +18440,7 @@ function updateBack() {                                         // ana döngüde
   const want = panelOpen() || state.mode !== "menu";
   if (!back.on || back.busy || want === back.armed) return;
   try {
-    if (want) { history.pushState({ bb: 1 }, ""); history.replaceState({ bb: 1, n: history.length }, ""); back.armed = true; }
+    if (want) { history.pushState({ bb: 1 }, ""); back.armed = true; }
     else { back.busy = true; history.back(); }
   } catch (e) { back.on = false; }
 }
