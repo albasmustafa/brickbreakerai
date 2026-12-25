@@ -53,7 +53,13 @@ canvas {
 /* Uzun saha (setField): dik telefonda oynarken tuval ekranı doldurur, düğmeler duraklatınca altta belirir */
 body.tall:not(.tallmenu) { justify-content: flex-start; padding-top: calc(16px + var(--lift)); }
 body.tall canvas { width: min(800px, 100vw - 16px); }
-body.tallmenu canvas { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }      /* menüyü parmakla kaydırınca sayfa kayar */
+body.inmenu canvas { touch-action: manipulation; }      /* menüyü parmakla kaydırınca sayfa kayar */
+/* Menünün düğmeleri: görünüşlerini tuval çizer (drawMenu), üstlerinde saydam durup basmayı ve odağı alırlar */
+#menubtns { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+#menubtns button { position: absolute; margin: 0; padding: 0; border: 0; border-radius: 12px; background: none; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+#menubtns button:hover { transform: none; box-shadow: none; }
+@media (hover: hover) { #menubtns button:hover { background: rgba(140, 140, 140, 0.16); box-shadow: 0 0 18px -4px var(--accent); } }     /* dokunmatikte basılan düğme parlak kalmasın */
+#menubtns button:active { transform: none; background: rgba(128, 128, 128, 0.28); }
 @media (orientation: portrait) and (pointer: coarse) {      /* düğmeler satırı doldurur: iki kenar düz durur. Ses ipucu gerekmez: ilk dokunuş zaten açar */
   #toolbar { width: calc(100vw - 16px); max-width: 800px; }
   #toolbar button, #toolpair { flex: 1 1 auto; }
@@ -265,7 +271,10 @@ body.tall .pact-card { flex: 1 1 0; min-width: 0; max-width: none; padding: 6px 
 .codex-icon { font-size: 24px; line-height: 1; }
 .codex-card strong { font-size: 12px; color: var(--uitext); }
 /* Nasıl oynanır: kısa kural kartları */
-#help-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+#help-grid, #help-bricks { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.help-brick { display: flex; align-items: center; gap: 10px; }
+.help-brick img { flex: none; width: 74px; }
+@media (pointer: coarse) { .help-card.keys { display: none; } }
 .help-card { padding: 10px 12px; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; }
 .help-card strong { display: block; margin-bottom: 5px; font-size: 14px; color: var(--accent-text); }
 .help-card p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--uitext); }
@@ -421,6 +430,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   <div id="stage">
     <video id="bgvid" loop playsinline></video>
     <canvas id="game" width="800" height="600" aria-label="Brick Breaker oyun alanı"></canvas>
+    <div id="menubtns" hidden></div>
     <div id="touchhint" aria-hidden="true"></div>
     <div id="boot"><strong>BRICK BREAKER AI</strong><i></i><span id="bootmsg" role="alert"><noscript>Oyun için JavaScript gerekli. · This game needs JavaScript.</noscript></span></div>
   </div>
@@ -522,7 +532,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   <div class="setnote" id="bk-state"></div>
   <div class="setnote" id="bk-msg" role="status"></div>
 </section>
-<section id="helppanel" class="panel" role="dialog" aria-label="❓ Nasıl oynanır" hidden><div id="help-grid"></div></section>
+<section id="helppanel" class="panel" role="dialog" aria-label="❓ Nasıl oynanır" hidden><div id="help-grid"></div><div class="sethead">🧱 Tuğlalar</div><div id="help-bricks"></div></section>
 <section id="codexpanel" class="panel" role="dialog" aria-label="Koleksiyon" hidden>
   <div class="setrow"><span class="label">Koleksiyon</span><strong id="codex-progress"></strong></div>
   <div class="setrow" id="codex-tabs">
@@ -1901,6 +1911,10 @@ const I18N_KEYS = [
 "🚩 {n}. bölümden başla", // 1035
 "6, 11, 16, 21 ve 26. bölüme bir kez ulaşınca yeni oyuna oradan başlayabilirsin. Her kontrol noktası bir can ekler; bu koşuların rekoru ayrı tutulur.", // 1036
 "☀️ Günlük", // 1037
+"Klavye", // 1038
+"← → raketi götürür, boşluk topu fırlatır, P duraklatır. Duraklatınca M ana menüye döner; menüde N yeni oyun başlatır. F tam ekran, T ve R tema değiştirir, V video kaydeder. Menülerde oklarla gez, Enter ile seç.", // 1039
+"Oyun kolu", // 1040
+"Sol çubuk raketi götürür, A topu fırlatır, Start duraklatır, B geri döner. Menülerde yönle gez, A ile seç; X yeni oyun başlatır, Y düğme çubuğuna geçer.", // 1041
 ];
 const I18N_DATA = {};
 
@@ -2438,6 +2452,10 @@ I18N_DATA.en = {
 1035: "🚩 Start from level {n}",
 1036: "Once you reach level 6, 11, 16, 21 or 26, new games can start from there. Each checkpoint adds one life; these runs have their own record.",
 1037: "☀️ Daily",
+1038: "Keyboard",
+1039: "← → move the paddle, space launches the ball, P pauses. When paused, M goes to the main menu; in the menu, N starts a new game. F: fullscreen, T and R: change theme, V: record video. In menus, move with the arrows and select with Enter.",
+1040: "Gamepad",
+1041: "The left stick moves the paddle, A launches the ball, Start pauses, B goes back. In menus, move with the D-pad and select with A; X starts a new game, Y jumps to the button bar.",
 };
 
 // ======================================================================
@@ -2974,6 +2992,10 @@ I18N_DATA.de = {
 1035: "🚩 Ab Level {n} starten",
 1036: "Sobald du einmal Level 6, 11, 16, 21 oder 26 erreichst, kannst du neue Spiele von dort starten. Jeder Checkpoint bringt ein Leben mehr; diese Spiele haben einen eigenen Rekord.",
 1037: "☀️ Täglich",
+1038: "Tastatur",
+1039: "← → bewegen den Schläger, die Leertaste schießt den Ball ab, P pausiert. In der Pause führt M ins Hauptmenü; im Menü startet N ein neues Spiel. F: Vollbild, T und R: Thema wechseln, V: Video aufnehmen. In Menüs bewegst du dich mit den Pfeiltasten und wählst mit Enter.",
+1040: "Gamepad",
+1041: "Der linke Stick bewegt den Schläger, A schießt den Ball ab, Start pausiert, B geht zurück. In Menüs bewegst du dich mit dem Steuerkreuz und wählst mit A; X startet ein neues Spiel, Y springt zur Knopfleiste.",
 };
 
 // ======================================================================
@@ -3510,6 +3532,10 @@ I18N_DATA.fr = {
 1035: "🚩 Partir du niveau {n}",
 1036: "Dès que tu atteins une fois le niveau 6, 11, 16, 21 ou 26, tu peux commencer une nouvelle partie à partir de là. Chaque point de contrôle ajoute une vie ; ces parties ont leur propre record.",
 1037: "☀️ Défi du jour",
+1038: "Clavier",
+1039: "← → déplacent la raquette, espace lance la balle, P met en pause. En pause, M ramène au menu principal ; dans le menu, N lance une nouvelle partie. F : plein écran, T et R : changer de thème, V : enregistrer une vidéo. Dans les menus, déplace-toi avec les flèches et valide avec Entrée.",
+1040: "Manette",
+1041: "Le stick gauche déplace la raquette, A lance la balle, Start met en pause, B revient en arrière. Dans les menus, déplace-toi avec la croix et valide avec A ; X lance une nouvelle partie, Y passe à la barre de boutons.",
 };
 
 // ======================================================================
@@ -4046,6 +4072,10 @@ I18N_DATA.es = {
 1035: "🚩 Empezar en el nivel {n}",
 1036: "Cuando llegas una vez al nivel 6, 11, 16, 21 o 26, puedes empezar partidas nuevas desde ahí. Cada punto de control añade una vida; estas partidas tienen su propio récord.",
 1037: "☀️ Diario",
+1038: "Teclado",
+1039: "← → mueven la pala, espacio lanza la bola, P pausa. En pausa, M vuelve al menú principal; en el menú, N empieza una partida nueva. F: pantalla completa, T y R: cambiar de tema, V: grabar vídeo. En los menús muévete con las flechas y elige con Intro.",
+1040: "Mando",
+1041: "El stick izquierdo mueve la pala, A lanza la bola, Start pausa, B vuelve atrás. En los menús muévete con la cruceta y elige con A; X empieza una partida nueva, Y pasa a la barra de botones.",
 };
 
 // ======================================================================
@@ -4582,6 +4612,10 @@ I18N_DATA.it = {
 1035: "🚩 Parti dal livello {n}",
 1036: "Quando raggiungi una volta il livello 6, 11, 16, 21 o 26, puoi iniziare le nuove partite da lì. Ogni checkpoint aggiunge una vita; queste partite hanno un record a parte.",
 1037: "☀️ Quotidiana",
+1038: "Tastiera",
+1039: "← → muovono la racchetta, spazio lancia la palla, P mette in pausa. In pausa, M torna al menu principale; nel menu, N avvia una nuova partita. F: schermo intero, T e R: cambia tema, V: registra un video. Nei menu muoviti con le frecce e scegli con Invio.",
+1040: "Gamepad",
+1041: "La levetta sinistra muove la racchetta, A lancia la palla, Start mette in pausa, B torna indietro. Nei menu muoviti con la croce direzionale e scegli con A; X avvia una nuova partita, Y passa alla barra dei pulsanti.",
 };
 
 // ======================================================================
@@ -5118,6 +5152,10 @@ I18N_DATA.pt = {
 1035: "🚩 Começar da fase {n}",
 1036: "Quando você chega uma vez à fase 6, 11, 16, 21 ou 26, pode começar novos jogos dali. Cada ponto de controle dá uma vida a mais; esses jogos têm um recorde próprio.",
 1037: "☀️ Diário",
+1038: "Teclado",
+1039: "← → movem a raquete, espaço lança a bola, P pausa. Na pausa, M volta ao menu principal; no menu, N começa um novo jogo. F: tela cheia, T e R: mudar o tema, V: gravar vídeo. Nos menus, navegue com as setas e escolha com Enter.",
+1040: "Controle",
+1041: "O analógico esquerdo move a raquete, A lança a bola, Start pausa, B volta. Nos menus, navegue com o direcional e escolha com A; X começa um novo jogo, Y vai para a barra de botões.",
 };
 
 // ======================================================================
@@ -5654,6 +5692,10 @@ I18N_DATA.ru = {
 1035: "🚩 Начать с {n}-го уровня",
 1036: "Дойди один раз до 6, 11, 16, 21 или 26-го уровня, и новую игру можно будет начинать оттуда. Каждая контрольная точка добавляет жизнь; рекорд у таких игр отдельный.",
 1037: "☀️ Испытание дня",
+1038: "Клавиатура",
+1039: "← → двигают ракетку, пробел запускает мяч, P ставит на паузу. На паузе M возвращает в главное меню; в меню N начинает новую игру. F — полный экран, T и R — смена темы, V — запись видео. В меню двигайся стрелками, выбирай клавишей Enter.",
+1040: "Геймпад",
+1041: "Левый стик двигает ракетку, A запускает мяч, Start ставит на паузу, B возвращает назад. В меню двигайся крестовиной, выбирай кнопкой A; X начинает новую игру, Y переходит к панели кнопок.",
 };
 
 // ======================================================================
@@ -6190,6 +6232,10 @@ I18N_DATA.uk = {
 1035: "🚩 Почати з {n}-го рівня",
 1036: "Дійди один раз до 6, 11, 16, 21 або 26-го рівня, і нову гру можна буде починати звідти. Кожна контрольна точка додає життя; рекорд у таких ігор окремий.",
 1037: "☀️ Випробування дня",
+1038: "Клавіатура",
+1039: "← → рухають ракетку, пробіл запускає м'яч, P ставить на паузу. На паузі M повертає до головного меню; у меню N починає нову гру. F — повний екран, T і R — зміна теми, V — запис відео. У меню рухайся стрілками, обирай клавішею Enter.",
+1040: "Геймпад",
+1041: "Лівий стік рухає ракетку, A запускає м'яч, Start ставить на паузу, B повертає назад. У меню рухайся хрестовиною, обирай кнопкою A; X починає нову гру, Y переходить до панелі кнопок.",
 };
 
 // ======================================================================
@@ -6726,6 +6772,10 @@ I18N_DATA.pl = {
 1035: "🚩 Zacznij od poziomu {n}",
 1036: "Gdy raz dotrzesz do poziomu 6, 11, 16, 21 lub 26, możesz zaczynać nowe gry od tego miejsca. Każdy punkt kontrolny dodaje jedno życie; te gry mają osobny rekord.",
 1037: "☀️ Wyzwanie dnia",
+1038: "Klawiatura",
+1039: "← → ruszają paletką, spacja wystrzeliwuje piłkę, P pauzuje. W pauzie M wraca do menu głównego; w menu N zaczyna nową grę. F: pełny ekran, T i R: zmiana motywu, V: nagrywanie wideo. W menu poruszaj się strzałkami i wybieraj Enterem.",
+1040: "Pad",
+1041: "Lewa gałka rusza paletką, A wystrzeliwuje piłkę, Start pauzuje, B cofa. W menu poruszaj się krzyżakiem i wybieraj przyciskiem A; X zaczyna nową grę, Y przechodzi do paska przycisków.",
 };
 
 // ======================================================================
@@ -7262,6 +7312,10 @@ I18N_DATA.nl = {
 1035: "🚩 Start vanaf level {n}",
 1036: "Heb je level 6, 11, 16, 21 of 26 één keer bereikt, dan kun je nieuwe spellen daar beginnen. Elk checkpoint geeft een extra leven; deze spellen hebben een eigen record.",
 1037: "☀️ Dagelijks",
+1038: "Toetsenbord",
+1039: "← → bewegen het batje, spatie schiet de bal weg, P pauzeert. In pauze gaat M naar het hoofdmenu; in het menu start N een nieuw spel. F: volledig scherm, T en R: ander thema, V: video opnemen. Beweeg in menu's met de pijltjes en kies met Enter.",
+1040: "Gamepad",
+1041: "De linkerstick beweegt het batje, A schiet de bal weg, Start pauzeert, B gaat terug. Beweeg in menu's met het D-pad en kies met A; X start een nieuw spel, Y springt naar de knoppenbalk.",
 };
 
 // ======================================================================
@@ -7798,6 +7852,10 @@ I18N_DATA.sv = {
 1035: "🚩 Börja från nivå {n}",
 1036: "När du en gång har nått nivå 6, 11, 16, 21 eller 26 kan du börja nya spel därifrån. Varje kontrollpunkt ger ett extra liv; de spelen har ett eget rekord.",
 1037: "☀️ Dagens utmaning",
+1038: "Tangentbord",
+1039: "← → flyttar racketen, mellanslag skjuter ut bollen, P pausar. I pausläge går M till huvudmenyn; i menyn startar N ett nytt spel. F: helskärm, T och R: byt tema, V: spela in video. I menyer flyttar du med pilarna och väljer med Enter.",
+1040: "Handkontroll",
+1041: "Vänster spak flyttar racketen, A skjuter ut bollen, Start pausar, B går tillbaka. I menyer flyttar du med styrkorset och väljer med A; X startar ett nytt spel, Y hoppar till knappraden.",
 };
 
 // ======================================================================
@@ -8334,6 +8392,10 @@ I18N_DATA.el = {
 1035: "🚩 Ξεκίνα από το επίπεδο {n}",
 1036: "Μόλις φτάσεις μία φορά στο επίπεδο 6, 11, 16, 21 ή 26, μπορείς να ξεκινάς νέα παιχνίδια από εκεί. Κάθε σημείο ελέγχου δίνει μία επιπλέον ζωή· αυτά τα παιχνίδια έχουν δικό τους ρεκόρ.",
 1037: "☀️ Καθημερινή",
+1038: "Πληκτρολόγιο",
+1039: "Τα ← → κινούν τη ρακέτα, το κενό εκτοξεύει την μπάλα, το P κάνει παύση. Στην παύση το M γυρίζει στο κύριο μενού· στο μενού το N ξεκινά νέο παιχνίδι. F: πλήρης οθόνη, T και R: αλλαγή θέματος, V: εγγραφή βίντεο. Στα μενού κινήσου με τα βέλη και διάλεξε με Enter.",
+1040: "Χειριστήριο",
+1041: "Ο αριστερός μοχλός κινεί τη ρακέτα, το A εκτοξεύει την μπάλα, το Start κάνει παύση, το B γυρίζει πίσω. Στα μενού κινήσου με τον σταυρό και διάλεξε με A· το X ξεκινά νέο παιχνίδι, το Y πάει στη γραμμή κουμπιών.",
 };
 
 // ======================================================================
@@ -8870,6 +8932,10 @@ I18N_DATA.cs = {
 1035: "🚩 Začít od úrovně {n}",
 1036: "Jakmile jednou dojdeš na úroveň 6, 11, 16, 21 nebo 26, můžeš nové hry začínat odtud. Každý kontrolní bod přidá jeden život; tyhle hry mají vlastní rekord.",
 1037: "☀️ Denní výzva",
+1038: "Klávesnice",
+1039: "← → hýbou pálkou, mezerník odpálí míček, P pozastaví hru. V pauze tě M vrátí do hlavního menu; v menu N spustí novou hru. F: celá obrazovka, T a R: změna motivu, V: nahrávání videa. V menu se pohybuj šipkami a vybírej klávesou Enter.",
+1040: "Gamepad",
+1041: "Levá páčka hýbe pálkou, A odpálí míček, Start pozastaví hru, B se vrátí zpět. V menu se pohybuj křížovým ovladačem a vybírej tlačítkem A; X spustí novou hru, Y přejde na lištu tlačítek.",
 };
 
 // ======================================================================
@@ -9406,6 +9472,10 @@ I18N_DATA.ro = {
 1035: "🚩 Începe de la nivelul {n}",
 1036: "După ce ajungi o dată la nivelul 6, 11, 16, 21 sau 26, poți începe jocuri noi de acolo. Fiecare punct de control adaugă o viață; aceste jocuri au recordul lor.",
 1037: "☀️ Provocarea zilei",
+1038: "Tastatură",
+1039: "← → mișcă paleta, spațiu lansează mingea, P pune pauză. În pauză, M te duce la meniul principal; în meniu, N începe un joc nou. F: ecran complet, T și R: schimbă tema, V: înregistrează video. În meniuri mișcă-te cu săgețile și alege cu Enter.",
+1040: "Gamepad",
+1041: "Stick-ul stâng mișcă paleta, A lansează mingea, Start pune pauză, B merge înapoi. În meniuri mișcă-te cu D-pad-ul și alege cu A; X începe un joc nou, Y trece la bara de butoane.",
 };
 
 // ======================================================================
@@ -9942,6 +10012,10 @@ I18N_DATA.hu = {
 1035: "🚩 Kezdés a(z) {n}. pályáról",
 1036: "Ha egyszer eljutsz a 6., 11., 16., 21. vagy 26. pályára, onnan is kezdhetsz új játékot. Minden ellenőrzőpont egy életet ad; ezeknek a játékoknak külön csúcsuk van.",
 1037: "☀️ Napi kihívás",
+1038: "Billentyűzet",
+1039: "A ← → mozgatja az ütőt, a szóköz indítja a labdát, a P szünetet tart. Szünetben az M a főmenübe visz; a menüben az N új játékot indít. F: teljes képernyő, T és R: témaváltás, V: videófelvétel. A menükben a nyilakkal lépkedj, és Enterrel válassz.",
+1040: "Kontroller",
+1041: "A bal kar mozgatja az ütőt, az A indítja a labdát, a Start szünetet tart, a B visszalép. A menükben az iránygombokkal lépkedj, és az A-val válassz; az X új játékot indít, az Y a gombsorra ugrik.",
 };
 
 // ======================================================================
@@ -10478,6 +10552,10 @@ I18N_DATA.az = {
 1035: "🚩 {n}. mərhələdən başla",
 1036: "6, 11, 16, 21 və ya 26-cı mərhələyə bir dəfə çatandan sonra yeni oyuna oradan başlaya bilərsən. Hər nəzarət nöqtəsi bir can əlavə edir; bu oyunların rekordu ayrıca saxlanılır.",
 1037: "☀️ Günün çağırışı",
+1038: "Klaviatura",
+1039: "← → raketi hərəkət etdirir, boşluq topu atır, P fasilə verir. Fasilədə M ana menyuya qaytarır; menyuda N yeni oyun başladır. F: tam ekran, T və R: temanı dəyişir, V: video yazır. Menyularda oxlarla gəz, Enter ilə seç.",
+1040: "Oyun pultu",
+1041: "Sol çubuq raketi hərəkət etdirir, A topu atır, Start fasilə verir, B geri qayıdır. Menyularda istiqamət düymələri ilə gəz, A ilə seç; X yeni oyun başladır, Y düymə sırasına keçir.",
 };
 
 // ======================================================================
@@ -11014,6 +11092,10 @@ I18N_DATA.ar = {
 1035: "🚩 ابدأ من المرحلة {n}",
 1036: "بعد وصولك مرة واحدة إلى المرحلة 6 أو 11 أو 16 أو 21 أو 26 يمكنك بدء ألعاب جديدة من هناك. كل نقطة حفظ تضيف روحًا، ولهذه الألعاب رقم قياسي خاص بها.",
 1037: "☀️ تحدي اليوم",
+1038: "لوحة المفاتيح",
+1039: "← → يحرّكان المضرب، والمسافة تطلق الكرة، وP للإيقاف المؤقت. أثناء الإيقاف يعيدك M إلى القائمة الرئيسية، وفي القائمة يبدأ N لعبة جديدة. F: ملء الشاشة، وT وR: تغيير السمة، وV: تسجيل فيديو. في القوائم تنقّل بالأسهم واختر بـ Enter.",
+1040: "ذراع التحكم",
+1041: "العصا اليسرى تحرّك المضرب، وA يطلق الكرة، وStart للإيقاف المؤقت، وB للرجوع. في القوائم تنقّل بأزرار الاتجاه واختر بـ A، ويبدأ X لعبة جديدة، وينقلك Y إلى شريط الأزرار.",
 };
 
 // ======================================================================
@@ -11550,6 +11632,10 @@ I18N_DATA.fa = {
 1035: "🚩 شروع از مرحلهٔ {n}",
 1036: "وقتی یک بار به مرحلهٔ ۶، ۱۱، ۱۶، ۲۱ یا ۲۶ برسی، می‌توانی بازی جدید را از همان‌جا شروع کنی. هر چک‌پوینت یک جان اضافه می‌کند؛ رکورد این بازی‌ها جداست.",
 1037: "☀️ چالش روزانه",
+1038: "صفحه‌کلید",
+1039: "← → راکت را حرکت می‌دهد، فاصله توپ را پرتاب می‌کند و P مکث می‌کند. در مکث، M به منوی اصلی برمی‌گرداند؛ در منو، N بازی تازه شروع می‌کند. F: تمام‌صفحه، T و R: تغییر پوسته، V: ضبط ویدیو. در منوها با کلیدهای جهت حرکت کن و با Enter انتخاب کن.",
+1040: "دستهٔ بازی",
+1041: "استیک چپ راکت را حرکت می‌دهد، A توپ را پرتاب می‌کند، Start مکث می‌کند و B برمی‌گردد. در منوها با دکمه‌های جهت حرکت کن و با A انتخاب کن؛ X بازی تازه شروع می‌کند و Y به نوار دکمه‌ها می‌رود.",
 };
 
 // ======================================================================
@@ -12086,6 +12172,10 @@ I18N_DATA.hi = {
 1035: "🚩 लेवल {n} से शुरू करो",
 1036: "एक बार लेवल 6, 11, 16, 21 या 26 तक पहुँचने पर नया खेल वहीं से शुरू कर सकते हो। हर चेकपॉइंट एक जान बढ़ाता है; इन खेलों का रिकॉर्ड अलग रहता है।",
 1037: "☀️ आज की चुनौती",
+1038: "कीबोर्ड",
+1039: "← → पैडल हिलाते हैं, स्पेस गेंद छोड़ता है, P रोकता है। रुकने पर M मुख्य मेनू में ले जाता है; मेनू में N नया खेल शुरू करता है। F: फ़ुलस्क्रीन, T और R: थीम बदलो, V: वीडियो रिकॉर्ड करो। मेनू में तीरों से चलो और Enter से चुनो।",
+1040: "गेमपैड",
+1041: "बायाँ स्टिक पैडल हिलाता है, A गेंद छोड़ता है, Start रोकता है, B वापस जाता है। मेनू में D-pad से चलो और A से चुनो; X नया खेल शुरू करता है, Y बटन पट्टी पर ले जाता है।",
 };
 
 // ======================================================================
@@ -12622,6 +12712,10 @@ I18N_DATA.id = {
 1035: "🚩 Mulai dari level {n}",
 1036: "Setelah sekali mencapai level 6, 11, 16, 21, atau 26, kamu bisa memulai permainan baru dari sana. Setiap checkpoint menambah satu nyawa; permainan ini punya rekor sendiri.",
 1037: "☀️ Harian",
+1038: "Keyboard",
+1039: "← → menggerakkan pemukul, spasi meluncurkan bola, P menjeda. Saat jeda, M kembali ke menu utama; di menu, N memulai permainan baru. F: layar penuh, T dan R: ganti tema, V: rekam video. Di menu, pindah dengan tombol panah dan pilih dengan Enter.",
+1040: "Gamepad",
+1041: "Stik kiri menggerakkan pemukul, A meluncurkan bola, Start menjeda, B kembali. Di menu, pindah dengan tombol arah dan pilih dengan A; X memulai permainan baru, Y pindah ke bilah tombol.",
 };
 
 // ======================================================================
@@ -13158,6 +13252,10 @@ I18N_DATA.vi = {
 1035: "🚩 Bắt đầu từ màn {n}",
 1036: "Khi đã một lần tới màn 6, 11, 16, 21 hoặc 26, bạn có thể bắt đầu ván mới từ đó. Mỗi điểm lưu thêm một mạng; các ván này có kỷ lục riêng.",
 1037: "☀️ Hằng ngày",
+1038: "Bàn phím",
+1039: "← → di chuyển vợt, phím cách phóng bóng, P tạm dừng. Khi tạm dừng, M về menu chính; trong menu, N bắt đầu ván mới. F: toàn màn hình, T và R: đổi giao diện, V: quay video. Trong menu, di chuyển bằng phím mũi tên và chọn bằng Enter.",
+1040: "Tay cầm",
+1041: "Cần trái di chuyển vợt, A phóng bóng, Start tạm dừng, B quay lại. Trong menu, di chuyển bằng phím điều hướng và chọn bằng A; X bắt đầu ván mới, Y chuyển sang thanh nút.",
 };
 
 // ======================================================================
@@ -13694,6 +13792,10 @@ I18N_DATA.zh = {
 1035: "🚩 从第 {n} 关开始",
 1036: "只要到达过第 6、11、16、21 或 26 关，新游戏就可以从那里开始。每个检查点多给一条命；这些局的纪录单独计算。",
 1037: "☀️ 每日挑战",
+1038: "键盘",
+1039: "← → 移动球拍，空格发球，P 暂停。暂停时按 M 返回主菜单；在菜单中按 N 开始新游戏。F：全屏，T 和 R：更换主题，V：录制视频。在菜单中用方向键移动，按 Enter 选择。",
+1040: "手柄",
+1041: "左摇杆移动球拍，A 发球，Start 暂停，B 返回。在菜单中用方向键移动，按 A 选择；X 开始新游戏，Y 跳到按钮栏。",
 };
 
 // ======================================================================
@@ -14230,6 +14332,10 @@ I18N_DATA.ja = {
 1035: "🚩 ステージ{n}から始める",
 1036: "ステージ6、11、16、21、26に一度到達すると、新しいゲームをそこから始められます。チェックポイントごとにライフが1つ増え、記録は別に残ります。",
 1037: "☀️ デイリー",
+1038: "キーボード",
+1039: "← → でパドルを動かし、スペースで発射、P で一時停止。一時停止中は M でメインメニューへ、メニューでは N で新しいゲーム。F：全画面、T と R：テーマ変更、V：動画を録画。メニューでは矢印キーで移動し、Enter で決定します。",
+1040: "コントローラー",
+1041: "左スティックでパドルを動かし、A で発射、Start で一時停止、B で戻ります。メニューでは十字キーで移動し、A で決定。X で新しいゲーム、Y でボタンの列へ移ります。",
 };
 
 // ======================================================================
@@ -14766,6 +14872,10 @@ I18N_DATA.ko = {
 1035: "🚩 {n}스테이지부터 시작",
 1036: "6, 11, 16, 21, 26스테이지에 한 번 도달하면 새 게임을 거기서 시작할 수 있어요. 체크포인트마다 목숨이 하나 늘고, 이 게임들의 기록은 따로 남아요.",
 1037: "☀️ 오늘의 도전",
+1038: "키보드",
+1039: "← → 로 패들을 움직이고, 스페이스로 공을 쏘고, P로 일시정지합니다. 일시정지 중에는 M으로 메인 메뉴로 가고, 메뉴에서는 N으로 새 게임을 시작합니다. F: 전체 화면, T와 R: 테마 바꾸기, V: 영상 녹화. 메뉴에서는 화살표로 이동하고 Enter로 선택하세요.",
+1040: "게임패드",
+1041: "왼쪽 스틱으로 패들을 움직이고, A로 공을 쏘고, Start로 일시정지, B로 뒤로 갑니다. 메뉴에서는 방향 버튼으로 이동하고 A로 선택하세요. X는 새 게임, Y는 버튼 줄로 이동합니다.",
 };
 
 // ======================================================================
@@ -19888,163 +19998,101 @@ function outlinedText(s, x, y, font, color, maxW = W - 40) {
 }
 // Perde tahta renginde: açık temalarda da yazı okunur kalır
 const overlay = alpha => { ctx.fillStyle = hexToRgba(T().board, Math.min(1, alpha + 0.2)); ctx.fillRect(0, 0, W, H); };
-// Menü göstergesi: gerçek tuğla sprite'ları + duvar bölgesi renkleri
-const LEGEND = [
-  [{ hp: 1 }, N_("1 vuruş")], [{ hp: 2 }, N_("2 vuruş")], [{ hp: 3 }, N_("3 vuruş")], [{ unbreakable: true }, N_("kırılmaz")], [{ explosive: true }, N_("patlar")],
-  [{ electric: true }, N_("yıldırım")], [{ gold: true }, N_("altın")], [{ splitter: true }, N_("+top")], ["bumper", N_("tampon")], ["portal", N_("portal")],
-];
 const MODE_NAMES = { kolay: tr("Kolay"), normal: tr("Orta"), zor: tr("Zor") };
-// Menü mod hapları: Kolay / Orta / Zor — tıklayınca seçilir, yeni oyunda uygulanır (ui.js yakalar)
-let menuModeBoxes = [];
-// Yarım koşu varken ana eylem "devam et"tir; yeni oyun bu hapla ya da N tuşuyla başlar
-// Yarım koşu varsa "Yeni oyun", yoksa "Nasıl oynanır" düğmesi durur
-let menuNewBox = null;
-let menuAutoBox = null;
-let menuFlagBoxes = [];
-// Bir sıra hap, ortalı. items: { label, on, dim }; lead: başa gelen yazı. Kutuları (öğelerin alanlarıyla) döndürür
-function drawPills(items, y, k, pad, gap, lead = "") {
-  const font = "bold " + 12 * k + "px monospace", h = 21 * k;
-  ctx.font = font;
-  const lw = lead ? ctx.measureText(lead).width + gap : 0, ws = items.map(it => ctx.measureText(it.label).width + pad);
-  let x = W / 2 - (lw + ws.reduce((a, b) => a + b, 0) + (items.length - 1) * gap) / 2;
-  if (lead) text(lead, x, y + 14.5 * k, font, T().dim, "left");
-  x += lw;
-  return items.map((it, i) => {
-    const w = ws[i], box = { ...it, x, y, w, h };
-    fillRR(x, y, w, h, h / 2, it.on ? T().accent : hexToRgba(T().board, 0.9));
-    ctx.strokeStyle = it.on ? shade(T().accent, -0.25) : hexToRgba(T().dim, it.dim ? 0.35 : 0.7);
-    ctx.lineWidth = 1;
-    rrPath(x + 0.5, y + 0.5, w - 1, h - 1, h / 2);
-    ctx.stroke();
-    text((it.on ? "✓ " : "") + it.label, x + w / 2, y + 14.5 * k, font, it.on ? T().board : it.dim ? T().dim : T().text, "center", w - 6);
-    x += w + gap;
-    return box;
-  });
-}
-// Kontrol noktaları: yeni oyunun başlayacağı bölüm. İlki açılınca görünür; sıradaki kilitli nokta da hedef olarak durur
-function drawMenuFlags(y, k = 1) {
-  const open = openFlags(), next = FLAGS[open.length], sel = startFrom();
-  menuFlagBoxes = [];
-  if (open.length < 2) return false;
-  const items = open.map(n => ({ n, label: localDigits(n) + "", on: n === sel }));
-  if (next) items.push({ n: next, label: "🔒" + localDigits(next), dim: true });
-  menuFlagBoxes = drawPills(items, y, k, k > 1 ? 52 : 26, k > 1 ? 14 : 7, k > 1 ? "🚩" : "🚩 " + tr("Bölüm") + ":");
-  return true;
-}
 // Baştan değil de kontrol noktasından başlanacaksa ana eylem bunu söyler
 const startLabel = from => tr("Yeni oyun") + " · " + tr("Bölüm {n}", { n: from }) + " · ❤ " + localDigits(startLives(from));
-// Menü düğmeleri: "Yeni oyun" (yarım koşu varsa) ya da "Nasıl oynanır" + "Yapay zekâyı izle". Bilgisayarda yan yana, telefonda alt alta
-function drawMenuNew(top = H / 2 - 17, k = 1) {
-  const font = "bold " + 12 * k + "px monospace", h = 21 * k, gap = 8 * k;
-  const from = startFrom();
-  const labels = [canResume() ? tr("Yeni oyun") + (from > 1 ? " · " + tr("Bölüm {n}", { n: from }) : "") + (lastInputTouch ? "" : lastInputPad ? " (X)" : " (N)") : tr("❓ Nasıl oynanır"), tr("🤖 Yapay zekâyı izle")];
-  ctx.font = font;
-  const ws = labels.map(t => Math.min(ctx.measureText(t).width + 28 * k, k > 1 ? 640 : 290)), side = k === 1;
-  let x = W / 2 - (ws[0] + gap + ws[1]) / 2;
-  const boxes = labels.map((label, i) => {
-    const w = ws[i], y = side ? top : top + i * (h + gap * 0.5);
-    if (!side) x = W / 2 - w / 2;
-    fillRR(x, y, w, h, h / 2, hexToRgba(T().board, 0.9));
-    ctx.strokeStyle = T().accent;
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    text(label, x + w / 2, y + 14.5 * k, font, T().accent, "center", w - 6);
-    const box = { x, y, w, h };
-    x += w + gap;
-    return box;
-  });
-  [menuNewBox, menuAutoBox] = boxes;
-}
-// Telefon menüsü: klavye yardımı ve tuğla açıklaması yok, kalan her şey parmakla basılacak boyda
-function drawSmallMenu(pulse) {
-  const more = canResume(), cx = W / 2, from = startFrom(), flags = openFlags().length > 1;
-  drawCard(cx, H / 2, 740, 500);
-  titleText("BRICK BREAKER AI", cx, flags ? 122 : 138, 66, T().ex, T().accent, 690);
-  if (!drawMenuFlags(148, 2.6)) text(tr("★ KAOS SÜRÜMÜ ★"), cx, 180, "bold 24px monospace", "#ff5d8f", "center", 690);
-  menuNewBox = menuAutoBox = null;
-  ctx.globalAlpha = pulse;
-  text("▶ " + (more ? tr("Devam et: Bölüm {n} · {s} puan", { n: savedRun.level, s: fmtNum(savedRun.state.score) }) : from > 1 ? startLabel(from) : tr("Yeni oyun için dokun")),
-       cx, 270, "bold 42px monospace", T().text, "center", 690);   // tam ortaya dokunmak hep oynatır: düğmeler ortanın altında başlar
-  ctx.globalAlpha = 1;
-  drawMenuNew(328, 2.4);
-  const tier = tierOf(career.lp);
-  text("🏆 " + tr("REKOR {n}", { n: fmtNum(state.high) }) + "   " + tier.icon + " " + tr(tier.name), cx, 472, "bold 28px monospace", T().b2, "center", 690);
-  drawMenuModes(487, 2.6);
-}
-// Dik telefon ve tablet menüsü: tuval ekranı doldurur (menuGoal), modlar tek dokunuşla açılır. Kısa ekranda satırlar birlikte küçülür
-let menuBoxes = [];              // { x, y, w, h, act }: yalnız bu menüde dolu
+// MENÜ: oyna düğmesi, kontrol noktaları, altı mod ve zorluk; hepsi tek dokunuşla. Telefonda tuvali doldurur (dik tutunca menuGoal kadar uzar),
+// bilgisayarda ortadaki kartta durur. Görünüşünü tuval çizer; basma, odak ve ekran okuyucu üstteki saydam düğmelerden gelir (syncMenu)
+let menuBoxes = [], menuCard = null;                     // { x, y, w, h, act, name, on }: çizilen düğmeler, yukarıdan aşağı
 const bestOf = n => (n ? "🏆 " + fmtNum(n) : ""), bareIcon = s => s.replace("\ufe0f", "");
 const MENU_CARDS = [             // info: rekor ya da ilerleme; hot: bugün yapılacak bir şey var
-  { icon: "🗺️", name: N_("🗺️ Kampanya"), color: "#4cc9f0", info: () => "★ " + localDigits(campTotalStars() + "/" + CAMP_STARS), act: () => togglePanel(campaignPanel, renderCampaignUI) },
-  { icon: "☀️", name: N_("☀️ Günlük"), color: "#ffd166", info: () => (dailyUsed() ? "✓ " + fmtNum(daily.score) : bestOf(daily.best)), hot: () => !dailyUsed() && career.stats.games > 0,
+  { icon: "🗺️", title: N_("🗺️ Kampanya"), color: "#4cc9f0", info: () => "★ " + localDigits(campTotalStars() + "/" + CAMP_STARS), act: () => togglePanel(campaignPanel, renderCampaignUI) },
+  { icon: "☀️", title: N_("☀️ Günlük"), color: "#ffd166", info: () => (dailyUsed() ? "✓ " + fmtNum(daily.score) : bestOf(daily.best)), hot: () => !dailyUsed() && career.stats.games > 0,
     act: () => togglePanel(challengePanel, renderChallenge) },        // tek deneme: önce kurallarını gör
-  { icon: "⚔️", name: N_("⚔ Rekabet"), color: "#b388eb", info: () => tierTag(career.lp), act: () => togglePanel(versusPanel, refreshVersusUI) },
-  { icon: "🔥", name: N_("🔥 Hayatta Kalma"), color: "#ff6b35", info: () => bestOf(modeBest("kalma")), act: startSurvival },
-  { icon: "👹", name: N_("👹 Boss Koşusu"), color: "#ff4d6d", info: () => (rush.best ? "☠ " + localDigits(rush.best + "/" + RUSH.length) : ""), act: startRush },
-  { icon: "👥", name: N_("👥 İki kişilik"), color: "#06d6a0", info: () => bestOf(modeBest("ikili")), act: () => startDuo(false) },
+  { icon: "⚔️", title: N_("⚔ Rekabet"), color: "#b388eb", info: () => tierTag(career.lp), act: () => togglePanel(versusPanel, refreshVersusUI) },
+  { icon: "🔥", title: N_("🔥 Hayatta Kalma"), color: "#ff6b35", info: () => bestOf(modeBest("kalma")), act: startSurvival },
+  { icon: "👹", title: N_("👹 Boss Koşusu"), color: "#ff4d6d", info: () => (rush.best ? "☠ " + localDigits(rush.best + "/" + RUSH.length) : ""), act: startRush },
+  { icon: "👥", title: N_("👥 İki kişilik"), color: "#06d6a0", info: () => bestOf(modeBest("ikili")), act: () => startDuo(false) },
 ];
-function drawTallMenu(pulse) {
-  const x = 30, w = W - 2 * x, cx = W / 2, from = startFrom(), points = openFlags(), next = FLAGS[points.length], more = canResume();
-  const rows = [122, 114, points.length > 1 ? 68 : 0, 76, 126, 126, 76], sum = rows.reduce((a, b) => a + b), n = rows.filter(Boolean).length, room = H - 52;
-  const s = Math.min(1.15, (room - 12 * (n - 1)) / sum), gap = Math.min(34, (room - sum * s) / (n - 1)), font = px => "bold " + Math.round(px * s) + "px monospace";
-  let y = (H - sum * s - gap * (n - 1)) / 2;
-  // items: yan yana düğmeler. draw(kutu) verilmezse düz yazılı düğme
+const cardTitle = c => bareIcon(tr(c.title)).replace(bareIcon(c.icon), "").trim();
+// rows: başlık, oyna, kontrol noktaları, iki düğme, kartlar ×2, zorluk (yükseklik); px: başlık, alt satır, oyna, düğme, kart adı, kart bilgisi, simge.
+// Satırlar birlikte küçülüp büyür (en çok max kat); side: kartta simge solda, yazı yanında; keys: altta klavye satırı
+const MENU_TALL = { x: 30, room: 52, max: 1.15, gap: [12, 34], rows: [122, 114, 68, 76, 126, 126, 76], px: [72, 28, 44, 28, 28, 22, 38] };
+const MENU_WIDE = { x: 26, room: 40, max: 1.15, gap: [10, 22], rows: [102, 94, 56, 62, 84, 84, 62], px: [62, 25, 40, 26, 25, 20, 40], side: true };
+const MENU_DESK = { x: 96, room: 140, max: 1.08, gap: [9, 11], rows: [76, 60, 36, 38, 58, 58, 38], px: [50, 15, 24, 16, 16, 13, 27], side: true, keys: 26 };
+function drawMenu(pulse) {
+  const L = tall ? MENU_TALL : smallUi ? MENU_WIDE : MENU_DESK, [pxHead, pxSub, pxPlay, pxBtn, pxName, pxInfo, pxIcon] = L.px;
+  const x = L.x, w = W - 2 * x, cx = W / 2, from = startFrom(), points = openFlags(), next = FLAGS[points.length], more = canResume(), keys = L.keys || 0;
+  const rows = L.rows.map((h, i) => (i === 2 && points.length < 2 ? 0 : h)), sum = rows.reduce((a, b) => a + b), n = rows.filter(Boolean).length, room = H - L.room;
+  const s = Math.min(L.max, (room - L.gap[0] * (n - 1)) / sum), gap = Math.min(L.gap[1], (room - sum * s) / (n - 1)), all = sum * s + gap * (n - 1) + keys;
+  const font = px => "bold " + Math.round(px * s) + "px monospace", key = k => (lastInputTouch ? "" : lastInputPad ? " (" + k[1] + ")" : " (" + k[0] + ")");
+  let y = (H - all) / 2 - (keys ? 14 : 0);
+  // items: yan yana düğmeler { label, name, on, dim, color, act }. draw(kutu) verilmezse düz yazılı düğme
   const row = (i, items, draw) => {
-    const h = rows[i] * s;
-    ctx.font = font(28);
-    const need = items.map(it => (i === 3 ? ctx.measureText(it.label).width + 44 : 1)), unit = (w - 14 * (items.length - 1)) / need.reduce((a, b) => a + b);     // 3: uzun yazılı düğme geniş olur
+    const h = rows[i] * s, r = Math.min(18, 0.24 * h);
+    ctx.font = font(pxBtn);
+    const need = items.map(it => (i === 3 ? ctx.measureText(it.label).width + 44 : 1)), unit = (w - 14 * s * (items.length - 1)) / need.reduce((a, b) => a + b);     // 3: uzun yazılı düğme geniş olur
     let bx = x;
     items.forEach((it, k) => {
-      const bw = need[k] * unit, b = { ...it, x: bx, y, w: bw, h }, line = b.color || T().accent;
-      bx += bw + 14;
+      const bw = need[k] * unit, b = { name: it.label, ...it, x: bx, y, w: bw, h }, line = b.color || T().accent;
+      bx += bw + 14 * s;
       menuBoxes.push(b);
-      fillRR(b.x, y, bw, h, 18 * s, b.on ? T().accent : hexToRgba(b.color || T().accent, 0.1));
-      if (menuTap && overBox(b, ...menuTap.at, 0)) fillRR(b.x, y, bw, h, 18 * s, hexToRgba(b.on ? T().board : line, 0.25));       // parmak üstünde
+      fillRR(b.x, y, bw, h, r, b.on ? T().accent : hexToRgba(line, 0.1));
       ctx.strokeStyle = b.on ? shade(line, -0.25) : hexToRgba(line, b.dim ? 0.3 : 0.75);
-      ctx.lineWidth = 2;
+      ctx.lineWidth = keys ? 1.5 : 2;
       ctx.stroke();
-      if (draw) draw(b); else text(b.label, b.x + bw / 2, y + h / 2 + 10 * s, font(28), b.on ? T().board : b.dim ? T().dim : T().text, "center", bw - 20);
+      if (draw) draw(b); else text((b.pick && b.on ? "✓ " : "") + b.label, b.x + bw / 2, y + h / 2 + 0.36 * pxBtn * s, font(pxBtn), b.on ? T().board : b.dim ? T().dim : T().text, "center", bw - 16);
     });
     y += h + gap;
   };
-  drawCard(cx, H / 2, W + 8, H + 8);               // kenarları tuvalin dışında kalır: çerçeve sahneninki
   menuBoxes = [];
-  titleText("BRICK BREAKER AI", cx, y + 62 * s, Math.round(72 * s), T().ex, T().accent, w);
-  const tier = tierOf(career.lp);
-  if (state.high) text("🏆 " + tr("REKOR {n}", { n: fmtNum(state.high) }) + "   " + tier.icon + " " + tr(tier.name), cx, y + 110 * s, font(28), T().b2, "center", w);
-  else text(tr("★ KAOS SÜRÜMÜ ★"), cx, y + 110 * s, font(26), "#ff5d8f", "center", w);
+  menuCard = keys ? { x: x - 24, y: y - 20, w: w + 48, h: all + 34 } : { x: -4, y: -4, w: W + 8, h: H + 8 };      // telefonda kenarları tuvalin dışında kalır: çerçeve sahneninki
+  drawCard(menuCard.x + menuCard.w / 2, menuCard.y + menuCard.h / 2, menuCard.w, menuCard.h);
+  titleText("BRICK BREAKER AI", cx, y + 0.86 * pxHead * s, Math.round(pxHead * s), T().ex, T().accent, w, 14 + 10 * (0.5 + 0.5 * Math.sin(state.time * 3)));      // nabız atan parlama
+  const tier = tierOf(career.lp), subY = y + rows[0] * s - 0.43 * pxSub * s;
+  if (state.high) text("🏆 " + tr("REKOR {n}", { n: fmtNum(state.high) }) + "   " + tier.icon + " " + tr(tier.name), cx, subY, font(pxSub), T().b2, "center", w);
+  else text(tr("★ KAOS SÜRÜMÜ ★"), cx, subY, font(pxSub), "#ff5d8f", "center", w);
   y += rows[0] * s + gap;
-  row(1, [{ on: true, act: () => userAction(false) }], b => {
+  const play = more ? tr("Devam et: Bölüm {n} · {s} puan", { n: savedRun.level, s: fmtNum(savedRun.state.score) }) : from > 1 ? startLabel(from)
+    : lastInputTouch ? tr("Yeni oyun için dokun") : lastInputPad ? tr("Yeni oyun") + " (A)" : tr("Yeni oyun için tıkla veya boşluk");
+  row(1, [{ on: true, name: play, act: () => userAction(false) }], b => {
+    const o = 0.055 * b.h;
     ctx.strokeStyle = hexToRgba(T().accent, 0.7 * (1 - pulse) + 0.1);       // nefes alan çerçeve: ana düğme bu
-    ctx.lineWidth = 6;
-    rrPath(b.x - 6, b.y - 6, b.w + 12, b.h + 12, 23 * s);
+    ctx.lineWidth = o;
+    rrPath(b.x - o, b.y - o, b.w + 2 * o, b.h + 2 * o, Math.min(18, 0.24 * b.h) + o);
     ctx.stroke();
-    text("▶ " + (more ? tr("Devam et: Bölüm {n} · {s} puan", { n: savedRun.level, s: fmtNum(savedRun.state.score) }) : from > 1 ? startLabel(from) : tr("Yeni oyun için dokun")),
-         cx, b.y + b.h / 2 + 15 * s, font(44), T().board, "center", b.w - 36);
+    text("▶ " + play, cx, b.y + b.h / 2 + 0.34 * pxPlay * s, font(pxPlay), T().board, "center", b.w - 36);
   });
-  if (rows[2]) row(2, [...points.map(p => ({ on: p === from, label: (p === from ? "✓ " : "🚩 ") + localDigits(p), act: () => pickStart(p) })),
+  if (rows[2]) row(2, [...points.map(p => ({ pick: true, on: p === from, label: (p === from ? "" : "🚩 ") + localDigits(p), name: tr("Bölüm {n}", { n: p }), act: () => pickStart(p) })),
                        ...(next ? [{ dim: true, label: "🔒 " + localDigits(next), act: () => pickStart(next) }] : [])]);
-  row(3, [more ? { label: tr("Yeni oyun") + (from > 1 ? " · " + tr("Bölüm {n}", { n: from }) : ""), act: newGame } : { label: tr("❓ Nasıl oynanır"), act: () => togglePanel(helpPanel) },
+  row(3, [more ? { label: tr("Yeni oyun") + (from > 1 ? " · " + tr("Bölüm {n}", { n: from }) : "") + key("NX"), act: newGame } : { label: tr("❓ Nasıl oynanır"), act: () => togglePanel(helpPanel, renderHelp) },
           { label: tr("🤖 Yapay zekâyı izle"), act: watchAi }]);
   const card = b => {
-    const info = b.info(), mid = b.x + b.w / 2, y0 = b.y + (info ? 0 : 11 * s);
-    text(b.icon, mid, y0 + 43 * s, font(38), T().text);
-    text(bareIcon(tr(b.name)).replace(bareIcon(b.icon), "").trim(), mid, y0 + 80 * s, font(28), T().text, "center", b.w - 16);
-    if (info) text(info, mid, y0 + 110 * s, font(22), T().dim, "center", b.w - 16);
-    if (b.hot && b.hot()) circle(b.x + b.w - 20, b.y + 20, 8 + 2 * pulse, b.color);
+    const info = b.info(), size = pxIcon * s, hot = b.hot && b.hot();
+    if (L.side) {                                 // sağdan sola dillerde simge sağda
+      const at = d => (LANG_RTL ? b.x + b.w - d : b.x + d), left = 8 * s + size * 1.35, side = LANG_RTL ? "right" : "left", maxT = b.w - left - (hot ? 0.8 * size : 8 * s), mid = b.y + b.h / 2;
+      text(b.icon, at(6 * s + size * 0.65), mid + 0.36 * size, font(pxIcon), T().text);
+      ctx.font = font(pxName);
+      const words = ctx.measureText(b.name).width > maxT * 1.12 ? b.name.split(" ") : [b.name], two = words.length > 1;      // çok küçülecek ad ilk sözcükten sonra ikiye bölünür
+      const px = pxName * (two ? 0.9 : 1), lh = 1.1 * px * s, low = info ? 0.2 * px + 1.12 * pxInfo : 0;                      // low: ad satırlarının altında bilginin tuttuğu yer
+      const y1 = mid + 0.35 * px * s - (two ? lh / 2 : 0) - low * s / 2;
+      (two ? [words[0], words.slice(1).join(" ")] : words).forEach((t, i) => text(t, at(left), y1 + i * lh, font(px), T().text, side, maxT));
+      if (info) text(info, at(left), y1 + (two ? lh : 0) + low * s, font(pxInfo), T().dim, side, maxT);
+    } else {
+      const mid = b.x + b.w / 2, y0 = b.y + (info ? 0 : 11 * s);
+      text(b.icon, mid, y0 + 43 * s, font(pxIcon), T().text);
+      text(b.name, mid, y0 + 80 * s, font(pxName), T().text, "center", b.w - 16);
+      if (info) text(info, mid, y0 + 110 * s, font(pxInfo), T().dim, "center", b.w - 16);
+    }
+    if (hot) circle(L.side && LANG_RTL ? b.x + 0.45 * size : b.x + b.w - (L.side ? 0.45 : 0.53) * size, b.y + (L.side ? 0.45 : 0.53) * size, (L.side ? 0.17 : 0.21) * size + 2 * pulse, b.color);
   };
-  row(4, MENU_CARDS.slice(0, 3), card);
-  row(5, MENU_CARDS.slice(3), card);
-  row(6, Object.entries(MODE_NAMES).map(([v, label]) => ({ on: settings.difficulty === v, label: (settings.difficulty === v ? "✓ " : "") + label, act: () => pickMode(v) })));
-}
-function drawMenuModes(top = H / 2 + 182, k = 1) {   // k: telefonda büyük haplar
-  menuModeBoxes = drawPills(Object.entries(MODE_NAMES).map(([v, label]) => ({ v, label, on: settings.difficulty === v })), top, k, 26 * k, 8 * k);
+  const cards = MENU_CARDS.map(c => ({ ...c, name: cardTitle(c) }));
+  row(4, cards.slice(0, 3), card);
+  row(5, cards.slice(3), card);
+  row(6, Object.entries(MODE_NAMES).map(([v, label]) => ({ pick: true, on: settings.difficulty === v, label, act: () => pickMode(v) })));
+  if (keys && !lastInputTouch && !lastInputPad) text(tr("← → / fare: raket • boşluk: fırlat • P/Esc: duraklat • T/R: tema • F: tam ekran"), cx, y + 12, "13px monospace", T().dim, "center", w);
 }
 
-// Menü göstergesinin ikinci satırı: yeni nesil tuğlalar (adlar mevcut çeviri anahtarlarını yeniden kullanır)
-const NEW_TYPES = [
-  ["H", N_("Yenilenen")], ["A", N_("Kalkanlı")], ["T", N_("İkiz")], ["I", N_("Buz")], ["V", N_("Virüs")], ["S", N_("Şifacı")],
-];
 let pauseQuitBox = null;
 // Kampanya: kaçan yıldızların nasıl alınacağı bölüm sonu kartının altında
 function drawMissedStars(y) {
@@ -20137,38 +20185,7 @@ function drawScreens() {
   if (m === "menu") {
     cardIn();
     overlay(0.2);
-    if (tall) { drawTallMenu(pulse); ctx.restore(); return; }
-    menuBoxes = [];
-    if (smallUi) { drawSmallMenu(pulse); ctx.restore(); return; }
-    drawCard(W / 2, H / 2 + 5, 640, 420);
-    const fy = Math.sin(state.time * 2) * 3, glow = 14 + 10 * (0.5 + 0.5 * Math.sin(state.time * 3));   // cila: nabız atan başlık parlaması
-    titleText("BRICK BREAKER", W / 2, H / 2 - 130 + fy, 46, T().ex, T().accent, W - 40, glow);
-    titleText("AI", W / 2, H / 2 - 84 + fy, 40, T().b1, T().b3, W - 40, glow);
-    text(tr("★ KAOS SÜRÜMÜ ★"), W / 2, H / 2 - 52, "bold 14px monospace", "#ff5d8f", "center", 600);
-    ctx.globalAlpha = pulse;
-    menuNewBox = menuAutoBox = null;
-    if (canResume()) text("▶  " + tr("Devam et: Bölüm {n} · {s} puan", { n: savedRun.level, s: fmtNum(savedRun.state.score) }), W / 2, H / 2 - 24, "bold 20px monospace", T().text, "center", 600);
-    else text("▶  " + (startFrom() > 1 ? startLabel(startFrom()) : lastInputTouch ? tr("Yeni oyun için dokun") : tr("Yeni oyun için tıkla veya boşluk")), W / 2, H / 2 - 24, "bold 20px monospace", T().text, "center", 600);
-    ctx.globalAlpha = 1;
-    drawMenuNew();
-    if (!lastInputTouch) text(tr("← → / fare: raket • boşluk: fırlat • P/Esc: duraklat • T/R: tema • F: tam ekran"), W / 2, H / 2 + 18, "13px monospace", T().dim, "center", 610);
-    text(tr("Raketi hareket ettirerek vur: FALSO!   Uçtan vur: SMASH!"), W / 2, H / 2 + (lastInputTouch ? 29 : 40), "14px monospace", T().dim, "center", 610);
-    const tier = tierOf(career.lp);
-    text("🏆 " + tr("REKOR {n}", { n: fmtNum(state.high) }) + "    " + tier.icon + " " + tr(tier.name) + " · " + career.lp + " LP", W / 2, H / 2 + 66, "bold 14px monospace", T().b2, "center", 610);
-    LEGEND.forEach(([what, label], i) => {
-      const x = W / 2 - 300 + (i % 5) * 122, y = H / 2 + 84 + Math.floor(i / 5) * 26;
-      if (typeof what === "string") fillRR(x, y + 1, 44, 12, 6, ZONE_STYLE[what]);
-      else { const b = { row: 0, col: 0, hp: 1, ...what }; blitBrick(brickSprite(brickColor(b), brickKind(b)), x, y, 44 / BRICK.w); }
-      text(tr(label), x + 50, y + 12, "12px monospace", T().text, "left", 66);
-    });
-    NEW_TYPES.forEach(([ch, label], i) => {   // cila: yeni nesil türler menüde tanıtılır (kart içinde kalır: 600 px)
-      const x = W / 2 - 306 + i * 103, y = H / 2 + 136;
-      const b = makeBrick(0, 0, ch);                 // oyundaki kurulumun aynısı (kalkan, ikiz rengi...)
-      blitBrick(brickSprite(brickColor(b), brickKind(b)), x, y + 1, 34 / BRICK.w);
-      text(tr(label), x + 39, y + 12, "11px monospace", T().text, "left", 57);
-    });
-    if (!drawMenuFlags(H / 2 + 155) && settings.hazards !== "kapali") text(tr("⚠ Lanetler seni durdurmaya çalışacak — yoğunluk: Ayarlar → Lanetler"), W / 2, H / 2 + 168, "12px monospace", CURSE_COLOR, "center", 610);
-    drawMenuModes();
+    drawMenu(pulse);
     ctx.restore();
   } else if (m === "serve" && battle.active && battle.countdown > 0) {
     drawCountdown();
@@ -20838,6 +20855,7 @@ function closePanels() {
 const focusables = root => [...root.querySelectorAll("button:not([disabled]), input:not([type=hidden]), textarea, select, [tabindex]:not([tabindex='-1'])")]
   .filter(e => !e.closest("[hidden]"));
 const panelOpen = () => panels.some(p => !p.hidden);
+const isTextBox = e => !!(e && e.matches && e.matches("input[type=text], textarea"));
 function togglePanel(panel, onOpen) {
   const open = panel.hidden;
   closePanels();
@@ -20846,10 +20864,10 @@ function togglePanel(panel, onOpen) {
   const opener = document.activeElement;
   panel.hidden = backdrop.hidden = false;
   if (onOpen) onOpen();
-  // Klavyeyle açıldıysa odak panelin ilk denetimine geçer (✕ düğmesi değil, içerik)
+  // Odak panelin ilk denetimine geçer (✕ düğmesi değil, içerik; yazı kutusu da değil: telefonda ekran klavyesi paneli örtüyordu)
   if (opener && opener !== document.body && opener.matches && opener.matches("button")) {
     panelOpener = opener;
-    const f = focusables(panel).filter(e => !e.classList.contains("panel-x"));
+    const f = focusables(panel).filter(e => !e.classList.contains("panel-x") && !isTextBox(e));
     (f[0] || panel.querySelector(".panel-x")).focus();
   }
 }
@@ -21115,8 +21133,8 @@ const keyName = e => {
 const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"]);
 canvas.addEventListener("wheel", e => { if (liveMode() && !e.ctrlKey) e.preventDefault(); }, { passive: false });      // ctrl+tekerlek: yakınlaştırma
 document.addEventListener("keydown", e => {
-  if (e.target.matches && e.target.matches("input[type=text], textarea")) return;   // yazı yazarken oyun tuşları çalışmasın
-  const k = keyName(e);
+  const writing = isTextBox(e.target), k = keyName(e);
+  if (writing && (e.isComposing || !(k === "Escape" || k === "Tab" || (/^Arrow(Up|Down)$/.test(k) && e.target.tagName === "INPUT")))) return;   // yazı yazarken oyun tuşları çalışmasın
   if ((e.ctrlKey || e.metaKey || e.altKey) && k.length === 1 && k !== " ") return;   // Ctrl+R, Ctrl+F... tarayıcınındır (yenilemek temayı değiştirmesin)
   // Odaktaki düğmede boşluk/Enter düğmenin kendisidir (klavyeyle menü gezme); oyun eylemi tetiklenmez
   if (e.target.matches && e.target.matches("button, select, a[href], input[type=range]") && (k === " " || k === "Enter")) return;
@@ -21139,6 +21157,18 @@ document.addEventListener("keydown", e => {
     if (num === "0") skipPact(); else { const c = pactCards.children[num - 1]; if (c) c.click(); }
     return;
   }
+  // Menüde ve odağı panelde olanda oklar düğmeler arasında gezer. Menüde hiçbiri seçili değilken sağ-sol başlangıç bölümünü değiştirir,
+  // Enter ve boşluk oynatır
+  const dir = { ArrowUp: "u", ArrowDown: "d", ArrowLeft: "l", ArrowRight: "r" }[k], nav = panels.find(p => !p.hidden) || (state.mode === "menu" ? menuNav : null);
+  if (dir && nav && !e.defaultPrevented) {
+    const here = padItems(nav).includes(document.activeElement);
+    if (here || writing || (nav === menuNav && (dir === "u" || dir === "d"))) {
+      e.preventDefault();
+      kbNav = true;
+      if (!here) padSpot = null;
+      return padMove(nav, dir);
+    }
+  }
   if (["ArrowLeft", "ArrowRight", " "].includes(e.key) || (liveMode() && !panelOpen() && SCROLL_KEYS.has(e.key))) e.preventDefault();
   keys[k] = true;
   if (e.repeat) return;
@@ -21149,7 +21179,7 @@ document.addEventListener("keydown", e => {
   if (k === "v") toggleRec();
   if (panelOpen()) return;                         // panel açıkken oyun arkada beklesin
   if (run.auto && liveMode() && ["ArrowLeft", "ArrowRight", "a", "d"].includes(k)) return takeOver();   // raketi tutan devralır
-  if (k === " ") userAction(true);
+  if (k === " " || (k === "Enter" && state.mode === "menu")) userAction(true);
   if (run.duo && liveMode() && (k === "ArrowUp" || k === "w" || k === "z")) userAction(true, k !== "ArrowUp");   // z: Fransızca klavyede W'nin yeri
   if (k === "n" && state.mode === "menu") newGame();
   if ((k === "ArrowLeft" || k === "ArrowRight") && state.mode === "menu") stepStart(k === "ArrowLeft" ? -1 : 1);
@@ -21160,7 +21190,7 @@ document.addEventListener("keydown", e => {
 document.addEventListener("keyup", e => { keys[keyName(e)] = false; });
 // Oyun sırasında fare tuvalin dışına taşsa da raket izlemeye devam eder
 document.addEventListener("mousemove", e => {
-  if (e.target === canvas || ((state.mode === "playing" || state.mode === "serve") && !panelOpen())) pointerAim(e.clientX);
+  if (e.target === canvas || e.target.parentNode === menuBtns || ((state.mode === "playing" || state.mode === "serve") && !panelOpen())) pointerAim(e.clientX);
 });
 // Oyun sonu kartı açılır açılmaz gelen tık/dokunuş (hâlâ oynayan el) özeti okunmadan kapatmasın
 const endReady = () => modeSeen === "gameover" && performance.now() - modeAt >= 700;
@@ -21272,7 +21302,7 @@ function replayRun() {
 }
 const canvasAt = (cx, cy) => { const r = canvas.getBoundingClientRect(); return [(cx - r.left) * W / r.width, (cy - r.top) * H / r.height]; };
 const overBox = (b, x, y, p) => x >= b.x && x <= b.x + b.w && y >= b.y - p && y <= b.y + b.h + p;
-// Tuvaldeki düğmeler (⏸, duraklatma çıkışı, oyun sonu, menü hapları): noktadaki düğmenin işlevi ya da null
+// Tuvaldeki düğmeler (⏸, duraklatma çıkışı, oyun sonu): noktadaki düğmenin işlevi ya da null
 function canvasButton(clientX, clientY) {
   const [x, y] = canvasAt(clientX, clientY), pad = lastInputTouch ? 8 : 0;            // parmak için biraz daha geniş hedef
   const inside = (b, p = pad) => overBox(b, x, y, p);
@@ -21282,15 +21312,29 @@ function canvasButton(clientX, clientY) {
     const b = endReady() && endBoxes.find(b => inside(b));
     return b ? b.act : null;
   }
-  if (state.mode !== "menu") return null;
-  if (menuBoxes.length) return (menuBoxes.find(b => inside(b, 0)) || menuBoxes.find(b => inside(b)) || { act: () => {} }).act;      // düğmelerin arası oyun başlatmaz
-  if (menuAutoBox && inside(menuAutoBox)) return watchAi;
-  if (menuNewBox && inside(menuNewBox)) return () => (canResume() ? newGame() : togglePanel(helpPanel));
-  const pills = [...menuFlagBoxes, ...menuModeBoxes], hit = pills.find(b => inside(b, 0)) || pills.find(b => inside(b));     // alt alta iki sıra: önce tam isabet
-  if (hit && hit.n) return () => pickStart(hit.n);
-  return hit ? () => pickMode(hit.v) : null;
+  return null;
 }
 function pickMode(v) { if (settings.difficulty !== v) { settings.difficulty = v; saveSettings(); sfx("power"); } }
+// Menü düğmeleri: çizilen her kutunun üstünde saydam ama gerçek bir düğme durur; fare, parmak (kaydırınca basılmaz), Tab, oklar,
+// oyun kolu ve ekran okuyucu aynı yoldan çalışır
+const menuBtns = $("menubtns");
+let menuKey = "";
+function syncMenu() {
+  const list = state.mode === "menu" ? menuBoxes : [], key = H + list.map(b => [b.name, b.on, b.x, b.y, b.w, b.h].join()).join("\n");
+  if (key === menuKey) return;
+  menuKey = key;
+  menuBtns.hidden = !list.length;
+  document.body.classList.toggle("inmenu", !menuBtns.hidden);
+  while (menuBtns.children.length > list.length) menuBtns.lastChild.remove();
+  while (menuBtns.children.length < list.length) { const i = menuBtns.children.length; menuBtns.append(el("button", { type: "button", onclick: () => menuBoxes[i].act() })); }
+  list.forEach((b, i) => {
+    const e = menuBtns.children[i];
+    e.setAttribute("aria-label", b.name);
+    if (b.pick) e.setAttribute("aria-pressed", b.on); else e.removeAttribute("aria-pressed");
+    Object.assign(e.style, { left: b.x / W * 100 + "%", top: b.y / H * 100 + "%", width: b.w / W * 100 + "%", height: b.h / H * 100 + "%" });
+  });
+}
+menuBtns.addEventListener("touchstart", () => { lastInputTouch = true; lastInputPad = false; }, { passive: true });
 function tryMenuModeClick(clientX, clientY) {
   const act = canvasButton(clientX, clientY);
   if (act) act();
@@ -21306,7 +21350,10 @@ function updateCursor() {
 }
 // Sağ tık oyunun ortasında tarayıcı menüsü açmasın (menü açıkken fare raketi yönetemez)
 document.addEventListener("contextmenu", e => { if (e.target === canvas || (liveMode() && !panelOpen())) e.preventDefault(); });
-const mouseAction = e => { if (e.target !== canvas || !tryMenuModeClick(e.clientX, e.clientY)) userAction(false, run.duo ? false : undefined); };   // fare sağdaki oyuncunun
+const mouseAction = e => {
+  if (e.target === canvas && (tryMenuModeClick(e.clientX, e.clientY) || (state.mode === "menu" && menuCard && overBox(menuCard, ...canvasAt(e.clientX, e.clientY), 0)))) return;   // menüde düğmelerin arası oyun başlatmaz
+  userAction(false, run.duo ? false : undefined);                    // fare sağdaki oyuncunun
+};
 canvas.addEventListener("click", mouseAction);
 // Oynarken fare basar basmaz (tuşun bırakılması beklenmeden) ve tuvalin dışında da topu fırlatır: raketi kenara süren fare dışarı taşınca
 // tık boşa gidiyor ya da yandaki düğmeye basıyordu. Fare o düğmenin üstünde durduysa bilerek gelinmiştir: düğme çalışır.
@@ -21364,42 +21411,21 @@ function duoDrag(t) {
   f.x = t.clientX;
 }
 for (const ev of ["touchend", "touchcancel"]) document.addEventListener(ev, e => { for (const t of e.changedTouches) duoFingers.delete(t.identifier); });
-// Dik menü ekranı doldurur: parmakla kaydırınca sayfa kayar, düğmeye parmak kalkınca basılır
-let menuTap = null;              // { x, y: ekranda, at: tuvalde }
-const tallMenu = () => state.mode === "menu" && !!tall;
-canvas.addEventListener("touchend", e => {
-  if (!menuTap) return;
-  const { x, y } = menuTap;
-  menuTap = null;
-  if (e.cancelable) e.preventDefault();            // ardından gelen tık ikinci kez basmasın
-  if (tallMenu()) tryMenuModeClick(x, y);
-});
-canvas.addEventListener("touchcancel", () => { menuTap = null; });
 function touchDown(e) {
-  if (tallMenu()) {
-    const t = e.changedTouches[0];
-    lastInputTouch = true;
-    lastInputPad = false;
-    menuTap = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, at: canvasAt(t.clientX, t.clientY) } : null;
-    return;
-  }
+  if (state.mode === "menu") { lastInputTouch = true; lastInputPad = false; return; }     // parmakla kaydırınca sayfa kayar, dokunuş tık olarak gelir
   e.preventDefault();
   lastInputTouch = true;
   lastInputPad = false;
   // Raketi ilk parmak yönetir; düğmeye yeni değen parmak basar (raketi sürüklerken öbür elle ⏸)
   const tap = e.changedTouches[0], first = e.touches.length === 1;
   if (first) touchX = tap.clientX;
-  if (tryMenuModeClick(tap.clientX, tap.clientY)) return;   // menü hapları dokunmatikte de seçilebilsin
+  if (tryMenuModeClick(tap.clientX, tap.clientY)) return;
   if (duoTouch()) { for (const t of e.changedTouches) userAction(false, duoGrab(t)); return; }
   if (first && settings.touch !== "goreli") pointerAim(touchX);
   userAction();
 }
 function touchDrag(e) {
-  if (tallMenu()) {
-    const t = e.changedTouches[0];
-    if (menuTap && Math.hypot(t.clientX - menuTap.x, t.clientY - menuTap.y) > 10) menuTap = null;
-    return;
-  }
+  if (state.mode === "menu") return;
   e.preventDefault();
   if (duoTouch()) { for (const t of e.changedTouches) duoDrag(t); return; }
   if (settings.touch === "goreli" && touchX != null) touchNudge(e.touches[0].clientX); else pointerAim(e.touches[0].clientX);
@@ -21434,7 +21460,7 @@ function updateTouchFocus() {   // her karede; sınıf yalnızca durum değişin
   if (on && scrollY) scrollTo(0, 0);       // duraklatınca düğmelere kaydırılan sayfa: saha yeniden bütünüyle görünsün
   document.body.classList.toggle("zonehint", on && !store.get("bb_zone", 0) && !battle.active && !run.auto);
 }
-canvas.addEventListener("mousedown", () => { lastInputTouch = lastInputPad = false; });
+for (const e of [canvas, menuBtns]) e.addEventListener("pointerdown", ev => { if (ev.pointerType === "mouse") lastInputTouch = lastInputPad = false; });      // mousedown olmaz: dokunuşun ardından da gelir
 document.addEventListener("keydown", () => { lastInputTouch = lastInputPad = false; });
 // Oyun kolu (standart düzen): sol çubuk / yön tuşları raket · A: ilerle · Start: duraklat · B: paneli kapat, duraklatılmışken menüye dön
 // Pakt kartları açıkken X / Y / B = 1. / 2. / 3. kart; Son Top Bahsi'nde A devam, B bitir
@@ -21462,7 +21488,8 @@ function choosePad() {
 }
 let padBar = false, padDir = "", padRepeat = 0, padSpot = null;   // çubukta mı, basılı yön, yinelenme anı, son odağın yeri
 const padIdle = () => state.mode === "menu" || state.mode === "paused" || state.mode === "gameover";
-const padRoot = () => panels.find(p => !p.hidden) || (padBar ? toolbar : null);
+const menuNav = { querySelectorAll: q => [...menuBtns.querySelectorAll(q), ...toolbar.querySelectorAll(q)], scrollBy: o => scrollBy(o) };       // menü düğmeleri ve altındaki çubuk
+const padRoot = () => panels.find(p => !p.hidden) || (padBar ? (state.mode === "menu" ? menuNav : toolbar) : null);
 // Dil listesi, dosya, yazı ve renk alanları kolla kullanılamaz: atlanır
 const padItems = root => focusables(root).filter(e => (e.tagName === "BUTTON" || e.type === "range") && e.offsetWidth > 0);
 function padFocus(e) {
@@ -21472,7 +21499,7 @@ function padFocus(e) {
   padSpot = e.getBoundingClientRect();
 }
 function padMove(root, dir) {
-  const items = padItems(root), a = document.activeElement, here = items.includes(a);
+  const items = padItems(root), a = document.activeElement, here = items.includes(a) || (isTextBox(a) && root.contains(a));
   if (!items.length) return;
   if (here && a.type === "range" && (dir === "l" || dir === "r")) {
     a.value = +a.value + (dir === "r" ? 5 : -5);
@@ -21501,11 +21528,14 @@ function padMove(root, dir) {
   else if (!vert) padFocus(items[items.indexOf(a) + sign]);   // satır bitti: sıradaki / önceki düğme
   else root.scrollBy({ top: sign * 120 });      // altta düğme yoksa yazıyı kaydır
 }
+function padDirOf(g, on) {
+  const x = g.axes[0] || 0, y = g.axes[1] || 0;
+  return on(12) ? "u" : on(13) ? "d" : on(14) ? "l" : on(15) ? "r"
+    : Math.max(Math.abs(x), Math.abs(y)) < 0.5 ? "" : Math.abs(y) > Math.abs(x) ? (y < 0 ? "u" : "d") : x < 0 ? "l" : "r";
+}
 function padNavigate(g, root, hit, on) {
   kbNav = true;                     // odak klavyedeki gibi korunur
-  const x = g.axes[0] || 0, y = g.axes[1] || 0, now = performance.now();
-  const dir = on(12) ? "u" : on(13) ? "d" : on(14) ? "l" : on(15) ? "r"
-    : Math.max(Math.abs(x), Math.abs(y)) < 0.5 ? "" : Math.abs(y) > Math.abs(x) ? (y < 0 ? "u" : "d") : x < 0 ? "l" : "r";
+  const now = performance.now(), dir = padDirOf(g, on);
   if (dir && (dir !== padDir || now >= padRepeat)) {
     padRepeat = now + (dir !== padDir ? 380 : 110);
     padMove(root, dir);
@@ -21522,7 +21552,7 @@ function padNavigate(g, root, hit, on) {
 }
 function leavePadBar() {
   padBar = false;
-  if (document.activeElement && toolbar.contains(document.activeElement)) document.activeElement.blur();
+  if (padItems(menuNav).includes(document.activeElement)) document.activeElement.blur();
 }
 function stickOf(g) {                             // çubuk ve yön tuşları: -1..1
   const x = g.axes[0] || 0, on = i => (g.buttons[i] && g.buttons[i].pressed ? 1 : 0);
@@ -21546,18 +21576,22 @@ function pollGamepad() {
   const root = padRoot();
   document.body.classList.toggle("padnav", !!root && lastInputPad);
   if (!root) { padSpot = null; padDir = ""; }
-  if (root) { padAxis = 0; padNavigate(g, root, hit, on); }
+  if (root) {
+    padAxis = 0;
+    if (root === menuNav && hit(2)) newGame(); else padNavigate(g, root, hit, on);
+  }
   else if (state.mode === "lastchance") { if (hit(0)) lastContinue(); else if (hit(1)) lastEnd(); }
   else {
     const card = pactBar.hidden ? -1 : [2, 3, 1].findIndex(hit);
     if (card >= 0) { const c = pactCards.children[card]; if (c) c.click(); }
     else if (hit(3) && padIdle()) { padBar = true; kbNav = true; padFocus(padItems(toolbar)[0]); }
+    else if (state.mode === "menu" && "ud".includes(padDirOf(g, on) || "-")) { padBar = true; padSpot = null; padNavigate(g, menuNav, hit, on); }      // yukarı-aşağı: menüde gez
     else if (hit(2) && state.mode === "menu") newGame();
     else if ((hit(14) || hit(15)) && state.mode === "menu") stepStart(hit(14) ? -1 : 1);
     else if (hit(1) && state.mode === "paused") quitRun();
     else if (hit(1) && state.mode === "gameover") endToMenu();
     else if (hit(0)) userAction(true, duoTouch() ? g.index === padList()[0].index : undefined);
-    if (hit(9)) togglePause();
+    if (hit(9)) { if (state.mode === "menu") userAction(true); else togglePause(); }
   }
   if (duoTouch() && !root) {                       // iki kişilikte ilk kol soldaki, ikinci kol sağdaki raket
     const l = padList();
@@ -22132,9 +22166,18 @@ $("help-grid").append(...[
   ["👥", bare(tr("👥 İki kişilik")), tr("Aynı ekranda iki raket, ortak skor ve can. Soldaki A ve D ile, sağdaki ← → ya da fareyle oynar. Telefonda herkes kendi raketini sürükler. İlk oyun kolu soldaki, ikincisi sağdaki raketi yönetir.") + " " + tr("Yapışan topu herkes kendisi bırakır: soldaki W, sağdaki ↑ ya da tıklama ile. Altta kimin kaç puan kazandırdığı yazar; önde olan 👑 taşır.")],
   ["🚩", bare(tr("🚩 Kontrol noktası")), tr("6, 11, 16, 21 ve 26. bölüme bir kez ulaşınca yeni oyuna oradan başlayabilirsin. Her kontrol noktası bir can ekler; bu koşuların rekoru ayrı tutulur.")],
   ["💾", tr("Kaldığın yerden"), tr("Klasik oyun 2. bölümden itibaren her bölüm başında kaydedilir. Uzun süre tuğla kıramazsan oyun kapsül, küp ya da yıldırımla yardım eder.")],
-].map(([icon, name, desc]) => el("div", { className: "help-card" }, el("strong", { textContent: icon + " " + name }), el("p", { textContent: desc }))));
+  ["⌨️", tr("Klavye"), tr("← → raketi götürür, boşluk topu fırlatır, P duraklatır. Duraklatınca M ana menüye döner; menüde N yeni oyun başlatır. F tam ekran, T ve R tema değiştirir, V video kaydeder. Menülerde oklarla gez, Enter ile seç."), "keys"],
+  ["🎮", tr("Oyun kolu"), tr("Sol çubuk raketi götürür, A topu fırlatır, Start duraklatır, B geri döner. Menülerde yönle gez, A ile seç; X yeni oyun başlatır, Y düğme çubuğuna geçer."), "keys"],
+].map(([icon, name, desc, cls]) => el("div", { className: "help-card " + (cls || "") }, el("strong", { textContent: icon + " " + name }), el("p", { textContent: desc }))));
 setupPanel(helpPanel, tr("❓ Nasıl oynanır"));
-settingsPanel.querySelector(".setrow").before(el("div", { className: "setrow" }, el("button", { id: "open-help", textContent: tr("❓ Nasıl oynanır"), onclick: () => togglePanel(helpPanel) })));
+// Tuğlalar sahadaki görünüşleriyle: tema ve tuğla stili değişebildiği için panel açılırken çizilir
+function renderHelp() {
+  $("help-bricks").replaceChildren(...CODEX_BRICKS.map(c => {
+    const b = { row: 0, col: 0, hp: +c.key || 1, wasTwin: c.key === "T", armorHp: 1, ...BRICK_TYPES[c.key] };
+    return el("div", { className: "help-card help-brick" }, el("img", { alt: "", src: brickSprite(brickColor(b), brickKind(b)).toDataURL() }), el("div", {}, el("strong", { textContent: c.name }), el("p", { textContent: c.desc })));
+  }));
+}
+settingsPanel.querySelector(".setrow").before(el("div", { className: "setrow" }, el("button", { id: "open-help", textContent: tr("❓ Nasıl oynanır"), onclick: () => togglePanel(helpPanel, renderHelp) })));
 
 // ======================================================================
 // js/ghost.js
@@ -24920,6 +24963,7 @@ function frame(now) {
   recFrame(dt);
   updateAwake();
   updateFullscreen();
+  syncMenu();
   updateCursor();
   updateBack();
 }
