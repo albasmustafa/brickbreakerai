@@ -17901,9 +17901,58 @@ function generateSongLevels(info) {
   return levels;
 }
 
+// Tempo: 10 ms'lik adımlarda ses yükselişleri çıkarılır (bas ve tüm bant), kendileriyle en iyi hangi aralıkta örtüştüklerine bakılır
+function detectBpm(data, sr) {
+  const hop = Math.max(1, Math.round(sr / 100)), n = Math.floor(data.length / hop), rise = new Float32Array(Math.max(0, n));
+  if (n < 400) return 0;                          // 4 sn'den kısa kayıttan tempo çıkmaz
+  let low = 0, pl = 0, pf = 0, peak = 0;
+  const k = 1 - Math.exp(-6.283 * 150 / (sr / 2)), el = new Float32Array(n), ef = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    let a = 0, b = 0;
+    for (let j = i * hop, end = j + hop; j < end; j += 2) { const v = data[j]; low += (v - low) * k; a += low * low; b += v * v; }
+    el[i] = Math.sqrt(a); ef[i] = Math.sqrt(b);
+    peak = Math.max(peak, ef[i]);
+  }
+  if (peak < 1e-4 * hop) return 0;                // sessizlik
+  for (let i = 0; i < n; i++) {
+    const l = Math.log(1 + 20 * el[i] / peak), f = Math.log(1 + 20 * ef[i] / peak);
+    rise[i] = i ? Math.max(0, l - pl - 0.12) + Math.max(0, f - pf - 0.12) : 0;      // düz tonun titremesi vuruş sayılmaz
+    pl = l; pf = f;
+  }
+  let mean = 0;
+  for (const v of rise) mean += v / n;
+  for (let i = 0; i < n; i++) rise[i] -= mean;
+  const memo = new Map(), match = lag => {        // aralık başına ortalama örtüşme
+    if (lag >= n / 2) return 0;
+    if (!memo.has(lag)) { let c = 0; for (let i = lag; i < n; i++) c += rise[i] * rise[i - lag]; memo.set(lag, c / (n - lag)); }
+    return memo.get(lag);
+  };
+  const near = lag => { const q = Math.round(lag); return Math.max(match(q - 1), match(q), match(q + 1)); };
+  const base = match(0);
+  let best = 0, beat = 0;
+  for (let bpm = 70; bpm <= 180; bpm += 0.5) {    // vuruş, iki vuruş ve ölçü birlikte tutmalı; iki kat/yarım belirsizliğinde orta tempo yeğlenir
+    const lag = 6000 / bpm, score = (near(lag) + near(lag * 2) + near(lag * 4)) * Math.exp(-0.5 * (Math.log2(bpm / 118) / 0.9) ** 2);
+    if (score > best) { best = score; beat = lag; }
+  }
+  if (!(base > 1e-4 && best > 0.12 * base)) return 0;            // belirgin vuruş yok
+  for (const m of [2, 4, 8, 16]) {                // uzun aralıkta tepe aranarak kesinleştirilir
+    let top = Math.round(beat * m);
+    if (top + 3 >= n / 2) break;
+    for (let q = Math.round(beat * m) - 2, end = q + 4; q <= end; q++) if (match(q) > match(top)) top = q;
+    const a = match(top - 1), b = match(top), c = match(top + 1), d = a - 2 * b + c;
+    beat = (top + (d < 0 ? clamp(0.5 * (a - c) / d, -0.5, 0.5) : 0)) / m;
+  }
+  return 6000 * sr / (100 * hop) / beat;
+}
 // Basit mono analiz: 0.25 sn'lik pencerelerde RMS, bas ve tiz enerjisi.
 function analyzeAudioBuffer(buffer, fileName) {
-  const sr = buffer.sampleRate, data = buffer.getChannelData(0), win = Math.max(1, Math.floor(sr * 0.25));
+  let data = buffer.getChannelData(0);
+  if (buffer.numberOfChannels > 1) {              // iki kanalın ortalaması: yalnız sağda çalan ses de duyulsun
+    const R = buffer.getChannelData(1), mix = new Float32Array(data.length);
+    for (let i = 0; i < mix.length; i++) mix[i] = (data[i] + R[i]) / 2;
+    data = mix;
+  }
+  const sr = buffer.sampleRate, win = Math.max(1, Math.floor(sr * 0.25));
   const frames = [];
   let low = 0;
   for (let i = 0; i < data.length; i += win) {
@@ -17925,22 +17974,7 @@ function analyzeAudioBuffer(buffer, fileName) {
     for (const f of frames) f[key] /= max;
   };
   norm("rms"); norm("low"); norm("high");
-  // Vuruş aralıkları: bas enerjisi kayan ortalamanın belirgin üstüne çıkınca.
-  const intervals = []; let lastBeat = -1;
-  for (let i = 4; i < frames.length; i++) {
-    const avg = (frames[i - 1].low + frames[i - 2].low + frames[i - 3].low + frames[i - 4].low) / 4;
-    if (frames[i].low > avg * 1.3 + 0.03 && frames[i].low > 0.08) {
-      if (lastBeat >= 0) intervals.push((i - lastBeat) * 0.25);
-      lastBeat = i;
-    }
-  }
-  let bpm = 0;
-  if (intervals.length >= 4) {
-    const s = intervals.slice().sort((a, b) => a - b);
-    bpm = 60 / s[s.length >> 1];
-    while (bpm < 70) bpm *= 2;
-    while (bpm > 180) bpm /= 2;
-  }
+  const bpm = detectBpm(data, sr);
   const stat = (a, b) => {
     const sl = frames.slice(a, b), n = Math.max(1, sl.length);
     return { energy: sl.reduce((s, f) => s + f.rms, 0) / n, bass: sl.reduce((s, f) => s + f.low, 0) / n, high: sl.reduce((s, f) => s + f.high, 0) / n };
@@ -17963,6 +17997,7 @@ async function loadSongFile(file) {
     if (ac.close) ac.close();
     const info = analyzeAudioBuffer(audio, file.name);
     songLevel.name = info.name; songLevel.bpm = info.bpm; songLevel.duration = info.duration;
+    if (songLevel.url && !songLevel.playing) URL.revokeObjectURL(songLevel.url);      // önceki dosya bellekte kalmasın
     songLevel.levels = generateSongLevels(info); songLevel.url = URL.createObjectURL(file); songLevel.fileName = file.name;
     songMsg.textContent = tr("✅ {n} bölüm üretildi.", { n: songLevel.levels.length });
     renderSong();
@@ -17976,7 +18011,7 @@ function renderSong() {
   if (!songCard) return;
   const boss = songLevel.levels.length && songLevel.levels[songLevel.levels.length - 1].boss;
   songCard.textContent = songLevel.levels.length
-    ? "🎵 " + songLevel.name + " · " + tr("{bpm} BPM · {sec} sn · {n} bölüm", { bpm: songLevel.bpm, sec: Math.round(songLevel.duration), n: songLevel.levels.length }) + (boss ? " · " + tr("boss: {name}", { name: tr(boss.name) }) : "")
+    ? "🎵 " + songLevel.name + " · " + tr("{bpm} BPM · {sec} sn · {n} bölüm", { bpm: songLevel.bpm || "–", sec: Math.round(songLevel.duration), n: songLevel.levels.length }) + (boss ? " · " + tr("boss: {name}", { name: tr(boss.name) }) : "")
     : tr("Henüz şarkı seçilmedi. Bir şarkı seç; enerji, bas ve BPM'e göre bölüm üretilsin.");
   if (songStartBtn) { songStartBtn.disabled = !songLevel.levels.length || songLevel.active; songStartBtn.textContent = songLevel.active ? tr("▶ Şarkı bölümü sürüyor…") : tr("▶ Şarkı bölümünü başlat"); }
 }
