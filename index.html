@@ -17786,7 +17786,9 @@ liveLoad("bb_daily", () => {
 });
 const saveDaily = () => store.set("bb_daily", daily);
 const dailyUsed = () => daily.date === localDate() && daily.used;
-const hazardLevel = () => (run.daily ? "kabus" : weekly.active || battle.active ? "normal" : settings.hazards);   // haftalık koşu ve kapışma ayardan etkilenmez
+// İLK OYUN: hiç oyun bitirmemiş, 2. bölümü görmemiş oyuncunun 1. bölümü sade geçer: lanet, lanet görevi ve pakt yok (pakt 2. bölümde sorulur)
+const rookie = () => state.level === 1 && !career.stats.games && career.stats.bestLevel < 2 && settings.hazards !== "kabus" && classicRun();
+const hazardLevel = () => (run.daily ? "kabus" : weekly.active || battle.active ? "normal" : rookie() ? "kapali" : settings.hazards);   // haftalık koşu ve kapışma ayardan etkilenmez
 const currentStreak = () => {
   const today = localDate();
   return daily.last === today || daily.last === yesterdayOf(today) ? daily.streak : 0;
@@ -18903,7 +18905,8 @@ function pactToLevel(m) {
   }
 }
 function showPactOffer() {
-  if (!pactEnabled() || run.pactOfferLevel === state.level || !pactOfferDue(state.level)) return false;
+  const late = state.level === 2 && !run.pactOfferLevel && classicRun();    // ilk oyunda 1. bölümde sorulmadı
+  if (!pactEnabled() || rookie() || run.pactOfferLevel === state.level || !(late || pactOfferDue(state.level))) return false;
   run.pactOfferLevel = state.level;             // aynı bölümde can kaybında tekrar sorma
   const pool = PACT_POOL.filter(p => !run.pacts.includes(p.id) && pactFair(p.mods));
   if (!pool.length) return false;

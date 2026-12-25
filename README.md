@@ -97,6 +97,7 @@ Oyun **25 dilde** oynanır: Türkçe, English, Deutsch, Français, Español, Ita
 
 ## Tutundurma paketi (2026-10)
 
+- **İlk oyun sade başlar:** hiç oyun bitirmemiş ve 2. bölümü görmemiş oyuncunun klasik oyundaki 1. bölümünde pakt, lanet ve lanet görevi yoktur; ilk pakt 2. bölümde sorulur. Lanet yoğunluğunu Kâbus yapan bunu atlar.
 - **Lanet Paktı:** 1. ve her 5. bölümün başında 3 risk/ödül paktı; koşu boyunca sürer, istersen seçmezsin. Bedeli seçildiği bölümde hemen başlar (sert tuğla, virüs, boss canı); tek candayken can isteyen, lanetler kapalıyken lanetle ilgili paktlar sunulmaz. Klasik oyunda, kampanyada ve şarkı bölümlerinde vardır; günlük, haftalık, hayatta kalma, pratik, editör ve kapışmada yoktur.
 - **Son Top Bahsi:** Son can gidince bir kez 1 canla devam + lanet bedeli.
 - **Dramaturg:** Her bölüme isteğe bağlı görev (tuğla kır, combo yap, boss'u 30 sn'de yen…); hedefler bölümde gerçekten bulunan tuğlalara göre konur, 30 sn görevi yalnız canı 80'i geçmeyen kalkansız boss'larda çıkar; zor anda nefes, uzun sessizlikte gösteri.
