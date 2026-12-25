@@ -596,6 +596,17 @@ const rgbOf = hex => { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n
 const hexToRgba = (hex, a) => "rgba(" + rgbOf(hex).join(",") + "," + a + ")";
 // Rengi beyaza (amt > 0) ya da siyaha (amt < 0) doğru karıştırır
 const shade = (hex, amt) => "rgb(" + rgbOf(hex).map(v => Math.round(v + ((amt > 0 ? 255 : 0) - v) * Math.abs(amt))).join(",") + ")";
+// İki rengin göze görünen farkı (CIELAB uzaklığı): ~20'nin altı küçük tuğlalarda karışır
+function colorGap(a, b) {
+  const lab = hex => {
+    const [r, g, u] = rgbOf(hex).map(v => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    const f = t => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+    const x = f((0.4124 * r + 0.3576 * g + 0.1805 * u) / 0.9505), y = f(0.2126 * r + 0.7152 * g + 0.0722 * u), z = f((0.0193 * r + 0.1192 * g + 0.9505 * u) / 1.089);
+    return [116 * y, 500 * (x - y), 200 * (y - z)];
+  };
+  const p = lab(a), q = lab(b);
+  return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+}
 function hslHex(h, s, l) {
   h = ((h % 360) + 360) % 360; s /= 100; l /= 100;
   const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
@@ -12990,30 +13001,30 @@ Gece|1a1a2e 16213e 4cc9f0 f9c74f e94560 5a6b87 ff9f43 e0e0e0 ffffff e0e0e0 8892b
 Gün Batımı|2b1b33 402038 ffd166 ff8fa3 ef476f 8d6a9f f3722c ffe8d6 ffffff ffe8d6 c9a0b8 ff8fa3 5b3a5e
 Orman|12291b 15301f 90be6d 43aa8b f9c74f 5f7a61 ff6b35 e9f5db ffffff e9f5db a3b899 90be6d 2c4a38
 Neon|0a0a14 101024 00f5d4 fee440 f15bb5 3a3a5e ff6d00 f8f9fa ffffff d8d8ff 6c6c9e f15bb5 26264a
-Gameboy|0f380f 1b3a1b 9bbc0f 8bac0f 306230 234f23 c4d34c 9bbc0f d9e26b 9bbc0f 4a6b2a 8bac0f 1b3a1b
-Buz|0d1b2a 1b263b caf0f8 90e0ef 00b4d8 577590 f8961e e0fbfc ffffff e0fbfc 8ea9c1 90e0ef 274c77
+Gameboy|0f380f 1b3a1b dbe96b 9bbc0f 5c9632 46614a f4f2a6 9bbc0f d9e26b 9bbc0f 7f9f3f 8bac0f 1b3a1b
+Buz|0d1b2a 1b263b e5f8fc 90e0ef 00b4d8 577590 f8961e e0fbfc ffffff e0fbfc 8ea9c1 90e0ef 274c77
 Şeker|2e2141 3e2750 bdb2ff ffd6a5 ffadad 8e7dbe ff5d8f ffffff fff0f5 ffefef b8a3d9 ff5d8f 4a3565
-Klasik|000000 101010 cccccc 999999 666666 444444 ff2222 dddddd ffffff ffffff 888888 ff4444 1f1f1f
+Klasik|000000 101010 f0f0f0 b2b2b2 757575 444444 ff2222 dddddd ffffff ffffff 888888 ff4444 1f1f1f
 Lav|1a0500 2b0a03 ffba08 f48c06 d00000 6b3a2e ff5400 ffe8d6 fff3b0 ffe8d6 c28f7a f48c06 4a1a0e
 Okyanus|001219 002233 94d2bd 48cae4 ee9b00 3d5a6c ca6702 e9f5f9 ffffff e0fbfc 7fa7b5 48cae4 0b3c5d
 Synthwave|1a0933 241147 2de2e6 f706cf fd1d53 4f3b78 f9c80e ffffff ffffff f6e6ff a58bd1 f706cf 3d2470
-Matrix|000000 001a00 00ff41 00c832 008f11 1f3d1f b6ff00 00ff41 ccffcc 00ff41 2e8b3a 00ff41 003b00
-Sakura|2d1b24 3b2230 ffc8dd ffafcc ff70a6 7d5a6b ff9770 fff0f6 ffffff ffe5ec c9a1b3 ff70a6 5a3646
+Matrix|000000 001a00 00ff41 00c832 008f11 244724 b6ff00 00ff41 ccffcc 00ff41 2e8b3a 00ff41 003b00
+Sakura|2d1b24 3b2230 ffdcea ffa5c5 ff70a6 7d5a6b ff9770 fff0f6 ffffff ffe5ec c9a1b3 ff70a6 5a3646
 Çöl|2b1d0e 3d2a14 f2cc8f e07a5f e63946 6f5a42 ff7b00 fdf0d5 fffaf0 fdf0d5 b89f80 f2cc8f 57402a
-Uzay|03001c 0b0a2b b6eada 5b8fb9 c77dff 301e67 ff6d00 e0e0ff ffffff e0e0ff 7a7aa8 b6eada 2a2a5e
-Kahve|1c120c 2a1b12 e6ccb2 ddb892 b08968 5c4434 ff8c42 ede0d4 fffaf3 ede0d4 a68a72 ddb892 3e2a1e
+Uzay|03001c 0b0a2b b6eada 5b8fb9 c77dff 41288b ff6d00 e0e0ff ffffff e0e0ff 7a7aa8 b6eada 2a2a5e
+Kahve|1c120c 2a1b12 eedbc9 d8ae82 9d7452 5c4434 ff8c42 ede0d4 fffaf3 ede0d4 a68a72 ddb892 3e2a1e
 Altın|0f0f0f 1a1a1a ffe066 fab005 e67700 4a4a4a ff3d00 fff3bf ffffff fff3bf a39e7a fab005 2e2a1a
-Lavanta|1e1433 2a1d47 e0c3fc b388eb 8093f1 574b7a ff8fab f3e8ff ffffff f3e8ff a99bc9 b388eb 3f2f66
-Vampir|120005 1f000a ff8fa3 ff4d6d e01e37 4a1f2a ffb703 ffe5ec ffffff ffe5ec a86b7a ff4d6d 3a0a16
+Lavanta|1e1433 2a1d47 e5cdfc be99ee 6e83ef 574b7a ff8fab f3e8ff ffffff f3e8ff a99bc9 b388eb 3f2f66
+Vampir|120005 1f000a ff8fa3 ff5775 e01e37 602836 ffb703 ffe5ec ffffff ffe5ec a86b7a ff4d6d 3a0a16
 Kağıt|e9e4d8 f7f3e9 457b9d e76f51 9b2226 a8a29e f4a261 2b2d42 2b2d42 2b2d42 6c6f7f e76f51 d8d2c2
-Pastel|dfe7fd f0f4ff 6c8cff ff8fab 7b2cbf b5b9c9 ff9f1c 3a3a5e 3a3a5e 2b2d42 6b7089 6c8cff cfd8f5
-Amber|0c0800 140d00 ffb000 ff8c00 cc5500 3d2b00 ffd000 ffb000 ffd27a ffb000 8a6100 ffb000 2b1d00
+Pastel|dfe7fd f0f4ff 6c8cff ff668c 7b2cbf b5b9c9 ff9f1c 3a3a5e 3a3a5e 2b2d42 6b7089 6c8cff cfd8f5
+Amber|0c0800 140d00 ffb30a ff8c00 cc5500 513900 ffd000 ffb000 ffd27a ffb000 8a6100 ffb000 2b1d00
 Sonbahar|1f130a 2b1a0d f4a259 bc4b51 8cb369 5b4636 f4e285 fbe9d0 ffffff fbe9d0 b39a80 f4a259 45301d
 Aurora|021526 03203a 6ef3d6 b388ff 00e5ff 2c4a63 ff8a65 e0f7fa ffffff e0f7fa 7fa3b8 6ef3d6 0d3456
-Siberpunk|0d0221 1a0b3b 00f0ff ff2a6d fdf500 3d2c5e ff8800 f5f5f5 ffffff e0f7ff 8a7fb5 ff2a6d 2b1655
-Turkuaz|04202a 06303c 3ddad7 20b2aa 128277 3a5a5e ff7a48 ffb86b fff4e6 eafcf9 9dbfc2 3ddad7 66e0d6
-Gül Bahçesi|2b0a1e 3a0f2a ff87ab e5547f b3325a 5c2a42 ffd166 9d4edd ffeef4 fde7ef c391a6 ff87ab ffafd0
-Derin Deniz|01111f 04203a 00b4d8 0088a3 00627a 1d3a52 ff9f1c 2ec4b6 e0fbfc caf0f8 7fa3b8 00b4d8 48cae4`
+Siberpunk|0d0221 1a0b3b 00f0ff ff2a6d fdf500 48346f ff8800 f5f5f5 ffffff e0f7ff 8a7fb5 ff2a6d 2b1655
+Turkuaz|04202a 06303c 8ae9e7 20b2aa 11796f 3a5a5e ff7a48 ffb86b fff4e6 eafcf9 9dbfc2 3ddad7 66e0d6
+Gül Bahçesi|2b0a1e 3a0f2a ffb0c8 e96f93 ab3056 6e324f ffd166 9d4edd ffeef4 fde7ef c391a6 ff87ab ffafd0
+Derin Deniz|01111f 04203a 5fdcf2 009bbd 2f6bb8 244765 ff9f1c 2ec4b6 e0fbfc caf0f8 7fa3b8 00b4d8 48cae4`
   .trim().split("\n").map((line, i) => {
     const [name, cols] = line.split("|");
     const t = { name, id: "p" + i };
@@ -13044,7 +13055,8 @@ let homeTheme = null;           // misafir tema (kampanya dünyası, çalan şar
 let campTheme = null, songSkin = null;
 let theme = (() => {
   const t = store.get("bb_theme_cur", null);
-  return validTheme(t) ? t : { ...THEMES[Math.max(parseInt(store.get("bb_theme", 0)) || 0, 0) % THEMES.length] }; // eski sürüm: hazır tema sırası
+  if (validTheme(t)) return { ...(THEMES.find(x => x.id === t.id) || t) };      // hazır temanın renkleri yeni sürümde düzeltilmiş olabilir
+  return { ...THEMES[Math.max(parseInt(store.get("bb_theme", 0)) || 0, 0) % THEMES.length] }; // eski sürüm: hazır tema sırası
 })();
 const T = () => theme;
 const hpColor = hp => (cvdOn() ? CVD_HP[clamp(hp, 1, 3)] : hp >= 3 ? T().b3 : hp === 2 ? T().b2 : T().b1);
@@ -13113,7 +13125,13 @@ function genTheme(seed) {
   const sat = 55 + r() * 40, bl = dark ? 55 + r() * 15 : 40 + r() * 10;
   const ec = (hh, ss, ll, min) => ensureContrast(hh, ss, ll, board, min, dark);
   adj = choose(TH_ADJ); noun = choose(TH_NOUN);
-  const [b1, b2, b3] = SCHEMES[sch].map((o, i) => ec(off + o, sat, bl + (sch === "tek" ? (1 - i) * 12 : 0), 2.4));
+  // 1, 2 ve 3 vuruşluk tuğla bakışta ayrılmalı: tonlar yakınsa parlaklıkları açılır
+  const trio = (k, mid = 1) => SCHEMES[sch].map((o, i) => ec(off + o, sat, bl + (mid - i) * k, 2.4));
+  const apart = c => Math.min(colorGap(c[0], c[1]), colorGap(c[1], c[2]), colorGap(c[0], c[2]));
+  let bricks3 = trio(sch === "tek" ? 12 : 0);
+  for (let k = 4; k <= 40 && apart(bricks3) < 22; k += 4)
+    for (const c of [trio(k), trio(k, dark ? 2 : 0)]) if (apart(c) > apart(bricks3)) bricks3 = c;      // zemine yakın uç kontrast için geri itilir: öbür yöne açılır
+  const [b1, b2, b3] = bricks3;
   return {
     id: "r" + seed, adj, noun, name: adj + " " + noun + " #" + (seed % 10000), bg, board, b1, b2, b3,
     un: ec(h, 12, dark ? 36 : 70, 1.7), ex: ec(18 + r() * 28, 95, dark ? 58 : 50, 2.2), pad: ec(off, 30, dark ? 88 : 22, 6),
