@@ -488,6 +488,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   <div class="sethead">👥 İki kişilik</div>
   <div class="setrow"><button id="duo-start">👥 İki kişi oyna</button><button id="duo-ai">🤖 Yapay zekâyla birlikte oyna</button></div>
   <div class="setnote">Aynı ekranda iki raket, ortak skor ve can. Soldaki A ve D ile, sağdaki ← → ya da fareyle oynar. Telefonda herkes kendi raketini sürükler. İlk oyun kolu soldaki, ikincisi sağdaki raketi yönetir.</div>
+  <div class="setnote">Yapışan topu herkes kendisi bırakır: soldaki W, sağdaki ↑ ya da tıklama ile. Altta kimin kaç puan kazandırdığı yazar; önde olan 👑 taşır.</div>
   <div class="setnote">Yapay zekâ soldaki raketi oynar; bu koşuda rekor ve kariyer sayılmaz.</div>
   <div class="sethead">👹 Boss Koşusu</div>
   <div id="rush-best" class="setnote"></div>
@@ -1792,6 +1793,8 @@ const I18N_KEYS = [
 "Herkes kendi raketini sürükler", // 1008
 "Sağdaki raket senin", // 1009
 "Karşılanan top: sol {a} · sağ {b}", // 1010
+"Yapışan topu herkes kendisi bırakır: soldaki W, sağdaki ↑ ya da tıklama ile. Altta kimin kaç puan kazandırdığı yazar; önde olan 👑 taşır.", // 1011
+"Puan: sol {a} · sağ {b}", // 1012
 ];
 const I18N_DATA = {};
 
@@ -2302,6 +2305,8 @@ I18N_DATA.en = {
 1008: "Each player drags their own paddle",
 1009: "The right paddle is yours",
 1010: "Balls returned: left {a} · right {b}",
+1011: "Each player releases their own stuck ball: W on the left, ↑ or a click on the right. The bottom shows how many points each has earned; the leader wears the 👑.",
+1012: "Points: left {a} · right {b}",
 };
 
 // ======================================================================
@@ -2811,6 +2816,8 @@ I18N_DATA.de = {
 1008: "Jeder zieht seinen eigenen Schläger",
 1009: "Der rechte Schläger gehört dir",
 1010: "Abgewehrte Bälle: links {a} · rechts {b}",
+1011: "Jeder lässt seinen haftenden Ball selbst los: links mit W, rechts mit ↑ oder Klick. Unten steht, wer wie viele Punkte geholt hat; wer führt, trägt die 👑.",
+1012: "Punkte: links {a} · rechts {b}",
 };
 
 // ======================================================================
@@ -3320,6 +3327,8 @@ I18N_DATA.fr = {
 1008: "Chacun fait glisser sa raquette",
 1009: "La raquette de droite est à toi",
 1010: "Balles renvoyées : gauche {a} · droite {b}",
+1011: "Chacun lâche sa balle collée : W à gauche, ↑ ou un clic à droite. En bas s'affichent les points rapportés par chacun ; le meneur porte la 👑.",
+1012: "Points : gauche {a} · droite {b}",
 };
 
 // ======================================================================
@@ -3829,6 +3838,8 @@ I18N_DATA.es = {
 1008: "Cada uno arrastra su pala",
 1009: "La pala derecha es tuya",
 1010: "Bolas devueltas: izquierda {a} · derecha {b}",
+1011: "Cada uno suelta su bola pegada: W a la izquierda, ↑ o un clic a la derecha. Abajo se ve cuántos puntos ha ganado cada uno; quien va por delante lleva la 👑.",
+1012: "Puntos: izquierda {a} · derecha {b}",
 };
 
 // ======================================================================
@@ -4338,6 +4349,8 @@ I18N_DATA.it = {
 1008: "Ognuno trascina la propria racchetta",
 1009: "La racchetta destra è tua",
 1010: "Palle respinte: sinistra {a} · destra {b}",
+1011: "Ognuno lancia la propria palla incollata: W a sinistra, ↑ o un clic a destra. In basso si vedono i punti guadagnati da ciascuno; chi è in testa porta la 👑.",
+1012: "Punti: sinistra {a} · destra {b}",
 };
 
 // ======================================================================
@@ -4847,6 +4860,8 @@ I18N_DATA.pt = {
 1008: "Cada um arrasta a sua raquete",
 1009: "A raquete da direita é sua",
 1010: "Bolas rebatidas: esquerda {a} · direita {b}",
+1011: "Cada um solta a sua bola presa: W à esquerda, ↑ ou um clique à direita. Embaixo aparecem os pontos que cada um ganhou; quem está na frente leva a 👑.",
+1012: "Pontos: esquerda {a} · direita {b}",
 };
 
 // ======================================================================
@@ -5356,6 +5371,8 @@ I18N_DATA.ru = {
 1008: "Каждый тянет свою ракетку",
 1009: "Правая ракетка твоя",
 1010: "Отбито мячей: слева {a} · справа {b}",
+1011: "Прилипший мяч каждый отпускает сам: слева W, справа ↑ или щелчок. Внизу видно, кто сколько очков принёс; лидер носит 👑.",
+1012: "Очки: слева {a} · справа {b}",
 };
 
 // ======================================================================
@@ -5865,6 +5882,8 @@ I18N_DATA.uk = {
 1008: "Кожен тягне свою ракетку",
 1009: "Права ракетка твоя",
 1010: "Відбито м'ячів: ліворуч {a} · праворуч {b}",
+1011: "Прилиплий м'яч кожен відпускає сам: ліворуч W, праворуч ↑ або клацання. Унизу видно, хто скільки очок приніс; лідер носить 👑.",
+1012: "Очки: ліворуч {a} · праворуч {b}",
 };
 
 // ======================================================================
@@ -6374,6 +6393,8 @@ I18N_DATA.pl = {
 1008: "Każdy przesuwa swoją paletkę",
 1009: "Prawa paletka jest twoja",
 1010: "Odbite piłki: lewo {a} · prawo {b}",
+1011: "Każdy sam wypuszcza swoją przyklejoną piłkę: W po lewej, ↑ lub kliknięcie po prawej. Na dole widać, kto ile punktów zdobył; prowadzący nosi 👑.",
+1012: "Punkty: lewo {a} · prawo {b}",
 };
 
 // ======================================================================
@@ -6883,6 +6904,8 @@ I18N_DATA.nl = {
 1008: "Ieder sleept het eigen batje",
 1009: "Het rechterbatje is van jou",
 1010: "Ballen teruggeslagen: links {a} · rechts {b}",
+1011: "Ieder laat de eigen plakkende bal zelf los: links met W, rechts met ↑ of een klik. Onderaan staat wie hoeveel punten heeft gehaald; wie voorstaat draagt de 👑.",
+1012: "Punten: links {a} · rechts {b}",
 };
 
 // ======================================================================
@@ -7392,6 +7415,8 @@ I18N_DATA.sv = {
 1008: "Var och en drar sin egen racket",
 1009: "Den högra racketen är din",
 1010: "Returnerade bollar: vänster {a} · höger {b}",
+1011: "Var och en släpper sin egen fastnade boll: W till vänster, ↑ eller ett klick till höger. Längst ner syns hur många poäng var och en har tagit; ledaren bär 👑.",
+1012: "Poäng: vänster {a} · höger {b}",
 };
 
 // ======================================================================
@@ -7901,6 +7926,8 @@ I18N_DATA.el = {
 1008: "Ο καθένας σέρνει τη δική του ρακέτα",
 1009: "Η δεξιά ρακέτα είναι δική σου",
 1010: "Μπάλες που γύρισαν: αριστερά {a} · δεξιά {b}",
+1011: "Ο καθένας αφήνει τη δική του κολλημένη μπάλα: W αριστερά, ↑ ή κλικ δεξιά. Κάτω φαίνεται πόσους πόντους έφερε ο καθένας· όποιος προηγείται φοράει το 👑.",
+1012: "Πόντοι: αριστερά {a} · δεξιά {b}",
 };
 
 // ======================================================================
@@ -8410,6 +8437,8 @@ I18N_DATA.cs = {
 1008: "Každý táhne svou pálku",
 1009: "Pravá pálka je tvoje",
 1010: "Odražené míčky: vlevo {a} · vpravo {b}",
+1011: "Přilepený míček si každý pouští sám: vlevo W, vpravo ↑ nebo kliknutí. Dole je vidět, kdo získal kolik bodů; vedoucí nosí 👑.",
+1012: "Body: vlevo {a} · vpravo {b}",
 };
 
 // ======================================================================
@@ -8919,6 +8948,8 @@ I18N_DATA.ro = {
 1008: "Fiecare își trage paleta",
 1009: "Paleta din dreapta e a ta",
 1010: "Mingi returnate: stânga {a} · dreapta {b}",
+1011: "Fiecare își eliberează mingea lipită: W în stânga, ↑ sau un clic în dreapta. Jos se vede câte puncte a adus fiecare; cine conduce poartă 👑.",
+1012: "Puncte: stânga {a} · dreapta {b}",
 };
 
 // ======================================================================
@@ -9428,6 +9459,8 @@ I18N_DATA.hu = {
 1008: "Mindenki a saját ütőjét húzza",
 1009: "A jobb ütő a tiéd",
 1010: "Visszaütött labdák: bal {a} · jobb {b}",
+1011: "A tapadó labdát mindenki maga engedi el: bal oldalon W, jobb oldalon ↑ vagy kattintás. Alul látszik, ki hány pontot szerzett; a vezető viseli a 👑 jelet.",
+1012: "Pont: bal {a} · jobb {b}",
 };
 
 // ======================================================================
@@ -9937,6 +9970,8 @@ I18N_DATA.az = {
 1008: "Hər kəs öz raketini sürüşdürür",
 1009: "Sağdakı raket sənindir",
 1010: "Qaytarılan toplar: sol {a} · sağ {b}",
+1011: "Yapışan topu hər kəs özü buraxır: soldakı W, sağdakı ↑ və ya klik ilə. Aşağıda kimin neçə xal qazandırdığı yazılır; öndə olan 👑 daşıyır.",
+1012: "Xal: sol {a} · sağ {b}",
 };
 
 // ======================================================================
@@ -10446,6 +10481,8 @@ I18N_DATA.ar = {
 1008: "كل لاعب يسحب مضربه",
 1009: "المضرب الأيمن لك",
 1010: "الكرات المردودة: يسار {a} · يمين {b}",
+1011: "كل لاعب يطلق كرته الملتصقة: W لليسار، و↑ أو نقرة لليمين. في الأسفل تظهر نقاط كل لاعب، والمتقدم يحمل 👑.",
+1012: "النقاط: يسار {a} · يمين {b}",
 };
 
 // ======================================================================
@@ -10955,6 +10992,8 @@ I18N_DATA.fa = {
 1008: "هر کس راکت خودش را می‌کشد",
 1009: "راکت راست مال توست",
 1010: "توپ‌های برگردانده: چپ {a} · راست {b}",
+1011: "هر کس توپ چسبیدهٔ خودش را رها می‌کند: چپ با W، راست با ↑ یا کلیک. پایین صفحه نوشته هر کس چند امتیاز آورده؛ نفر جلوتر 👑 دارد.",
+1012: "امتیاز: چپ {a} · راست {b}",
 };
 
 // ======================================================================
@@ -11464,6 +11503,8 @@ I18N_DATA.hi = {
 1008: "हर कोई अपना पैडल खींचे",
 1009: "दायाँ पैडल तुम्हारा है",
 1010: "लौटाई गेंदें: बायाँ {a} · दायाँ {b}",
+1011: "चिपकी गेंद हर कोई खुद छोड़ता है: बायाँ W से, दायाँ ↑ या क्लिक से। नीचे दिखता है किसने कितने अंक दिलाए; आगे वाले के पास 👑 होता है।",
+1012: "अंक: बायाँ {a} · दायाँ {b}",
 };
 
 // ======================================================================
@@ -11973,6 +12014,8 @@ I18N_DATA.id = {
 1008: "Masing-masing menyeret pemukulnya",
 1009: "Pemukul kanan milikmu",
 1010: "Bola dikembalikan: kiri {a} · kanan {b}",
+1011: "Masing-masing melepas bola lengketnya sendiri: W di kiri, ↑ atau klik di kanan. Di bawah terlihat berapa poin yang diraih tiap pemain; yang unggul memakai 👑.",
+1012: "Poin: kiri {a} · kanan {b}",
 };
 
 // ======================================================================
@@ -12482,6 +12525,8 @@ I18N_DATA.vi = {
 1008: "Mỗi người kéo vợt của mình",
 1009: "Vợt bên phải là của bạn",
 1010: "Bóng đỡ được: trái {a} · phải {b}",
+1011: "Mỗi người tự thả quả bóng dính của mình: bên trái W, bên phải ↑ hoặc nhấp chuột. Phía dưới ghi mỗi người kiếm được bao nhiêu điểm; ai dẫn trước đội 👑.",
+1012: "Điểm: trái {a} · phải {b}",
 };
 
 // ======================================================================
@@ -12991,6 +13036,8 @@ I18N_DATA.zh = {
 1008: "各自拖动自己的球拍",
 1009: "右边的球拍是你的",
 1010: "接球数：左 {a} · 右 {b}",
+1011: "粘住的球各自放出：左边按 W，右边按 ↑ 或点击。底部显示每人得了多少分，领先者戴 👑。",
+1012: "得分：左 {a} · 右 {b}",
 };
 
 // ======================================================================
@@ -13500,6 +13547,8 @@ I18N_DATA.ja = {
 1008: "それぞれ自分のパドルをドラッグ",
 1009: "右のパドルがきみ",
 1010: "返したボール：左 {a} · 右 {b}",
+1011: "くっついたボールはそれぞれ自分で放つ：左はW、右は↑かクリック。下にそれぞれが稼いだ点が出て、リードしている方に👑がつく。",
+1012: "得点：左 {a} · 右 {b}",
 };
 
 // ======================================================================
@@ -14009,6 +14058,8 @@ I18N_DATA.ko = {
 1008: "각자 자기 패들을 끌어",
 1009: "오른쪽 패들이 네 거야",
 1010: "받아낸 공: 왼쪽 {a} · 오른쪽 {b}",
+1011: "붙은 공은 각자 놓아: 왼쪽은 W, 오른쪽은 ↑ 또는 클릭. 아래에 각자 얻은 점수가 나오고, 앞선 쪽이 👑를 써.",
+1012: "점수: 왼쪽 {a} · 오른쪽 {b}",
 };
 
 // ======================================================================
@@ -14668,7 +14719,18 @@ function onPad2(f) {
   swapPads();
   try { return f(); } finally { swapPads(); }
 }
-const eachPad = f => f() || (run.duo && onPad2(f));               // ilk "evet" diyen rakette durur
+// Puan kime yazılır: o an işleyen topun / lazerin / yakalayanın sahibi (0 sol, 1 sağ); sonradan patlayan şeyler son kazanana
+let duoBy = -1, duoLast = 1;
+const duoSide = () => (duoBy < 0 ? duoLast : (duoLast = duoBy));
+function eachPad(f) {                                             // ilk "evet" diyen rakette durur
+  if (!run.duo) return f();
+  const was = duoBy;
+  duoBy = 1;
+  let done = f();
+  if (!done) { duoBy = 0; done = onPad2(f); }
+  duoBy = was;
+  return done;
+}
 // Raketler birbirinin içinden geçemez: soldaki hep solda kalır
 const padLo = () => (run.duo && !onTwo ? pad2.x + pad2.w + DUO_GAP : state.inset);
 const padHi = () => (run.duo && onTwo ? pad2.x - DUO_GAP : W - state.inset);
@@ -14698,7 +14760,7 @@ function initStars() {
 }
 const newBall = stuck => ({ x: W / 2, y: H - 60, r: 8, dx: 0, dy: 0, stuck: !!stuck, gone: false, trail: [],
                             spin: 0, boost: 1, portalCd: 0, stuckOff: 0, caughtAt: 0, rot: 0,
-                            usefulAt: state.time, rescue: false });   // usefulAt: rakete/kırılabilir hedefe son değdiği an (sıkışma önleyici)
+                            usefulAt: state.time, rescue: false, p2: run.duo && duoSide() === 0 });   // usefulAt: rakete/kırılabilir hedefe son değdiği an (sıkışma önleyici)
 
 // Bölüm hızı: zorluk çarpanı yeni oyunda kilitlenir (oyun ortasında ayar değişse de oyun bozulmaz)
 const levelSpeed = l => Math.min(BASE_SPEED * state.diffSpeed * 1.07 ** (l - 1) * pactSpeedMul(), MAX_SPEED);
@@ -14885,7 +14947,9 @@ const modeBest = k => (k === "hafta" ? weekly.best : k && k !== "klasik" ? (lead
 const setRecordBase = () => { state.startHigh = modeBest(recordKey()); };          // mod bayrağı kurulduktan sonra çağrılır
 const shownRecord = () => { const k = recordKey(); return k && k !== "klasik" ? Math.max(state.startHigh, state.score) : state.high; };
 function addScore(n) {
-  state.score += Math.round(n * pactScoreMul() * (state.diffScoreMul ?? 1) * gameSpeed());   // mod puan çarpanı; yavaş oyunda puan da azalır
+  const got = Math.round(n * pactScoreMul() * (state.diffScoreMul ?? 1) * gameSpeed());   // mod puan çarpanı; yavaş oyunda puan da azalır
+  state.score += got;
+  if (run.duo) run.duoPts[duoSide()] += got;
   const rk = recordKey();
   if (rk === "klasik" && state.score > state.high) store.set("bb_highscore", (state.high = state.score));
   weeklyPass();
@@ -15013,7 +15077,7 @@ function serveBall() {
   state.mode = "serve";
   state.combo = 0;              // top yeniden rakette: geçen bölümün combosu yeni bölümün görevini ve yıldızını bedava vermesin
   balls = [newBall(true)];
-  if (run.duo && !run.duoAi) balls[0].p2 = run.duoServe = !run.duoServe;      // servis sırayla
+  if (run.duo) { balls[0].p2 = !run.duoAi && (run.duoServe = !run.duoServe); duoLast = balls[0].p2 ? 0 : 1; }      // servis sırayla
   powerups = []; bullets = []; lasers = [];   // düşen kapsüller bölüm/can geçişinde taşınmaz
   showPactOffer();                            // bölüm başında risk/ödül seçenekleri
 }
@@ -15056,8 +15120,8 @@ function releasePendingMulti() {
   if (state.pendingMulti) { state.pendingMulti = false; splitBalls(); }
 }
 // Mıknatısla yakalanan topları bırak (oyun sırasında tık/boşluk)
-function releaseCaught() {
-  const caught = balls.filter(b => b.stuck);
+function releaseCaught(two) {                // two: iki kişilikte yalnız o raketin topu (true sol, false sağ)
+  const caught = balls.filter(b => b.stuck && (two == null || !!b.p2 === two));
   if (!caught.length) return;
   caught.forEach(releaseBall);
   sfx("launch");
@@ -15319,12 +15383,12 @@ function quitRun() {
 }
 
 // Tık / boşluk / dokunuş: o anki ekrana göre ilerle
-function action() {
+function action(two) {
   if (run.auto && liveMode()) return takeOver();
   switch (state.mode) {
     case "menu": menuStart(); break;
     case "serve": if (!(battle.active && battle.countdown > 0)) launchBall(); break;
-    case "playing": releaseCaught(); break;
+    case "playing": releaseCaught(run.duoAi ? false : two); break;
     case "paused": resumeGame(); break;
     case "levelclear": state.clearAt = state.time; break;     // beklemeden geç
     case "gameover":
@@ -15430,7 +15494,7 @@ function updateEffects(dt) {
   fragments = age(fragments, dt, 1100, f => f.life > 0 && f.y < H + 40);
   for (const b of bricks) { b.flash = Math.max(0, b.flash - dt * 7); b.wob = Math.max(0, (b.wob || 0) - dt * 4); b.colFade = Math.max(0, (b.colFade || 0) - dt * 5); }
   updateGlints(dt);
-  paddle.flash = Math.max(0, paddle.flash - dt * 6);
+  for (const q of [paddle, pad2]) q.flash = Math.max(0, q.flash - dt * 6);
   state.hurt = Math.max(0, state.hurt - dt * 1.4);               // can kaybı kırmızı vinyeti söner
   // Çapraz belirme dalgası her ekranda ilerler; top fırlatılınca hızlanır (görünmeyen tuğlaya çarpılmasın)
   state.buildFade = Math.min(REVEAL_MAX, state.buildFade + dt * (state.mode === "playing" ? 16 : 4));
@@ -16013,7 +16077,8 @@ function moveBall(b, dt) {
   }
 }
 function updateBalls(dt) {
-  for (const b of balls) moveBall(b, dt);
+  for (const b of balls) { duoBy = b.p2 ? 0 : 1; moveBall(b, dt); }
+  duoBy = -1;
   balls = balls.filter(b => !b.gone);
   if (state.mode === "playing" && !balls.some(b => !b.decoy)) {
     popDecoys();                // gerçek top kalmadıysa sahteler de söner
@@ -16052,10 +16117,11 @@ function updatePowerups(dt) {
 function updateLasers(dt) {
   if (fxOn("laser") && (state.laserCd -= dt) <= 0) {
     state.laserCd = 0.28;
-    for (const q of run.duo ? [paddle, pad2] : [paddle]) lasers.push({ x: q.x + 6, y: paddle.y - 4 }, { x: q.x + q.w - 6, y: paddle.y - 4 });
+    for (const q of run.duo ? [paddle, pad2] : [paddle]) lasers.push({ x: q.x + 6, y: paddle.y - 4, p2: q === pad2 }, { x: q.x + q.w - 6, y: paddle.y - 4, p2: q === pad2 });
     sfx("laser");
   }
   lasers = lasers.filter(l => {
+    duoBy = l.p2 ? 0 : 1;
     l.y -= 760 * dt;
     if (l.y < -12) return false;
     const br = bricks.find(br => !br.dead && laserHits(l, br.x, br.y, BRICK.w, BRICK.h));
@@ -16069,6 +16135,7 @@ function updateLasers(dt) {
     if (u) { u.dead = true; addScore(10); spawnParticles(u.x - 4, u.y - 4, "#ffd166", 6, 8, 8); return false; }
     return true;
   });
+  duoBy = -1;
 }
 
 // --- Kara delik: 7 sn topları büker, sonunda çöküp çevresini yutar ---
@@ -16314,7 +16381,7 @@ const CUBE_KINDS = {
   yildiz: { label: "★", color: "#ffd60a", shape: "star" },                                // yıldız: +1 can
 };
 const pxWall = { active: false, mode: null, s: PX.s, cols: PX.cols, rows: PX.rows, grid: null, owner: null, tone: null, total: 0, left: 0, tunnels: [], cubes: [], burns: [],
-                 canvas: null, g: null, dirty: [], full: false, pend: 0, flushAt: 0, statAcc: 0, sfxAt: 0, enterSfxAt: 0, clankAt: 0,
+                 canvas: null, g: null, dirty: [], full: false, pend: 0, pend2: [0, 0], flushAt: 0, statAcc: 0, sfxAt: 0, enterSfxAt: 0, clankAt: 0,
                  entered: false, chained: false, finale: false, storm: false, maxed: false, won: false, wonAt: 0, peak: 1,
                  zones: null, juice: false, foes: [], foeSpawns: 0, foeTimer: 0, ki: 0, beam: null };   // 27–29: bölgeler, düşmanlar, Ki enerjisi
 const pxSolid = t => t === PX_BLUE || t === PX_STEEL || t === PX_BURN;
@@ -16561,7 +16628,7 @@ function pxBeam() {                          // Kamehameha: Goku'nun ellerinden 
 
 function buildPixelWall(on, tour = 0) {
   pxWall.tour = on ? tour : 0;
-  Object.assign(pxWall, { sfxAt: -1, enterSfxAt: -1, clankAt: -1, giftWait: 0, active: !!on, mode: on || null, burns: [], cubes: [], dirty: [], pend: 0, flushAt: 0, statAcc: 0, entered: false, chained: false,
+  Object.assign(pxWall, { sfxAt: -1, enterSfxAt: -1, clankAt: -1, giftWait: 0, active: !!on, mode: on || null, burns: [], cubes: [], dirty: [], pend: 0, pend2: [0, 0], flushAt: 0, statAcc: 0, entered: false, chained: false,
                           finale: false, storm: false, maxed: false, won: false, peak: 1,
                           zones: null, juice: !!PX_SKIN[on], foes: [], foeSpawns: 0, foeTimer: 0, ki: 0, beam: null });
   paddle.h = (PX_SKIN[on] || {}).padH || PADDLE_H;     // Labirent'te ince raket
@@ -16954,6 +17021,7 @@ function pxBreak(i, byKi) {
   if (i >= P.cols) P.dirty.push(i - P.cols);          // üst ve alt komşunun kenarı artık boşluğa bakıyor
   if (i + P.cols < P.grid.length) P.dirty.push(i + P.cols);
   P.pend += 4 * (isFever() ? 2 : 1);
+  if (run.duo) P.pend2[duoSide()] += 4 * (isFever() ? 2 : 1);
   if (P.mode === "ejder" && !byKi) P.ki = Math.min(1, P.ki + KI_PER_BRICK);
   if (++P.statAcc >= 20) { P.statAcc = 0; run.bricks++; track("bricks"); }   // 20 piksel = 1 tuğla (kariyer sayacı şişmesin)
   if (particles.length < 260 && Math.random() < (P.juice ? 1 : 0.5)) {   // yeni modlarda her kırılma parçacık saçar
@@ -17107,7 +17175,16 @@ function pxUpdate(dt) {
     } else if (q.st === "wait" && state.time >= q.at) Object.assign(q, { st: "idle", pop: 1 });
   }
   P.peak = Math.max(P.peak, balls.length);
-  if (P.pend && (state.time >= P.flushAt || P.left <= 0)) { addScore(Math.round(P.pend * curseBonus())); P.pend = 0; P.flushAt = state.time + 0.1; }
+  if (P.pend && (state.time >= P.flushAt || P.left <= 0)) {
+    if (run.duo) {                 // iki kişilikte herkesin payı ayrı yazılır
+      const last = duoLast;
+      P.pend2.forEach((v, k) => { duoBy = k; if (v) addScore(Math.round(v * curseBonus())); });
+      duoBy = -1; duoLast = last;
+      P.pend2 = [0, 0];
+    } else addScore(Math.round(P.pend * curseBonus()));
+    P.pend = 0;
+    P.flushAt = state.time + 0.1;
+  }
   if (P.left <= 0 && !P.burns.length) checkLevelDone();
 }
 // Bölüm bitti: kutlama, bonus, yıldız çanları. Koridorda toplar her yere saçılır ve CR7 kutlama yapar
@@ -17257,7 +17334,7 @@ function drawPixelWall() {
     ctx.fillStyle = `rgba(76,201,240,${0.05 + 0.03 * Math.sin(state.time * 5)})`;
     ctx.fillRect(0, 0, W, H);
   }
-  if (balls.length > 1) text("● " + tr("{n} TOP", { n: balls.length }), 20, pactNames() ? H - (smallUi ? 42 : 30) : H - 12, smallUi ? "bold 18px monospace" : "bold 12px monospace", balls.length >= STORM_AT ? "#4cc9f0" : T().dim, "left");
+  if (balls.length > 1 && !run.duo) text("● " + tr("{n} TOP", { n: balls.length }), 20, pactNames() ? H - (smallUi ? 42 : 30) : H - 12, smallUi ? "bold 18px monospace" : "bold 12px monospace", balls.length >= STORM_AT ? "#4cc9f0" : T().dim, "left");
 }
 function drawPixelWin() {
   const t = (performance.now() - pxWall.wonAt) / 1000;
@@ -18568,8 +18645,9 @@ function drawHUD() {
   uiScaled(8, 6, drawHudLeft);
   uiScaled(W / 2, 6, drawHudCenter);
   uiScaled(W - 6, 6, drawHudLives);
-  uiScaled(W - 12, H - 8, drawHudChallenge);
+  uiScaled(run.duo ? W / 2 : W - 12, H - 8, drawHudChallenge);
   uiScaled(12, H - 8, drawHudAuto);
+  drawHudDuo();
   drawPauseButton();
   if (run.campaign && state.mode === "playing" && starTime()) {       // süreli yıldız: kalan süre
     const left = Math.ceil(starTime() - stageTime());
@@ -18667,6 +18745,13 @@ function drawHudLives() {
 function drawHudAuto() {       // yapay zekâ oynarken sol altta: kim oynuyor, nasıl devralınır
   if (!run.auto || state.mode === "gameover") return;
   text("🤖 " + tr("Yapay zekâ oynuyor") + " · " + tr("devral: {k}", { k: lastInputTouch ? "👆" : lastInputPad ? "A" : "🖱️" }), 20, H - 14, "bold 10px monospace", T().accent, "left", smallUi ? 210 : W / 2 - 30);
+}
+const duoCrown = i => (run.duoPts[i] > run.duoPts[1 - i] ? "👑 " : "") + fmtNum(run.duoPts[i]);
+function drawHudDuo() {        // iki kişilikte altta: kim kaç puan kazandırdı, raketinin renginde
+  if (!run.duo || state.mode === "gameover") return;
+  const font = smallUi ? "bold 20px monospace" : "bold 14px monospace";
+  text((run.duoAi ? "🤖 " : "") + duoCrown(0) + (balls.length > 1 ? " · ● " + balls.length : ""), 20, H - 12, font, pad2Color(), "left", W / 2 - 130);
+  text(duoCrown(1), W - 20, H - 12, font, pxSkin() ? pxSkin().pad : T().pad, "right", W / 2 - 130);
 }
 function drawHudChallenge() {
   const dc = director.challenge;
@@ -18916,8 +19001,8 @@ function drawScreens() {
     else text("▶  " + (lastInputTouch ? tr("Yeni oyun için dokun") : tr("Yeni oyun için tıkla veya boşluk")), W / 2, H / 2 - 24, "bold 20px monospace", T().text, "center", 600);
     ctx.globalAlpha = 1;
     drawMenuNew();
-    text(tr("← → / fare: raket • boşluk: fırlat • P/Esc: duraklat • T/R: tema • F: tam ekran"), W / 2, H / 2 + 18, "13px monospace", T().dim, "center", 610);
-    text(tr("Raketi hareket ettirerek vur: FALSO!   Uçtan vur: SMASH!"), W / 2, H / 2 + 40, "14px monospace", T().dim, "center", 610);
+    if (!lastInputTouch) text(tr("← → / fare: raket • boşluk: fırlat • P/Esc: duraklat • T/R: tema • F: tam ekran"), W / 2, H / 2 + 18, "13px monospace", T().dim, "center", 610);
+    text(tr("Raketi hareket ettirerek vur: FALSO!   Uçtan vur: SMASH!"), W / 2, H / 2 + (lastInputTouch ? 29 : 40), "14px monospace", T().dim, "center", 610);
     const tier = tierOf(career.lp);
     text("🏆 " + tr("REKOR {n}", { n: fmtNum(state.high) }) + "    " + tier.icon + " " + tr(tier.name) + " · " + career.lp + " LP", W / 2, H / 2 + 66, "bold 14px monospace", T().b2, "center", 610);
     LEGEND.forEach(([what, label], i) => {
@@ -18948,8 +19033,9 @@ function drawScreens() {
     if (pxWall.tunnels.length) outlinedText(tr("Topu tünele sok · sarı +3 ve turuncu x3 küpleri raketle yakala"), W / 2, H - 62, smallUi ? "bold 20px monospace" : "bold 13px monospace", "#9fd3ff");   // yalnız tüneli olan modlarda
   } else if (m === "playing" && state.resumeIn > 0) {
     drawCountdown(state.resumeIn * 2, "");
-  } else if (m === "playing" && balls.some(b => b.stuck)) {
-    outlinedText(lastInputPad ? tr("YAPIŞ: bırakmak için {k}", { k: "A" }) : tr("YAPIŞ: bırakmak için tıkla / boşluk"), W / 2, H - 90, smallUi ? "bold 26px monospace" : "bold 15px monospace", POWERS.Y.color);
+  } else if (m === "playing" && !run.auto && balls.some(b => b.stuck && !(run.duoAi && b.p2))) {       // yapay zekânın topunu oyuncu bırakmaz
+    const k = lastInputPad ? "A" : lastInputTouch ? "👆" : run.duo && !run.duoAi ? "W · ↑" : "";
+    outlinedText(k ? tr("YAPIŞ: bırakmak için {k}", { k }) : tr("YAPIŞ: bırakmak için tıkla / boşluk"), W / 2, H - 90, smallUi ? "bold 26px monospace" : "bold 15px monospace", POWERS.Y.color);
   } else if (m === "levelclear" && pxWall.won) {
     cardIn();
     drawPixelWin();
@@ -19002,7 +19088,8 @@ function drawScreens() {
     rows.push([run.rush ? "👹 " + rushCount() + " · ⏱ " + fmtTime(Math.round(state.time)) : tr("Bölüm {level} · Süre {time}", { level: state.level, time: fmtTime(Math.round(state.time)) }), "15px monospace", T().text, 40]);
     rows.push([tr("Tuğla {bricks} · En iyi combo ×{combo}", { bricks: run.bricks, combo: run.bestCombo }), "15px monospace", T().text, 26]);
     rows.push([tr("Kapsül {powers} · Lanet {curses} · Boss {bosses}", { powers: run.powers, curses: state.cursesSurvived, bosses: run.bosses }), "14px monospace", CURSE_COLOR, 26]);
-    if (run.duo) rows.push(["👥 " + tr("Karşılanan top: sol {a} · sağ {b}", { a: run.duoHits[0], b: run.duoHits[1] }), "bold 15px monospace", T().accent, 28]);
+    if (run.duo) rows.push(["👥 " + tr("Puan: sol {a} · sağ {b}", { a: duoCrown(0), b: duoCrown(1) }), "bold 17px monospace", T().b2, 30]);
+    if (run.duo) rows.push([tr("Karşılanan top: sol {a} · sağ {b}", { a: run.duoHits[0], b: run.duoHits[1] }), "bold 14px monospace", T().accent, 26]);
     if (run.pacts.length) rows.push(["📜 " + pactNames(), "bold 12px monospace", CURSE_COLOR, 26]);
     if (run.song && typeof songLevel !== "undefined") rows.push(["🎵 " + songLevel.name + " · " + Math.round(songLevel.bpm) + " BPM", "bold 12px monospace", "#ffd166", 26]);
     else if (run.custom) rows.push(["✏️ " + (editor.name.trim() || tr("Benim bölümüm")), "bold 12px monospace", T().accent, 26]);
@@ -19823,7 +19910,7 @@ document.addEventListener("keydown", e => {
     if (num === "0") skipPact(); else { const c = pactCards.children[num - 1]; if (c) c.click(); }
     return;
   }
-  if (["ArrowLeft", "ArrowRight", " "].includes(e.key)) e.preventDefault();
+  if (["ArrowLeft", "ArrowRight", " "].includes(e.key) || (run.duo && liveMode() && e.key === "ArrowUp")) e.preventDefault();
   keys[k] = true;
   if (e.repeat) return;
   if (k === "Escape" && panelOpen()) return closePanels();
@@ -19834,6 +19921,7 @@ document.addEventListener("keydown", e => {
   if (panelOpen()) return;                         // panel açıkken oyun arkada beklesin
   if (run.auto && liveMode() && ["ArrowLeft", "ArrowRight", "a", "d"].includes(k)) return takeOver();   // raketi tutan devralır
   if (k === " ") userAction(true);
+  if (run.duo && liveMode() && (k === "ArrowUp" || k === "w" || k === "z")) userAction(true, k !== "ArrowUp");   // z: Fransızca klavyede W'nin yeri
   if (k === "n" && state.mode === "menu") startGame();
   if (k === "s" && state.mode === "gameover" && endReady() && !(battle.active && !battle.over)) shareScore();
   if (k === "m") { endToMenu(); quitRun(); }                        // yalnızca duraklatılmışken
@@ -19846,13 +19934,13 @@ document.addEventListener("mousemove", e => {
 });
 // Oyun sonu kartı açılır açılmaz gelen tık/dokunuş (hâlâ oynayan el) özeti okunmadan kapatmasın
 const endReady = () => modeSeen === "gameover" && performance.now() - modeAt >= 700;
-function userAction(byKey) {
+function userAction(byKey, two) {
   if (state.mode === "gameover") {              // tuş/kol: tekrar oyna; fare ve dokunuş yalnız düğmelere basar
     if (!byKey || !endReady() || (battle.active && !battle.over)) return;
     if (!replayRun()) action();
     return;
   }
-  action();
+  action(two);
 }
 function endToMenu() { if (state.mode === "gameover" && endReady()) liveOnline() ? askLeaveMatch() : action(); }
 // Telefonun geri tuşu / kenardan kaydırma: menü dışındayken geçmişe bir adım eklenir, geri basınca sayfadan çıkmak yerine
@@ -19923,7 +20011,7 @@ function shareParts() {
 }
 function shareText() {
   const p = shareParts(), stats = tr("{n} puan", { n: fmtNum(state.score) }) + " · 🔥 ×" + run.bestCombo + " · ⏱ " + fmtTime(Math.round(state.time));
-  return ["🧱 Brick Breaker AI", p.mode, stats, p.record, p.level || p.link].filter(Boolean).join("\n");
+  return ["🧱 Brick Breaker AI", p.mode, stats, run.duo ? tr("Puan: sol {a} · sağ {b}", { a: duoCrown(0), b: duoCrown(1) }) : "", p.record, p.level || p.link].filter(Boolean).join("\n");
 }
 let touching = false;                            // paylaşım menüsü parmak kalkınca açılabilir (tarayıcı kuralı)
 document.addEventListener("touchstart", () => { touching = true; }, true);
@@ -19993,7 +20081,7 @@ function updateCursor() {
 }
 // Sağ tık oyunun ortasında tarayıcı menüsü açmasın (menü açıkken fare raketi yönetemez)
 document.addEventListener("contextmenu", e => { if (e.target === canvas || (liveMode() && !panelOpen())) e.preventDefault(); });
-canvas.addEventListener("click", e => { if (!tryMenuModeClick(e.clientX, e.clientY)) userAction(); });
+canvas.addEventListener("click", e => { if (!tryMenuModeClick(e.clientX, e.clientY)) userAction(false, run.duo ? false : undefined); });   // fare sağdaki oyuncunun
 // Mobil: parmak raketi götürür (mutlak) ya da kaydırdığı kadar iter (göreli); dokunuş aynı zamanda eylemdir
 let touchX = null, lastInputTouch = matchMedia("(pointer: coarse)").matches;
 function touchNudge(clientX) {
@@ -20015,6 +20103,7 @@ function duoGrab(t) {
   if (held(two) && !held(!two)) two = !two;
   duoFingers.set(t.identifier, { two, x: t.clientX });
   if (settings.touch !== "goreli") duoDrag(t);
+  return two;
 }
 function duoDrag(t) {
   const f = duoFingers.get(t.identifier);
@@ -20032,8 +20121,8 @@ function touchDown(e) {
   const tap = e.changedTouches[0], first = e.touches.length === 1;
   if (first) touchX = tap.clientX;
   if (tryMenuModeClick(tap.clientX, tap.clientY)) return;   // menü hapları dokunmatikte de seçilebilsin
-  if (duoTouch()) for (const t of e.changedTouches) duoGrab(t);
-  else if (first && settings.touch !== "goreli") pointerAim(touchX);
+  if (duoTouch()) { for (const t of e.changedTouches) userAction(false, duoGrab(t)); return; }
+  if (first && settings.touch !== "goreli") pointerAim(touchX);
   userAction();
 }
 function touchDrag(e) {
@@ -20189,7 +20278,7 @@ function pollGamepad() {
     else if (hit(2) && state.mode === "menu") startGame();
     else if (hit(1) && state.mode === "paused") quitRun();
     else if (hit(1) && state.mode === "gameover") endToMenu();
-    else if (hit(0)) userAction(true);
+    else if (hit(0)) userAction(true, duoTouch() ? g.index === padList()[0].index : undefined);
     if (hit(9)) togglePause();
   }
   if (duoTouch() && !root) {                       // iki kişilikte ilk kol soldaki, ikinci kol sağdaki raket
@@ -20354,11 +20443,11 @@ function nextToast() {
 const run = { lifeLost: 0, ended: false, practice: false, daily: false, dailyFinished: false, survival: false, campaign: false, rush: false, world: 1, cstage: 1, bricks: 0, goldBricks: 0, powers: 0, bosses: 0, bestCombo: 0,
               zapBricks: 0, twinBricks: 0, virusBricks: 0, specials: 0, beats: 0, walls: 0, cubes: 0,
               pacts: [], pactOfferLevel: 0, lastChanceUsed: false, song: false, custom: false, auto: false, noTime: 0, slowed: false,
-              duo: false, duoAi: false, duoServe: false, duoHits: [0, 0] };
+              duo: false, duoAi: false, duoServe: false, duoHits: [0, 0], duoPts: [0, 0] };
 const resetRun = () => Object.assign(run, { lifeLost: 0, ended: false, practice: false, daily: false, dailyFinished: false, survival: false, campaign: false, rush: false, world: 1, cstage: 1, bricks: 0, goldBricks: 0, powers: 0, bosses: 0, bestCombo: 0,
               zapBricks: 0, twinBricks: 0, virusBricks: 0, specials: 0, beats: 0, walls: 0, cubes: 0,
               pacts: [], pactOfferLevel: 0, lastChanceUsed: false, song: false, custom: false, auto: false, noTime: 0, slowed: false,
-              duo: false, duoAi: false, duoServe: false, duoHits: [0, 0] });
+              duo: false, duoAi: false, duoServe: false, duoHits: [0, 0], duoPts: [0, 0] });
 function track(key, n = 1) {
   if (run.practice) return;
   career.stats[key] += n;
@@ -20748,7 +20837,7 @@ $("help-grid").append(...[
   ["🔮", tr("Lanetler"), tr("Ara ara gelen süreli engellerdir. Lanet sürerken kırdığın her tuğla bir buçuk kat puan verir.")],
   ["👹", bare(tr("👹 Bosslar")), tr("Mermilerinden kaç: değerse raket kısa süre sersemler. Canı yarıya inince öfkelenir ve hızlanır.")],
   ["🟦", tr("Piksel duvarlar"), tr("12. bölümden sonra binlerce minik tuğla gelir. Düşen küpleri raketle yakala: +3 ve ×3 topları çoğaltır.")],
-  ["👥", bare(tr("👥 İki kişilik")), tr("Aynı ekranda iki raket, ortak skor ve can. Soldaki A ve D ile, sağdaki ← → ya da fareyle oynar. Telefonda herkes kendi raketini sürükler. İlk oyun kolu soldaki, ikincisi sağdaki raketi yönetir.")],
+  ["👥", bare(tr("👥 İki kişilik")), tr("Aynı ekranda iki raket, ortak skor ve can. Soldaki A ve D ile, sağdaki ← → ya da fareyle oynar. Telefonda herkes kendi raketini sürükler. İlk oyun kolu soldaki, ikincisi sağdaki raketi yönetir.") + " " + tr("Yapışan topu herkes kendisi bırakır: soldaki W, sağdaki ↑ ya da tıklama ile. Altta kimin kaç puan kazandırdığı yazar; önde olan 👑 taşır.")],
   ["💾", tr("Kaldığın yerden"), tr("Klasik oyun 2. bölümden itibaren her bölüm başında kaydedilir. Uzun süre tuğla kıramazsan oyun kapsül, küp ya da yıldırımla yardım eder.")],
 ].map(([icon, name, desc]) => el("div", { className: "help-card" }, el("strong", { textContent: icon + " " + name }), el("p", { textContent: desc }))));
 setupPanel(helpPanel, tr("❓ Nasıl oynanır"));
