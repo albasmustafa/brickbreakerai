@@ -471,6 +471,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   <textarea id="song-codebox" placeholder="BBS1:... bölüm kodunu buraya yapıştır"></textarea>
   <div class="setnote" id="song-msg"></div>
   <div class="setnote">Şarkının BPM'i, bas ve tiz enerjisi 3 bölüme dönüşür; güçlü bir final varsa son bölüme boss eklenir. Aynı şarkı her zaman aynı bölümü üretir. Bölüm kodu arkadaşlarınla paylaşılabilir.</div>
+  <div class="sethead">🤖 Yapay zekâ</div>
+  <div class="setrow"><button id="ai-start">🤖 Yapay zekâyı izle</button><button id="ai-pick" aria-pressed="false">Seçtiğim bölümü yapay zekâ oynasın</button></div>
+  <div class="setnote">Yapay zekâ 1. bölümden başlar, sen izlersin. İstediğin an ekrana dokunup devralabilirsin. Rekor, kariyer ve en iyi süre sayılmaz.</div>
   <div class="sethead">🌀 Özel duvarlar</div>
   <div class="setrow"><button id="core-start">🟠 Core/Break'i oyna</button><button id="tunnel-start">🌀 Tünel Fırtınası'nı oyna</button><button id="koridor-start">⚽ CR7 Koridoru'nu oyna</button><button id="mikro-start">🔹 Mikro Duvar'ı oyna</button><button id="mozaik-start">🧩 Mozaik Duvar'ı oyna</button><button id="adalar-start">💠 Adalar Duvarı'nı oyna</button></div>
   <div class="setrow"><button id="halka-start">⭕ Halka'yı oyna</button><button id="yildiz-start">⭐ Yıldız'ı oyna</button><button id="damla-start">💧 Damla'yı oyna</button></div>
@@ -1721,6 +1724,13 @@ const I18N_KEYS = [
 "Lanet altında {n} tuğla kır", // 975
 "Lanet altında can kaybetme", // 976
 "Her {n} bölümde bir can", // 977
+"🤖 Yapay zekâyı izle", // 978
+"Yapay zekâ oynuyor", // 979
+"devral: {k}", // 980
+"Sıra sende!", // 981
+"🤖 Yapay zekâ", // 982
+"Seçtiğim bölümü yapay zekâ oynasın", // 983
+"Yapay zekâ 1. bölümden başlar, sen izlersin. İstediğin an ekrana dokunup devralabilirsin. Rekor, kariyer ve en iyi süre sayılmaz.", // 984
 ];
 const I18N_DATA = {};
 
@@ -2198,6 +2208,13 @@ I18N_DATA.en = {
 975: "Break {n} bricks while cursed",
 976: "Don't lose a life while cursed",
 977: "One life every {n} levels",
+978: "🤖 Watch the AI play",
+979: "AI is playing",
+980: "take over: {k}",
+981: "Your turn!",
+982: "🤖 AI player",
+983: "Let the AI play the level I pick",
+984: "The AI starts at level 1 while you watch. Tap the screen any time to take over. Records, career and best times don't count.",
 };
 
 // ======================================================================
@@ -2674,6 +2691,13 @@ I18N_DATA.de = {
 975: "Zerstöre {n} Steine unter einem Fluch",
 976: "Verliere unter einem Fluch kein Leben",
 977: "Alle {n} Level ein Leben",
+978: "🤖 Der KI zuschauen",
+979: "Die KI spielt",
+980: "übernehmen: {k}",
+981: "Du bist dran!",
+982: "🤖 KI-Spieler",
+983: "Die KI soll mein gewähltes Level spielen",
+984: "Die KI beginnt bei Level 1, du schaust zu. Tippe jederzeit auf den Bildschirm, um zu übernehmen. Rekorde, Karriere und Bestzeiten zählen nicht.",
 };
 
 // ======================================================================
@@ -3150,6 +3174,13 @@ I18N_DATA.fr = {
 975: "Casse {n} briques sous une malédiction",
 976: "Ne perds pas de vie sous une malédiction",
 977: "Une vie tous les {n} niveaux",
+978: "🤖 Regarder l'IA jouer",
+979: "L'IA joue",
+980: "prendre la main : {k}",
+981: "À toi de jouer !",
+982: "🤖 Joueur IA",
+983: "Laisser l'IA jouer le niveau choisi",
+984: "L'IA commence au niveau 1 et tu regardes. Touche l'écran à tout moment pour prendre la main. Records, carrière et meilleurs temps ne comptent pas.",
 };
 
 // ======================================================================
@@ -3626,6 +3657,13 @@ I18N_DATA.es = {
 975: "Rompe {n} ladrillos bajo una maldición",
 976: "No pierdas vidas bajo una maldición",
 977: "Una vida cada {n} niveles",
+978: "🤖 Ver jugar a la IA",
+979: "Juega la IA",
+980: "tomar el control: {k}",
+981: "¡Te toca!",
+982: "🤖 Jugador IA",
+983: "Que la IA juegue el nivel que elija",
+984: "La IA empieza en el nivel 1 y tú miras. Toca la pantalla cuando quieras para tomar el control. No cuentan récords, carrera ni mejores tiempos.",
 };
 
 // ======================================================================
@@ -4102,6 +4140,13 @@ I18N_DATA.it = {
 975: "Rompi {n} mattoni sotto una maledizione",
 976: "Non perdere vite sotto una maledizione",
 977: "Una vita ogni {n} livelli",
+978: "🤖 Guarda giocare l'IA",
+979: "Gioca l'IA",
+980: "prendi il controllo: {k}",
+981: "Tocca a te!",
+982: "🤖 Giocatore IA",
+983: "Fai giocare all'IA il livello che scelgo",
+984: "L'IA parte dal livello 1 e tu guardi. Tocca lo schermo quando vuoi per prendere il controllo. Record, carriera e tempi migliori non contano.",
 };
 
 // ======================================================================
@@ -4578,6 +4623,13 @@ I18N_DATA.pt = {
 975: "Quebre {n} tijolos sob uma maldição",
 976: "Não perca vida sob uma maldição",
 977: "Uma vida a cada {n} fases",
+978: "🤖 Ver a IA jogar",
+979: "A IA está jogando",
+980: "assumir: {k}",
+981: "Sua vez!",
+982: "🤖 Jogador IA",
+983: "Deixar a IA jogar a fase que eu escolher",
+984: "A IA começa na fase 1 e você assiste. Toque na tela quando quiser para assumir. Recordes, carreira e melhores tempos não contam.",
 };
 
 // ======================================================================
@@ -5054,6 +5106,13 @@ I18N_DATA.ru = {
 975: "Разбей кирпичей под проклятием: {n}",
 976: "Не теряй жизнь под проклятием",
 977: "Одна жизнь каждые {n} уровня",
+978: "🤖 Смотреть игру ИИ",
+979: "Играет ИИ",
+980: "взять управление: {k}",
+981: "Твой ход!",
+982: "🤖 Игрок-ИИ",
+983: "Пусть ИИ пройдёт выбранный мной уровень",
+984: "ИИ начинает с 1-го уровня, а ты смотришь. Коснись экрана в любой момент, чтобы взять управление. Рекорды, карьера и лучшее время не засчитываются.",
 };
 
 // ======================================================================
@@ -5530,6 +5589,13 @@ I18N_DATA.uk = {
 975: "Розбий цеглин під прокльоном: {n}",
 976: "Не втрачай життя під прокльоном",
 977: "Одне життя кожні {n} рівні",
+978: "🤖 Дивитися гру ШІ",
+979: "Грає ШІ",
+980: "взяти керування: {k}",
+981: "Твоя черга!",
+982: "🤖 Гравець-ШІ",
+983: "Нехай ШІ пройде вибраний мною рівень",
+984: "ШІ починає з 1-го рівня, а ти дивишся. Торкнися екрана будь-коли, щоб узяти керування. Рекорди, кар'єра та найкращий час не зараховуються.",
 };
 
 // ======================================================================
@@ -6006,6 +6072,13 @@ I18N_DATA.pl = {
 975: "Rozbij cegły podczas klątwy: {n}",
 976: "Nie strać życia podczas klątwy",
 977: "Jedno życie co {n} poziomy",
+978: "🤖 Oglądaj grę SI",
+979: "Gra SI",
+980: "przejmij: {k}",
+981: "Twoja kolej!",
+982: "🤖 Gracz SI",
+983: "Niech SI zagra wybrany przeze mnie poziom",
+984: "SI zaczyna od poziomu 1, a ty oglądasz. Dotknij ekranu w dowolnej chwili, aby przejąć grę. Rekordy, kariera i najlepsze czasy się nie liczą.",
 };
 
 // ======================================================================
@@ -6482,6 +6555,13 @@ I18N_DATA.nl = {
 975: "Breek {n} stenen tijdens een vloek",
 976: "Verlies geen leven tijdens een vloek",
 977: "Elke {n} levels een leven",
+978: "🤖 Kijk hoe de AI speelt",
+979: "De AI speelt",
+980: "overnemen: {k}",
+981: "Jij bent aan zet!",
+982: "🤖 AI-speler",
+983: "Laat de AI het gekozen level spelen",
+984: "De AI begint bij level 1 en jij kijkt. Tik wanneer je wilt op het scherm om over te nemen. Records, carrière en beste tijden tellen niet.",
 };
 
 // ======================================================================
@@ -6958,6 +7038,13 @@ I18N_DATA.sv = {
 975: "Krossa {n} block under en förbannelse",
 976: "Förlora inget liv under en förbannelse",
 977: "Ett liv var {n}:e nivå",
+978: "🤖 Se AI:n spela",
+979: "AI:n spelar",
+980: "ta över: {k}",
+981: "Din tur!",
+982: "🤖 AI-spelare",
+983: "Låt AI:n spela nivån jag väljer",
+984: "AI:n börjar på nivå 1 och du tittar på. Tryck på skärmen när du vill för att ta över. Rekord, karriär och bästa tider räknas inte.",
 };
 
 // ======================================================================
@@ -7434,6 +7521,13 @@ I18N_DATA.el = {
 975: "Σπάσε {n} τούβλα υπό κατάρα",
 976: "Μη χάσεις ζωή υπό κατάρα",
 977: "Μία ζωή κάθε {n} επίπεδα",
+978: "🤖 Δες την ΤΝ να παίζει",
+979: "Παίζει η ΤΝ",
+980: "ανάλαβε: {k}",
+981: "Η σειρά σου!",
+982: "🤖 Παίκτης ΤΝ",
+983: "Να παίξει η ΤΝ το επίπεδο που διαλέγω",
+984: "Η ΤΝ ξεκινά από το επίπεδο 1 κι εσύ παρακολουθείς. Άγγιξε την οθόνη όποτε θέλεις για να αναλάβεις. Ρεκόρ, καριέρα και καλύτεροι χρόνοι δεν μετρούν.",
 };
 
 // ======================================================================
@@ -7910,6 +8004,13 @@ I18N_DATA.cs = {
 975: "Rozbij cihly během kletby: {n}",
 976: "Neztrať život během kletby",
 977: "Jeden život každé {n} úrovně",
+978: "🤖 Sleduj hrát AI",
+979: "Hraje AI",
+980: "převzít: {k}",
+981: "Teď ty!",
+982: "🤖 Hráč AI",
+983: "Ať AI zahraje úroveň, kterou vyberu",
+984: "AI začíná na úrovni 1 a ty se díváš. Kdykoli se dotkni obrazovky a převezmi hru. Rekordy, kariéra a nejlepší časy se nepočítají.",
 };
 
 // ======================================================================
@@ -8386,6 +8487,13 @@ I18N_DATA.ro = {
 975: "Sparge cărămizi sub blestem: {n}",
 976: "Nu pierde nicio viață sub blestem",
 977: "O viață la fiecare {n} niveluri",
+978: "🤖 Privește cum joacă IA",
+979: "Joacă IA",
+980: "preia controlul: {k}",
+981: "E rândul tău!",
+982: "🤖 Jucător IA",
+983: "IA să joace nivelul ales de mine",
+984: "IA începe de la nivelul 1, iar tu privești. Atinge ecranul oricând ca să preiei controlul. Recordurile, cariera și cei mai buni timpi nu se pun la socoteală.",
 };
 
 // ======================================================================
@@ -8862,6 +8970,13 @@ I18N_DATA.hu = {
 975: "Törj össze {n} téglát átok alatt",
 976: "Ne veszíts életet átok alatt",
 977: "{n} pályánként egy élet",
+978: "🤖 Nézd, ahogy az MI játszik",
+979: "Az MI játszik",
+980: "átvétel: {k}",
+981: "Te jössz!",
+982: "🤖 MI-játékos",
+983: "Az MI játssza a kiválasztott pályát",
+984: "Az MI az 1. pályán kezd, te pedig nézed. Bármikor érintsd meg a képernyőt az átvételhez. A rekordok, a karrier és a legjobb idők nem számítanak.",
 };
 
 // ======================================================================
@@ -9338,6 +9453,13 @@ I18N_DATA.az = {
 975: "Lənət altında {n} kərpic sındır",
 976: "Lənət altında can itirmə",
 977: "Hər {n} mərhələdə bir can",
+978: "🤖 Süni intellekti izlə",
+979: "Süni intellekt oynayır",
+980: "idarəni al: {k}",
+981: "Növbə səndədir!",
+982: "🤖 Süni intellekt",
+983: "Seçdiyim mərhələni süni intellekt oynasın",
+984: "Süni intellekt 1-ci mərhələdən başlayır, sən izləyirsən. İstədiyin an ekrana toxunub idarəni ala bilərsən. Rekord, karyera və ən yaxşı vaxt sayılmır.",
 };
 
 // ======================================================================
@@ -9814,6 +9936,13 @@ I18N_DATA.ar = {
 975: "حطّم {n} من الطوب تحت اللعنة",
 976: "لا تخسر حياة تحت اللعنة",
 977: "حياة كل {n} مراحل",
+978: "🤖 شاهد الذكاء الاصطناعي يلعب",
+979: "الذكاء الاصطناعي يلعب",
+980: "تولَّ التحكم: {k}",
+981: "دورك!",
+982: "🤖 لاعب الذكاء الاصطناعي",
+983: "دع الذكاء الاصطناعي يلعب المرحلة التي أختارها",
+984: "يبدأ الذكاء الاصطناعي من المرحلة 1 وأنت تشاهد. المس الشاشة في أي وقت لتتولى التحكم. لا تُحتسب الأرقام القياسية ولا المسيرة ولا أفضل الأوقات.",
 };
 
 // ======================================================================
@@ -10290,6 +10419,13 @@ I18N_DATA.fa = {
 975: "زیر نفرین {n} آجر بشکن",
 976: "زیر نفرین جان از دست نده",
 977: "هر {n} مرحله یک جان",
+978: "🤖 تماشای بازی هوش مصنوعی",
+979: "هوش مصنوعی بازی می‌کند",
+980: "به دست بگیر: {k}",
+981: "نوبت توست!",
+982: "🤖 بازیکن هوش مصنوعی",
+983: "هوش مصنوعی مرحله انتخابی من را بازی کند",
+984: "هوش مصنوعی از مرحله ۱ شروع می‌کند و تو تماشا می‌کنی. هر وقت خواستی صفحه را لمس کن و بازی را به دست بگیر. رکورد، کارنامه و بهترین زمان حساب نمی‌شود.",
 };
 
 // ======================================================================
@@ -10766,6 +10902,13 @@ I18N_DATA.hi = {
 975: "श्राप के दौरान {n} ईंटें तोड़ो",
 976: "श्राप के दौरान जान मत गँवाओ",
 977: "हर {n} लेवल पर एक जान",
+978: "🤖 AI को खेलते देखो",
+979: "AI खेल रहा है",
+980: "कंट्रोल लो: {k}",
+981: "अब तुम्हारी बारी!",
+982: "🤖 AI खिलाड़ी",
+983: "मेरा चुना लेवल AI खेले",
+984: "AI लेवल 1 से शुरू करता है और तुम देखते हो। जब चाहो स्क्रीन छूकर कंट्रोल ले लो। रिकॉर्ड, करियर और सबसे अच्छा समय नहीं गिना जाता।",
 };
 
 // ======================================================================
@@ -11242,6 +11385,13 @@ I18N_DATA.id = {
 975: "Hancurkan {n} bata saat terkutuk",
 976: "Jangan kehilangan nyawa saat terkutuk",
 977: "Satu nyawa tiap {n} level",
+978: "🤖 Tonton AI bermain",
+979: "AI sedang bermain",
+980: "ambil alih: {k}",
+981: "Giliranmu!",
+982: "🤖 Pemain AI",
+983: "Biarkan AI memainkan level pilihanku",
+984: "AI mulai dari level 1 dan kamu menonton. Sentuh layar kapan saja untuk mengambil alih. Rekor, karier, dan waktu terbaik tidak dihitung.",
 };
 
 // ======================================================================
@@ -11718,6 +11868,13 @@ I18N_DATA.vi = {
 975: "Phá {n} viên gạch khi bị nguyền",
 976: "Đừng mất mạng khi bị nguyền",
 977: "Cứ {n} màn được một mạng",
+978: "🤖 Xem AI chơi",
+979: "AI đang chơi",
+980: "giành quyền: {k}",
+981: "Đến lượt bạn!",
+982: "🤖 Người chơi AI",
+983: "Để AI chơi màn tôi chọn",
+984: "AI bắt đầu từ màn 1 còn bạn xem. Chạm màn hình bất cứ lúc nào để giành quyền chơi. Kỷ lục, sự nghiệp và thời gian tốt nhất không được tính.",
 };
 
 // ======================================================================
@@ -12194,6 +12351,13 @@ I18N_DATA.zh = {
 975: "在诅咒下击碎 {n} 块砖",
 976: "在诅咒下不丢命",
 977: "每 {n} 关得一条命",
+978: "🤖 观看 AI 游玩",
+979: "AI 正在游玩",
+980: "接管：{k}",
+981: "轮到你了！",
+982: "🤖 AI 玩家",
+983: "让 AI 玩我选的关卡",
+984: "AI 从第 1 关开始，你来观看。随时点击屏幕即可接管。纪录、生涯和最佳时间不计入。",
 };
 
 // ======================================================================
@@ -12670,6 +12834,13 @@ I18N_DATA.ja = {
 975: "呪いの間にブロックを{n}個壊す",
 976: "呪いの間はミスしない",
 977: "{n}ステージごとに1ライフ",
+978: "🤖 AIのプレイを見る",
+979: "AIがプレイ中",
+980: "交代: {k}",
+981: "きみの番！",
+982: "🤖 AIプレイヤー",
+983: "選んだステージをAIにプレイさせる",
+984: "AIがステージ1から始め、きみは見るだけ。いつでも画面をタップして交代できる。記録、キャリア、ベストタイムには数えない。",
 };
 
 // ======================================================================
@@ -13146,6 +13317,13 @@ I18N_DATA.ko = {
 975: "저주 중에 벽돌 {n}개 부수기",
 976: "저주 중에 목숨 잃지 않기",
 977: "스테이지 {n}개마다 목숨 하나",
+978: "🤖 AI 플레이 보기",
+979: "AI가 플레이 중",
+980: "넘겨받기: {k}",
+981: "네 차례야!",
+982: "🤖 AI 플레이어",
+983: "내가 고른 스테이지를 AI가 플레이",
+984: "AI가 스테이지 1부터 시작하고 너는 지켜봐. 언제든 화면을 터치하면 넘겨받을 수 있어. 기록, 커리어, 최고 시간은 집계되지 않아.",
 };
 
 // ======================================================================
@@ -14083,7 +14261,7 @@ function toMenu() {
   if (run.daily && typeof finishDaily === "function") finishDaily();
   run.daily = false;
   run.dailyFinished = false;
-  run.practice = false;
+  run.practice = run.auto = false;
   run.survival = run.rush = false;
   run.campaign = false;
   restoreTheme();
@@ -14415,6 +14593,7 @@ function quitRun() {
 
 // Tık / boşluk / dokunuş: o anki ekrana göre ilerle
 function action() {
+  if (run.auto && liveMode()) return takeOver();
   switch (state.mode) {
     case "menu": menuStart(); break;
     case "serve": if (!(battle.active && battle.countdown > 0)) launchBall(); break;
@@ -14438,7 +14617,7 @@ const addShake = p => { state.shake = Math.max(state.shake, p * SHAKE_SCALE[sett
 let hapticAt = -1e9;
 function haptic(p) {
   const now = performance.now();
-  if (settings.haptics !== "acik" || now - hapticAt < 120) return;
+  if (settings.haptics !== "acik" || run.auto || now - hapticAt < 120) return;
   hapticAt = now;
   const ms = Math.min(120, p * 9);
   if (lastInputTouch && navigator.vibrate) navigator.vibrate(ms);
@@ -16681,8 +16860,9 @@ function drawBlackout() {     // ELEKTRİK KESİNTİSİ: uzun karartı + kısa g
 // ======================================================================
 function update(dt) {
   state.time += dt;
+  if (run.auto) autoPlay(dt);
   // Raket: klavye (TERS'te yönler yer değiştirir); DARALAN DUVARLAR sahayı kısar
-  const dir = clamp((keys.ArrowRight || keys.d ? 1 : 0) - (keys.ArrowLeft || keys.a ? 1 : 0) + padAxis, -1, 1) * (fxOn("reverse") ? -1 : 1);
+  const dir = run.auto ? 0 : clamp((keys.ArrowRight || keys.d ? 1 : 0) - (keys.ArrowLeft || keys.a ? 1 : 0) + padAxis, -1, 1) * (fxOn("reverse") ? -1 : 1);
   state.inset += ((curseOn("daralan") ? 110 : 0) - state.inset) * Math.min(1, dt * 2);
   const wl = state.inset, wr = W - state.inset;
   if (curseOn("buz")) {          // BUZLU RAKET: yay + sürtünme ile kayar
@@ -16716,6 +16896,100 @@ function update(dt) {
   pxUpdate(dt);
   updateEffects(dt);
   updatePowerups(dt);
+}
+
+// ======================================================================
+// js/autoplay.js
+// ======================================================================
+// 11b. YAPAY ZEKÂ: "🤖 Yapay zekâyı izle" oyunu kendisi oynar. Topun raket hizasına nereye ineceğini sekmeleriyle
+//      hesaplar, raketin neresiyle vurursa neyi kıracağını aimPath ile dener ve en iyisini seçer; vakit varsa küp ve
+//      kapsül toplar, ışın ve mermiden kaçar. Hile yapmaz: raketi sınırlı hızla götürür, kaçırabilir.
+//      Pratik koşusudur (rekor, kariyer, koleksiyon, en iyi süre yok). Dokunan/tıklayan oyunu devralır.
+// ======================================================================
+const AUTO_SPEED = 1500, AUTO_SERVE = 0.9;       // raketin en yüksek hızı (px/s) · servisten önce bekleme (sn)
+const auto = { ball: null, off: 0, serve: 0 };
+const landing = b => {                           // top raket hizasına kaç sn sonra, hangi x'te iner (yan duvar sekmeleriyle)
+  const t = Math.max(0, (paddle.y - b.r - b.y) / Math.max(60, b.dy)), lo = state.inset + b.r, w = W - state.inset - b.r - lo;
+  let x = (b.x + b.dx * t - lo) % (2 * w);
+  if (x < 0) x += 2 * w;
+  return { t, x: lo + (x > w ? 2 * w - x : x) };
+};
+// Yapışık bir topun (gerçek ya da varsayılan) çizeceği yol ne kadar işe yarar
+function autoScore(b) {
+  const { pts, end, brick } = aimPath(b);
+  let v = Math.random() * 3;                     // eşitlikte hep aynı yere vurmasın
+  if (pxWall.active && pts.some(([x, y]) => pxWall.cubes.some(q => q.st === "idle" && q.kind !== "eksi" && Math.abs(q.hx - x) < 18 && Math.abs(q.hy - y) < 18))) v += 9;
+  if (!end) return v + 2;
+  if (brick) return v + (brick.unbreakable ? 0 : 9 - Math.min(4, brick.hp) + (brick.explosive || brick.electric ? 3 : 0) + (brick.gold || brick.healer ? 2 : 0));
+  if (pxWall.active) {
+    const c = Math.floor((end[0] - PX.x) / pxWall.s), q = Math.floor((end[1] - PX.y) / pxWall.s);
+    return v + (pxInZone(c, q) ? 10 : 5);         // duvarın içi zinciri tutuşturur
+  }
+  return v + (state.boss && !state.boss.dead ? 8 : 1);
+}
+const AUTO_OFFS = [-0.72, -0.55, -0.4, -0.25, -0.1, 0.1, 0.25, 0.4, 0.55, 0.72];
+function autoTarget() {                          // raketin ortasının gitmesi gereken x
+  const half = paddle.w / 2, mid = paddle.x + half, bo = state.boss;
+  const held = balls.find(b => b.stuck);
+  if (held) {                                    // YAPIŞ: en iyi vuruşun yerine kay, sonra bırak
+    if (auto.ball !== held) {
+      let best = -1;
+      for (let x = state.inset + half; x <= W - state.inset - half; x += 24) {
+        const v = autoScore({ x: x + held.stuckOff, y: held.y, r: held.r, stuckOff: held.stuckOff }) - Math.abs(x - mid) * 0.004;
+        if (v > best) { best = v; auto.off = x; }
+      }
+      auto.ball = held;
+    }
+    if (Math.abs(auto.off - mid) < 3) releaseCaught();
+    return auto.off;
+  }
+  const falling = balls.filter(b => !b.decoy && b.dy > 0 && b.y < paddle.y && !b.tun).map(b => ({ b, ...landing(b) })).sort((a, b) => a.t - b.t);
+  const next = falling[0], free = next ? next.t : 9;
+  const inTime = (x, t) => t > 0 && Math.abs(x - mid) / AUTO_SPEED + 0.25 < free && t < free - 0.12;
+  if (free > 0.4) {                              // vakit var: tehlikeden kaç, yoksa düşen küpü/kapsülü al
+    if (bo && !bo.dead && bo.ray && Math.abs(bo.ray.x - mid) < half + 34) return bo.ray.x + (bo.ray.x < W / 2 ? 1 : -1) * (half + 44);
+    const shot = bullets.find(q => !q.dead && q.vy > 0 && q.y > H * 0.55 && q.y < paddle.y && Math.abs(q.x + q.vx * (paddle.y - q.y) / q.vy - mid) < half + q.r + 6);
+    if (shot) return shot.x + shot.vx * (paddle.y - shot.y) / shot.vy + (mid < W / 2 ? 1 : -1) * (half + 30);
+    const goods = [...pxWall.cubes.filter(q => q.st === "fall" && q.kind !== "eksi").map(q => [q.x, (paddle.y - q.y) / Math.max(120, q.vy)]),
+                   ...powerups.filter(q => !POWERS[q.type].bad).map(q => [q.x + q.w / 2, (paddle.y - q.y) / Math.max(60, q.vy || 150)])]
+      .filter(([x, t]) => inTime(x, t)).sort((a, b) => a[1] - b[1])[0];
+    if (goods) return goods[0];
+  }
+  if (!next) {                                   // top yukarıda: altında gevşekçe dolan
+    const up = balls.find(b => !b.decoy);
+    return up ? mid + (up.x - mid) * 0.35 : mid;
+  }
+  if (auto.ball !== next.b) {                    // bu iniş için vuruş noktasını bir kez seç
+    let best = -1;
+    auto.off = 0;
+    for (const o of AUTO_OFFS) {
+      const v = autoScore({ x: next.x, y: paddle.y - next.b.r - 1, r: next.b.r, stuckOff: o * half });
+      if (v > best) { best = v; auto.off = o; }
+    }
+    auto.ball = next.b;
+  }
+  return next.x - auto.off * half;
+}
+function autoPlay(dt) {
+  run.autoLevel = state.level;                   // bu bölümün süresi sayılmaz, sonra devralınsa da
+  if (state.mode === "serve") {
+    auto.ball = null;
+    if ((auto.serve += dt) > AUTO_SERVE) { auto.serve = 0; launchBall(); }
+    return;
+  }
+  auto.serve = 0;
+  if (state.mode !== "playing") return;
+  if (auto.ball && !auto.ball.stuck && auto.ball.dy < 0) auto.ball = null;      // vurdu: sıradaki iniş yeniden düşünülür
+  const px = clamp(autoTarget() - paddle.w / 2, state.inset, W - state.inset - paddle.w);
+  if (curseOn("buz")) { paddle.aimX = px; return; }
+  const d = px - paddle.x, step = AUTO_SPEED * dt;
+  paddle.x += clamp(d * Math.min(1, dt * 16), -step, step);
+}
+// Devral: kısa sayımla raket oyuncuya geçer, koşu pratik olarak sürer
+function takeOver() {
+  run.auto = false;
+  if (state.mode === "playing") { state.resumeIn = RESUME_TIME; sfx("countdown"); }
+  toast("🎮 " + tr("Sıra sende!"), "", "#06d6a0");
 }
 
 // ======================================================================
@@ -17542,6 +17816,7 @@ function drawHUD() {
   uiScaled(W / 2, 6, drawHudCenter);
   uiScaled(W - 6, 6, drawHudLives);
   uiScaled(W - 12, H - 8, drawHudChallenge);
+  uiScaled(12, H - 8, drawHudAuto);
   drawPauseButton();
   if (run.campaign && state.mode === "playing" && starTime()) {       // süreli yıldız: kalan süre
     const left = Math.ceil(starTime() - stageTime());
@@ -17636,6 +17911,10 @@ function drawHudLives() {
     circle(hx - s * 0.22, 15 + s * 0.28, s * 0.09, "rgba(255,255,255,0.6)");
   }
 }
+function drawHudAuto() {       // yapay zekâ oynarken sol altta: kim oynuyor, nasıl devralınır
+  if (!run.auto || state.mode === "gameover") return;
+  text("🤖 " + tr("Yapay zekâ oynuyor") + " · " + tr("devral: {k}", { k: lastInputTouch ? "👆" : lastInputPad ? "A" : "🖱️" }), 20, H - 14, "bold 10px monospace", T().accent, "left", smallUi ? 210 : W / 2 - 30);
+}
 function drawHudChallenge() {
   const dc = director.challenge;
   if (!dc) return;
@@ -17718,33 +17997,43 @@ let menuModeBoxes = [];
 // Yarım koşu varken ana eylem "devam et"tir; yeni oyun bu hapla ya da N tuşuyla başlar
 // Yarım koşu varsa "Yeni oyun", yoksa "Nasıl oynanır" düğmesi durur
 let menuNewBox = null;
+let menuAutoBox = null;
+// Menü düğmeleri: "Yeni oyun" (yarım koşu varsa) ya da "Nasıl oynanır" + "Yapay zekâyı izle". Bilgisayarda yan yana, telefonda alt alta
 function drawMenuNew(top = H / 2 - 17, k = 1) {
-  const label = canResume() ? tr("Yeni oyun") + (lastInputTouch ? "" : lastInputPad ? " (X)" : " (N)") : tr("❓ Nasıl oynanır");
-  const font = "bold " + 12 * k + "px monospace";
+  const font = "bold " + 12 * k + "px monospace", h = 21 * k, gap = 8 * k;
+  const labels = [canResume() ? tr("Yeni oyun") + (lastInputTouch ? "" : lastInputPad ? " (X)" : " (N)") : tr("❓ Nasıl oynanır"), tr("🤖 Yapay zekâyı izle")];
   ctx.font = font;
-  const w = ctx.measureText(label).width + 28 * k, h = 21 * k, x = W / 2 - w / 2, y = top;
-  fillRR(x, y, w, h, h / 2, hexToRgba(T().board, 0.9));
-  ctx.strokeStyle = T().accent;
-  ctx.lineWidth = 1;
-  ctx.stroke();
-  text(label, W / 2, y + 14.5 * k, font, T().accent, "center", w - 6);
-  menuNewBox = { x, y, w, h };
+  const ws = labels.map(t => Math.min(ctx.measureText(t).width + 28 * k, k > 1 ? 640 : 290)), side = k === 1;
+  let x = W / 2 - (ws[0] + gap + ws[1]) / 2;
+  const boxes = labels.map((label, i) => {
+    const w = ws[i], y = side ? top : top + i * (h + gap * 0.5);
+    if (!side) x = W / 2 - w / 2;
+    fillRR(x, y, w, h, h / 2, hexToRgba(T().board, 0.9));
+    ctx.strokeStyle = T().accent;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    text(label, x + w / 2, y + 14.5 * k, font, T().accent, "center", w - 6);
+    const box = { x, y, w, h };
+    x += w + gap;
+    return box;
+  });
+  [menuNewBox, menuAutoBox] = boxes;
 }
 // Telefon menüsü: klavye yardımı ve tuğla açıklaması yok, kalan her şey parmakla basılacak boyda
 function drawSmallMenu(pulse) {
   const more = canResume(), cx = W / 2;
   drawCard(cx, H / 2, 740, 500);
-  titleText("BRICK BREAKER AI", cx, 150, 66, T().ex, T().accent, 690);
-  text(tr("★ KAOS SÜRÜMÜ ★"), cx, 192, "bold 24px monospace", "#ff5d8f", "center", 690);
-  menuNewBox = null;
+  titleText("BRICK BREAKER AI", cx, 138, 66, T().ex, T().accent, 690);
+  text(tr("★ KAOS SÜRÜMÜ ★"), cx, 180, "bold 24px monospace", "#ff5d8f", "center", 690);
+  menuNewBox = menuAutoBox = null;
   ctx.globalAlpha = pulse;
   text("▶ " + (more ? tr("Devam et: Bölüm {n} · {s} puan", { n: savedRun.level, s: fmtNum(savedRun.state.score) }) : tr("Yeni oyun için dokun")),
-       cx, more ? 262 : 268, "bold 38px monospace", T().text, "center", 690);
+       cx, 270, "bold 42px monospace", T().text, "center", 690);   // tam ortaya dokunmak hep oynatır: düğmeler ortanın altında başlar
   ctx.globalAlpha = 1;
-  drawMenuNew(more ? 286 : 302, 2.4);
+  drawMenuNew(328, 2.4);
   const tier = tierOf(career.lp);
-  text("🏆 " + tr("REKOR {n}", { n: fmtNum(state.high) }) + "   " + tier.icon + " " + tr(tier.name), cx, 398, "bold 28px monospace", T().b2, "center", 690);
-  drawMenuModes(446, 2.6);
+  text("🏆 " + tr("REKOR {n}", { n: fmtNum(state.high) }) + "   " + tier.icon + " " + tr(tier.name), cx, 472, "bold 28px monospace", T().b2, "center", 690);
+  drawMenuModes(487, 2.6);
 }
 function drawMenuModes(top = H / 2 + 182, k = 1) {   // k: telefonda büyük haplar
   const font = "bold " + 12 * k + "px monospace";
@@ -17869,7 +18158,7 @@ function drawScreens() {
     titleText("AI", W / 2, H / 2 - 84 + fy, 40, T().b1, T().b3, W - 40, glow);
     text(tr("★ KAOS SÜRÜMÜ ★"), W / 2, H / 2 - 52, "bold 14px monospace", "#ff5d8f", "center", 600);
     ctx.globalAlpha = pulse;
-    menuNewBox = null;
+    menuNewBox = menuAutoBox = null;
     if (canResume()) text("▶  " + tr("Devam et: Bölüm {n} · {s} puan", { n: savedRun.level, s: fmtNum(savedRun.state.score) }), W / 2, H / 2 - 24, "bold 20px monospace", T().text, "center", 600);
     else text("▶  " + (lastInputTouch ? tr("Yeni oyun için dokun") : tr("Yeni oyun için tıkla veya boşluk")), W / 2, H / 2 - 24, "bold 20px monospace", T().text, "center", 600);
     ctx.globalAlpha = 1;
@@ -17898,7 +18187,7 @@ function drawScreens() {
   } else if (m === "serve") {
     drawBrickIntro();
     ctx.globalAlpha = pulse;
-    outlinedText(lastInputPad ? tr("topu fırlat: {k}", { k: "A" }) : lastInputTouch ? tr("topu fırlat: dokun") : tr("topu fırlat: tıkla / boşluk"), W / 2, H - 90, smallUi ? "bold 30px monospace" : "bold 17px monospace", T().text);
+    if (!run.auto) outlinedText(lastInputPad ? tr("topu fırlat: {k}", { k: "A" }) : lastInputTouch ? tr("topu fırlat: dokun") : tr("topu fırlat: tıkla / boşluk"), W / 2, H - 90, smallUi ? "bold 30px monospace" : "bold 17px monospace", T().text);
     ctx.globalAlpha = 1;
     if (run.campaign && state.lvStart == null) outlinedText("⭐ " + starGoal(), W / 2, H - (smallUi ? 134 : 122), smallUi ? "bold 24px monospace" : "bold 14px monospace", "#ffd60a");
     if (pxWall.tunnels.length) outlinedText(tr("Topu tünele sok · sarı +3 ve turuncu x3 küpleri raketle yakala"), W / 2, H - 62, smallUi ? "bold 20px monospace" : "bold 13px monospace", "#9fd3ff");   // yalnız tüneli olan modlarda
@@ -18711,6 +19000,7 @@ onClick("th-import", () => {
 // --- Girdi: klavye, fare, dokunma ---
 const keys = {};
 function pointerAim(clientX) {
+  if (run.auto) return;
   const rect = canvas.getBoundingClientRect();
   let x = (clientX - rect.left) * (W / rect.width);
   if (fxOn("reverse")) x = W - x;                  // TERS kapsülü: fare aynalanır
@@ -18781,6 +19071,7 @@ document.addEventListener("keydown", e => {
   if (k === "r") randomTheme();
   if (k === "f") toggleFullscreen();
   if (panelOpen()) return;                         // panel açıkken oyun arkada beklesin
+  if (run.auto && liveMode() && ["ArrowLeft", "ArrowRight", "a", "d"].includes(k)) return takeOver();   // raketi tutan devralır
   if (k === " ") userAction(true);
   if (k === "n" && state.mode === "menu") startGame();
   if (k === "s" && state.mode === "gameover" && endReady() && !(battle.active && !battle.over)) shareScore();
@@ -18850,7 +19141,7 @@ function replayPlan() {
   if (run.song) return songLevel.levels.length ? startSongLevel : null;
   if (run.custom) return playEditorLevel;
   if (run.campaign) { const w = run.world, s = run.cstage; return () => startCampaign(w, s); }
-  if (run.practice) { const l = (state.level - 1) % LEVELS.length + 1; return () => startPractice(l, true); }
+  if (run.practice) { const l = (state.level - 1) % LEVELS.length + 1; const ai = run.auto; return () => startPractice(l, true, ai); }
   return run.survival ? startSurvival : run.rush ? startRush : startGame;
 }
 // Skoru paylaş: telefonda paylaşım menüsü açılır, bilgisayarda metin panoya kopyalanır
@@ -18909,6 +19200,7 @@ function canvasButton(clientX, clientY) {
     return b ? b.act : null;
   }
   if (state.mode !== "menu") return null;
+  if (menuAutoBox && inside(menuAutoBox)) return watchAi;
   if (menuNewBox && inside(menuNewBox)) return () => (canResume() ? startGame() : togglePanel(helpPanel));
   const hit = menuModeBoxes.find(inside);
   return hit ? () => { if (settings.difficulty !== hit.v) { settings.difficulty = hit.v; saveSettings(); sfx("power"); } } : null;
@@ -18932,6 +19224,7 @@ canvas.addEventListener("click", e => { if (!tryMenuModeClick(e.clientX, e.clien
 // Mobil: parmak raketi götürür (mutlak) ya da kaydırdığı kadar iter (göreli); dokunuş aynı zamanda eylemdir
 let touchX = null, lastInputTouch = matchMedia("(pointer: coarse)").matches;
 function touchNudge(clientX) {
+  if (run.auto) return;
   const rect = canvas.getBoundingClientRect();
   let dx = (clientX - touchX) * (W / rect.width) * 1.5 * padSpeedMul();   // küçük ekranda kısa kaydırma yetsin
   touchX = clientX;
@@ -18981,7 +19274,7 @@ function updateTouchFocus() {   // her karede; sınıf yalnızca durum değişin
   if (on === touchFocus) return;
   touchFocus = on;
   document.body.classList.toggle("focus", on);
-  document.body.classList.toggle("zonehint", on && !store.get("bb_zone", 0) && !battle.active);
+  document.body.classList.toggle("zonehint", on && !store.get("bb_zone", 0) && !battle.active && !run.auto);
 }
 canvas.addEventListener("mousedown", () => { lastInputTouch = lastInputPad = false; });
 document.addEventListener("keydown", () => { lastInputTouch = lastInputPad = false; });
@@ -19260,10 +19553,10 @@ function nextToast() {
 // --- Sayaçlar ve başarımlar: oyun içi olaylar sayaçları canlı artırır, başarım anında açılır ---
 const run = { lifeLost: 0, ended: false, practice: false, daily: false, dailyFinished: false, survival: false, campaign: false, rush: false, world: 1, cstage: 1, bricks: 0, goldBricks: 0, powers: 0, bosses: 0, bestCombo: 0,
               zapBricks: 0, twinBricks: 0, virusBricks: 0, specials: 0, beats: 0, walls: 0, cubes: 0,
-              pacts: [], pactOfferLevel: 0, lastChanceUsed: false, song: false, custom: false };
+              pacts: [], pactOfferLevel: 0, lastChanceUsed: false, song: false, custom: false, auto: false, autoLevel: 0 };
 const resetRun = () => Object.assign(run, { lifeLost: 0, ended: false, practice: false, daily: false, dailyFinished: false, survival: false, campaign: false, rush: false, world: 1, cstage: 1, bricks: 0, goldBricks: 0, powers: 0, bosses: 0, bestCombo: 0,
               zapBricks: 0, twinBricks: 0, virusBricks: 0, specials: 0, beats: 0, walls: 0, cubes: 0,
-              pacts: [], pactOfferLevel: 0, lastChanceUsed: false, song: false, custom: false });
+              pacts: [], pactOfferLevel: 0, lastChanceUsed: false, song: false, custom: false, auto: false, autoLevel: 0 });
 function track(key, n = 1) {
   if (run.practice) return;
   career.stats[key] += n;
@@ -19595,6 +19888,7 @@ const flushCodex = () => saveCodex();
 // Kart kazanımı: seviye atlayınca (ve ilk keşifte) kaydet + duyur.
 let powerHint = null;            // ilk kez yakalanan kapsülün / gelen lanetin ne yaptığı, birkaç saniye raketin üstünde yazar
 function codexBump(id) {
+  if (run.auto) return;
   const card = CODEX_BY_ID[id];
   if (!card) return;
   const before = cardLevel(id);
@@ -20275,7 +20569,7 @@ const fmtTenths = t => Math.floor(t / 60) + ":" + (t % 60).toFixed(1).padStart(4
 let lastTime = null;               // bölüm sonu kartı: { t, best, isNew }
 function recordLevelTime() {
   lastTime = null;
-  const n = state.level, counted = classicRun() || run.practice;
+  const n = state.level, counted = classicRun() || (run.practice && run.autoLevel !== n);
   if (!counted || n > LEVELS.length || state.lvStart == null) return;
   const t = Math.max(0.1, Math.floor(stageTime() * 10) / 10);
   if (run.custom) { lastTime = recordEditorTime(t); return; }
@@ -20284,13 +20578,16 @@ function recordLevelTime() {
   if (isNew) { levelTimes[n] = t; store.set("bb_times", levelTimes); }
 }
 // Pratik koşu: rekor, liderlik tablosu, kariyer sayaçları ve başarımlar sayılmaz
-function startPractice(level, anyLevel) {
+let autoPick = false;              // Meydan: seçilen bölümü yapay zekâ oynasın
+const watchAi = () => startPractice(1, true, true);
+function startPractice(level, anyLevel, byAi = autoPick) {      // byAi: raketi yapay zekâ yönetir
   level = Math.round(level);
   if (!(level >= 1 && level <= (anyLevel ? LEVELS.length : unlockedLevel()))) return false;
   closePanels();
   if (battle.active) closeBattle();
   startGame();
   run.practice = true;
+  run.auto = !!byAi;
   hidePactOffer();                  // startGame paktı pratik bayrağından önce açmıştı (pratikte pakt yok)
   stopGhost();
   if (level > 1) { state.level = level - 1; nextLevel(); }
@@ -20353,6 +20650,11 @@ setInterval(renderDailyBadge, 5000);     // gece yarısı ve ilk biten oyun
 toolbar.insertBefore(challengeBtn, careerBtn);
 onClick("daily-start", startDaily);
 onClick("survival-start", startSurvival);
+onClick("ai-start", watchAi);
+onClick("ai-pick", () => {
+  autoPick = !autoPick;
+  setActive($("ai-pick"), autoPick);
+});
 // Tünel Fırtınası ve CR7 Koridoru her zaman pratik olarak açık (klasik oyunda 12. ve 13. bölüm)
 const TUNNEL_LEVEL = LEVELS.findIndex(l => l.pixel === "tunnel") + 1;
 const CORE_LEVEL = LEVELS.findIndex(l => l.pixel === "core") + 1;
