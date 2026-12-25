@@ -171,7 +171,7 @@ En çok 4 insan (oda sahibi merkezdedir, botları da o çalıştırır). Skorlar
 
 ## Kariyer (🏅 Kariyer paneli)
 
-**İlerleme yedeği:** Kariyer panelinin altındaki **💾 Yedek dosyası indir** bütün `bb_*` kayıtlarını tek JSON dosyasına koyar; **📂 Yedekten yükle** (iki tıkla onaylı) başka tarayıcıda ya da cihazda geri getirir ve mevcut ilerlemenin yerine geçer.
+**İlerleme yedeği:** Kariyer panelinin altındaki **💾 Yedek dosyası indir** bütün `bb_*` kayıtlarını tek JSON dosyasına koyar; **📂 Yedekten yükle** (iki tıkla onaylı) başka tarayıcıda ya da cihazda geri getirir ve mevcut ilerlemenin yerine geçer. İlk oyundan sonra tarayıcıdan kayıtları kalıcı tutması istenir (`navigator.storage.persist`; Firefox izin penceresi açtığı için orada istenmez), verilirse panelde 🔒 yazar. Depo kapalı ya da doluysa oyun bir kez uyarır; ilerleme sekme kapanana kadar bellekte kalır ve yedek dosyasına girer.
 
 Araç çubuğundaki **🏅 Kariyer** (ya da Rekabet panelindeki **📊 Kariyer ve başarımlar**) açar. Hepsi bu cihazda saklanır (`bb_career`); **Kariyeri sıfırla** (iki tıkla onaylı; onay 5 sn sonra ya da panel kapanınca düşer) puanı, sayaçları, geçmişi ve başarımları siler.
 

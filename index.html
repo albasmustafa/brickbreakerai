@@ -238,7 +238,7 @@ body.focus.zonehint #touchhint { display: block; }
 #toasts.play.sm .toast strong { font-size: 10px; letter-spacing: -0.2px; }
 .toast {
   display: flex; flex-direction: column; gap: 2px; padding: 8px 16px; text-align: center; font-size: 13px;
-  background: var(--panel); border: 1px solid var(--c); border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 18px -6px var(--c); animation: toast 2.6s forwards;
+  background: var(--panel); border: 1px solid var(--c); border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 18px -6px var(--c); animation: toast var(--ms) forwards;
 }
 .toast span { font-size: 11px; color: var(--uidim); }
 @keyframes toast { 0% { opacity: 0; transform: translateY(-10px) scale(0.95); } 8%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
@@ -430,6 +430,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   <div class="sethead">İlerleme yedeği</div>
   <div class="setrow"><button id="bk-save">💾 Yedek dosyası indir</button><button id="bk-load">📂 Yedekten yükle</button></div>
   <div class="setnote">Rekorlar, kariyer, koleksiyon, kampanya, temalar ve bölümler yalnızca bu tarayıcıda durur. Kaybetmemek ya da başka cihaza taşımak için yedek dosyası indir.</div>
+  <div class="setnote" id="bk-state"></div>
   <div class="setnote" id="bk-msg" role="status"></div>
 </section>
 <section id="helppanel" class="panel" role="dialog" aria-label="❓ Nasıl oynanır" hidden><div id="help-grid"></div></section>
@@ -575,8 +576,20 @@ function seeded(seed) {
 // Kalıcı kayıt: gizli pencerede ya da engelliyken sessizce varsayılana döner
 const store = {
   seen: {},                      // bu sekmenin en son okuduğu / yazdığı ham kayıt
-  get(key, fallback) { try { const v = this.seen[key] = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
-  set(key, value) { try { const v = JSON.stringify(value); localStorage.setItem(key, v); this.seen[key] = v; } catch (e) {} },
+  mem: {},                       // tarayıcı yazdırmadı (depo kapalı ya da dolu): sekme kapanana kadar burada durur, yedek dosyasına da girer
+  onFail: null,                  // ilk yazılamayan kayıtta bir kez çağrılır (career: oyuncuyu uyarır)
+  get(key, fallback) {
+    try {
+      const v = key in this.mem ? this.mem[key] : (this.seen[key] = localStorage.getItem(key));
+      return v == null ? fallback : JSON.parse(v);
+    } catch (e) { return fallback; }
+  },
+  set(key, value) {
+    const v = JSON.stringify(value);
+    try { localStorage.setItem(key, v); this.seen[key] = v; delete this.mem[key]; }
+    catch (e) { this.mem[key] = v; if (this.onFail) { this.onFail(); this.onFail = null; } }
+  },
+  failing() { return Object.keys(this.mem).length > 0; },
 };
 // Oyun iki sekmede açıksa: başka sekme bir kaydı değiştirince bu sekme de yeniden okur (syncStore, arayüz).
 // Yoksa unutulan eski sekme, belleğindeki eski kariyeri yazıp yeni ilerlemeyi silerdi
@@ -1701,6 +1714,9 @@ const I18N_KEYS = [
 "{n} küpü raketle yakala", // 968
 "TOP GÜVENDE", // 969
 "Zor mu geldi? {mode} modu dene", // 970
+"⚠️ İlerlemen kaydedilemiyor", // 971
+"Tarayıcının deposu kapalı ya da dolu. Kariyer panelinden yedek dosyası indir.", // 972
+"🔒 Tarayıcı kayıtlarını koruyor, yer açmak için silmez.", // 973
 ];
 const I18N_DATA = {};
 
@@ -2171,6 +2187,9 @@ I18N_DATA.en = {
 968: "Catch {n} cubes with the paddle",
 969: "BALL SAFE",
 970: "Too hard? Try {mode}",
+971: "⚠️ Your progress can't be saved",
+972: "Browser storage is blocked or full. Download a backup file from the Career panel.",
+973: "🔒 The browser protects your saves and won't clear them to free up space.",
 };
 
 // ======================================================================
@@ -2640,6 +2659,9 @@ I18N_DATA.de = {
 968: "Fange {n} Würfel mit dem Schläger",
 969: "BALL SICHER",
 970: "Zu schwer? Probier {mode}",
+971: "⚠️ Fortschritt kann nicht gespeichert werden",
+972: "Der Browserspeicher ist gesperrt oder voll. Lade im Karriere-Panel eine Sicherungsdatei herunter.",
+973: "🔒 Der Browser schützt deine Spielstände und löscht sie nicht, um Platz zu schaffen.",
 };
 
 // ======================================================================
@@ -3109,6 +3131,9 @@ I18N_DATA.fr = {
 968: "Attrape {n} cubes avec la raquette",
 969: "BALLE PROTÉGÉE",
 970: "Trop dur ? Essaie {mode}",
+971: "⚠️ Ta progression ne peut pas être enregistrée",
+972: "Le stockage du navigateur est bloqué ou plein. Télécharge une sauvegarde depuis le panneau Carrière.",
+973: "🔒 Le navigateur protège tes sauvegardes et ne les effacera pas pour libérer de l'espace.",
 };
 
 // ======================================================================
@@ -3578,6 +3603,9 @@ I18N_DATA.es = {
 968: "Atrapa {n} cubos con la pala",
 969: "BOLA A SALVO",
 970: "¿Muy difícil? Prueba {mode}",
+971: "⚠️ No se puede guardar tu progreso",
+972: "El almacenamiento del navegador está bloqueado o lleno. Descarga una copia desde el panel Carrera.",
+973: "🔒 El navegador protege tus partidas y no las borrará para liberar espacio.",
 };
 
 // ======================================================================
@@ -4047,6 +4075,9 @@ I18N_DATA.it = {
 968: "Prendi {n} cubi con la racchetta",
 969: "PALLA AL SICURO",
 970: "Troppo difficile? Prova {mode}",
+971: "⚠️ Impossibile salvare i progressi",
+972: "La memoria del browser è bloccata o piena. Scarica un backup dal pannello Carriera.",
+973: "🔒 Il browser protegge i tuoi salvataggi e non li cancella per liberare spazio.",
 };
 
 // ======================================================================
@@ -4516,6 +4547,9 @@ I18N_DATA.pt = {
 968: "Pegue {n} cubos com a raquete",
 969: "BOLA SEGURA",
 970: "Difícil demais? Tente {mode}",
+971: "⚠️ Não é possível salvar seu progresso",
+972: "O armazenamento do navegador está bloqueado ou cheio. Baixe um backup no painel Carreira.",
+973: "🔒 O navegador protege seus dados salvos e não os apaga para liberar espaço.",
 };
 
 // ======================================================================
@@ -4985,6 +5019,9 @@ I18N_DATA.ru = {
 968: "Поймай ракеткой кубики: {n}",
 969: "МЯЧ ПОД ЗАЩИТОЙ",
 970: "Сложно? Попробуй: {mode}",
+971: "⚠️ Прогресс не сохраняется",
+972: "Хранилище браузера заблокировано или заполнено. Скачай резервную копию в панели «Карьера».",
+973: "🔒 Браузер защищает твои сохранения и не удалит их, чтобы освободить место.",
 };
 
 // ======================================================================
@@ -5454,6 +5491,9 @@ I18N_DATA.uk = {
 968: "Злови ракеткою кубики: {n}",
 969: "М'ЯЧ ПІД ЗАХИСТОМ",
 970: "Складно? Спробуй: {mode}",
+971: "⚠️ Прогрес не зберігається",
+972: "Сховище браузера заблоковане або заповнене. Завантаж резервну копію в панелі «Кар'єра».",
+973: "🔒 Браузер захищає твої збереження і не видалить їх, щоб звільнити місце.",
 };
 
 // ======================================================================
@@ -5923,6 +5963,9 @@ I18N_DATA.pl = {
 968: "Złap paletką {n} kostki",
 969: "PIŁKA BEZPIECZNA",
 970: "Za trudno? Spróbuj: {mode}",
+971: "⚠️ Nie można zapisać postępów",
+972: "Pamięć przeglądarki jest zablokowana lub pełna. Pobierz kopię zapasową z panelu Kariera.",
+973: "🔒 Przeglądarka chroni twoje zapisy i nie usunie ich, by zwolnić miejsce.",
 };
 
 // ======================================================================
@@ -6392,6 +6435,9 @@ I18N_DATA.nl = {
 968: "Vang {n} kubussen met het batje",
 969: "BAL VEILIG",
 970: "Te moeilijk? Probeer {mode}",
+971: "⚠️ Je voortgang kan niet worden opgeslagen",
+972: "De browseropslag is geblokkeerd of vol. Download een back-up via het paneel Carrière.",
+973: "🔒 De browser beschermt je opgeslagen gegevens en wist ze niet om ruimte vrij te maken.",
 };
 
 // ======================================================================
@@ -6861,6 +6907,9 @@ I18N_DATA.sv = {
 968: "Fånga {n} kuber med racketen",
 969: "BOLLEN SÄKRAD",
 970: "För svårt? Prova {mode}",
+971: "⚠️ Dina framsteg kan inte sparas",
+972: "Webbläsarens lagring är blockerad eller full. Ladda ner en säkerhetskopia i karriärpanelen.",
+973: "🔒 Webbläsaren skyddar dina sparningar och raderar dem inte för att frigöra plats.",
 };
 
 // ======================================================================
@@ -7330,6 +7379,9 @@ I18N_DATA.el = {
 968: "Πιάσε {n} κύβους με τη ρακέτα",
 969: "ΑΣΦΑΛΗΣ ΜΠΑΛΑ",
 970: "Δύσκολο; Δοκίμασε: {mode}",
+971: "⚠️ Η πρόοδός σου δεν αποθηκεύεται",
+972: "Ο χώρος αποθήκευσης του προγράμματος περιήγησης είναι αποκλεισμένος ή γεμάτος. Κατέβασε αντίγραφο ασφαλείας από τον πίνακα Καριέρα.",
+973: "🔒 Το πρόγραμμα περιήγησης προστατεύει τις αποθηκεύσεις σου και δεν τις σβήνει για να ελευθερώσει χώρο.",
 };
 
 // ======================================================================
@@ -7799,6 +7851,9 @@ I18N_DATA.cs = {
 968: "Chyť pálkou {n} kostky",
 969: "MÍČEK V BEZPEČÍ",
 970: "Moc těžké? Zkus: {mode}",
+971: "⚠️ Postup nelze uložit",
+972: "Úložiště prohlížeče je zablokované nebo plné. Stáhni si zálohu v panelu Kariéra.",
+973: "🔒 Prohlížeč chrání tvá uložená data a nesmaže je kvůli uvolnění místa.",
 };
 
 // ======================================================================
@@ -8268,6 +8323,9 @@ I18N_DATA.ro = {
 968: "Prinde {n} cuburi cu paleta",
 969: "MINGE ÎN SIGURANȚĂ",
 970: "Prea greu? Încearcă {mode}",
+971: "⚠️ Progresul nu poate fi salvat",
+972: "Spațiul de stocare al browserului este blocat sau plin. Descarcă o copie de rezervă din panoul Carieră.",
+973: "🔒 Browserul îți protejează salvările și nu le șterge pentru a elibera spațiu.",
 };
 
 // ======================================================================
@@ -8737,6 +8795,9 @@ I18N_DATA.hu = {
 968: "Kapj el {n} kockát az ütővel",
 969: "LABDA BIZTONSÁGBAN",
 970: "Túl nehéz? Próbáld: {mode}",
+971: "⚠️ A haladásod nem menthető",
+972: "A böngésző tárhelye le van tiltva vagy megtelt. Tölts le biztonsági mentést a Karrier panelről.",
+973: "🔒 A böngésző védi a mentéseidet, és nem törli őket helyfelszabadításkor.",
 };
 
 // ======================================================================
@@ -9206,6 +9267,9 @@ I18N_DATA.az = {
 968: "{n} kubu raketlə tut",
 969: "TOP TƏHLÜKƏSİZDƏ",
 970: "Çətindir? {mode} sına",
+971: "⚠️ İrəliləyişin yadda saxlanmır",
+972: "Brauzerin yaddaşı bağlıdır və ya doludur. Karyera panelindən ehtiyat faylı endir.",
+973: "🔒 Brauzer yaddaşdakı qeydlərini qoruyur, yer açmaq üçün silmir.",
 };
 
 // ======================================================================
@@ -9675,6 +9739,9 @@ I18N_DATA.ar = {
 968: "التقط {n} مكعب بالمضرب",
 969: "الكرة آمنة",
 970: "صعب جدًا؟ جرّب: {mode}",
+971: "⚠️ يتعذّر حفظ تقدّمك",
+972: "مساحة تخزين المتصفح محظورة أو ممتلئة. نزّل نسخة احتياطية من لوحة المسيرة.",
+973: "🔒 المتصفح يحمي بياناتك المحفوظة ولن يحذفها لتوفير المساحة.",
 };
 
 // ======================================================================
@@ -10144,6 +10211,9 @@ I18N_DATA.fa = {
 968: "{n} مکعب را با راکت بگیر",
 969: "توپ در امان است",
 970: "سخت است؟ امتحان کن: {mode}",
+971: "⚠️ پیشرفتت ذخیره نمی‌شود",
+972: "حافظهٔ مرورگر بسته یا پر است. از پنل کارنامه یک فایل پشتیبان دانلود کن.",
+973: "🔒 مرورگر از ذخیره‌هایت محافظت می‌کند و برای آزاد کردن فضا پاکشان نمی‌کند.",
 };
 
 // ======================================================================
@@ -10613,6 +10683,9 @@ I18N_DATA.hi = {
 968: "पैडल से {n} क्यूब पकड़ो",
 969: "गेंद सुरक्षित",
 970: "बहुत कठिन? आज़माएँ: {mode}",
+971: "⚠️ आपकी प्रगति सेव नहीं हो पा रही",
+972: "ब्राउज़र का स्टोरेज बंद है या भरा हुआ है। करियर पैनल से बैकअप फ़ाइल डाउनलोड करें।",
+973: "🔒 ब्राउज़र आपके सेव सुरक्षित रखता है और जगह बनाने के लिए उन्हें नहीं हटाएगा।",
 };
 
 // ======================================================================
@@ -11082,6 +11155,9 @@ I18N_DATA.id = {
 968: "Tangkap {n} kubus dengan pemukul",
 969: "BOLA AMAN",
 970: "Terlalu sulit? Coba {mode}",
+971: "⚠️ Progresmu tidak bisa disimpan",
+972: "Penyimpanan browser diblokir atau penuh. Unduh berkas cadangan dari panel Karier.",
+973: "🔒 Browser melindungi simpananmu dan tidak akan menghapusnya demi mengosongkan ruang.",
 };
 
 // ======================================================================
@@ -11551,6 +11627,9 @@ I18N_DATA.vi = {
 968: "Hứng {n} khối lập phương bằng vợt",
 969: "BÓNG AN TOÀN",
 970: "Khó quá? Thử {mode}",
+971: "⚠️ Không thể lưu tiến trình của bạn",
+972: "Bộ nhớ trình duyệt bị chặn hoặc đã đầy. Hãy tải tệp sao lưu từ bảng Sự nghiệp.",
+973: "🔒 Trình duyệt bảo vệ dữ liệu đã lưu và sẽ không xóa để giải phóng dung lượng.",
 };
 
 // ======================================================================
@@ -12020,6 +12099,9 @@ I18N_DATA.zh = {
 968: "用球拍接住 {n} 个方块",
 969: "球已受保护",
 970: "太难了？试试{mode}",
+971: "⚠️ 无法保存你的进度",
+972: "浏览器存储被禁用或已满。请在生涯面板下载备份文件。",
+973: "🔒 浏览器会保护你的存档，不会为腾出空间而删除。",
 };
 
 // ======================================================================
@@ -12489,6 +12571,9 @@ I18N_DATA.ja = {
 968: "キューブをパドルで {n} 個取る",
 969: "ボール保護中",
 970: "むずかしい？「{mode}」に挑戦",
+971: "⚠️ 進行状況を保存できません",
+972: "ブラウザのストレージが無効か、いっぱいです。キャリア画面からバックアップを保存してください。",
+973: "🔒 ブラウザがセーブデータを保護しています。空き容量確保のために消されることはありません。",
 };
 
 // ======================================================================
@@ -12958,6 +13043,9 @@ I18N_DATA.ko = {
 968: "패들로 큐브 {n}개 받기",
 969: "공 보호 중",
 970: "너무 어려워요? {mode} 모드로",
+971: "⚠️ 진행 상황을 저장할 수 없어요",
+972: "브라우저 저장소가 차단되었거나 가득 찼어요. 커리어 패널에서 백업 파일을 내려받으세요.",
+973: "🔒 브라우저가 저장 데이터를 보호하며, 공간 확보를 위해 지우지 않아요.",
 };
 
 // ======================================================================
@@ -14003,6 +14091,7 @@ function gameOver() {
   if (wasWeekly) finishWeekly();
   if (run.song) stopSongLevel();
   flushCodex();
+  keepSaves();
   state.mode = "gameover";
   announce((state.won ? (LANG === "tr" ? "TEBRİKLER" : tr("Congratulations")) : tr("OYUN BİTTİ")) + ". " + tr("Skor: {n}", { n: state.score }));
   state.newRecord = !!recordKey() && state.score > state.startHigh && state.score > 0;
@@ -18847,6 +18936,7 @@ window.addEventListener("blur", autoPause);
 // Başka sekmenin yazdığı kaydı bu sekmenin belleğine al
 function syncStore(key) {
   let raw;
+  if (key in store.mem) return;   // bu sekmenin yazamadığı kayıt depodakinden yeni
   try { raw = localStorage.getItem(key); } catch (e) { return; }
   if (!storeLoaders[key] || raw === (store.seen[key] ?? null)) return;
   storeLoaders[key]();
@@ -18973,8 +19063,8 @@ const TOAST_TIME = 2600;
 const toasts = el("div", { id: "toasts" }), toastQueue = [];
 toasts.setAttribute("aria-live", "polite");
 $("stage").append(toasts);
-function toast(title, sub, color) {
-  toastQueue.push(el("div", { className: "toast", "--c": color || T().accent }, el("strong", { textContent: title }), sub ? el("span", { textContent: sub }) : ""));
+function toast(title, sub, color, ms = TOAST_TIME) {
+  toastQueue.push(el("div", { className: "toast", ms, "--c": color || T().accent, "--ms": ms + "ms" }, el("strong", { textContent: title }), sub ? el("span", { textContent: sub }) : ""));
   if (!toasts.children.length) nextToast();
 }
 function nextToast() {
@@ -18983,7 +19073,7 @@ function nextToast() {
   const playing = state.mode === "playing" || state.mode === "serve" || (smallUi && state.mode !== "menu");   // küçük tuvalde sonuç kartını da örtmesin
   toasts.className = playing ? "play" + (smallUi ? " sm" : "") + (state.boss && !state.boss.dead ? " boss" : "") : "";
   toasts.replaceChildren(t);
-  setTimeout(() => { t.remove(); nextToast(); }, TOAST_TIME);
+  setTimeout(() => { t.remove(); nextToast(); }, t.ms);
 }
 
 // --- Sayaçlar ve başarımlar: oyun içi olaylar sayaçları canlı artırır, başarım anında açılır ---
@@ -19116,6 +19206,7 @@ const STAT_FMT = {
 };
 const MODE_LABEL = { dereceli: tr("🏅 Dereceli"), dostluk: tr("🤖 Botlar"), cevrimici: tr("🌐 Çevrim içi") };
 function renderCareer() {
+  renderSaveState();
   renderRankCards();
   $("cr-stats").replaceChildren(...Object.entries(STATS).map(([k, label]) =>
     el("div", { className: "stat" }, el("strong", { textContent: (STAT_FMT[k] || fmtNum)(career.stats[k]) }), el("span", { textContent: label }))));
@@ -19167,6 +19258,17 @@ function applyBackup(data) {
     return false;
   }
 }
+// Kayıtların güvencesi: yazılamıyorsa oyuncu bilsin; yazılabiliyorsa tarayıcı yer açmak için silmesin
+const SAVE_FAIL = [tr("⚠️ İlerlemen kaydedilemiyor"), tr("Tarayıcının deposu kapalı ya da dolu. Kariyer panelinden yedek dosyası indir.")];
+let savesKept = false;
+function renderSaveState() { $("bk-state").textContent = store.failing() ? SAVE_FAIL.join(": ") : savesKept ? tr("🔒 Tarayıcı kayıtlarını koruyor, yer açmak için silmez.") : ""; }
+store.onFail = () => { toast(...SAVE_FAIL, "#ff6b6b", 7000); setTimeout(renderSaveState, 0); };
+// İlk oyun bitince istenir: silinecek bir şey artık var. Firefox izin penceresi açtığı için orada istenmez
+async function keepSaves() {
+  if (savesKept || !navigator.storage || !navigator.storage.persist) return;
+  try { savesKept = await navigator.storage.persisted() || (career.stats.bricks > 0 && !/ Firefox\//.test(navigator.userAgent) && await navigator.storage.persist()); } catch (e) {}
+  renderSaveState();
+}
 const bkMsg = $("bk-msg"), bkLoad = $("bk-load");
 let bkReady = null;
 function resetBackupUi() { bkReady = null; bkLoad.textContent = tr("📂 Yedekten yükle"); bkMsg.textContent = ""; }
@@ -19199,6 +19301,8 @@ calmAsks.push(askTwice("cr-reset", tr("Emin misin? Puan, istatistik ve başarım
   saveCareer();
   renderCareer();
 }));
+store.set("bb_muted", muted ? 1 : 0);          // depo hiç yazılamıyorsa oyuncu baştan öğrensin
+keepSaves();
 if (career.pending) careerAbandon();           // önceki oturumda yarım kalan dereceli maç
 
 // ======================================================================
