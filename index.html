@@ -11321,6 +11321,7 @@ const validTheme = t => !!t && typeof t.name === "string" && THEME_KEYS.every(k 
 // Kimlikler: hazır "p…", kayıtlı "c…", rastgele "r<tohum>", kaydedilmemiş düzenleme "e"
 let customThemes = [];
 liveLoad("bb_custom_themes", () => { const c = store.get("bb_custom_themes", []); customThemes = Array.isArray(c) ? c.filter(validTheme).slice(0, MAX_CUSTOM_THEMES) : []; });
+let homeTheme = null;           // kampanya misafir tema gösterirken oyuncunun kendi teması
 let theme = (() => {
   const t = store.get("bb_theme_cur", null);
   return validTheme(t) ? t : { ...THEMES[(parseInt(store.get("bb_theme", 0)) || 0) % THEMES.length] }; // eski sürüm: hazır tema sırası
@@ -11340,14 +11341,24 @@ function applyTheme() {
     "--panel2": t.bg, "--panel-soft": hexToRgba(t.board, 0.6), "--line": hexToRgba(t.un, 0.7),
   };
   for (const k in vars) r.setProperty(k, vars[k]);
-  store.set("bb_theme_cur", t);
+  if (!homeTheme) store.set("bb_theme_cur", t);
 }
 function setTheme(t) {
+  homeTheme = null;             // oyuncu seçti: artık onun teması
+  showTheme(t);
+}
+function showTheme(t) {
   theme = { ...t };
   applyTheme();
   refreshThemeButton();
   refreshThemeUI();
 }
+// Kampanya dünyalarının teması misafirdir: kaydedilmez, kampanya bitince oyuncunun kendi teması geri gelir
+function guestTheme(t) {
+  if (!homeTheme) homeTheme = theme;
+  showTheme(t);
+}
+const restoreTheme = () => { if (homeTheme) setTheme(homeTheme); };
 // Hazır + kayıtlı temalar arasında sıradakine geç (T tuşu / tema düğmesi)
 function cycleTheme() {
   const all = THEMES.concat(customThemes);
@@ -12022,6 +12033,7 @@ function checkpointRun() {
   if (weekly.active && !weekly.finished) weeklyScore();
 }
 function startGame() {
+  restoreTheme();               // kampanyadan doğrudan başka moda geçildiyse
   if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();   // boşluk artık oyunun
   if (typeof weekly !== "undefined" && !weekly.starting) stopWeekly();
   if (typeof songLevel !== "undefined" && !songLevel.starting) stopSongLevel();
@@ -12071,6 +12083,7 @@ function toMenu() {
   run.practice = false;
   run.survival = false;
   run.campaign = false;
+  restoreTheme();
   hidePactOffer();
   hideLastChance();
   director.challenge = null;
@@ -12091,6 +12104,7 @@ function toMenu() {
 }
 function serveBall() {
   state.mode = "serve";
+  state.combo = 0;              // top yeniden rakette: geçen bölümün combosu yeni bölümün görevini ve yıldızını bedava vermesin
   balls = [newBall(true)];
   powerups = []; bullets = []; lasers = [];   // düşen kapsüller bölüm/can geçişinde taşınmaz
   showPactOffer();                            // bölüm başında risk/ödül seçenekleri
@@ -16406,6 +16420,7 @@ for (const k of THEME_KEYS) {
   thColors.append(el("label", {}, el("input", { type: "color", dataset: { key: k }, oninput: e => {
     if (!theme.id || theme.id[0] !== "c") theme.id = "e";   // hazır/rastgele tema bozulmaz: kaydedilmemiş kopya olur
     theme[k] = e.target.value;
+    homeTheme = null;           // kampanyada bile olsa oyuncunun kendi rengi
     applyTheme();
     refreshThemeUI();
   } }), THEME_LABELS[k]));
@@ -18033,7 +18048,7 @@ function startCampaign(world, stage = 1) {
   campaign.bestCombo = 0;
   state.level = (world - 1) * 5 + stage;
   state.speed = levelSpeed(state.level);
-  setTheme(THEMES[CAMPAIGN[world - 1].theme]);
+  guestTheme(THEMES[CAMPAIGN[world - 1].theme]);
   clearEffects();
   buildLevel(state.level);
   startDirectorChallenge(state.level);
@@ -18083,7 +18098,7 @@ function advanceCampaign() {
   state.level = (campaign.world - 1) * 5 + campaign.stage;
   state.speed = levelSpeed(state.level);
   clearEffects();
-  if (campaign.stage === 1) setTheme(THEMES[CAMPAIGN[campaign.world - 1].theme]);   // yeni dünya, yeni tema
+  if (campaign.stage === 1) guestTheme(THEMES[CAMPAIGN[campaign.world - 1].theme]);   // yeni dünya, yeni tema
   buildLevel(state.level);
   startDirectorChallenge(state.level);
   serveBall();
