@@ -51,8 +51,8 @@ canvas {
 }
 #stage.hasbg canvas { background: var(--boardvid); }
 /* Uzun saha (setField): dik telefonda oynarken tuval ekranı doldurur, düğmeler duraklatınca altta belirir */
-body.tall:not(.tallmenu) { justify-content: flex-start; padding-top: calc(16px + var(--lift)); }
-body.tall canvas { width: min(800px, 100vw - 16px); }
+@media (orientation: portrait) { body.tall:not(.tallmenu) { justify-content: flex-start; padding-top: calc(16px + var(--lift)); } }
+body.tall canvas { width: min(800px, 100vw - 16px, (100vh - 8px) * var(--ar)); }
 body.inmenu canvas { touch-action: manipulation; }      /* menüyü parmakla kaydırınca sayfa kayar */
 /* Menünün düğmeleri: görünüşlerini tuval çizer (drawMenu), üstlerinde saydam durup basmayı ve odağı alırlar */
 #menubtns { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
@@ -80,7 +80,7 @@ body:not(.ready) #toolbar, body:not(.ready) #mediabar { visibility: hidden; }
 #stage.rec::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 2px solid #e94560; border-radius: inherit; pointer-events: none; }   /* 🎥 çekim sürüyor (videoda görünmez) */
 /* Tam ekran: bütün sayfa büyür (paneller, pakt kartları ve bildirimler görünür kalsın). Oynarken (fsplay) tuval ekranı kaplar, durunca çubuklar gelir */
 body.fs canvas { width: min(calc(100vw - 32px), calc((100vh - 160px) * 4 / 3)); }
-body.fs.tall:not(.fsplay) canvas { width: min(800px, 100vw - 16px); }
+body.fs.tall:not(.fsplay) canvas { width: min(800px, 100vw - 16px, (100vh - 8px) * var(--ar)); }
 body.fsplay { padding: 0; gap: 0; height: 100vh; overflow: hidden; }
 body.fsplay.nocursor { cursor: none; }
 body.fsplay #toolbar, body.fsplay #mediabar { display: none; }
@@ -99,7 +99,7 @@ body.tall.focus :is(#toolbar, #mediabar) { display: none; }      /* sayfa ekrand
 @media (orientation: landscape) and (max-height: 540px) {     /* yan tutulan telefon: tuval tüm yüksekliği kaplar */
   body.big { padding: 4px; }
   body.focus #toolbar, body.focus #mediabar, body.focus.zonehint #touchhint { display: none; }
-  body.big canvas { width: min(calc(100vw - 8px), calc((100vh - 8px) * 4 / 3)); width: min(calc(100vw - 8px), calc((100dvh - 8px) * 4 / 3)); }
+  body.big canvas { width: min(100vw - 8px, (100vh - 8px) * var(--ar, 1.3333)); width: min(100vw - 8px, (100dvh - 8px) * var(--ar, 1.3333)); }
   body.big #arena { gap: 8px; }
   body.big #opponents { flex: 1 1 128px; min-width: 0; max-width: 210px; }       /* küçük telefonda da yana sığsın: alta düşünce hiç görünmüyordu */
 }
@@ -108,9 +108,9 @@ body.tall.focus :is(#toolbar, #mediabar) { display: none; }      /* sayfa ekrand
    1366x768 dizüstünde 620 piksele iniyordu. Telefonda yalnız oyun dururken (oynarken body.big), farede hep: tuval zıplamasın.
    1012px ve 4/3: sağ sütunlu tuvalin alttaki düzenden küçük kalmadığı sınır */
 @media (orientation: landscape) and (max-height: 540px) and (pointer: coarse), (min-aspect-ratio: 4/3) and (pointer: fine), (min-width: 1012px) and (pointer: fine) {
-  body { --pad: 4px; --side: 196px; --vh: 100vh; --cw: min(1200px, 100vw - var(--side), (var(--vh) - 2 * var(--pad)) * 4 / 3); }
+  body { --pad: 4px; --side: 196px; --vh: 100vh; --cw: min(1200px, 100vw - var(--side), (var(--vh) - 2 * var(--pad)) * var(--ar, 1.3333)); }
   body:not(.big):not(.fsplay) { display: grid; grid-template-columns: auto minmax(0, 340px); grid-template-rows: repeat(3, min-content) 1fr; align-items: start; justify-content: center; gap: 8px 12px;
-    padding: max(var(--pad), (var(--vh) - var(--cw) * 3 / 4) / 2) var(--pad) var(--pad); }       /* tuval dikeyde ortalı */
+    padding: max(var(--pad), (var(--vh) - var(--cw) / var(--ar, 1.3333)) / 2) var(--pad) var(--pad); }       /* tuval dikeyde ortalı */
   body:not(.big):not(.fsplay) #arena { display: contents; }
   body:not(.big):not(.fsplay) #stage { grid-column: 1; grid-row: 1 / span 4; position: sticky; top: var(--pad); }
   body:not(.big):not(.fsplay) canvas { width: var(--cw); }
@@ -309,7 +309,7 @@ body.tall .pact-card { flex: 1 1 0; min-width: 0; max-width: none; padding: 6px 
 #toasts.play.sm .toast span { display: none; }
 #toasts.play.sm .toast strong { font-size: 10px; letter-spacing: -0.2px; }
 /* Telefon ve tablette oynarken bildirim tuvalin dışındaki boşlukta durur (dik telefon ve tablet: altta, yan telefon: solda): hiçbir şeyi
-   örtmez, okunur boyda ve açıklamalıdır. Kapışmada orada rakip kartları var (.vs): eski yerinde kalır */
+   örtmez, okunur boyda ve açıklamalıdır. Kapışmada, dik tutuş dışında, orada rakip kartları var (.vs): eski yerinde kalır */
 @media (max-aspect-ratio: 1/1), (min-height: 541px) and (pointer: coarse) {
   body.focus #toasts.play:is(.sm, .tap):not(.vs) { top: 100%; left: 0; right: 0; width: auto; max-width: none; margin-top: 10px; align-items: center; }
 }
@@ -333,7 +333,7 @@ body.tall .pact-card { flex: 1 1 0; min-width: 0; max-width: none; padding: 6px 
 .opp-head, .opp { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
 .opp-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: bold; font-size: 13px; }
 .opp { border-left: 4px solid var(--c); display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
-.opp.me { box-shadow: 0 0 0 2px var(--accent); }
+.opp.me { outline: 2px solid var(--accent); outline-offset: -2px; }      /* içeride: kayan listenin kenarında kesilmesin */
 .opp:hover { transform: translateX(2px); border-color: var(--c); }
 input[type="range"] { accent-color: var(--accent); }
 .opp.dead { opacity: 0.45; filter: grayscale(0.8); }
@@ -348,7 +348,7 @@ input[type="range"] { accent-color: var(--accent); }
 .opp-sub { color: var(--uidim); font-size: 11px; }
 .opp-bar { height: 4px; background: rgba(0, 0, 0, 0.35); border-radius: 2px; overflow: hidden; }
 .opp-bar span { display: block; height: 100%; background: var(--c); }
-/* Dik telefonda rakipler tuvalin altında: iki sütun, ince kartlar */
+/* Dar pencerede rakipler tuvalin altında: iki sütun, ince kartlar */
 @media (max-width: 560px), (max-height: 500px) {      /* yan telefonda da sıkışık: dört kart ekrana sığar */
   #opponents { max-height: 100vh; gap: 6px; }
   .opp-head, .opp { padding: 5px 9px; }
@@ -358,13 +358,38 @@ input[type="range"] { accent-color: var(--accent); }
   #opponents { width: calc(100vw - 32px); max-height: none; display: grid; grid-template-columns: 1fr 1fr; }
   .opp-head, .opp-feed { grid-column: 1 / -1; }
 }
-/* Rakiplerin tuvalin yanına sığmadığı dar pencere ve dik tablet: altta yan yana dört ince kart (tek sütunken ekranın dışında kalıyordu) */
+/* Rakiplerin tuvalin yanına sığmadığı pencere: altta yan yana dört ince kart (tek sütunken ekranın dışında kalıyordu) */
 @media (min-width: 561px) and (max-width: 1053px) and (max-aspect-ratio: 7/5) {
   body:not(.fsvs) #opponents { width: min(800px, 100vw - 32px); max-height: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   body:not(.fsvs) :is(.opp-head, .opp-feed) { grid-column: 1 / -1; }
   body:not(.fsvs) :is(.opp-head, .opp) { padding: 5px 9px; }
   body:not(.fsvs) .opp { gap: 2px; }
 }
+/* Dik telefon ve tablette kartlar tuvalin üstünde, boyları değişmeden durur (yer: oppRoom): alttaki boşluk parmağın. Süre ve sıra tuvalde yazar */
+@media (orientation: portrait) and (pointer: coarse) {
+  #arena { gap: 8px; }
+  #arena #opponents { order: -1; width: min(800px, 100vw - 32px); max-height: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; overflow: visible; }
+  body.tall #arena #opponents { width: min(800px, 100vw - 16px); }
+  #arena :is(.opp-head, .opp-feed) { display: none; }
+  #arena .opp { position: relative; flex-flow: row wrap; align-items: baseline; align-content: space-between; gap: 0 6px; height: 46px; padding: 3px 8px 5px; border-radius: 10px; }
+  #arena .opp-top { flex: 0 0 100%; min-width: 0; padding-inline-end: 34px; }
+  .opp-rank { min-width: 0; }
+  #arena .opp-lives { position: absolute; top: 4px; inset-inline-end: 8px; letter-spacing: 0; }
+  .opp-score { font-size: 14px; }
+  /* Karta sığmayan ek bilgi görünmeyen ikinci satıra iner, asıl bilgi (.opp-main) kalır */
+  .opp-sub { flex: 1 1 0; min-width: 0; height: 15px; line-height: 15px; display: flex; flex-flow: row-reverse wrap; overflow: hidden; white-space: pre; }
+  .opp-main { order: -1; }
+  .opp-bar { flex: 0 0 100%; height: 3px; }
+  .opp.cursed .opp-name::before { content: "⚠ "; color: #c77dff; color: color-mix(in srgb, #c77dff, var(--uitext) var(--inkmix, 0%)); }
+  #arena .many .opp { flex-flow: row; height: 30px; padding-bottom: 4px; }      /* dörtten çok oyuncu: tek satır */
+  #arena .many .opp-top { flex: 1 1 0; padding: 0; }
+  .many .opp-mid { gap: 6px; }
+  .many .opp-score { font-size: 12px; }
+  #arena .many .opp-lives { position: static; }
+  .many .opp-sub { display: none; }
+  .many .opp-bar { position: absolute; left: 8px; right: 8px; bottom: 3px; height: 2px; }
+}
+@media (orientation: portrait) and (pointer: coarse) and (min-width: 561px) { #arena #opponents { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .opp-feed { font-size: 11px; color: var(--uidim); background: var(--panel-soft); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; }
 
 @media (pointer: coarse) { #toolbar button, #mediabar button { padding: 10px 14px; } }
@@ -16369,16 +16394,19 @@ function checkpointRun() {
 }
 // UZUN SAHA: dik tutulan telefon ve tablette 4:3 tuval ekranın yalnızca üst üçte birini kaplıyordu. Oynarken saha ekranı dolduracak
 // kadar uzar (en çok FIELD_MAX); altında parmak ve bildirimler için FIELD_ROOM piksel kalır. Duvar, bölgeler ve engeller orantılı iner
-// (fy), düşen her şey orantılı hızlanır (fallMul). Kapışma 4:3 kalır: altında rakip kartları var. Menü de uzar (menuGoal).
+// (fy), düşen her şey orantılı hızlanır (fallMul). Kapışmada rakip kartları üstte ince durur (oppRoom). Menü de uzar (menuGoal).
 const FIELD_MAX = 1000, FIELD_ROOM = 186, FIELD_PACE = 0.35;
 const upright = matchMedia("(orientation: portrait) and (pointer: coarse)");
 const fallMul = () => H / BASE_H, fy = y => Math.round(y * H / BASE_H);      // fy: 600'lük sahadaki yükseklik → şimdiki saha
-function fieldGoal() {
+// Sahanın dışında kalan yer. Kapışmada (n oyuncu) üstte kartlar durur, parmağa biraz az yer kalır
+const fieldRoom = (n = battle.active ? battle.players.length : 0) => (n ? 118 + oppRoom(n) : FIELD_ROOM);
+function uprightField(n) {       // bu ekranı dolduran saha
   const root = document.documentElement;
-  if (!upright.matches || battle.active || !root.clientWidth) return BASE_H;
-  const free = (root.clientHeight - FIELD_ROOM) / Math.min(W, root.clientWidth - 16) * W;
+  if (!upright.matches || !root.clientWidth) return BASE_H;
+  const free = (root.clientHeight - fieldRoom(n)) / Math.min(W, root.clientWidth - 16) * W;
   return clamp(Math.floor(free / 40) * 40, BASE_H, FIELD_MAX);               // 40: KARANLIK'ın karesi (DARK_T)
 }
+function fieldGoal() { return (battle.active && battle.field) || uprightField(); }       // çevrim içi maçta saha herkeste aynıdır
 // Dik menü: altında araç çubuğu ve sıradaki çubuğun ucu (aşağıda devamı olduğu anlaşılsın) görünür kalır. Kısa ekranda MENU_FULL'e kadar
 // çubuğun yalnız ilk sırası görünür, gerisi kaydırınca gelir. MENU_MIN de sığmıyorsa 4:3 menü durur
 const MENU_FULL = 880, MENU_MIN = 680;
@@ -16425,7 +16453,7 @@ function fitField(live = state.mode !== "menu") {
   if (h !== H) pauseGame();
   setField(h);
   document.body.classList.toggle("tallmenu", !live && !!tall);
-  document.body.style.setProperty("--lift", Math.max(0, Math.round((root.clientHeight - FIELD_ROOM - Math.min(W, fieldW - 16) * h / W) * 0.35)) + "px");   // uzun ekranda artan boşluğun bir kısmı üste
+  document.body.style.setProperty("--lift", Math.max(0, Math.round((root.clientHeight - fieldRoom() - Math.min(W, fieldW - 16) * h / W) * 0.35)) + "px");   // uzun ekranda artan boşluğun bir kısmı üste
   liftPacts();
 }
 // Yalnız en değişince (telefon döndü): adres çubuğu ve klavye sahayı oynatmasın
@@ -22338,7 +22366,7 @@ function nextToast() {
   const t = toastQueue.shift();
   if (!t) return;
   const playing = state.mode === "playing" || state.mode === "serve" || (smallUi && state.mode !== "menu");   // küçük tuvalde sonuç kartını da örtmesin
-  toasts.className = playing ? "play" + (smallUi ? " sm" : "") + (pauseBtnOn() ? " tap" : "") + (battle.active ? " vs" : "") + (state.boss && !state.boss.dead ? " boss" : "") : "";
+  toasts.className = playing ? "play" + (smallUi ? " sm" : "") + (pauseBtnOn() ? " tap" : "") + (battle.active && !upright.matches ? " vs" : "") + (state.boss && !state.boss.dead ? " boss" : "") : "";
   toasts.replaceChildren(t);
   setTimeout(() => { t.remove(); nextToast(); }, t.ms);
 }
@@ -23318,8 +23346,8 @@ liveLoad("bb_daily", () => {
 });
 const saveDaily = () => { store.set("bb_daily", daily); renderDailyBadge(); };
 const dailyUsed = () => daily.date === localDate() && daily.used;
-// İLK OYUN: hiç oyun bitirmemiş, 2. bölümü görmemiş oyuncunun 1. bölümü sade geçer: lanet, lanet görevi ve pakt yok (pakt 2. bölümde sorulur)
-const rookie = () => state.level === 1 && !career.stats.games && career.stats.bestLevel < 2 && settings.hazards !== "kabus" && classicRun();
+// İLK OYUN: hiç oyun bitirmemiş, 2. bölümü görmemiş oyuncunun ilk bölümü (klasik, kampanya, iki kişilik) sade geçer: lanet, lanet görevi ve pakt yok (pakt 2. bölümde sorulur)
+const rookie = () => state.level === 1 && !career.stats.games && career.stats.bestLevel < 2 && settings.hazards !== "kabus" && (classicRun() || run.campaign || run.duo);
 const hazardLevel = () => (run.daily ? "kabus" : weekly.active || battle.active ? "normal" : rookie() ? "kapali" : settings.hazards);   // haftalık koşu ve kapışma ayardan etkilenmez
 const currentStreak = () => {
   const today = localDate();
@@ -23933,7 +23961,7 @@ function updateDirector(dt) {
 //     Kapışmada tuğla kırdıkça saldırı enerjisi dolar; dolunca rakibe lanet gider.
 // ======================================================================
 const BOT_SKILL = {   // rate: saniyede kırılan tuğla · loss: saniyede can kaybı ihtimali · reset: combo sıfırlanma sıklığı (raket vuruşu gibi) · elo: dereceli puanı
-  // Gecikmeli, nişanı şaşan botla ölçüldü: ortalama oyuncu 3 rakibe karşı Çaylak'ı hep, Usta'yı iki maçta bir, Efsane'yi üç maçta bir yener
+  // Gecikmeli, nişanı şaşan botla ölçüldü: ortalama oyuncu 3 rakibe karşı Çaylak'ı hep, Usta'yı iki maçta bir, Efsane'yi üç maçta bir yener (uzun sahada da)
   caylak: { label: tr("Çaylak"), rate: 0.5, loss: 0.02, reset: 0.6, elo: 900 },
   usta:   { label: "Usta", rate: 1.1, loss: 0.008, reset: 0.43, elo: 1250 },
   efsane: { label: tr("Efsane"), rate: 1.4, loss: 0.0045, reset: 0.36, elo: 1600 },
@@ -23977,7 +24005,8 @@ const vsCfg = { name: tr("Oyuncu") };
 }
 const saveVs = () => store.set("bb_versus", vsCfg);
 
-const battle = { active: false, online: false, ranked: false, over: false, players: [], clock: 0, duration: 180, countdown: 0,
+// field: çevrim içi maçta herkesin oynadığı saha boyu (0: her ekran kendi boyunda)
+const battle = { active: false, online: false, ranked: false, over: false, players: [], clock: 0, duration: 180, countdown: 0, field: 0,
                  charge: 0, results: null, feed: [], syncAt: 0, uiAt: 0, myPlace: 0, rated: null };
 // myId: oynanan maçtaki kimlik (botlu maçta "me") · roomId: odadaki kimlik; odadayken botlu maç açmak onu bozmaz
 const net = { role: null, myId: "me", roomId: "me", peers: new Map(), slots: [], hostLink: null, nextGuest: 1, lobby: [] };
@@ -23993,8 +24022,9 @@ const makePlayer = (id, name, color, kind, skill, lp) => ({ id, name: String(nam
 const shuffledNames = () => BOT_NAMES.slice().sort(() => Math.random() - 0.5);
 
 // --- Maç akışı ---
-function startBattle(players, online, dur, ranked) {
-  Object.assign(battle, { active: true, online, ranked: !!ranked, over: false, results: null, players, clock: 0, duration: dur, countdown: 3.5, charge: 0, feed: [], myPlace: 0, rated: null });
+function startBattle(players, online, dur, ranked, field) {
+  Object.assign(battle, { active: true, online, ranked: !!ranked, over: false, results: null, players, clock: 0, duration: dur, countdown: 3.5, charge: 0, feed: [], myPlace: 0, rated: null,
+                          field: online ? clamp(Math.floor((field || 0) / 40) * 40, BASE_H, FIELD_MAX) : 0 });
   closePanels();
   startGame();
   setRecordBase();
@@ -24256,7 +24286,7 @@ setInterval(() => {
   if (document.hidden && battle.active && battle.online) for (let t = 0; t < dt; t += 0.05) updateBattle(0.05);   // arka sekmede saat ve botlar durmasın
   for (const s of netLinks()) {
     if (slept) s.seen = now;                      // uyuyan bizdik: karşı tarafı suçlama
-    chanSend(s, { t: "ping" });
+    chanSend(s, { t: "ping", h: uprightField(4) });       // h: bu ekrana sığan saha
     if (s.pings && battle.active && battle.online && !battle.over && now - s.seen > NET_SILENCE * 1000) onPeerClosed(s);
   }
 }, 1000);
@@ -24348,13 +24378,15 @@ function startNetBattle() {
     roster.push({ id: "b" + (i + 1), name: names[i], kind: "bot", skill, lp: BOT_SKILL[skill].elo, color: PLAYER_COLORS[roster.length % PLAYER_COLORS.length] });
   }
   closeBattle();                // süren maçın bitişi, yeni maçın başlangıcından önce yola çıksın
-  netBroadcast({ t: "start", players: roster, dur: vsCfg.dur, ranked: vsCfg.ranked });
-  beginNetBattle(roster, vsCfg.dur, vsCfg.ranked);
+  // Uzun saha yalnız herkes dik telefondaysa: en kısa ekranınki. Biri bilgisayardaysa ya da eski sürümü oynuyorsa 4:3
+  const h = Math.min(uprightField(roster.length), ...[...net.peers.values()].map(s => s.h || BASE_H));
+  netBroadcast({ t: "start", players: roster, dur: vsCfg.dur, ranked: vsCfg.ranked, h });
+  beginNetBattle(roster, vsCfg.dur, vsCfg.ranked, h);
 }
-function beginNetBattle(roster, dur, ranked) {
+function beginNetBattle(roster, dur, ranked, h) {
   closeBattle();
   net.myId = net.roomId;
-  startBattle(roster.map(r => makePlayer(r.id, r.name, r.color, r.id === net.myId ? "me" : r.kind === "bot" ? "bot" : "human", r.skill, r.lp)), true, dur, ranked);
+  startBattle(roster.map(r => makePlayer(r.id, r.name, r.color, r.id === net.myId ? "me" : r.kind === "bot" ? "bot" : "human", r.skill, r.lp)), true, dur, ranked, h);
 }
 // Skor eşitlemesi: misafir kendi durumunu yollar, oda sahibi herkesinkini (botlar dahil) yayınlar
 function netSync() {
@@ -24373,7 +24405,7 @@ function freeName(name) {
 }
 function handleNet(slot, m) {
   const num = v => (Number.isFinite(+v) ? +v : 0);
-  if (m.t === "ping") { slot.pings = true; return; }
+  if (m.t === "ping") { slot.pings = true; slot.h = num(m.h); return; }
   if (m.t === "bye") return onPeerClosed(slot);
   if (net.role === "host") {
     if (m.t === "hello" && !slot.id) {
@@ -24397,7 +24429,7 @@ function handleNet(slot, m) {
   } else if (net.role === "guest") {
     if (m.t === "welcome") net.roomId = m.id;
     else if (m.t === "roster") { net.lobby = (m.players || []).map(p => ({ ...p, name: String(p.name).slice(0, 16) })); renderLobby(); }
-    else if (m.t === "start") beginNetBattle(m.players || [], num(m.dur) || 180, !!m.ranked);
+    else if (m.t === "start") beginNetBattle(m.players || [], num(m.dur) || 180, !!m.ranked, num(m.h));
     else if (!(battle.active && battle.online)) return;   // gerisi maçın iletileri: misafir o sırada başka mod oynuyorsa ona dokunmaz
     else if (m.t === "sts") {
       for (const r of m.list || []) {
@@ -24420,6 +24452,8 @@ function handleNet(slot, m) {
 
 // --- Rakip paneli (oyun sırasında, tuvalin yanında) ---
 const oppPanel = $("opponents");
+// Dik telefon ve tablette kartların tuttuğu yer (CSS'teki boylar): telefonda iki, tablette dört sütun; dörtten çok oyuncuda tek satırlık kart
+const oppRoom = n => Math.ceil(n / (document.documentElement.clientWidth > 560 ? 4 : 2)) * (n > 4 ? 35 : 51) + 3;
 function renderOpponents() {
   if (!battle.active) return;
   const now = performance.now(), span = (className, textContent) => el("span", { className, textContent });
@@ -24429,13 +24463,15 @@ function renderOpponents() {
   const order = battle.over && battle.results ? battle.results.map(r => pById(r.id) || r) : ranking();
   const cards = order.map((p, i) => {
     const tag = battle.ranked ? tierTag(lpOf(p)) : p.kind === "bot" ? (BOT_SKILL[p.skill] || {}).label || "Bot" : p.kind === "human" ? tr("insan") : tr("sen");
-    return el("div", { className: "opp" + (p.id === net.myId ? " me" : "") + (p.alive ? "" : " dead") + (now - (p.hitAt || 0) < 450 ? " hit" : ""), "--c": p.color },
+    const cursed = p.debuffUntil > battle.clock && p.alive, level = tr("Bölüm {n}", { n: p.level }), [more, main] = battle.ranked ? [level, tag] : [tag, level];      // more: dar kartta düşer
+    return el("div", { className: "opp" + (p.id === net.myId ? " me" : "") + (p.alive ? "" : " dead") + (cursed ? " cursed" : "") + (now - (p.hitAt || 0) < 450 ? " hit" : ""), "--c": p.color },
       el("div", { className: "opp-top" }, span("opp-rank", "#" + (i + 1)), span("opp-name", p.name + (p.id === net.myId ? " " + tr("(sen)") : ""))),
       el("div", { className: "opp-mid" }, span("opp-score", fmtNum(Math.round(p.score))), span("opp-lives", p.alive ? "♥".repeat(clamp(p.lives, 0, 9)) : "☠")),
-      el("div", { className: "opp-sub", textContent: tr("Bölüm {n}", { n: p.level }) + " · " + tag + (p.debuffUntil > battle.clock && p.alive ? " · " + tr("⚠ lanetli") : "") }),
+      el("div", { className: "opp-sub" }, span("", more + " · "), span("opp-main", main), cursed && !upright.matches ? span("", " · " + tr("⚠ lanetli")) : ""),
       el("div", { className: "opp-bar" }, el("span", { style: { width: Math.round(100 * clamp(1 - (p.left || 0) / levelBricks(p.level || 1), 0, 1)) + "%" } })));
   });
   const feed = battle.feed.length ? [el("div", { className: "opp-feed" }, ...battle.feed.map(f => el("div", { textContent: feedText(f) })))] : [];
+  oppPanel.classList.toggle("many", order.length > 4);
   oppPanel.replaceChildren(head, ...cards, ...feed);
 }
 
@@ -24616,14 +24652,14 @@ refreshVersusUI();
 function drawBattleHUD() {
   if (!battle.active) return;
   const me = meP(), left = Math.max(0, battle.duration - battle.clock);
-  text((smallUi ? "" : "⚔ ") + fmtTime(left) + (smallUi ? " #" : "   #") + (me ? ranking().indexOf(me) + 1 : 0) + "/" + battle.players.length, W - 20, smallUi ? 60 : 50,
-       smallUi ? "bold 19px monospace" : "bold 12px monospace", left < 20 && !battle.over ? "#ff4d6d" : T().text, "right");
+  text((smallUi ? "" : "⚔ ") + fmtTime(left) + (smallUi ? " #" : "   #") + (me ? ranking().indexOf(me) + 1 : 0) + "/" + battle.players.length, W - 20, smallUi ? 60 + 12 * tall : 50,
+       smallUi ? "bold " + Math.round(19 + 7 * tall) + "px monospace" : "bold 12px monospace", left < 20 && !battle.over ? "#ff4d6d" : T().text, "right");
   if (leaveAsked() && !battle.over && state.mode !== "gameover") {
     ctx.textAlign = "center";
     outlinedText("🚪 " + tr("Ayrılmak için yeniden bas"), W / 2, H / 2 + 60, smallUi ? "bold 28px monospace" : "bold 20px monospace", "#ff4d6d");
     if (leaveNote()) outlinedText(leaveNote(), W / 2, H / 2 + 92, smallUi ? "bold 20px monospace" : "bold 14px monospace", T().text);
   }
-  const bw = smallUi ? 160 : 120, by = smallUi ? 64 : 56;
+  const bw = smallUi ? 160 : 120, by = smallUi ? 64 + 15 * tall : 56;
   fillRR(W - 20 - bw, by, bw, 6, 3, "rgba(0,0,0,0.4)");      // saldırı enerjisi
   fillRR(W - 20 - bw, by, bw * clamp(battle.charge / ATTACK_COST, 0, 1), 6, 3, "#ff4d6d");
 }
@@ -24637,32 +24673,35 @@ function drawCountdown(left = battle.countdown, note = tr("rakiplerin hazır…"
   titleText(String(n), 0, 0, 110, "#ff4d6d", "#ffd166");
   ctx.restore();
   ctx.textAlign = "center";
-  if (note) outlinedText(note, W / 2, H / 2 + 90, "bold 16px monospace", T().text);
+  if (note) outlinedText(note, W / 2, H / 2 + (smallUi ? 104 : 90), smallUi ? "bold 28px monospace" : "bold 16px monospace", T().text);
 }
 function drawBattleResults() {
   const list = battle.over && battle.results ? battle.results : ranking(), rows = Math.min(list.length, 8), rated = battle.over && battle.rated;
   const wait = battle.over && battle.online && net.role === "guest" && net.hostLink && !net.hostLink.gone;   // misafir: rövanşı bekliyor
-  const off = rated ? 22 : 0, h = (wait ? 24 : 0) + 170 + off + rows * 26 + (battle.over ? 14 : 44), top = H / 2 - h / 2;
-  drawCard(W / 2, H / 2, 500, h);
-  titleText(!battle.over ? tr("ELENDİN") : battle.myPlace === 1 ? tr("🏆 KAZANDIN!") : tr("{n}. OLDUN", { n: battle.myPlace }), W / 2, top + 52, 38, battle.myPlace === 1 ? "#ffd166" : T().ex, "#ff4d6d", 440);
-  text(battle.over ? tr("Skorun: {n}", { n: fmtNum(state.score) }) + (state.lbRank ? "  ·  " + tr("liderlik #{n}", { n: state.lbRank }) : "") : tr("Maç sürüyor… izliyorsun"), W / 2, top + 80, "14px monospace", T().dim, "center", 440);
+  // Telefonda yazılar büyür, satırlar sahaya sığdığı kadar aralanır
+  const z = smallUi ? 1.3 : 1, off = rated ? 22 * z : 0, note = 24 * z, rest = 146 + 24 * z + off + (battle.over ? 14 : 20 + note) + (wait ? note : 0);
+  const rowH = Math.min(26 * z, (H / z - 16 - rest) / rows), h = rest + rows * rowH, top = H / 2 - h / 2, half = smallUi ? 262 : 220, small = Math.round(14 * z) + "px monospace";
+  const font = px => "bold " + Math.round(px * rowH / 26) + "px monospace";
+  drawCard(W / 2, H / 2, 2 * half + 60, h);
+  titleText(!battle.over ? tr("ELENDİN") : battle.myPlace === 1 ? tr("🏆 KAZANDIN!") : tr("{n}. OLDUN", { n: battle.myPlace }), W / 2, top + 52, 38, battle.myPlace === 1 ? "#ffd166" : T().ex, "#ff4d6d", 2 * half);
+  text(battle.over ? tr("Skorun: {n}", { n: fmtNum(state.score) }) + (state.lbRank ? "  ·  " + tr("liderlik #{n}", { n: state.lbRank }) : "") : tr("Maç sürüyor… izliyorsun"), W / 2, top + 56 + 24 * z, small, T().dim, "center", 2 * half);
   if (rated) {
     const t = tierOf(rated.lp);
-    text(t.icon + " " + tr(t.name) + " · " + rated.lp + " LP  (" + fmtDelta(rated.delta) + ")", W / 2, top + 102, "bold 15px monospace", rated.delta >= 0 ? "#06d6a0" : "#ff4d6d");
+    text(t.icon + " " + tr(t.name) + " · " + rated.lp + " LP  (" + fmtDelta(rated.delta) + ")", W / 2, top + 56 + 46 * z, "bold " + Math.round(15 * z) + "px monospace", rated.delta >= 0 ? "#06d6a0" : "#ff4d6d", "center", 2 * half);
   }
   for (let i = 0; i < rows; i++) {
-    const p = list[i], y = top + 112 + off + i * 26;
-    if (p.id === net.myId) fillRR(W / 2 - 220, y - 17, 440, 24, 8, hexToRgba(T().accent, 0.18));
-    text("#" + (i + 1), W / 2 - 208, y, "bold 14px monospace", T().dim, "left");
-    circle(W / 2 - 162, y - 5, 5, p.color);
-    text(p.name + (p.alive ? "" : " ☠"), W / 2 - 148, y, "bold 14px monospace", p.alive ? T().text : T().dim, "left", 190);
-    if (battle.ranked) text(tierTag(lpOf(p)), W / 2 + 130, y, "12px monospace", T().dim, "right");
-    text(fmtNum(Math.round(p.score)), W / 2 + 208, y, "bold 14px monospace", p.alive ? T().text : T().dim, "right");
+    const p = list[i], y = top + 70 + 24 * z + off + (i + 0.7) * rowH, left = W / 2 - half, right = W / 2 + half, tier = battle.ranked ? half * 0.36 : 0;
+    if (p.id === net.myId) fillRR(left, y - 0.66 * rowH, 2 * half, 0.92 * rowH, 8, hexToRgba(T().accent, 0.18));
+    text("#" + (i + 1), left + 12, y, font(14), T().dim, "left");
+    circle(left + 58, y - 0.19 * rowH, 0.19 * rowH, p.color);
+    text(p.name + (p.alive ? "" : " ☠"), left + 72, y, font(14), p.alive ? T().text : T().dim, "left", 2 * half - 72 - 100 - tier);
+    if (tier) text(tierTag(lpOf(p)), right - 100, y, font(12).slice(5), T().dim, "right");
+    text(fmtNum(Math.round(p.score)), right - 12, y, font(14), p.alive ? T().text : T().dim, "right");
   }
-  if (wait) text(tr("Rövanşı oda sahibi başlatır, bağlı kal."), W / 2, top + h - 78, "13px monospace", T().dim, "center", 440);
+  if (wait) text(tr("Rövanşı oda sahibi başlatır, bağlı kal."), W / 2, top + h - 78, small, T().dim, "center", 2 * half);
   if (battle.over) drawEndButtons(top + h - 62);
   else {
-    text((leaveAsked() && leaveNote()) || tr("maç bitince sonuçlar burada"), W / 2, top + h - 78, "14px monospace", T().dim, "center", 440);
+    text((leaveAsked() && leaveNote()) || tr("maç bitince sonuçlar burada"), W / 2, top + h - 78, small, T().dim, "center", 2 * half);
     drawLeaveButton(top + h - 62);
   }
 }
@@ -24733,10 +24772,11 @@ const pactNames = () => run.pacts.map(id => PACT_BY_ID[id] && (PACT_BY_ID[id].ic
 const pactEnabled = () => settings.pacts !== "kapali" && !battle.active && !run.daily && !run.practice && !run.survival && !run.rush && !run.duo && !weekly.active;
 const pactOfferDue = level => level === run.from || level % 5 === 0;
 
-// Bu bölümle birlikte gelecek beş bölüm: bir sonraki pakt teklifine kadar olanlar (şarkı ve editör tek bölümdür, kampanya dünyanın sonunda biter)
+// Bu bölümle birlikte gelecek beş bölüm: bir sonraki pakt teklifine kadar olanlar (editör tek bölümdür, kampanya dünyanın sonunda biter)
 function pactAhead() {
-  if (run.song || run.custom) return [{ pixel: pxWall.active, boss: state.boss }];
   const n = state.level;
+  if (songLevel.active) return songLevel.run.slice(n - 1, n + 4);      // run.song burada daha yazılmamış olabilir
+  if (run.custom) return [{ pixel: pxWall.active, boss: state.boss }];
   if (run.campaign) return CAMPAIGN[run.world - 1].levels.slice(run.cstage - 1);
   return Array.from({ length: 5 }, (_, i) => LEVELS[(n - 1 + i) % LEVELS.length]);
 }
@@ -24764,7 +24804,7 @@ function pactToLevel(m) {
   }
 }
 function showPactOffer() {
-  const late = state.level === 2 && !run.pactOfferLevel && classicRun();    // ilk oyunda 1. bölümde sorulmadı
+  const late = state.level === 2 && !run.pactOfferLevel && (classicRun() || run.campaign);    // ilk oyunda 1. bölümde sorulmadı
   if (!pactEnabled() || rookie() || run.pactOfferLevel === state.level || !(late || pactOfferDue(state.level))) return false;
   run.pactOfferLevel = state.level;             // aynı bölümde can kaybında tekrar sorma
   const pool = PACT_POOL.filter(p => !run.pacts.includes(p.id) && pactFair(p.mods));
