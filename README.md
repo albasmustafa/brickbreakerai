@@ -101,7 +101,7 @@ Oyun **25 dilde** oynanır: Türkçe, English, Deutsch, Français, Español, Ita
 - **Lanet Paktı:** 1. ve her 5. bölümün başında 3 risk/ödül paktı; koşu boyunca sürer, istersen seçmezsin. Bedeli seçildiği bölümde hemen başlar (sert tuğla, virüs, boss canı); tek candayken can isteyen, lanetler kapalıyken lanetle ilgili paktlar sunulmaz. Klasik oyunda, kampanyada ve şarkı bölümlerinde vardır; günlük, haftalık, hayatta kalma, pratik, editör ve kapışmada yoktur.
 - **Son Top Bahsi:** Son can gidince bir kez 1 canla devam + lanet bedeli.
 - **Dramaturg:** Her bölüme isteğe bağlı görev (tuğla kır, combo yap, boss'u 30 sn'de yen…); hedefler bölümde gerçekten bulunan tuğlalara göre konur, 30 sn görevi yalnız canı 80'i geçmeyen kalkansız boss'larda çıkar; zor anda nefes, uzun sessizlikte gösteri.
-- **Koleksiyon:** 22 lanet + 14 tuğla + 11 boss (3 klasik, 8 kampanya) + 16 kapsül kartı; kapsül kartları yakalanmadan da okunur, ilk yakalayışta ne yaptığı ekranda yazar; 1/5/15 eşiklerinde seviye, lanet kartı süreyi kısaltır.
+- **Koleksiyon:** 22 lanet + 14 tuğla + 11 boss (3 klasik, 8 kampanya) + 16 kapsül kartı; kapsül kartları yakalanmadan da okunur, ilk yakalayışta ne yaptığı ekranda yazar; Kırılmaz kartı çarpınca açılır; 1/5/15 eşiklerinde seviye, lanet kartı süreyi kısaltır.
 - **Hayalet Koşu:** En iyi klasik koşunun hayaleti yeni koşuda tempo tutar (yalnız klasik oyun; hayatta kalma ve kampanya kaydedilmez); `BBG1:` koduyla paylaşılır. Yüklenen arkadaş hayaleti (🆚) ayrı saklanır (`bb_rival`) ve onun yerine yarışır; **🗑 Sil** önce onu kaldırır, kendi kaydın durur.
 - **Haftalık Kaos Tohumu:** Her hafta herkese aynı koşu: duvarlar, her bölümün kapsül ve lanet sırası tohumdan gelir, oynayışa göre kaymaz. Zorluk (Orta) ve lanet yoğunluğu (Normal) sabittir, ayarlardan etkilenmez. `BBW1:` sonuç kodu.
 - **Şarkıdan Bölüm:** BPM/bas/tiz analiziyle 3 bölüm (+ boss); `BBS1:` koduyla paylaşılır.
@@ -174,7 +174,7 @@ Araç çubuğundaki **🏅 Kariyer** (ya da Rekabet panelindeki **📊 Kariyer v
 - **Rütbe kartı:** lig, LP, sonraki lige ilerleme çubuğu, yerleştirme durumu, zirve puan.
 - **21 sayaç:** klasik oyun, kırılan tuğla, en iyi combo, en uzak bölüm, yenilen boss, ÇILGIN MOD, atlatılan lanet, yakalanan kapsül, oynama süresi, kapışma, galibiyet (yüzdesiyle), podyum (ilk 3), en uzun galibiyet serisi (şu anki seriyle), dereceli maç ve galibiyet, çevrim içi maç, gönderilen saldırı, kalkanla engellenen saldırı, dramaturg görevi, yeni tür tuğla, yenilen piksel duvar. Sayaçlar oyun sırasında canlı artar; klasik oyunlar da kapışmalar da sayılır.
 - **Son maçlar:** son 20 kapışma: tarih, mod (🏅 dereceli / 🤖 botlar / 🌐 çevrim içi), sıra (🏆 kazandın, 🏳 yarıda kaldı), skor, LP değişimi.
-- **Başarımlar:** 33 başarım. Açıldığı anda tuvalin üstünde bildirim çıkar (tam ekranda da), kısa bir melodi çalar; birden çok başarım açılırsa bildirimler sırayla gelir. Kilitli başarımlar panelde soluk görünür, açılanın üstüne gelince açıldığı tarih yazar.
+- **Başarımlar:** 34 başarım. Açıldığı anda tuvalin üstünde bildirim çıkar (tam ekranda da), kısa bir melodi çalar; birden çok başarım açılırsa bildirimler sırayla gelir. Kilitli başarımlar panelde soluk görünür, açılanın üstüne gelince açıldığı tarih yazar.
 
 | | Başarım | Nasıl açılır |
 |---|---|---|
@@ -193,6 +193,7 @@ Araç çubuğundaki **🏅 Kariyer** (ya da Rekabet panelindeki **📊 Kariyer v
 | 🎨 | Çeşitlilik Ustası | Yeni türlerden toplam 100 tuğla kır |
 | 🧱 | İlk Duvar | Bir piksel duvar kazan |
 | 👑 | Duvarlar Kralı | 10 piksel duvar kazan |
+| 📖 | Koleksiyoncu | Koleksiyondaki bütün kartları bul |
 | 🌍 | İlk Dünya | Kampanyada bir dünyayı bitir |
 | 🗺️ | Turun Yarısı | Kampanyada 4 dünyayı bitir |
 | 👑 | Tur Şampiyonu | Kampanyayı baştan sona bitir |
