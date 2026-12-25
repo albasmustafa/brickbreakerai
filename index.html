@@ -51,8 +51,14 @@ canvas {
 }
 #stage.hasbg canvas { background: var(--boardvid); }
 /* Uzun saha (setField): dik telefonda oynarken tuval ekranı doldurur, düğmeler duraklatınca altta belirir */
-body.tall { justify-content: flex-start; padding-top: calc(16px + var(--lift)); }
+body.tall:not(.tallmenu) { justify-content: flex-start; padding-top: calc(16px + var(--lift)); }
 body.tall canvas { width: min(800px, 100vw - 16px); }
+body.tallmenu canvas { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }      /* menüyü parmakla kaydırınca sayfa kayar */
+@media (orientation: portrait) and (pointer: coarse) {      /* düğmeler satırı doldurur: iki kenar düz durur. Ses ipucu gerekmez: ilk dokunuş zaten açar */
+  #toolbar { width: calc(100vw - 16px); max-width: 800px; }
+  #toolbar button { flex: 1 1 auto; }
+  #audiohint { display: none; }
+}
 /* Açılış ekranı: dosya inerken (yavaş ağda birkaç sn) boş tuval ve çalışmayan düğmeler yerine; oyun hazır olunca body.ready kapatır */
 #boot { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; }
 #boot strong { font-size: clamp(22px, 7vw, 46px); background: linear-gradient(90deg, #ff9f43, #4cc9f0); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -68,6 +74,7 @@ body:not(.ready) #toolbar, body:not(.ready) #mediabar { visibility: hidden; }
 #stage.rec::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 2px solid #e94560; border-radius: inherit; pointer-events: none; }   /* 🎥 çekim sürüyor (videoda görünmez) */
 /* Tam ekran: bütün sayfa büyür (paneller, pakt kartları ve bildirimler görünür kalsın). Oynarken (fsplay) tuval ekranı kaplar, durunca çubuklar gelir */
 body.fs canvas { width: min(calc(100vw - 32px), calc((100vh - 160px) * 4 / 3)); }
+body.fs.tall:not(.fsplay) canvas { width: min(800px, 100vw - 16px); }
 body.fsplay { padding: 0; gap: 0; height: 100vh; overflow: hidden; }
 body.fsplay.nocursor { cursor: none; }
 body.fsplay #toolbar, body.fsplay #mediabar { display: none; }
@@ -273,7 +280,7 @@ body.tall .pact-card { flex: 1 1 0; min-width: 0; max-width: none; padding: 6px 
 #daily-card span, #weekly-card span { color: var(--uidim); }
 #toasts { position: absolute; z-index: 5; top: 44px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; width: max-content; max-width: 90%; pointer-events: none; }
 /* Oyun sürerken bildirim tuğlaları örtmez: bölüm rozetiyle kalpler arasındaki boşlukta küçük durur */
-#toasts.play { top: 1.2%; left: auto; right: 14%; transform: none; width: 28%; align-items: flex-end; }
+#toasts.play { top: 1.2%; left: auto; right: 16.4%; transform: none; width: 26%; align-items: flex-end; }      /* beş kalbin solu */
 #toasts.play.boss { width: 17%; }
 #toasts.play.tap { right: 23.5%; width: 19%; }       /* dokunmatikte: ⏸ açık kalsın */
 #toasts.play.tap.boss { left: 1%; right: auto; width: 29%; align-items: flex-start; }
@@ -1884,6 +1891,7 @@ const I18N_KEYS = [
 "{n}. bölümden başlayabilirsin", // 1034
 "🚩 {n}. bölümden başla", // 1035
 "6, 11, 16, 21 ve 26. bölüme bir kez ulaşınca yeni oyuna oradan başlayabilirsin. Her kontrol noktası bir can ekler; bu koşuların rekoru ayrı tutulur.", // 1036
+"☀️ Günlük", // 1037
 ];
 const I18N_DATA = {};
 
@@ -2420,6 +2428,7 @@ I18N_DATA.en = {
 1034: "You can start from level {n}",
 1035: "🚩 Start from level {n}",
 1036: "Once you reach level 6, 11, 16, 21 or 26, new games can start from there. Each checkpoint adds one life; these runs have their own record.",
+1037: "☀️ Daily",
 };
 
 // ======================================================================
@@ -2955,6 +2964,7 @@ I18N_DATA.de = {
 1034: "Du kannst ab Level {n} starten",
 1035: "🚩 Ab Level {n} starten",
 1036: "Sobald du einmal Level 6, 11, 16, 21 oder 26 erreichst, kannst du neue Spiele von dort starten. Jeder Checkpoint bringt ein Leben mehr; diese Spiele haben einen eigenen Rekord.",
+1037: "☀️ Täglich",
 };
 
 // ======================================================================
@@ -3490,6 +3500,7 @@ I18N_DATA.fr = {
 1034: "Tu peux partir du niveau {n}",
 1035: "🚩 Partir du niveau {n}",
 1036: "Dès que tu atteins une fois le niveau 6, 11, 16, 21 ou 26, tu peux commencer une nouvelle partie à partir de là. Chaque point de contrôle ajoute une vie ; ces parties ont leur propre record.",
+1037: "☀️ Défi du jour",
 };
 
 // ======================================================================
@@ -4025,6 +4036,7 @@ I18N_DATA.es = {
 1034: "Puedes empezar en el nivel {n}",
 1035: "🚩 Empezar en el nivel {n}",
 1036: "Cuando llegas una vez al nivel 6, 11, 16, 21 o 26, puedes empezar partidas nuevas desde ahí. Cada punto de control añade una vida; estas partidas tienen su propio récord.",
+1037: "☀️ Diario",
 };
 
 // ======================================================================
@@ -4560,6 +4572,7 @@ I18N_DATA.it = {
 1034: "Puoi partire dal livello {n}",
 1035: "🚩 Parti dal livello {n}",
 1036: "Quando raggiungi una volta il livello 6, 11, 16, 21 o 26, puoi iniziare le nuove partite da lì. Ogni checkpoint aggiunge una vita; queste partite hanno un record a parte.",
+1037: "☀️ Quotidiana",
 };
 
 // ======================================================================
@@ -5095,6 +5108,7 @@ I18N_DATA.pt = {
 1034: "Você pode começar da fase {n}",
 1035: "🚩 Começar da fase {n}",
 1036: "Quando você chega uma vez à fase 6, 11, 16, 21 ou 26, pode começar novos jogos dali. Cada ponto de controle dá uma vida a mais; esses jogos têm um recorde próprio.",
+1037: "☀️ Diário",
 };
 
 // ======================================================================
@@ -5630,6 +5644,7 @@ I18N_DATA.ru = {
 1034: "Можно начинать с {n}-го уровня",
 1035: "🚩 Начать с {n}-го уровня",
 1036: "Дойди один раз до 6, 11, 16, 21 или 26-го уровня, и новую игру можно будет начинать оттуда. Каждая контрольная точка добавляет жизнь; рекорд у таких игр отдельный.",
+1037: "☀️ Испытание дня",
 };
 
 // ======================================================================
@@ -6165,6 +6180,7 @@ I18N_DATA.uk = {
 1034: "Можна починати з {n}-го рівня",
 1035: "🚩 Почати з {n}-го рівня",
 1036: "Дійди один раз до 6, 11, 16, 21 або 26-го рівня, і нову гру можна буде починати звідти. Кожна контрольна точка додає життя; рекорд у таких ігор окремий.",
+1037: "☀️ Випробування дня",
 };
 
 // ======================================================================
@@ -6700,6 +6716,7 @@ I18N_DATA.pl = {
 1034: "Możesz zacząć od poziomu {n}",
 1035: "🚩 Zacznij od poziomu {n}",
 1036: "Gdy raz dotrzesz do poziomu 6, 11, 16, 21 lub 26, możesz zaczynać nowe gry od tego miejsca. Każdy punkt kontrolny dodaje jedno życie; te gry mają osobny rekord.",
+1037: "☀️ Wyzwanie dnia",
 };
 
 // ======================================================================
@@ -7235,6 +7252,7 @@ I18N_DATA.nl = {
 1034: "Je kunt starten vanaf level {n}",
 1035: "🚩 Start vanaf level {n}",
 1036: "Heb je level 6, 11, 16, 21 of 26 één keer bereikt, dan kun je nieuwe spellen daar beginnen. Elk checkpoint geeft een extra leven; deze spellen hebben een eigen record.",
+1037: "☀️ Dagelijks",
 };
 
 // ======================================================================
@@ -7770,6 +7788,7 @@ I18N_DATA.sv = {
 1034: "Du kan börja från nivå {n}",
 1035: "🚩 Börja från nivå {n}",
 1036: "När du en gång har nått nivå 6, 11, 16, 21 eller 26 kan du börja nya spel därifrån. Varje kontrollpunkt ger ett extra liv; de spelen har ett eget rekord.",
+1037: "☀️ Dagens utmaning",
 };
 
 // ======================================================================
@@ -8193,11 +8212,11 @@ I18N_DATA.el = {
 922: "Ρεβάνς",
 923: "Ο οικοδεσπότης ξεκινά τη ρεβάνς, μείνε συνδεδεμένος.",
 924: "🏆 Το ημιτελές παιχνίδι σου γράφτηκε στον πίνακα",
-925: "👹 Μαραθώνιος αφεντικών",
+925: "👹 Κυνήγι αφεντικών",
 926: "Όλα τα αφεντικά του παιχνιδιού στη σειρά, από τα εύκολα στα δύσκολα. Κερδίζεις μια ζωή κάθε 3 αφεντικά. Χωρίς συμφωνίες και στοίχημα τελευταίας μπάλας.",
 927: "Μεγαλύτερη πορεία: {n}/{m} αφεντικά",
 928: "Ανατροπέας θρόνων",
-929: "Ολοκλήρωσε τον Μαραθώνιο αφεντικών από την αρχή ως το τέλος",
+929: "Ολοκλήρωσε το Κυνήγι αφεντικών από την αρχή ως το τέλος",
 930: "Η ρακέτα γίνεται αόρατη και φαίνεται πού και πού.",
 931: "Η μπάλα φαίνεται μόνο κοντά στη ρακέτα.",
 932: "Φως υπάρχει μόνο γύρω από μπάλα και ρακέτα.",
@@ -8305,6 +8324,7 @@ I18N_DATA.el = {
 1034: "Ξεκίνα και από το επίπεδο {n}",
 1035: "🚩 Ξεκίνα από το επίπεδο {n}",
 1036: "Μόλις φτάσεις μία φορά στο επίπεδο 6, 11, 16, 21 ή 26, μπορείς να ξεκινάς νέα παιχνίδια από εκεί. Κάθε σημείο ελέγχου δίνει μία επιπλέον ζωή· αυτά τα παιχνίδια έχουν δικό τους ρεκόρ.",
+1037: "☀️ Καθημερινή",
 };
 
 // ======================================================================
@@ -8840,6 +8860,7 @@ I18N_DATA.cs = {
 1034: "Můžeš začít od úrovně {n}",
 1035: "🚩 Začít od úrovně {n}",
 1036: "Jakmile jednou dojdeš na úroveň 6, 11, 16, 21 nebo 26, můžeš nové hry začínat odtud. Každý kontrolní bod přidá jeden život; tyhle hry mají vlastní rekord.",
+1037: "☀️ Denní výzva",
 };
 
 // ======================================================================
@@ -9375,6 +9396,7 @@ I18N_DATA.ro = {
 1034: "Poți începe de la nivelul {n}",
 1035: "🚩 Începe de la nivelul {n}",
 1036: "După ce ajungi o dată la nivelul 6, 11, 16, 21 sau 26, poți începe jocuri noi de acolo. Fiecare punct de control adaugă o viață; aceste jocuri au recordul lor.",
+1037: "☀️ Provocarea zilei",
 };
 
 // ======================================================================
@@ -9838,9 +9860,9 @@ I18N_DATA.hu = {
 962: "Időleges akadályok, amelyek néha felbukkannak. Átok alatt minden széttört tégla másfélszeres pontot ad.",
 963: "Kerüld a lövedékeket: a találat rövid időre elkábítja az ütőt. Fél életnél a boss dühös lesz és felgyorsul.",
 964: "Pixelfalak",
-965: "A 12. szint után apró téglák ezrei jönnek. Kapd el a kockákat az ütővel: a +3 és a ×3 megsokszorozza a labdákat.",
+965: "A 12. pálya után apró téglák ezrei jönnek. Kapd el a kockákat az ütővel: a +3 és a ×3 megsokszorozza a labdákat.",
 966: "Folytasd, ahol abbahagytad",
-967: "A klasszikus játék a 2. szinttől minden szint elején mentődik. Ha sokáig nem találsz el téglát, a játék kapszulával, kockával vagy villámmal segít.",
+967: "A klasszikus játék a 2. pályától minden pálya elején mentődik. Ha sokáig nem találsz el téglát, a játék kapszulával, kockával vagy villámmal segít.",
 968: "Kapj el {n} kockát az ütővel",
 969: "LABDA BIZTONSÁGBAN",
 970: "Túl nehéz? Próbáld: {mode}",
@@ -9851,7 +9873,7 @@ I18N_DATA.hu = {
 975: "Törj össze {n} téglát átok alatt",
 976: "Ne veszíts életet átok alatt",
 977: "{n} pályánként egy élet",
-978: "🤖 Nézd, ahogy az MI játszik",
+978: "🤖 Nézd az MI játékát",
 979: "Az MI játszik",
 980: "átvétel: {k}",
 981: "Te jössz!",
@@ -9910,6 +9932,7 @@ I18N_DATA.hu = {
 1034: "Kezdhetsz a(z) {n}. pályáról",
 1035: "🚩 Kezdés a(z) {n}. pályáról",
 1036: "Ha egyszer eljutsz a 6., 11., 16., 21. vagy 26. pályára, onnan is kezdhetsz új játékot. Minden ellenőrzőpont egy életet ad; ezeknek a játékoknak külön csúcsuk van.",
+1037: "☀️ Napi kihívás",
 };
 
 // ======================================================================
@@ -10246,12 +10269,12 @@ I18N_DATA.az = {
 834: "XİLAS!",
 835: "SON ZƏRBƏ!",
 836: "Titrəmə",
-837: "Davam et: Səviyyə {n} · {s} xal",
+837: "Davam et: Mərhələ {n} · {s} xal",
 838: "Yeni oyun",
 839: "XAOS NÜVƏSİ",
 840: "QALXANI QIR!",
 841: "Xaosun sonu",
-842: "Xaos Nüvəsini məğlub edib 31-ci səviyyəyə çat",
+842: "Xaos Nüvəsini məğlub edib 31-ci mərhələyə çat",
 843: "Davam et",
 844: "Ana menyu",
 845: "Oyunu bitir",
@@ -10373,9 +10396,9 @@ I18N_DATA.az = {
 962: "Arabir gələn müvəqqəti maneələrdir. Lənət zamanı qırdığın hər kərpic bir yarım qat xal verir.",
 963: "Güllələrdən qaç: dəysə, raket qısa müddət sərsəmləyir. Canı yarıya enəndə boss qəzəblənir və sürətlənir.",
 964: "Piksel divarlar",
-965: "12-ci səviyyədən sonra minlərlə xırda kərpic gəlir. Düşən kubları raketlə tut: +3 və ×3 topları çoxaldır.",
+965: "12-ci mərhələdən sonra minlərlə xırda kərpic gəlir. Düşən kubları raketlə tut: +3 və ×3 topları çoxaldır.",
 966: "Qaldığın yerdən",
-967: "Klassik oyun 2-ci səviyyədən etibarən hər səviyyənin əvvəlində saxlanılır. Uzun müddət kərpic qıra bilməsən, oyun kapsul, kub və ya ildırımla kömək edir.",
+967: "Klassik oyun 2-ci mərhələdən etibarən hər mərhələnin əvvəlində saxlanılır. Uzun müddət kərpic qıra bilməsən, oyun kapsul, kub və ya ildırımla kömək edir.",
 968: "{n} kubu raketlə tut",
 969: "TOP TƏHLÜKƏSİZDƏ",
 970: "Çətindir? {mode} sına",
@@ -10445,6 +10468,7 @@ I18N_DATA.az = {
 1034: "{n}. mərhələdən başlaya bilərsən",
 1035: "🚩 {n}. mərhələdən başla",
 1036: "6, 11, 16, 21 və ya 26-cı mərhələyə bir dəfə çatandan sonra yeni oyuna oradan başlaya bilərsən. Hər nəzarət nöqtəsi bir can əlavə edir; bu oyunların rekordu ayrıca saxlanılır.",
+1037: "☀️ Günün çağırışı",
 };
 
 // ======================================================================
@@ -10781,12 +10805,12 @@ I18N_DATA.ar = {
 834: "إنقاذ!",
 835: "الضربة الأخيرة!",
 836: "الاهتزاز",
-837: "متابعة: المستوى {n} · {s} نقطة",
+837: "متابعة: المرحلة {n} · {s} نقطة",
 838: "لعبة جديدة",
 839: "نواة الفوضى",
 840: "اكسر الدرع!",
 841: "نهاية الفوضى",
-842: "اهزم نواة الفوضى وابلغ المستوى 31",
+842: "اهزم نواة الفوضى وابلغ المرحلة 31",
 843: "متابعة",
 844: "القائمة الرئيسية",
 845: "إنهاء اللعبة",
@@ -10838,7 +10862,7 @@ I18N_DATA.ar = {
 891: "سريعة جدًا",
 892: "💾 تم حفظ جولتك غير المكتملة",
 893: "{n} نقطة",
-894: "🆚 شبح صديقك: {score} نقطة · المستوى {level} — ينافسك في اللعبة الكلاسيكية",
+894: "🆚 شبح صديقك: {score} نقطة · المرحلة {level} — ينافسك في اللعبة الكلاسيكية",
 895: "🗑 أُزيل شبح صديقك؛ يعود شبحك للمنافسة.",
 896: "🏁 تغلبت على شبح صديقك!",
 897: "📋 تم نسخ نتيجتك إلى الحافظة",
@@ -10908,9 +10932,9 @@ I18N_DATA.ar = {
 962: "عوائق مؤقتة تظهر من حين لآخر. كل طوبة تحطمها أثناء اللعنة تمنح مرة ونصف من النقاط.",
 963: "تفادَ الطلقات: الإصابة تدوّخ المضرب لحظة. عند نصف الصحة يغضب الزعيم ويتسارع.",
 964: "جدران البكسل",
-965: "بعد المستوى 12 تأتي آلاف الطوب الصغير. التقط المكعبات بالمضرب: ‎+3 و×3 تكثّر الكرات.",
+965: "بعد المرحلة 12 تأتي آلاف الطوب الصغير. التقط المكعبات بالمضرب: ‎+3 و×3 تكثّر الكرات.",
 966: "تابع من حيث توقفت",
-967: "تُحفظ اللعبة الكلاسيكية من المستوى 2 في بداية كل مستوى. إذا لم تصب أي طوبة لوقت طويل، تساعدك اللعبة بكبسولة أو مكعب أو صاعقة.",
+967: "تُحفظ اللعبة الكلاسيكية من المرحلة 2 في بداية كل مرحلة. إذا لم تصب أي طوبة لوقت طويل، تساعدك اللعبة بكبسولة أو مكعب أو صاعقة.",
 968: "التقط {n} مكعب بالمضرب",
 969: "الكرة آمنة",
 970: "صعب جدًا؟ جرّب: {mode}",
@@ -10980,6 +11004,7 @@ I18N_DATA.ar = {
 1034: "يمكنك البدء من المرحلة {n}",
 1035: "🚩 ابدأ من المرحلة {n}",
 1036: "بعد وصولك مرة واحدة إلى المرحلة 6 أو 11 أو 16 أو 21 أو 26 يمكنك بدء ألعاب جديدة من هناك. كل نقطة حفظ تضيف روحًا، ولهذه الألعاب رقم قياسي خاص بها.",
+1037: "☀️ تحدي اليوم",
 };
 
 // ======================================================================
@@ -11515,6 +11540,7 @@ I18N_DATA.fa = {
 1034: "می‌توانی از مرحلهٔ {n} شروع کنی",
 1035: "🚩 شروع از مرحلهٔ {n}",
 1036: "وقتی یک بار به مرحلهٔ ۶، ۱۱، ۱۶، ۲۱ یا ۲۶ برسی، می‌توانی بازی جدید را از همان‌جا شروع کنی. هر چک‌پوینت یک جان اضافه می‌کند؛ رکورد این بازی‌ها جداست.",
+1037: "☀️ چالش روزانه",
 };
 
 // ======================================================================
@@ -11851,12 +11877,12 @@ I18N_DATA.hi = {
 834: "बचाव!",
 835: "आख़िरी वार!",
 836: "कंपन",
-837: "जारी रखें: स्तर {n} · {s} अंक",
+837: "जारी रखें: लेवल {n} · {s} अंक",
 838: "नया खेल",
 839: "अराजकता का केंद्र",
 840: "ढाल तोड़ो!",
 841: "अराजकता का अंत",
-842: "अराजकता के केंद्र को हराकर स्तर 31 पर पहुँचो",
+842: "अराजकता के केंद्र को हराकर लेवल 31 पर पहुँचो",
 843: "जारी रखें",
 844: "मुख्य मेनू",
 845: "खेल समाप्त करें",
@@ -11908,7 +11934,7 @@ I18N_DATA.hi = {
 891: "बहुत तेज़",
 892: "💾 आपका अधूरा खेल सहेजा गया",
 893: "{n} अंक",
-894: "🆚 दोस्त का भूत: {score} अंक · स्तर {level} — क्लासिक खेल में वही दौड़ेगा",
+894: "🆚 दोस्त का भूत: {score} अंक · लेवल {level} — क्लासिक खेल में वही दौड़ेगा",
 895: "🗑 दोस्त का भूत हटाया गया; अब फिर आपका भूत दौड़ेगा।",
 896: "🏁 आपने दोस्त के भूत को हरा दिया!",
 897: "📋 आपका स्कोर क्लिपबोर्ड पर कॉपी हुआ",
@@ -11978,9 +12004,9 @@ I18N_DATA.hi = {
 962: "कभी-कभी आने वाली कुछ देर की बाधाएँ। श्राप के दौरान तोड़ी हर ईंट डेढ़ गुना अंक देती है।",
 963: "गोलियों से बचो: लगने पर पैडल थोड़ी देर सुन्न हो जाता है। आधी जान पर बॉस गुस्से में तेज़ हो जाता है।",
 964: "पिक्सेल दीवारें",
-965: "स्तर 12 के बाद हज़ारों छोटी ईंटें आती हैं। क्यूब पैडल से पकड़ो: +3 और ×3 गेंदें बढ़ाते हैं।",
+965: "लेवल 12 के बाद हज़ारों छोटी ईंटें आती हैं। क्यूब पैडल से पकड़ो: +3 और ×3 गेंदें बढ़ाते हैं।",
 966: "जहाँ छोड़ा वहीं से",
-967: "क्लासिक खेल स्तर 2 से हर स्तर की शुरुआत में सहेजा जाता है। देर तक ईंट न लगे तो खेल कैप्सूल, क्यूब या बिजली से मदद करता है।",
+967: "क्लासिक खेल लेवल 2 से हर लेवल की शुरुआत में सहेजा जाता है। देर तक ईंट न लगे तो खेल कैप्सूल, क्यूब या बिजली से मदद करता है।",
 968: "पैडल से {n} क्यूब पकड़ो",
 969: "गेंद सुरक्षित",
 970: "बहुत कठिन? आज़माएँ: {mode}",
@@ -12050,6 +12076,7 @@ I18N_DATA.hi = {
 1034: "अब लेवल {n} से शुरू कर सकते हो",
 1035: "🚩 लेवल {n} से शुरू करो",
 1036: "एक बार लेवल 6, 11, 16, 21 या 26 तक पहुँचने पर नया खेल वहीं से शुरू कर सकते हो। हर चेकपॉइंट एक जान बढ़ाता है; इन खेलों का रिकॉर्ड अलग रहता है।",
+1037: "☀️ आज की चुनौती",
 };
 
 // ======================================================================
@@ -12585,6 +12612,7 @@ I18N_DATA.id = {
 1034: "Kamu bisa mulai dari level {n}",
 1035: "🚩 Mulai dari level {n}",
 1036: "Setelah sekali mencapai level 6, 11, 16, 21, atau 26, kamu bisa memulai permainan baru dari sana. Setiap checkpoint menambah satu nyawa; permainan ini punya rekor sendiri.",
+1037: "☀️ Harian",
 };
 
 // ======================================================================
@@ -13120,6 +13148,7 @@ I18N_DATA.vi = {
 1034: "Bạn có thể bắt đầu từ màn {n}",
 1035: "🚩 Bắt đầu từ màn {n}",
 1036: "Khi đã một lần tới màn 6, 11, 16, 21 hoặc 26, bạn có thể bắt đầu ván mới từ đó. Mỗi điểm lưu thêm một mạng; các ván này có kỷ lục riêng.",
+1037: "☀️ Hằng ngày",
 };
 
 // ======================================================================
@@ -13655,6 +13684,7 @@ I18N_DATA.zh = {
 1034: "可以从第 {n} 关开始了",
 1035: "🚩 从第 {n} 关开始",
 1036: "只要到达过第 6、11、16、21 或 26 关，新游戏就可以从那里开始。每个检查点多给一条命；这些局的纪录单独计算。",
+1037: "☀️ 每日挑战",
 };
 
 // ======================================================================
@@ -13991,12 +14021,12 @@ I18N_DATA.ja = {
 834: "救出！",
 835: "とどめの一撃！",
 836: "振動",
-837: "続きから：レベル {n} · {s} 点",
+837: "続きから：ステージ{n} · {s} 点",
 838: "新しいゲーム",
 839: "カオスコア",
 840: "シールドを壊せ！",
 841: "混沌の終わり",
-842: "カオスコアを倒してレベル31に到達",
+842: "カオスコアを倒してステージ31に到達",
 843: "再開",
 844: "メインメニュー",
 845: "ゲームを終了",
@@ -14048,7 +14078,7 @@ I18N_DATA.ja = {
 891: "とても速い",
 892: "💾 中断したプレイを保存しました",
 893: "{n} 点",
-894: "🆚 友だちのゴースト：{score} 点 · レベル {level} — クラシックで競争します",
+894: "🆚 友だちのゴースト：{score} 点 · ステージ{level} — クラシックで競争します",
 895: "🗑 友だちのゴーストを外しました。また自分のゴーストと競争します。",
 896: "🏁 友だちのゴーストに勝った！",
 897: "📋 スコアをクリップボードにコピーしました",
@@ -14118,9 +14148,9 @@ I18N_DATA.ja = {
 962: "ときどき現れる時間制限つきの障害です。呪いの間に壊したブロックは得点が 1.5 倍になります。",
 963: "弾をよけよう：当たるとパドルが少しの間しびれます。体力が半分になるとボスは怒って速くなります。",
 964: "ピクセルの壁",
-965: "レベル 12 以降は何千もの小さなブロックが登場。落ちるキューブをパドルで取ると、+3 と ×3 でボールが増えます。",
+965: "ステージ12以降は何千もの小さなブロックが登場。落ちるキューブをパドルで取ると、+3 と ×3 でボールが増えます。",
 966: "続きから遊ぶ",
-967: "クラシックはレベル 2 から各レベルの最初に保存されます。長い間ブロックに当たらないと、カプセルやキューブ、稲妻が助けてくれます。",
+967: "クラシックはステージ2から各ステージの最初に保存されます。長い間ブロックに当たらないと、カプセルやキューブ、稲妻が助けてくれます。",
 968: "キューブをパドルで {n} 個取る",
 969: "ボール保護中",
 970: "むずかしい？「{mode}」に挑戦",
@@ -14190,6 +14220,7 @@ I18N_DATA.ja = {
 1034: "ステージ{n}から始められます",
 1035: "🚩 ステージ{n}から始める",
 1036: "ステージ6、11、16、21、26に一度到達すると、新しいゲームをそこから始められます。チェックポイントごとにライフが1つ増え、記録は別に残ります。",
+1037: "☀️ デイリー",
 };
 
 // ======================================================================
@@ -14526,12 +14557,12 @@ I18N_DATA.ko = {
 834: "구출!",
 835: "마지막 일격!",
 836: "진동",
-837: "이어하기: 레벨 {n} · {s}점",
+837: "이어하기: {n}스테이지 · {s}점",
 838: "새 게임",
 839: "혼돈의 핵",
 840: "보호막을 부숴라!",
 841: "혼돈의 끝",
-842: "혼돈의 핵을 물리치고 레벨 31에 도달",
+842: "혼돈의 핵을 물리치고 31스테이지에 도달",
 843: "계속하기",
 844: "메인 메뉴",
 845: "게임 끝내기",
@@ -14583,12 +14614,12 @@ I18N_DATA.ko = {
 891: "매우 빠름",
 892: "💾 중단된 플레이가 저장되었습니다",
 893: "{n}점",
-894: "🆚 친구의 고스트: {score}점 · 레벨 {level} — 클래식 게임에서 경쟁합니다",
+894: "🆚 친구의 고스트: {score}점 · {level}스테이지 — 클래식 게임에서 경쟁합니다",
 895: "🗑 친구의 고스트를 제거했습니다. 다시 내 고스트와 경쟁합니다.",
 896: "🏁 친구의 고스트를 이겼습니다!",
 897: "📋 점수가 클립보드에 복사되었습니다",
 898: "⚠️ 점수를 복사할 수 없습니다",
-899: "⚠️ ‘{name}’(이)라는 다른 레벨이 이미 있어요. 덮어쓰려면 다시 저장하세요.",
+899: "⚠️ ‘{name}’(이)라는 다른 스테이지가 이미 있어요. 덮어쓰려면 다시 저장하세요.",
 900: "📱 전체 화면으로 하려면", 901: "공유 → 홈 화면에 추가",
 902: "🔁 {n}회차",
 903: "수집가",
@@ -14653,9 +14684,9 @@ I18N_DATA.ko = {
 962: "가끔 나타나는 시간제 방해물입니다. 저주 중에 깬 벽돌은 점수를 1.5배 줍니다.",
 963: "탄을 피하세요: 맞으면 패들이 잠시 기절합니다. 체력이 절반이 되면 보스가 화나서 빨라집니다.",
 964: "픽셀 벽",
-965: "12레벨 이후에는 아주 작은 벽돌 수천 개가 나옵니다. 떨어지는 큐브를 패들로 받으세요: +3과 ×3이 공을 늘립니다.",
+965: "12스테이지 이후에는 아주 작은 벽돌 수천 개가 나옵니다. 떨어지는 큐브를 패들로 받으세요: +3과 ×3이 공을 늘립니다.",
 966: "이어서 하기",
-967: "클래식 게임은 2레벨부터 레벨이 시작될 때마다 저장됩니다. 오랫동안 벽돌을 맞히지 못하면 캡슐, 큐브나 번개가 도와줍니다.",
+967: "클래식 게임은 2스테이지부터 스테이지가 시작될 때마다 저장됩니다. 오랫동안 벽돌을 맞히지 못하면 캡슐, 큐브나 번개가 도와줍니다.",
 968: "패들로 큐브 {n}개 받기",
 969: "공 보호 중",
 970: "너무 어려워요? {mode} 모드로",
@@ -14725,6 +14756,7 @@ I18N_DATA.ko = {
 1034: "{n}스테이지부터 시작할 수 있어요",
 1035: "🚩 {n}스테이지부터 시작",
 1036: "6, 11, 16, 21, 26스테이지에 한 번 도달하면 새 게임을 거기서 시작할 수 있어요. 체크포인트마다 목숨이 하나 늘고, 이 게임들의 기록은 따로 남아요.",
+1037: "☀️ 오늘의 도전",
 };
 
 // ======================================================================
@@ -15666,7 +15698,7 @@ function checkpointRun() {
 }
 // UZUN SAHA: dik tutulan telefon ve tablette 4:3 tuval ekranın yalnızca üst üçte birini kaplıyordu. Oynarken saha ekranı dolduracak
 // kadar uzar (en çok FIELD_MAX); altında parmak ve bildirimler için FIELD_ROOM piksel kalır. Duvar, bölgeler ve engeller orantılı iner
-// (fy), düşen her şey orantılı hızlanır (fallMul). Menü ve kapışma 4:3 kalır: altlarında düğmeler ve rakip kartları var.
+// (fy), düşen her şey orantılı hızlanır (fallMul). Kapışma 4:3 kalır: altında rakip kartları var. Menü de uzar (menuGoal).
 const FIELD_MAX = 1000, FIELD_ROOM = 186, FIELD_PACE = 0.35;
 const upright = matchMedia("(orientation: portrait) and (pointer: coarse)");
 const fallMul = () => H / BASE_H, fy = y => Math.round(y * H / BASE_H);      // fy: 600'lük sahadaki yükseklik → şimdiki saha
@@ -15675,6 +15707,18 @@ function fieldGoal() {
   if (!upright.matches || battle.active || !root.clientWidth) return BASE_H;
   const free = (root.clientHeight - FIELD_ROOM) / Math.min(W, root.clientWidth - 16) * W;
   return clamp(Math.floor(free / 40) * 40, BASE_H, FIELD_MAX);               // 40: KARANLIK'ın karesi (DARK_T)
+}
+// Dik menü: altında araç çubuğu ve sıradaki çubuğun ucu (aşağıda devamı olduğu anlaşılsın) görünür kalır. Kısa ekranda MENU_FULL'e kadar
+// çubuğun yalnız ilk sırası görünür, gerisi kaydırınca gelir. MENU_MIN de sığmıyorsa 4:3 menü durur
+const MENU_FULL = 880, MENU_MIN = 680;
+function menuGoal() {
+  const root = document.documentElement;
+  if (!upright.matches || !root.clientWidth) return BASE_H;
+  updateTouchFocus();             // oyundan dönerken gizli duran çubuk da ölçülsün
+  updateFullscreen();
+  const goal = room => Math.floor((root.clientHeight - room) / Math.min(W, root.clientWidth - 16) * W / 40) * 40;
+  const h = Math.max(goal(toolbar.offsetHeight + 62), Math.min(MENU_FULL, goal(94)));
+  return h < MENU_MIN ? BASE_H : Math.min(h, FIELD_MAX);
 }
 function setField(h) {
   if (h === H) return;
@@ -15689,9 +15733,7 @@ function setField(h) {
   setRenderScale(DPR);
   brickSprites.clear();
   document.body.classList.toggle("tall", !!tall);
-  const css = document.body.style, root = document.documentElement;
-  css.setProperty("--ar", W / h);
-  css.setProperty("--lift", Math.max(0, Math.round((root.clientHeight - FIELD_ROOM - Math.min(W, root.clientWidth - 16) * h / W) * 0.35)) + "px");   // uzun ekranda artan boşluğun bir kısmı üste
+  document.body.style.setProperty("--ar", W / h);
   // Koşu sürerken döndürülen telefon: sahadaki her şey yeni yerine kayar
   const row = y => BRICK.top + (y - top) / pitch * (BRICK.h + BRICK.gap), drop = PX.y - wall;
   const free = y => !wallH ? y * k : y < wall ? y * PX.y / wall : y < wall + wallH ? y + drop
@@ -15707,10 +15749,12 @@ function setField(h) {
 }
 let fieldW = 0;                  // sahanın kurulduğu ekran eni
 function fitField(live = state.mode !== "menu") {
-  const h = live ? fieldGoal() : BASE_H;
-  fieldW = document.documentElement.clientWidth;
+  const root = document.documentElement, h = live ? fieldGoal() : menuGoal();
+  fieldW = root.clientWidth;
   if (h !== H) pauseGame();
   setField(h);
+  document.body.classList.toggle("tallmenu", !live && !!tall);
+  document.body.style.setProperty("--lift", Math.max(0, Math.round((root.clientHeight - FIELD_ROOM - Math.min(W, fieldW - 16) * h / W) * 0.35)) + "px");   // uzun ekranda artan boşluğun bir kısmı üste
   liftPacts();
 }
 // Yalnız en değişince (telefon döndü): adres çubuğu ve klavye sahayı oynatmasın
@@ -19634,7 +19678,7 @@ function drawHudParts() {
   uiScaled(W - 6, 6, drawHudLives);
   const low = uiK() + 0.6 * tall;       // uzun sahada yer var: efekt hapları ve raketin altındaki görev yazısı büyür
   if (smallUi) uiScaled(8, 6, () => drawHudPills(20, 41 - 5 * tall, low), low);
-  const half = tall && !run.duo && !run.auto ? 210 : (W / 2 - 30) / low;       // solda yazı varsa ikisi yarı yarıya sığar
+  const half = tall && !run.duo && !run.auto ? 210 : (W / 2 - 36) / low;       // solda yazı varsa ikisi yarı yarıya sığar
   uiScaled(run.duo ? W / 2 : W - 12, H - 8, () => drawHudChallenge(half), low);
   uiScaled(12, H - 8, () => drawHudAuto(half), low);
   drawHudDuo();
@@ -19900,6 +19944,72 @@ function drawSmallMenu(pulse) {
   text("🏆 " + tr("REKOR {n}", { n: fmtNum(state.high) }) + "   " + tier.icon + " " + tr(tier.name), cx, 472, "bold 28px monospace", T().b2, "center", 690);
   drawMenuModes(487, 2.6);
 }
+// Dik telefon ve tablet menüsü: tuval ekranı doldurur (menuGoal), modlar tek dokunuşla açılır. Kısa ekranda satırlar birlikte küçülür
+let menuBoxes = [];              // { x, y, w, h, act }: yalnız bu menüde dolu
+const bestOf = n => (n ? "🏆 " + fmtNum(n) : ""), bareIcon = s => s.replace("\ufe0f", "");
+const MENU_CARDS = [             // info: rekor ya da ilerleme; hot: bugün yapılacak bir şey var
+  { icon: "🗺️", name: N_("🗺️ Kampanya"), color: "#4cc9f0", info: () => "★ " + localDigits(campTotalStars() + "/" + CAMP_STARS), act: () => togglePanel(campaignPanel, renderCampaignUI) },
+  { icon: "☀️", name: N_("☀️ Günlük"), color: "#ffd166", info: () => (dailyUsed() ? "✓ " + fmtNum(daily.score) : bestOf(daily.best)), hot: () => !dailyUsed() && career.stats.games > 0,
+    act: () => togglePanel(challengePanel, renderChallenge) },        // tek deneme: önce kurallarını gör
+  { icon: "⚔️", name: N_("⚔ Rekabet"), color: "#b388eb", info: () => tierTag(career.lp), act: () => togglePanel(versusPanel, refreshVersusUI) },
+  { icon: "🔥", name: N_("🔥 Hayatta Kalma"), color: "#ff6b35", info: () => bestOf(modeBest("kalma")), act: startSurvival },
+  { icon: "👹", name: N_("👹 Boss Koşusu"), color: "#ff4d6d", info: () => (rush.best ? "☠ " + localDigits(rush.best + "/" + RUSH.length) : ""), act: startRush },
+  { icon: "👥", name: N_("👥 İki kişilik"), color: "#06d6a0", info: () => bestOf(modeBest("ikili")), act: () => startDuo(false) },
+];
+function drawTallMenu(pulse) {
+  const x = 30, w = W - 2 * x, cx = W / 2, from = startFrom(), points = openFlags(), next = FLAGS[points.length], more = canResume();
+  const rows = [122, 114, points.length > 1 ? 68 : 0, 76, 126, 126, 76], sum = rows.reduce((a, b) => a + b), n = rows.filter(Boolean).length, room = H - 52;
+  const s = Math.min(1.15, (room - 12 * (n - 1)) / sum), gap = Math.min(34, (room - sum * s) / (n - 1)), font = px => "bold " + Math.round(px * s) + "px monospace";
+  let y = (H - sum * s - gap * (n - 1)) / 2;
+  // items: yan yana düğmeler. draw(kutu) verilmezse düz yazılı düğme
+  const row = (i, items, draw) => {
+    const h = rows[i] * s;
+    ctx.font = font(28);
+    const need = items.map(it => (i === 3 ? ctx.measureText(it.label).width + 44 : 1)), unit = (w - 14 * (items.length - 1)) / need.reduce((a, b) => a + b);     // 3: uzun yazılı düğme geniş olur
+    let bx = x;
+    items.forEach((it, k) => {
+      const bw = need[k] * unit, b = { ...it, x: bx, y, w: bw, h }, line = b.color || T().accent;
+      bx += bw + 14;
+      menuBoxes.push(b);
+      fillRR(b.x, y, bw, h, 18 * s, b.on ? T().accent : hexToRgba(b.color || T().accent, 0.1));
+      if (menuTap && overBox(b, ...menuTap.at, 0)) fillRR(b.x, y, bw, h, 18 * s, hexToRgba(b.on ? T().board : line, 0.25));       // parmak üstünde
+      ctx.strokeStyle = b.on ? shade(line, -0.25) : hexToRgba(line, b.dim ? 0.3 : 0.75);
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      if (draw) draw(b); else text(b.label, b.x + bw / 2, y + h / 2 + 10 * s, font(28), b.on ? T().board : b.dim ? T().dim : T().text, "center", bw - 20);
+    });
+    y += h + gap;
+  };
+  drawCard(cx, H / 2, W + 8, H + 8);               // kenarları tuvalin dışında kalır: çerçeve sahneninki
+  menuBoxes = [];
+  titleText("BRICK BREAKER AI", cx, y + 62 * s, Math.round(72 * s), T().ex, T().accent, w);
+  const tier = tierOf(career.lp);
+  if (state.high) text("🏆 " + tr("REKOR {n}", { n: fmtNum(state.high) }) + "   " + tier.icon + " " + tr(tier.name), cx, y + 110 * s, font(28), T().b2, "center", w);
+  else text(tr("★ KAOS SÜRÜMÜ ★"), cx, y + 110 * s, font(26), "#ff5d8f", "center", w);
+  y += rows[0] * s + gap;
+  row(1, [{ on: true, act: () => userAction(false) }], b => {
+    ctx.strokeStyle = hexToRgba(T().accent, 0.7 * (1 - pulse) + 0.1);       // nefes alan çerçeve: ana düğme bu
+    ctx.lineWidth = 6;
+    rrPath(b.x - 6, b.y - 6, b.w + 12, b.h + 12, 23 * s);
+    ctx.stroke();
+    text("▶ " + (more ? tr("Devam et: Bölüm {n} · {s} puan", { n: savedRun.level, s: fmtNum(savedRun.state.score) }) : from > 1 ? startLabel(from) : tr("Yeni oyun için dokun")),
+         cx, b.y + b.h / 2 + 15 * s, font(44), T().board, "center", b.w - 36);
+  });
+  if (rows[2]) row(2, [...points.map(p => ({ on: p === from, label: (p === from ? "✓ " : "🚩 ") + localDigits(p), act: () => pickStart(p) })),
+                       ...(next ? [{ dim: true, label: "🔒 " + localDigits(next), act: () => pickStart(next) }] : [])]);
+  row(3, [more ? { label: tr("Yeni oyun") + (from > 1 ? " · " + tr("Bölüm {n}", { n: from }) : ""), act: newGame } : { label: tr("❓ Nasıl oynanır"), act: () => togglePanel(helpPanel) },
+          { label: tr("🤖 Yapay zekâyı izle"), act: watchAi }]);
+  const card = b => {
+    const info = b.info(), mid = b.x + b.w / 2, y0 = b.y + (info ? 0 : 11 * s);
+    text(b.icon, mid, y0 + 43 * s, font(38), T().text);
+    text(bareIcon(tr(b.name)).replace(bareIcon(b.icon), "").trim(), mid, y0 + 80 * s, font(28), T().text, "center", b.w - 16);
+    if (info) text(info, mid, y0 + 110 * s, font(22), T().dim, "center", b.w - 16);
+    if (b.hot && b.hot()) circle(b.x + b.w - 20, b.y + 20, 8 + 2 * pulse, b.color);
+  };
+  row(4, MENU_CARDS.slice(0, 3), card);
+  row(5, MENU_CARDS.slice(3), card);
+  row(6, Object.entries(MODE_NAMES).map(([v, label]) => ({ on: settings.difficulty === v, label: (settings.difficulty === v ? "✓ " : "") + label, act: () => pickMode(v) })));
+}
 function drawMenuModes(top = H / 2 + 182, k = 1) {   // k: telefonda büyük haplar
   menuModeBoxes = drawPills(Object.entries(MODE_NAMES).map(([v, label]) => ({ v, label, on: settings.difficulty === v })), top, k, 26 * k, 8 * k);
 }
@@ -20000,6 +20110,8 @@ function drawScreens() {
   if (m === "menu") {
     cardIn();
     overlay(0.2);
+    if (tall) { drawTallMenu(pulse); ctx.restore(); return; }
+    menuBoxes = [];
     if (smallUi) { drawSmallMenu(pulse); ctx.restore(); return; }
     drawCard(W / 2, H / 2 + 5, 640, 420);
     const fy = Math.sin(state.time * 2) * 3, glow = 14 + 10 * (0.5 + 0.5 * Math.sin(state.time * 3));   // cila: nabız atan başlık parlaması
@@ -20793,7 +20905,7 @@ buildRows(settingsPanel, SETTING_ROWS, settings, row => {
   if (row.key === "fxVol") applyFxVolume();
   if (row.key === "bgFx") initStars();
   if (row.key === "songTheme") applySongTheme();
-  if (row.key === "gfx" && typeof applyGfx === "function") applyGfx();
+  if (row.key === "gfx" && typeof applyGfx === "function") { Object.assign(perf, { step: 0, keep: 0, done: false, slowFor: 0 }); applyGfx(); }     // "Otomatik" yeniden seçilince baştan ölçer
   if (row.preview) playPaddleSound();   // raket sesi önizlemesi
 });
 settingsPanel.append(el("div", { className: "setrow" }, el("button", { id: "resetlooks", textContent: tr("Görünümü varsayılana döndür"), onclick: () => {
@@ -21131,12 +21243,12 @@ function replayRun() {
   plan();
   return true;
 }
+const canvasAt = (cx, cy) => { const r = canvas.getBoundingClientRect(); return [(cx - r.left) * W / r.width, (cy - r.top) * H / r.height]; };
+const overBox = (b, x, y, p) => x >= b.x && x <= b.x + b.w && y >= b.y - p && y <= b.y + b.h + p;
 // Tuvaldeki düğmeler (⏸, duraklatma çıkışı, oyun sonu, menü hapları): noktadaki düğmenin işlevi ya da null
 function canvasButton(clientX, clientY) {
-  const rect = canvas.getBoundingClientRect();
-  const x = (clientX - rect.left) * (W / rect.width), y = (clientY - rect.top) * (H / rect.height);
-  const pad = lastInputTouch ? 8 : 0;            // parmak için biraz daha geniş hedef
-  const inside = (b, p = pad) => x >= b.x && x <= b.x + b.w && y >= b.y - p && y <= b.y + b.h + p;
+  const [x, y] = canvasAt(clientX, clientY), pad = lastInputTouch ? 8 : 0;            // parmak için biraz daha geniş hedef
+  const inside = (b, p = pad) => overBox(b, x, y, p);
   if (pauseBtnOn() && Math.hypot(x - PAUSE_BTN.x, y - PAUSE_BTN.y) < 44) return togglePause;
   if (state.mode === "paused" && pauseQuitBox && inside(pauseQuitBox)) return quitRun;
   if (state.mode === "gameover") {
@@ -21144,12 +21256,14 @@ function canvasButton(clientX, clientY) {
     return b ? b.act : null;
   }
   if (state.mode !== "menu") return null;
+  if (menuBoxes.length) return (menuBoxes.find(b => inside(b, 0)) || menuBoxes.find(b => inside(b)) || { act: () => {} }).act;      // düğmelerin arası oyun başlatmaz
   if (menuAutoBox && inside(menuAutoBox)) return watchAi;
   if (menuNewBox && inside(menuNewBox)) return () => (canResume() ? newGame() : togglePanel(helpPanel));
   const pills = [...menuFlagBoxes, ...menuModeBoxes], hit = pills.find(b => inside(b, 0)) || pills.find(b => inside(b));     // alt alta iki sıra: önce tam isabet
   if (hit && hit.n) return () => pickStart(hit.n);
-  return hit ? () => { if (settings.difficulty !== hit.v) { settings.difficulty = hit.v; saveSettings(); sfx("power"); } } : null;
+  return hit ? () => pickMode(hit.v) : null;
 }
+function pickMode(v) { if (settings.difficulty !== v) { settings.difficulty = v; saveSettings(); sfx("power"); } }
 function tryMenuModeClick(clientX, clientY) {
   const act = canvasButton(clientX, clientY);
   if (act) act();
@@ -21223,7 +21337,25 @@ function duoDrag(t) {
   f.x = t.clientX;
 }
 for (const ev of ["touchend", "touchcancel"]) document.addEventListener(ev, e => { for (const t of e.changedTouches) duoFingers.delete(t.identifier); });
+// Dik menü ekranı doldurur: parmakla kaydırınca sayfa kayar, düğmeye parmak kalkınca basılır
+let menuTap = null;              // { x, y: ekranda, at: tuvalde }
+const tallMenu = () => state.mode === "menu" && !!tall;
+canvas.addEventListener("touchend", e => {
+  if (!menuTap) return;
+  const { x, y } = menuTap;
+  menuTap = null;
+  if (e.cancelable) e.preventDefault();            // ardından gelen tık ikinci kez basmasın
+  if (tallMenu()) tryMenuModeClick(x, y);
+});
+canvas.addEventListener("touchcancel", () => { menuTap = null; });
 function touchDown(e) {
+  if (tallMenu()) {
+    const t = e.changedTouches[0];
+    lastInputTouch = true;
+    lastInputPad = false;
+    menuTap = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, at: canvasAt(t.clientX, t.clientY) } : null;
+    return;
+  }
   e.preventDefault();
   lastInputTouch = true;
   lastInputPad = false;
@@ -21236,6 +21368,11 @@ function touchDown(e) {
   userAction();
 }
 function touchDrag(e) {
+  if (tallMenu()) {
+    const t = e.changedTouches[0];
+    if (menuTap && Math.hypot(t.clientX - menuTap.x, t.clientY - menuTap.y) > 10) menuTap = null;
+    return;
+  }
   e.preventDefault();
   if (duoTouch()) { for (const t of e.changedTouches) duoDrag(t); return; }
   if (settings.touch === "goreli" && touchX != null) touchNudge(e.touches[0].clientX); else pointerAim(e.touches[0].clientX);
@@ -24465,17 +24602,20 @@ setupEditor();
 //     süresi izleyicisi. Düşük kalite: tuval 1× piksel yoğunluğunda,
 //     top izi/gölgesi/halesi yok, parçacıklar yarıya iner, parıltı yok.
 //     Otomatik: oyun sırasında ~2.5 sn boyunca 45 FPS'nin altına düşülürse
-//     bir kez düşük kaliteye geçer ve haber verir (geri dönmez: titreşmesin).
+//     önce yalnız çözünürlük 1×'e iner (step 1). Yetmezse düşük kalite denenir
+//     (step 2): işe yaradıysa kalır ve haber verilir, yaramadıysa işe yarayan
+//     son adıma (keep) dönülür. Pil tasarrufu ekranı 30 FPS'e kilitler: orada
+//     grafiği kısmak boşunaydı. Karar oturumda bir kez verilir (titreşmesin).
 // ======================================================================
-const perf = { auto: false, ema: 1 / 60, slowFor: 0, fps: 60 };
+const perf = { step: 0, keep: 0, done: false, ema: 1 / 60, slowFor: 0, wait: 0, base: 0, fps: 60 };      // base: adımdan önceki kare süresi
 const PERF_SLOW_DT = 1 / 45, PERF_SLOW_TIME = 2.5;
-const lowGfx = () => settings.gfx === "dusuk" || (settings.gfx === "oto" && perf.auto);
+const lowGfx = () => settings.gfx === "dusuk" || (settings.gfx === "oto" && perf.step === 2);
 // Kaliteyi uygula: piksel yoğunluğu değişince sprite önbellekleri ve piksel duvar yeniden çizilir
 // Tuval ekranda kapladığı kadar pikselle çizilir (çeyrek adımlarla, 1× – 2×): büyük ekranda bulanıklaşmaz,
 // telefonda ekranın gösteremeyeceği pikseller boşuna çizilip pil harcamaz
 const fsScale = () => (fsElement() ? Math.min(innerWidth, innerHeight * W / H) : canvas.clientWidth || W) / W;
 function applyGfx() {
-  const want = lowGfx() ? 1 : clamp(Math.ceil((window.devicePixelRatio || 1) * fsScale() * 4 - 0.02) / 4, 1, 2);
+  const want = lowGfx() || (settings.gfx === "oto" && perf.step) ? 1 : clamp(Math.ceil((window.devicePixelRatio || 1) * fsScale() * 4 - 0.02) / 4, 1, 2);
   if (want === DPR) return false;
   setRenderScale(want);
   brickSprites.clear();
@@ -24489,13 +24629,23 @@ function perfSample(dt) {
   if (document.hidden || !(state.mode === "playing" || state.mode === "serve")) { perf.slowFor = 0; return; }
   perf.ema += (dt - perf.ema) * 0.08;
   perf.fps = Math.round(1 / Math.max(1e-3, perf.ema));
-  if (settings.gfx !== "oto" || perf.auto) return;
-  perf.slowFor = perf.ema > PERF_SLOW_DT ? perf.slowFor + dt : 0;
-  if (perf.slowFor >= PERF_SLOW_TIME) {
-    perf.auto = true;
-    applyGfx();
-    toast(tr("⚡ Düşük grafik moduna geçildi"), tr("oyun takılıyordu · Ayarlar → Grafik kalitesi"), T().accent);
+  if (settings.gfx !== "oto" || perf.done) return;
+  perf.wait += dt;
+  const won = perf.wait >= PERF_SLOW_TIME && perf.ema < perf.base * 0.9;
+  if (perf.step === 1 && won) perf.keep = 1;
+  if (perf.step === 2) {
+    if (perf.wait < PERF_SLOW_TIME) return;
+    perf.done = true;
+    if (won) toast(tr("⚡ Düşük grafik moduna geçildi"), tr("oyun takılıyordu · Ayarlar → Grafik kalitesi"), T().accent);
+    else { perf.step = perf.keep; applyGfx(); }
+    return;
   }
+  perf.slowFor = perf.ema > PERF_SLOW_DT ? perf.slowFor + dt : 0;
+  if (perf.slowFor < PERF_SLOW_TIME) return;
+  perf.base = perf.ema;
+  perf.step = perf.step || DPR === 1 ? 2 : 1;
+  perf.slowFor = perf.wait = 0;
+  applyGfx();
 }
 applyGfx();
 window.addEventListener("resize", applyGfx);
@@ -24741,6 +24891,7 @@ function frame(now) {
   updateBack();
 }
 nameRows();                      // bütün paneller kuruldu
+fitField();                      // dik telefonda menü ekranı doldursun
 setupBack();
 document.body.classList.add("ready");   // açılış ekranı kapanır
 requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
