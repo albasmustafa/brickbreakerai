@@ -165,9 +165,11 @@ Oyun sırasında rastgele aralıklarla bir **lanet** gelir: ekranın ortasında 
 **Botlarla (dostluk):** 1–7 bot; seviye **Çaylak** (saldırı yemezse ~800 puan/dk, 3 dakikayı ~%28 ihtimalle bitirir) · **Usta** (~4600/dk; ortalama oyuncu 3 bota karşı iki maçta bir kazanır) · **Efsane** (~7400/dk; üç maçta bir) · **Karışık**. Botlar fiziksiz ama istatistiksel olarak gerçekçi oynar: tuğla kırar, combo yapar (raket vuruşunda sıfırlanır gibi), bölüm atlar, can kaybeder, birbirlerine ve sana saldırır; lanetlendiklerinde 8 sn yavaşlar ve daha çok can kaybeder. Bot maçında duraklatınca maç saati de durur.
 
 **Arkadaşlarla (çevrim içi, sunucusuz):** oyunlar WebRTC veri kanalıyla doğrudan bağlanır.
-1. Oda sahibi **🏠 Oda kur** → **➕ Davet kodu oluştur** (her arkadaş için ayrı kod, ~650 karakter, sıkıştırılmış) → kodu mesajla gönderir.
-2. Arkadaş **🔗 Odaya katıl** → davet kodunu yapıştırır → **Cevap kodu oluştur** → cevap kodunu geri gönderir.
-3. Oda sahibi cevap kodunu yapıştırıp **Bağla**'ya basar; lobide isimler görünür. İstenirse **Ek bot** ekleyip **⚔ Maçı başlat**.
+1. Oda sahibi **🏠 Oda kur**'a basar; ilk davet kendiliğinden hazırlanır. **📤 Daveti gönder** telefonda paylaşım menüsünü açar, bilgisayarda panoya kopyalar. Sonraki her arkadaş için **➕ Davet kodu oluştur** (bir davet tek kişiliktir).
+2. Arkadaş bağlantıya dokunur: oyun açılır, cevabı hazırdır → **📤 Cevabı gönder**.
+3. Oda sahibi cevap bağlantısına dokunur ve odanın açık olduğu sekmeye döner; arkadaşı bağlanır, lobide isimler görünür. İstenirse **Ek bot** ekleyip **⚔ Maçı başlat**.
+
+Bağlantılar `#bbo=` (davet) ve `#bba=` (cevap) ile biter, kod adresin # sonrasında durduğu için siteye gönderilmez. Cevap bağlantısı yeni sekmede açılınca cevap odanın sekmesine bu cihazın deposuyla (`bb_netans`) geçer; olmazsa bağlantı ya da mesajın tamamı kutuya yapıştırılıp **Bağla**'ya basılır. Oyun dosyadan (`file://`) açıldıysa bağlantı yerine aynı yolla ~650 karakterlik kod paylaşılır: arkadaş **🔗 Odaya katıl** → kodu yapıştırır → **Cevap kodu oluştur**. Cevap geç gelse de iki taraf 15 dakika boyunca 8 saniyede bir yeniden dener; ikisinde de oyun ekranda açık kalmalıdır.
 
 Oda sahibi **Dereceli: Açık** seçerse (varsayılan) maç herkes için derecelidir: her oyuncu bağlanırken kendi puanını getirir (lobide ligiyle görünür), maç sonunda herkes kendi puan değişimini aynı formülle hesaplar. Ek botların puanı seviyelerinden gelir (Çaylak 900, Usta 1250, Efsane 1600).
 

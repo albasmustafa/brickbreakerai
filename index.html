@@ -175,6 +175,8 @@ body.focus.zonehint #touchhint { display: block; }
 #weekly-codebox, #song-codebox, #ghost-code { width: 100%; height: 54px; resize: vertical; word-break: break-all; font-size: 10px; }
 
 /* Rekabet paneli */
+#net-send, #net-reply { border-color: var(--accent); font-weight: bold; }
+#net-status { min-height: 1.5em; }
 #net-offer, #net-answercode { width: 100%; height: 64px; resize: vertical; word-break: break-all; font-size: 11px; }
 #vs-rows, #vs-netrows, #net-hostbox, #net-joinbox { display: flex; flex-direction: column; gap: 8px; }
 #net-players { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -430,8 +432,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   <div class="sethead">Arkadaşlarla (çevrim içi)</div>
   <div class="setnote">Sunucu yok: oyunlar doğrudan birbirine bağlanır (WebRTC). Oda sahibi her arkadaşı için bir davet kodu üretir, arkadaşı bir cevap kodu üretip geri gönderir. Kodları istediğiniz mesajlaşma uygulamasıyla paylaşın. Bağlantı kurulurken adres öğrenmek için Google'ın genel STUN sunucusu kullanılır; oyun verisi oradan geçmez. En çok 4 oyuncu; çevrim içi maçta duraklatma yoktur.</div>
   <div class="setrow"><button id="net-host">🏠 Oda kur</button><button id="net-join">🔗 Odaya katıl</button><button id="net-leave">✕ Ayrıl</button></div>
+  <div class="setnote" id="net-status"></div>
   <div id="net-hostbox" hidden>
-    <div class="setrow"><button id="net-invite">➕ Davet kodu oluştur</button></div>
+    <div class="setrow"><button id="net-send" hidden>📤 Daveti gönder</button><button id="net-invite">➕ Davet kodu oluştur</button></div>
     <textarea id="net-offer" readonly placeholder="Davet kodu burada belirecek"></textarea>
     <div class="setrow"><input type="text" id="net-answer" placeholder="Arkadaşının gönderdiği cevap kodu"><button id="net-accept">Bağla</button></div>
     <div id="vs-netrows"></div>
@@ -440,8 +443,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   <div id="net-joinbox" hidden>
     <div class="setrow"><input type="text" id="net-invcode" placeholder="Oda sahibinin davet kodu"><button id="net-mkanswer">Cevap kodu oluştur</button></div>
     <textarea id="net-answercode" readonly placeholder="Cevap kodu burada belirecek"></textarea>
+    <div class="setrow"><button id="net-reply" hidden>📤 Cevabı gönder</button></div>
   </div>
-  <div class="setnote" id="net-status"></div>
   <div id="net-players"></div>
   <div class="sethead">Liderlik tablosu</div>
   <div class="setrow"><button data-lb="klasik">Klasik</button><button data-lb="kalma">🔥 Hayatta Kalma</button><button data-lb="kampanya">🗺️ Kampanya</button><button data-lb="boss">👹 Boss Koşusu</button><button data-lb="ikili">👥 İki kişilik</button><button data-lb="kapisma">Kapışma</button></div>
@@ -1795,6 +1798,15 @@ const I18N_KEYS = [
 "Karşılanan top: sol {a} · sağ {b}", // 1010
 "Yapışan topu herkes kendisi bırakır: soldaki W, sağdaki ↑ ya da tıklama ile. Altta kimin kaç puan kazandırdığı yazar; önde olan 👑 taşır.", // 1011
 "Puan: sol {a} · sağ {b}", // 1012
+"📤 Daveti gönder", // 1013
+"📤 Cevabı gönder", // 1014
+"Brick Breaker'da kapışalım! Bağlantıyı aç, çıkan cevabı bana geri gönder:", // 1015
+"Cevabım hazır, bu bağlantıyı aç:", // 1016
+"📤 Davet hazır: arkadaşına gönder. Cevabı gelince bağlantısına dokun ya da aşağı yapıştır.", // 1017
+"Daveti aldın! \"Cevabı gönder\"e bas, cevabı arkadaşına yolla ve oyunu açık tut.", // 1018
+"↩️ Cevap alındı: odayı kurduğun sekmeye dön, arkadaşın kendiliğinden bağlanır. Olmazsa bağlantıyı \"Bağla\"nın yanındaki kutuya yapıştır.", // 1019
+"⚠️ Hâlâ bağlanamadı: ikiniz de oyunu ekranda açık tutun. Olmazsa yeni davet gönder.", // 1020
+"kod eksik ya da bozuk, baştan sona kopyala", // 1021
 ];
 const I18N_DATA = {};
 
@@ -2307,6 +2319,15 @@ I18N_DATA.en = {
 1010: "Balls returned: left {a} · right {b}",
 1011: "Each player releases their own stuck ball: W on the left, ↑ or a click on the right. The bottom shows how many points each has earned; the leader wears the 👑.",
 1012: "Points: left {a} · right {b}",
+1013: "📤 Send invite",
+1014: "📤 Send answer",
+1015: "Let's battle in Brick Breaker! Open the link and send me back the answer it gives you:",
+1016: "My answer is ready, open this link:",
+1017: "📤 Invite ready: send it to your friend. When the answer arrives, tap its link or paste it below.",
+1018: "You got the invite! Press \"Send answer\", send it to your friend and keep the game open.",
+1019: "↩️ Answer received: go back to the tab where you created the room, your friend will connect automatically. If not, paste the link into the box next to \"Connect\".",
+1020: "⚠️ Still not connected: both of you keep the game open on screen. If that doesn't help, send a new invite.",
+1021: "the code is incomplete or damaged, copy all of it",
 };
 
 // ======================================================================
@@ -2818,6 +2839,15 @@ I18N_DATA.de = {
 1010: "Abgewehrte Bälle: links {a} · rechts {b}",
 1011: "Jeder lässt seinen haftenden Ball selbst los: links mit W, rechts mit ↑ oder Klick. Unten steht, wer wie viele Punkte geholt hat; wer führt, trägt die 👑.",
 1012: "Punkte: links {a} · rechts {b}",
+1013: "📤 Einladung senden",
+1014: "📤 Antwort senden",
+1015: "Duell in Brick Breaker? Öffne den Link und schick mir die Antwort zurück, die dort erscheint:",
+1016: "Meine Antwort ist fertig, öffne diesen Link:",
+1017: "📤 Einladung bereit: schick sie deinem Freund. Wenn die Antwort kommt, tippe auf ihren Link oder füge sie unten ein.",
+1018: "Du hast die Einladung! Drücke \"Antwort senden\", schick sie deinem Freund und lass das Spiel offen.",
+1019: "↩️ Antwort erhalten: geh zurück zu dem Tab, in dem du den Raum erstellt hast, dein Freund verbindet sich von selbst. Falls nicht, füge den Link in das Feld neben \"Verbinden\" ein.",
+1020: "⚠️ Noch keine Verbindung: lasst beide das Spiel auf dem Bildschirm offen. Sonst sende eine neue Einladung.",
+1021: "der Code ist unvollständig oder beschädigt, kopiere ihn ganz",
 };
 
 // ======================================================================
@@ -3329,6 +3359,15 @@ I18N_DATA.fr = {
 1010: "Balles renvoyées : gauche {a} · droite {b}",
 1011: "Chacun lâche sa balle collée : W à gauche, ↑ ou un clic à droite. En bas s'affichent les points rapportés par chacun ; le meneur porte la 👑.",
 1012: "Points : gauche {a} · droite {b}",
+1013: "📤 Envoyer l'invitation",
+1014: "📤 Envoyer la réponse",
+1015: "On s'affronte dans Brick Breaker ? Ouvre le lien et renvoie-moi la réponse affichée :",
+1016: "Ma réponse est prête, ouvre ce lien :",
+1017: "📤 Invitation prête : envoie-la à ton ami. Quand sa réponse arrive, touche son lien ou colle-la ci-dessous.",
+1018: "Tu as reçu l'invitation ! Appuie sur \"Envoyer la réponse\", envoie-la à ton ami et garde le jeu ouvert.",
+1019: "↩️ Réponse reçue : retourne à l'onglet où tu as créé le salon, ton ami se connectera tout seul. Sinon, colle le lien dans la case à côté de \"Connecter\".",
+1020: "⚠️ Toujours pas connecté : gardez tous les deux le jeu ouvert à l'écran. Sinon, envoie une nouvelle invitation.",
+1021: "le code est incomplet ou abîmé, copie-le en entier",
 };
 
 // ======================================================================
@@ -3840,6 +3879,15 @@ I18N_DATA.es = {
 1010: "Bolas devueltas: izquierda {a} · derecha {b}",
 1011: "Cada uno suelta su bola pegada: W a la izquierda, ↑ o un clic a la derecha. Abajo se ve cuántos puntos ha ganado cada uno; quien va por delante lleva la 👑.",
 1012: "Puntos: izquierda {a} · derecha {b}",
+1013: "📤 Enviar invitación",
+1014: "📤 Enviar respuesta",
+1015: "¡Vamos a batirnos en Brick Breaker! Abre el enlace y envíame de vuelta la respuesta que aparece:",
+1016: "Mi respuesta está lista, abre este enlace:",
+1017: "📤 Invitación lista: envíasela a tu amigo. Cuando llegue su respuesta, toca el enlace o pégala abajo.",
+1018: "¡Tienes la invitación! Pulsa \"Enviar respuesta\", mándasela a tu amigo y deja el juego abierto.",
+1019: "↩️ Respuesta recibida: vuelve a la pestaña donde creaste la sala, tu amigo se conectará solo. Si no, pega el enlace en la casilla junto a \"Conectar\".",
+1020: "⚠️ Aún sin conexión: mantened los dos el juego abierto en pantalla. Si no funciona, envía una invitación nueva.",
+1021: "el código está incompleto o dañado, cópialo entero",
 };
 
 // ======================================================================
@@ -4351,6 +4399,15 @@ I18N_DATA.it = {
 1010: "Palle respinte: sinistra {a} · destra {b}",
 1011: "Ognuno lancia la propria palla incollata: W a sinistra, ↑ o un clic a destra. In basso si vedono i punti guadagnati da ciascuno; chi è in testa porta la 👑.",
 1012: "Punti: sinistra {a} · destra {b}",
+1013: "📤 Invia invito",
+1014: "📤 Invia risposta",
+1015: "Sfidiamoci a Brick Breaker! Apri il link e rimandami la risposta che appare:",
+1016: "La mia risposta è pronta, apri questo link:",
+1017: "📤 Invito pronto: invialo al tuo amico. Quando arriva la risposta, tocca il suo link o incollala qui sotto.",
+1018: "Hai ricevuto l'invito! Premi \"Invia risposta\", mandala al tuo amico e tieni aperto il gioco.",
+1019: "↩️ Risposta ricevuta: torna alla scheda in cui hai creato la stanza, il tuo amico si collegherà da solo. Altrimenti incolla il link nella casella accanto a \"Collega\".",
+1020: "⚠️ Ancora nessuna connessione: tenete entrambi il gioco aperto sullo schermo. Altrimenti invia un nuovo invito.",
+1021: "il codice è incompleto o danneggiato, copialo per intero",
 };
 
 // ======================================================================
@@ -4862,6 +4919,15 @@ I18N_DATA.pt = {
 1010: "Bolas rebatidas: esquerda {a} · direita {b}",
 1011: "Cada um solta a sua bola presa: W à esquerda, ↑ ou um clique à direita. Embaixo aparecem os pontos que cada um ganhou; quem está na frente leva a 👑.",
 1012: "Pontos: esquerda {a} · direita {b}",
+1013: "📤 Enviar convite",
+1014: "📤 Enviar resposta",
+1015: "Vamos duelar no Brick Breaker! Abra o link e me mande de volta a resposta que aparecer:",
+1016: "Minha resposta está pronta, abra este link:",
+1017: "📤 Convite pronto: envie ao seu amigo. Quando a resposta chegar, toque no link dela ou cole abaixo.",
+1018: "Você recebeu o convite! Aperte \"Enviar resposta\", mande ao seu amigo e deixe o jogo aberto.",
+1019: "↩️ Resposta recebida: volte à aba onde você criou a sala, seu amigo se conecta sozinho. Se não, cole o link na caixa ao lado de \"Conectar\".",
+1020: "⚠️ Ainda sem conexão: os dois devem manter o jogo aberto na tela. Se não adiantar, envie um novo convite.",
+1021: "o código está incompleto ou danificado, copie-o inteiro",
 };
 
 // ======================================================================
@@ -5373,6 +5439,15 @@ I18N_DATA.ru = {
 1010: "Отбито мячей: слева {a} · справа {b}",
 1011: "Прилипший мяч каждый отпускает сам: слева W, справа ↑ или щелчок. Внизу видно, кто сколько очков принёс; лидер носит 👑.",
 1012: "Очки: слева {a} · справа {b}",
+1013: "📤 Отправить приглашение",
+1014: "📤 Отправить ответ",
+1015: "Сразимся в Brick Breaker! Открой ссылку и пришли мне обратно ответ, который появится:",
+1016: "Мой ответ готов, открой эту ссылку:",
+1017: "📤 Приглашение готово: отправь его другу. Когда придёт ответ, нажми на его ссылку или вставь ниже.",
+1018: "Приглашение получено! Нажми «Отправить ответ», перешли его другу и не закрывай игру.",
+1019: "↩️ Ответ получен: вернись на вкладку, где создана комната, — друг подключится сам. Если нет, вставь ссылку в поле рядом с «Подключить».",
+1020: "⚠️ Всё ещё нет связи: держите игру открытой на экране у обоих. Если не поможет, отправь новое приглашение.",
+1021: "код неполный или повреждён, скопируй его целиком",
 };
 
 // ======================================================================
@@ -5884,6 +5959,15 @@ I18N_DATA.uk = {
 1010: "Відбито м'ячів: ліворуч {a} · праворуч {b}",
 1011: "Прилиплий м'яч кожен відпускає сам: ліворуч W, праворуч ↑ або клацання. Унизу видно, хто скільки очок приніс; лідер носить 👑.",
 1012: "Очки: ліворуч {a} · праворуч {b}",
+1013: "📤 Надіслати запрошення",
+1014: "📤 Надіслати відповідь",
+1015: "Позмагаймося в Brick Breaker! Відкрий посилання й надішли мені назад відповідь, що з'явиться:",
+1016: "Моя відповідь готова, відкрий це посилання:",
+1017: "📤 Запрошення готове: надішли його другові. Коли прийде відповідь, торкнися її посилання або встав нижче.",
+1018: "Запрошення отримано! Натисни «Надіслати відповідь», перешли її другові й не закривай гру.",
+1019: "↩️ Відповідь отримано: повернися на вкладку, де створено кімнату, — друг під'єднається сам. Якщо ні, встав посилання в поле поруч із «Під'єднати».",
+1020: "⚠️ Досі немає зв'язку: тримайте гру відкритою на екрані в обох. Якщо не допоможе, надішли нове запрошення.",
+1021: "код неповний або пошкоджений, скопіюй його повністю",
 };
 
 // ======================================================================
@@ -6395,6 +6479,15 @@ I18N_DATA.pl = {
 1010: "Odbite piłki: lewo {a} · prawo {b}",
 1011: "Każdy sam wypuszcza swoją przyklejoną piłkę: W po lewej, ↑ lub kliknięcie po prawej. Na dole widać, kto ile punktów zdobył; prowadzący nosi 👑.",
 1012: "Punkty: lewo {a} · prawo {b}",
+1013: "📤 Wyślij zaproszenie",
+1014: "📤 Wyślij odpowiedź",
+1015: "Zagrajmy starcie w Brick Breaker! Otwórz link i odeślij mi odpowiedź, która się pojawi:",
+1016: "Moja odpowiedź jest gotowa, otwórz ten link:",
+1017: "📤 Zaproszenie gotowe: wyślij je znajomemu. Gdy przyjdzie odpowiedź, dotknij jej linku albo wklej ją poniżej.",
+1018: "Masz zaproszenie! Naciśnij „Wyślij odpowiedź”, wyślij ją znajomemu i nie zamykaj gry.",
+1019: "↩️ Odpowiedź odebrana: wróć do karty, w której utworzono pokój, znajomy połączy się sam. Jeśli nie, wklej link w pole obok „Połącz”.",
+1020: "⚠️ Nadal brak połączenia: obaj trzymajcie grę otwartą na ekranie. Jeśli to nie pomoże, wyślij nowe zaproszenie.",
+1021: "kod jest niepełny lub uszkodzony, skopiuj go w całości",
 };
 
 // ======================================================================
@@ -6906,6 +6999,15 @@ I18N_DATA.nl = {
 1010: "Ballen teruggeslagen: links {a} · rechts {b}",
 1011: "Ieder laat de eigen plakkende bal zelf los: links met W, rechts met ↑ of een klik. Onderaan staat wie hoeveel punten heeft gehaald; wie voorstaat draagt de 👑.",
 1012: "Punten: links {a} · rechts {b}",
+1013: "📤 Uitnodiging sturen",
+1014: "📤 Antwoord sturen",
+1015: "Duel in Brick Breaker? Open de link en stuur me het antwoord terug dat verschijnt:",
+1016: "Mijn antwoord is klaar, open deze link:",
+1017: "📤 Uitnodiging klaar: stuur hem naar je vriend. Tik op de link in het antwoord of plak het hieronder.",
+1018: "Je hebt de uitnodiging! Druk op \"Antwoord sturen\", stuur het naar je vriend en houd het spel open.",
+1019: "↩️ Antwoord ontvangen: ga terug naar het tabblad waar je de kamer maakte, je vriend verbindt vanzelf. Zo niet, plak de link in het vak naast \"Verbinden\".",
+1020: "⚠️ Nog geen verbinding: houd allebei het spel open op het scherm. Stuur anders een nieuwe uitnodiging.",
+1021: "de code is onvolledig of beschadigd, kopieer hem helemaal",
 };
 
 // ======================================================================
@@ -7417,6 +7519,15 @@ I18N_DATA.sv = {
 1010: "Returnerade bollar: vänster {a} · höger {b}",
 1011: "Var och en släpper sin egen fastnade boll: W till vänster, ↑ eller ett klick till höger. Längst ner syns hur många poäng var och en har tagit; ledaren bär 👑.",
 1012: "Poäng: vänster {a} · höger {b}",
+1013: "📤 Skicka inbjudan",
+1014: "📤 Skicka svar",
+1015: "Ska vi duellera i Brick Breaker? Öppna länken och skicka tillbaka svaret som visas:",
+1016: "Mitt svar är klart, öppna den här länken:",
+1017: "📤 Inbjudan klar: skicka den till din vän. När svaret kommer, tryck på dess länk eller klistra in det nedan.",
+1018: "Du har fått inbjudan! Tryck på \"Skicka svar\", skicka det till din vän och håll spelet öppet.",
+1019: "↩️ Svar mottaget: gå tillbaka till fliken där du skapade rummet, din vän ansluter av sig själv. Annars klistrar du in länken i rutan bredvid \"Anslut\".",
+1020: "⚠️ Fortfarande ingen anslutning: ha båda spelet öppet på skärmen. Hjälper det inte, skicka en ny inbjudan.",
+1021: "koden är ofullständig eller skadad, kopiera hela",
 };
 
 // ======================================================================
@@ -7928,6 +8039,15 @@ I18N_DATA.el = {
 1010: "Μπάλες που γύρισαν: αριστερά {a} · δεξιά {b}",
 1011: "Ο καθένας αφήνει τη δική του κολλημένη μπάλα: W αριστερά, ↑ ή κλικ δεξιά. Κάτω φαίνεται πόσους πόντους έφερε ο καθένας· όποιος προηγείται φοράει το 👑.",
 1012: "Πόντοι: αριστερά {a} · δεξιά {b}",
+1013: "📤 Στείλε πρόσκληση",
+1014: "📤 Στείλε απάντηση",
+1015: "Πάμε μονομαχία στο Brick Breaker! Άνοιξε τον σύνδεσμο και στείλε μου πίσω την απάντηση που θα βγει:",
+1016: "Η απάντησή μου είναι έτοιμη, άνοιξε αυτόν τον σύνδεσμο:",
+1017: "📤 Η πρόσκληση είναι έτοιμη: στείλ' την στον φίλο σου. Όταν έρθει η απάντηση, πάτα τον σύνδεσμό της ή επικόλλησέ την παρακάτω.",
+1018: "Πήρες την πρόσκληση! Πάτα \"Στείλε απάντηση\", στείλ' την στον φίλο σου και κράτα το παιχνίδι ανοιχτό.",
+1019: "↩️ Η απάντηση ελήφθη: γύρνα στην καρτέλα όπου έφτιαξες το δωμάτιο, ο φίλος σου θα συνδεθεί μόνος του. Αλλιώς επικόλλησε τον σύνδεσμο στο πλαίσιο δίπλα στο \"Σύνδεση\".",
+1020: "⚠️ Ακόμα χωρίς σύνδεση: κρατήστε και οι δύο το παιχνίδι ανοιχτό στην οθόνη. Αλλιώς στείλε νέα πρόσκληση.",
+1021: "ο κωδικός είναι ελλιπής ή κατεστραμμένος, αντίγραψέ τον ολόκληρο",
 };
 
 // ======================================================================
@@ -8439,6 +8559,15 @@ I18N_DATA.cs = {
 1010: "Odražené míčky: vlevo {a} · vpravo {b}",
 1011: "Přilepený míček si každý pouští sám: vlevo W, vpravo ↑ nebo kliknutí. Dole je vidět, kdo získal kolik bodů; vedoucí nosí 👑.",
 1012: "Body: vlevo {a} · vpravo {b}",
+1013: "📤 Poslat pozvánku",
+1014: "📤 Poslat odpověď",
+1015: "Dáme si souboj v Brick Breakeru! Otevři odkaz a pošli mi zpět odpověď, která se objeví:",
+1016: "Moje odpověď je hotová, otevři tento odkaz:",
+1017: "📤 Pozvánka je připravená: pošli ji kamarádovi. Až přijde odpověď, klepni na její odkaz nebo ji vlož níže.",
+1018: "Máš pozvánku! Stiskni „Poslat odpověď“, pošli ji kamarádovi a nech hru otevřenou.",
+1019: "↩️ Odpověď přijata: vrať se na kartu, kde jsi vytvořil místnost, kamarád se připojí sám. Když ne, vlož odkaz do pole vedle „Připojit“.",
+1020: "⚠️ Pořád bez spojení: oba nechte hru otevřenou na obrazovce. Když to nepomůže, pošli novou pozvánku.",
+1021: "kód je neúplný nebo poškozený, zkopíruj ho celý",
 };
 
 // ======================================================================
@@ -8950,6 +9079,15 @@ I18N_DATA.ro = {
 1010: "Mingi returnate: stânga {a} · dreapta {b}",
 1011: "Fiecare își eliberează mingea lipită: W în stânga, ↑ sau un clic în dreapta. Jos se vede câte puncte a adus fiecare; cine conduce poartă 👑.",
 1012: "Puncte: stânga {a} · dreapta {b}",
+1013: "📤 Trimite invitația",
+1014: "📤 Trimite răspunsul",
+1015: "Hai la duel în Brick Breaker! Deschide linkul și trimite-mi înapoi răspunsul care apare:",
+1016: "Răspunsul meu e gata, deschide acest link:",
+1017: "📤 Invitația e gata: trimite-o prietenului tău. Când vine răspunsul, atinge linkul lui sau lipește-l mai jos.",
+1018: "Ai primit invitația! Apasă „Trimite răspunsul”, trimite-l prietenului și ține jocul deschis.",
+1019: "↩️ Răspuns primit: întoarce-te la fila în care ai creat camera, prietenul se conectează singur. Dacă nu, lipește linkul în caseta de lângă „Conectează”.",
+1020: "⚠️ Încă fără conexiune: țineți amândoi jocul deschis pe ecran. Dacă nu ajută, trimite o invitație nouă.",
+1021: "codul este incomplet sau deteriorat, copiază-l în întregime",
 };
 
 // ======================================================================
@@ -9461,6 +9599,15 @@ I18N_DATA.hu = {
 1010: "Visszaütött labdák: bal {a} · jobb {b}",
 1011: "A tapadó labdát mindenki maga engedi el: bal oldalon W, jobb oldalon ↑ vagy kattintás. Alul látszik, ki hány pontot szerzett; a vezető viseli a 👑 jelet.",
 1012: "Pont: bal {a} · jobb {b}",
+1013: "📤 Meghívó küldése",
+1014: "📤 Válasz küldése",
+1015: "Párbajozzunk a Brick Breakerben! Nyisd meg a linket, és küldd vissza nekem a megjelenő választ:",
+1016: "Kész a válaszom, nyisd meg ezt a linket:",
+1017: "📤 Kész a meghívó: küldd el a barátodnak. Ha megjön a válasza, koppints a linkjére, vagy illeszd be alább.",
+1018: "Megkaptad a meghívót! Nyomd meg a „Válasz küldése” gombot, küldd el a barátodnak, és hagyd nyitva a játékot.",
+1019: "↩️ Válasz megérkezett: menj vissza arra a lapra, ahol a szobát létrehoztad, a barátod magától kapcsolódik. Ha nem, illeszd be a linket a „Kapcsolódás” melletti mezőbe.",
+1020: "⚠️ Még nincs kapcsolat: mindketten tartsátok nyitva a játékot a képernyőn. Ha nem segít, küldj új meghívót.",
+1021: "a kód hiányos vagy sérült, másold ki az egészet",
 };
 
 // ======================================================================
@@ -9972,6 +10119,15 @@ I18N_DATA.az = {
 1010: "Qaytarılan toplar: sol {a} · sağ {b}",
 1011: "Yapışan topu hər kəs özü buraxır: soldakı W, sağdakı ↑ və ya klik ilə. Aşağıda kimin neçə xal qazandırdığı yazılır; öndə olan 👑 daşıyır.",
 1012: "Xal: sol {a} · sağ {b}",
+1013: "📤 Dəvəti göndər",
+1014: "📤 Cavabı göndər",
+1015: "Gəl Brick Breaker-də döyüşək! Keçidi aç, çıxan cavabı mənə geri göndər:",
+1016: "Cavabım hazırdır, bu keçidi aç:",
+1017: "📤 Dəvət hazırdır: dostuna göndər. Cavabı gələndə keçidinə toxun və ya aşağı yapışdır.",
+1018: "Dəvəti aldın! \"Cavabı göndər\" düyməsinə bas, cavabı dostuna yolla və oyunu açıq saxla.",
+1019: "↩️ Cavab alındı: otağı qurduğun vərəqə qayıt, dostun özü qoşulacaq. Olmasa, keçidi \"Qoş\" düyməsinin yanındakı qutuya yapışdır.",
+1020: "⚠️ Hələ qoşulmayıb: ikiniz də oyunu ekranda açıq saxlayın. Kömək etməsə, yeni dəvət göndər.",
+1021: "kod natamam və ya zədəlidir, başdan sona kopyala",
 };
 
 // ======================================================================
@@ -10483,6 +10639,15 @@ I18N_DATA.ar = {
 1010: "الكرات المردودة: يسار {a} · يمين {b}",
 1011: "كل لاعب يطلق كرته الملتصقة: W لليسار، و↑ أو نقرة لليمين. في الأسفل تظهر نقاط كل لاعب، والمتقدم يحمل 👑.",
 1012: "النقاط: يسار {a} · يمين {b}",
+1013: "📤 أرسل الدعوة",
+1014: "📤 أرسل الرد",
+1015: "لنتواجه في Brick Breaker! افتح الرابط وأعد إليّ الرد الذي يظهر لك:",
+1016: "ردي جاهز، افتح هذا الرابط:",
+1017: "📤 الدعوة جاهزة: أرسلها إلى صديقك. عندما يصل رده، المس رابطه أو الصقه في الأسفل.",
+1018: "وصلتك الدعوة! اضغط \"أرسل الرد\" وأرسله إلى صديقك وأبقِ اللعبة مفتوحة.",
+1019: "↩️ وصل الرد: عد إلى علامة التبويب التي أنشأت فيها الغرفة، وسيتصل صديقك تلقائيًا. وإلا فالصق الرابط في الخانة بجانب \"اتصال\".",
+1020: "⚠️ لم يتم الاتصال بعد: أبقيا اللعبة مفتوحة على الشاشة عند كليكما. وإلا فأرسل دعوة جديدة.",
+1021: "الرمز ناقص أو تالف، انسخه كاملًا",
 };
 
 // ======================================================================
@@ -10994,6 +11159,15 @@ I18N_DATA.fa = {
 1010: "توپ‌های برگردانده: چپ {a} · راست {b}",
 1011: "هر کس توپ چسبیدهٔ خودش را رها می‌کند: چپ با W، راست با ↑ یا کلیک. پایین صفحه نوشته هر کس چند امتیاز آورده؛ نفر جلوتر 👑 دارد.",
 1012: "امتیاز: چپ {a} · راست {b}",
+1013: "📤 فرستادن دعوت",
+1014: "📤 فرستادن پاسخ",
+1015: "بیا در Brick Breaker نبرد کنیم! پیوند را باز کن و پاسخی را که می‌آید برایم بفرست:",
+1016: "پاسخم آماده است، این پیوند را باز کن:",
+1017: "📤 دعوت آماده است: برای دوستت بفرست. وقتی پاسخش آمد، روی پیوندش بزن یا پایین بچسبان.",
+1018: "دعوت رسید! «فرستادن پاسخ» را بزن، برای دوستت بفرست و بازی را باز نگه دار.",
+1019: "↩️ پاسخ رسید: به زبانه‌ای برگرد که اتاق را در آن ساختی، دوستت خودش وصل می‌شود. اگر نشد، پیوند را در کادر کنار «اتصال» بچسبان.",
+1020: "⚠️ هنوز وصل نشده: هر دو بازی را روی صفحه باز نگه دارید. اگر نشد، دعوت تازه بفرست.",
+1021: "کد ناقص یا خراب است، همه‌اش را کپی کن",
 };
 
 // ======================================================================
@@ -11505,6 +11679,15 @@ I18N_DATA.hi = {
 1010: "लौटाई गेंदें: बायाँ {a} · दायाँ {b}",
 1011: "चिपकी गेंद हर कोई खुद छोड़ता है: बायाँ W से, दायाँ ↑ या क्लिक से। नीचे दिखता है किसने कितने अंक दिलाए; आगे वाले के पास 👑 होता है।",
 1012: "अंक: बायाँ {a} · दायाँ {b}",
+1013: "📤 निमंत्रण भेजो",
+1014: "📤 जवाब भेजो",
+1015: "चलो Brick Breaker में मुकाबला करें! लिंक खोलो और जो जवाब आए वह मुझे वापस भेजो:",
+1016: "मेरा जवाब तैयार है, यह लिंक खोलो:",
+1017: "📤 निमंत्रण तैयार है: दोस्त को भेजो। जवाब आने पर उसके लिंक पर टैप करो या नीचे पेस्ट करो।",
+1018: "निमंत्रण मिल गया! \"जवाब भेजो\" दबाओ, दोस्त को भेजो और खेल खुला रखो।",
+1019: "↩️ जवाब मिल गया: उस टैब पर लौटो जहाँ कमरा बनाया था, दोस्त अपने आप जुड़ जाएगा। न जुड़े तो लिंक को \"जोड़ो\" के पास वाले बॉक्स में पेस्ट करो।",
+1020: "⚠️ अभी तक नहीं जुड़ा: दोनों खेल को स्क्रीन पर खुला रखो। फिर भी न हो तो नया निमंत्रण भेजो।",
+1021: "कोड अधूरा या खराब है, पूरा कॉपी करो",
 };
 
 // ======================================================================
@@ -12016,6 +12199,15 @@ I18N_DATA.id = {
 1010: "Bola dikembalikan: kiri {a} · kanan {b}",
 1011: "Masing-masing melepas bola lengketnya sendiri: W di kiri, ↑ atau klik di kanan. Di bawah terlihat berapa poin yang diraih tiap pemain; yang unggul memakai 👑.",
 1012: "Poin: kiri {a} · kanan {b}",
+1013: "📤 Kirim undangan",
+1014: "📤 Kirim balasan",
+1015: "Ayo duel di Brick Breaker! Buka tautannya dan kirim balik balasan yang muncul kepadaku:",
+1016: "Balasanku siap, buka tautan ini:",
+1017: "📤 Undangan siap: kirim ke temanmu. Saat balasannya datang, ketuk tautannya atau tempel di bawah.",
+1018: "Undangan diterima! Tekan \"Kirim balasan\", kirim ke temanmu, dan biarkan gim tetap terbuka.",
+1019: "↩️ Balasan diterima: kembali ke tab tempat kamu membuat ruang, temanmu akan tersambung sendiri. Jika tidak, tempel tautan di kotak sebelah \"Sambungkan\".",
+1020: "⚠️ Masih belum tersambung: kalian berdua biarkan gim terbuka di layar. Jika tidak berhasil, kirim undangan baru.",
+1021: "kode tidak lengkap atau rusak, salin seluruhnya",
 };
 
 // ======================================================================
@@ -12527,6 +12719,15 @@ I18N_DATA.vi = {
 1010: "Bóng đỡ được: trái {a} · phải {b}",
 1011: "Mỗi người tự thả quả bóng dính của mình: bên trái W, bên phải ↑ hoặc nhấp chuột. Phía dưới ghi mỗi người kiếm được bao nhiêu điểm; ai dẫn trước đội 👑.",
 1012: "Điểm: trái {a} · phải {b}",
+1013: "📤 Gửi lời mời",
+1014: "📤 Gửi trả lời",
+1015: "Đấu Brick Breaker đi! Mở liên kết rồi gửi lại cho mình câu trả lời hiện ra:",
+1016: "Câu trả lời của mình đã sẵn sàng, mở liên kết này:",
+1017: "📤 Lời mời đã sẵn sàng: gửi cho bạn của bạn. Khi có trả lời, chạm vào liên kết đó hoặc dán vào bên dưới.",
+1018: "Bạn đã nhận lời mời! Nhấn \"Gửi trả lời\", gửi cho bạn mình và giữ trò chơi mở.",
+1019: "↩️ Đã nhận trả lời: quay lại thẻ nơi bạn tạo phòng, bạn của bạn sẽ tự kết nối. Nếu không, dán liên kết vào ô cạnh \"Kết nối\".",
+1020: "⚠️ Vẫn chưa kết nối: cả hai hãy giữ trò chơi mở trên màn hình. Nếu không được, gửi lời mời mới.",
+1021: "mã bị thiếu hoặc hỏng, hãy sao chép toàn bộ",
 };
 
 // ======================================================================
@@ -13038,6 +13239,15 @@ I18N_DATA.zh = {
 1010: "接球数：左 {a} · 右 {b}",
 1011: "粘住的球各自放出：左边按 W，右边按 ↑ 或点击。底部显示每人得了多少分，领先者戴 👑。",
 1012: "得分：左 {a} · 右 {b}",
+1013: "📤 发送邀请",
+1014: "📤 发送回复",
+1015: "来 Brick Breaker 对战吧！打开链接，把出现的回复发回给我：",
+1016: "我的回复好了，打开这个链接：",
+1017: "📤 邀请已准备好：发给朋友。收到回复后，点它的链接或粘贴到下面。",
+1018: "收到邀请！点“发送回复”，发给朋友，并保持游戏打开。",
+1019: "↩️ 已收到回复：回到你创建房间的标签页，朋友会自动连接。如果没有，把链接粘贴到“连接”旁边的框里。",
+1020: "⚠️ 仍未连接：你们俩都让游戏保持在屏幕上打开。还不行就发新的邀请。",
+1021: "代码不完整或已损坏，请完整复制",
 };
 
 // ======================================================================
@@ -13549,6 +13759,15 @@ I18N_DATA.ja = {
 1010: "返したボール：左 {a} · 右 {b}",
 1011: "くっついたボールはそれぞれ自分で放つ：左はW、右は↑かクリック。下にそれぞれが稼いだ点が出て、リードしている方に👑がつく。",
 1012: "得点：左 {a} · 右 {b}",
+1013: "📤 招待を送る",
+1014: "📤 返信を送る",
+1015: "Brick Breakerで対戦しよう！リンクを開いて、出てきた返信を送り返して：",
+1016: "返信の準備ができたよ。このリンクを開いて：",
+1017: "📤 招待の準備ができました：友だちに送ってください。返信が届いたらリンクをタップするか、下に貼り付けてください。",
+1018: "招待が届きました！「返信を送る」を押して友だちに送り、ゲームは開いたままにしてください。",
+1019: "↩️ 返信を受け取りました：ルームを作ったタブに戻ると、友だちが自動で接続します。だめなら「接続」の横の欄にリンクを貼り付けてください。",
+1020: "⚠️ まだ接続できません：二人ともゲームを画面に開いたままにしてください。だめなら新しい招待を送ってください。",
+1021: "コードが欠けているか壊れています。全部コピーしてください",
 };
 
 // ======================================================================
@@ -14060,6 +14279,15 @@ I18N_DATA.ko = {
 1010: "받아낸 공: 왼쪽 {a} · 오른쪽 {b}",
 1011: "붙은 공은 각자 놓아: 왼쪽은 W, 오른쪽은 ↑ 또는 클릭. 아래에 각자 얻은 점수가 나오고, 앞선 쪽이 👑를 써.",
 1012: "점수: 왼쪽 {a} · 오른쪽 {b}",
+1013: "📤 초대 보내기",
+1014: "📤 답장 보내기",
+1015: "Brick Breaker에서 대결하자! 링크를 열고 나오는 답장을 나에게 다시 보내 줘:",
+1016: "내 답장이 준비됐어, 이 링크를 열어 줘:",
+1017: "📤 초대가 준비됐습니다: 친구에게 보내세요. 답장이 오면 링크를 누르거나 아래에 붙여 넣으세요.",
+1018: "초대를 받았습니다! \"답장 보내기\"를 눌러 친구에게 보내고 게임을 열어 두세요.",
+1019: "↩️ 답장을 받았습니다: 방을 만든 탭으로 돌아가면 친구가 자동으로 연결됩니다. 안 되면 \"연결\" 옆 칸에 링크를 붙여 넣으세요.",
+1020: "⚠️ 아직 연결되지 않았습니다: 두 사람 모두 게임을 화면에 열어 두세요. 그래도 안 되면 새 초대를 보내세요.",
+1021: "코드가 빠졌거나 손상됐습니다. 전체를 복사하세요",
 };
 
 // ======================================================================
@@ -22058,7 +22286,7 @@ const saveVs = () => store.set("bb_versus", vsCfg);
 const battle = { active: false, online: false, ranked: false, over: false, players: [], clock: 0, duration: 180, countdown: 0,
                  charge: 0, results: null, feed: [], syncAt: 0, uiAt: 0, myPlace: 0, rated: null };
 // myId: oynanan maçtaki kimlik (botlu maçta "me") · roomId: odadaki kimlik; odadayken botlu maç açmak onu bozmaz
-const net = { role: null, myId: "me", roomId: "me", peers: new Map(), slots: [], hostLink: null, nextGuest: 1, slotSeq: 1, lobby: [] };
+const net = { role: null, myId: "me", roomId: "me", peers: new Map(), slots: [], hostLink: null, nextGuest: 1, lobby: [] };
 const pById = id => battle.players.find(p => p.id === id);
 const meP = () => pById(net.myId);
 const fmtTime = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
@@ -22281,13 +22509,24 @@ async function packCode(prefix, obj) {
   for (const b of bytes) bin += String.fromCharCode(b);
   return prefix + "Z" + btoa(bin);
 }
+// Web adresinden oynanıyorsa kod bağlantı olarak gider (#bbo= davet, #bba= cevap): dokunan arkadaşta oyun açılıp işi kendisi yapar
+const netWeb = /^https?:$/.test(location.protocol);
+const netLink = code => location.href.split("#")[0] + "#" + code.slice(0, 3).toLowerCase() + "=" + code.slice(5).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
+// Kutulara kodun kendisi, bağlantısı ya da ikisinden birinin geçtiği bütün mesaj yapıştırılabilir
+function findCode(prefix, s) {
+  const link = s.match(new RegExp("#" + prefix.slice(0, 3).toLowerCase() + "=([\\w-]+)"));
+  if (link) return prefix + link[1].replace(/-/g, "+").replace(/_/g, "/");
+  return s.startsWith(prefix) ? s : (s.match(new RegExp(prefix + "[\\w+/=]+")) || [s])[0];
+}
 async function unpackCode(prefix, code) {
-  code = code.trim();
+  code = findCode(prefix, code.trim());
   if (!code.startsWith(prefix)) throw new Error(tr("kod türü yanlış"));
-  const body = atob(code.slice(prefix.length + 1));
-  if (code[prefix.length] !== "Z") return JSON.parse(decodeURIComponent(escape(body)));
-  const stream = new Blob([Uint8Array.from(body, c => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-  return JSON.parse(await new Response(stream).text());
+  try {
+    const body = atob(code.slice(prefix.length + 1));
+    if (code[prefix.length] !== "Z") return JSON.parse(decodeURIComponent(escape(body)));
+    const stream = new Blob([Uint8Array.from(body, c => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return JSON.parse(await new Response(stream).text());
+  } catch (e) { throw new Error(tr("kod eksik ya da bozuk, baştan sona kopyala")); }
 }
 function waitIce(pc) {
   if (pc.iceGatheringState === "complete") return Promise.resolve();
@@ -22319,6 +22558,7 @@ setInterval(() => {
   const now = performance.now(), dt = Math.min((now - netTickAt) / 1000, 2), slept = now - netTickAt > 5000;
   netTickAt = now;
   if (!net.role) return;
+  for (const s of net.role === "host" ? net.slots : [net.hostLink]) knock(s, now);
   if (document.hidden && battle.active && battle.online) for (let t = 0; t < dt; t += 0.05) updateBattle(0.05);   // arka sekmede saat ve botlar durmasın
   for (const s of netLinks()) {
     if (slept) s.seen = now;                      // uyuyan bizdik: karşı tarafı suçlama
@@ -22326,6 +22566,23 @@ setInterval(() => {
     if (s.pings && battle.active && battle.online && !battle.over && now - s.seen > NET_SILENCE * 1000) onPeerClosed(s);
   }
 }, 1000);
+// Cevap mesajla gittiği için dakikalar sonra gelebilir; tarayıcı ise yanıt alamayınca 15 sn sonra denemeyi bırakır, modem de açtığı
+// kapıyı kapatır. Bağlanana dek karşı tarafın adresleri 8 sn'de bir, yeni bir kimlikle yeniden verilir (aynı kimlikli adres yok sayılıyor).
+const KNOCK_EVERY = 8000, KNOCK_MAX = 15 * 60000, KNOCK_HINT = 30000;
+function knock(s, now) {
+  if (!s || !s.sdp || s.gone || (s.dc && s.dc.readyState === "open") || s.pc.signalingState === "closed") return;
+  s.knockFrom = s.knockFrom || now;
+  if (net.role === "host" && !s.hinted && now - s.knockFrom > KNOCK_HINT) { s.hinted = true; netStatus(tr("⚠️ Hâlâ bağlanamadı: ikiniz de oyunu ekranda açık tutun. Olmazsa yeni davet gönder.")); }
+  if (now - (s.knockAt || s.knockFrom) < KNOCK_EVERY || now - s.knockFrom > KNOCK_MAX || /^(connected|completed)$/.test(s.pc.iceConnectionState)) return;
+  s.knockAt = now;
+  s.knocks = (s.knocks || 0) + 1;
+  for (const c of s.sdp.match(/candidate:[^\r\n]+/g) || []) {
+    const f = c.split(" ");
+    f[0] = "candidate:" + (7000 + s.knocks);
+    f[3] = Math.max(1, +f[3] - s.knocks);
+    s.pc.addIceCandidate({ candidate: f.join(" "), sdpMLineIndex: 0 }).catch(() => {});
+  }
+}
 const sayBye = () => { for (const s of netLinks()) try { chanSend(s, { t: "bye" }); } catch (e) {} };
 window.addEventListener("pagehide", sayBye);
 function onPeerClosed(slot) {
@@ -22349,8 +22606,9 @@ function onPeerClosed(slot) {
 }
 async function hostInvite() {
   if (net.peers.size >= MAX_GUESTS) throw new Error(tr("oda dolu (en çok 4 oyuncu)"));
-  const pc = new RTCPeerConnection(RTC_CFG), slot = { pc, dc: null, id: null, name: null, token: net.slotSeq++ };
+  const pc = new RTCPeerConnection(RTC_CFG), slot = { pc, dc: null, id: null, name: null, token: 1 + Math.floor(Math.random() * 1e9) };   // rastgele: eski bir odanın geciken cevabı yeni daveti yakmasın
   net.slots.push(slot);
+  net.shown = slot;                               // kutuda duran davet
   setupChannel(slot, pc.createDataChannel("bb"));
   await pc.setLocalDescription(await pc.createOffer());
   await waitIce(pc);
@@ -22361,6 +22619,7 @@ async function hostAcceptAnswer(code) {
   if (!s) throw new Error(tr("bu cevap koduna ait davet yok"));
   if (s.pc.remoteDescription) throw new Error(tr("bu davet zaten kullanıldı"));
   await s.pc.setRemoteDescription({ type: "answer", sdp });
+  s.sdp = sdp;
 }
 async function guestJoin(code) {
   const { sdp, slot } = await unpackCode("BBO1:", code);
@@ -22368,6 +22627,7 @@ async function guestJoin(code) {
   const pc = new RTCPeerConnection(RTC_CFG), link = (net.hostLink = { pc, dc: null, id: "h" });
   pc.ondatachannel = e => setupChannel(link, e.channel);
   await pc.setRemoteDescription({ type: "offer", sdp });
+  link.sdp = sdp;
   await pc.setLocalDescription(await pc.createAnswer());
   await waitIce(pc);
   return packCode("BBA1:", { sdp: pc.localDescription.sdp, slot });
@@ -22430,6 +22690,7 @@ function handleNet(slot, m) {
       net.peers.set(slot.id, slot);
       chanSend(slot, { t: "welcome", id: slot.id });
       netStatus(tr("✅ {name} bağlandı.", { name: slot.name }));
+      if (net.shown === slot) { $("net-offer").value = ""; $("net-send").hidden = true; }      // bu davet kullanıldı: ikinci arkadaşa gitmesin
       broadcastLobby();
     } else if (m.t === "st" && slot.id === m.id) {
       const p = pById(m.id);
@@ -22518,32 +22779,102 @@ for (const b of versusPanel.querySelectorAll("[data-lb]")) b.addEventListener("c
 onClick("vs-start", startBotBattle);
 onClick("rank-start", startRankedBattle);
 onClick("rank-career", () => togglePanel(careerPanel, renderCareer));
-const setRole = (role, msg) => { netLeave(); net.role = role; if (role === "host") net.roomId = "h"; netStatus(msg); refreshVersusUI(); };
-onClick("net-host", () => setRole("host", tr("🏠 Oda kuruldu. \"Davet kodu oluştur\"a bas, kodu arkadaşına gönder.")));
+const setRole = (role, msg) => {
+  netLeave();
+  net.role = role;
+  if (role === "host") net.roomId = "h";
+  for (const id of ["net-offer", "net-answer", "net-invcode", "net-answercode"]) $(id).value = "";
+  $("net-send").hidden = $("net-reply").hidden = true;
+  netStatus(msg);
+  refreshVersusUI();
+};
+onClick("net-host", () => { setRole("host", tr("🏠 Oda kuruldu. \"Davet kodu oluştur\"a bas, kodu arkadaşına gönder.")); makeInvite(); });
 onClick("net-join", () => setRole("guest", tr("🔗 Arkadaşının davet kodunu yapıştır, cevap kodunu ona geri gönder.")));
 onClick("net-leave", () => setRole(null, tr("Odadan ayrıldın.")));
-// Kodu üret, kutuya yaz, panoya kopyalamayı dene
-async function makeCode(boxId, producer, okMsg, manualMsg, errMsg) {
+// İki kod: oda sahibinin daveti, misafirin cevabı. box: kutu, send: gönder düğmesi, msg: bağlantının önündeki söz
+const NET_INVITE = { box: "net-offer", send: "net-send", make: hostInvite, err: tr("Davet oluşturulamadı"),
+  msg: tr("Brick Breaker'da kapışalım! Bağlantıyı aç, çıkan cevabı bana geri gönder:"),
+  ready: tr("📤 Davet hazır: arkadaşına gönder. Cevabı gelince bağlantısına dokun ya da aşağı yapıştır."),
+  copied: tr("📋 Davet kodu panoya kopyalandı — arkadaşına gönder, cevap kodunu aşağı yapıştır."),
+  manual: tr("Davet kodunu kopyalayıp arkadaşına gönder, gelen cevap kodunu aşağı yapıştır.") };
+const NET_ANSWER = { box: "net-answercode", send: "net-reply", make: () => guestJoin($("net-invcode").value), err: tr("Davet kodu geçersiz"),
+  msg: tr("Cevabım hazır, bu bağlantıyı aç:"),
+  ready: tr("Daveti aldın! \"Cevabı gönder\"e bas, cevabı arkadaşına yolla ve oyunu açık tut."),
+  copied: tr("📋 Cevap kodu panoya kopyalandı — oda sahibine gönder."),
+  manual: tr("Cevap kodunu kopyalayıp oda sahibine gönder.") };
+const netText = k => (netWeb ? k.msg + "\n" : "") + $(k.box).value;
+const netCopy = k => { if (navigator.clipboard) navigator.clipboard.writeText(netText(k)).then(() => netStatus(k.copied), () => {}); };
+// Kodu üret, kutuya yaz, panoya kopyalamayı dene (telefonda paylaşım menüsü "gönder" düğmesiyle açılır)
+async function makeCode(k) {
+  const box = $(k.box), role = net.role;
+  box.value = "";
+  $(k.send).hidden = true;
   netStatus(tr("⏳ Kod hazırlanıyor…"));
   try {
-    const box = $(boxId);
-    box.value = await producer();
+    const code = await k.make();
+    if (net.role !== role) return;                // bu arada odadan çıkıldı
+    box.value = netWeb ? netLink(code) : code;
+    $(k.send).hidden = false;
     box.select();
-    netStatus(manualMsg);
-    if (navigator.clipboard) navigator.clipboard.writeText(box.value).then(() => netStatus(okMsg), () => {});
-  } catch (err) { netStatus("⚠️ " + errMsg + ": " + err.message); }
+    netStatus(netWeb ? k.ready : k.manual);
+    if (!(netWeb && lastInputTouch)) netCopy(k);
+  } catch (err) { netStatus("⚠️ " + k.err + ": " + err.message); }
 }
-onClick("net-invite", () => makeCode("net-offer", hostInvite, tr("📋 Davet kodu panoya kopyalandı — arkadaşına gönder, cevap kodunu aşağı yapıştır."),
-  tr("Davet kodunu kopyalayıp arkadaşına gönder, gelen cevap kodunu aşağı yapıştır."), tr("Davet oluşturulamadı")));
-onClick("net-mkanswer", () => makeCode("net-answercode", () => guestJoin($("net-invcode").value), tr("📋 Cevap kodu panoya kopyalandı — oda sahibine gönder."),
-  tr("Cevap kodunu kopyalayıp oda sahibine gönder."), tr("Davet kodu geçersiz")));
-onClick("net-accept", async () => {
+function sendCode(k) {
+  $(k.box).select();                              // pano izni yoksa elle kopyalansın
+  if (lastInputTouch && navigator.share) navigator.share({ text: netText(k) }).catch(e => { if (e.name !== "AbortError") netCopy(k); });
+  else netCopy(k);
+}
+const makeInvite = () => makeCode(NET_INVITE);
+onClick("net-invite", makeInvite);
+onClick("net-mkanswer", () => makeCode(NET_ANSWER));
+onClick("net-send", () => sendCode(NET_INVITE));
+onClick("net-reply", () => sendCode(NET_ANSWER));
+async function acceptAnswer(code) {
   try {
-    await hostAcceptAnswer($("net-answer").value);
+    await hostAcceptAnswer(code);
     $("net-answer").value = "";
     netStatus(tr("⏳ Bağlanılıyor…"));
   } catch (err) { netStatus(tr("⚠️ Cevap kodu geçersiz: {err}", { err: err.message })); }
+}
+onClick("net-accept", () => acceptAnswer($("net-answer").value));
+// Oda sahibi cevap bağlantısına dokununca oyun yeni sekmede açılır: cevap depoya bırakılır, odanın açık olduğu sekme alır
+let netTaking = Promise.resolve();
+liveLoad("bb_netans", () => {
+  const list = store.get("bb_netans", []);
+  if (net.role !== "host" || !Array.isArray(list) || !list.length) return;
+  netTaking = netTaking.then(async () => {
+    for (const code of list) {
+      const a = await unpackCode("BBA1:", String(code)).catch(() => null), slot = a && net.slots.find(s => s.token === a.slot);
+      if (!slot) continue;                        // başka odanın cevabı
+      store.set("bb_netans", store.get("bb_netans", []).filter(c => c !== code));
+      if (!slot.sdp) await acceptAnswer(code);
+    }
+  });
 });
+function showNet(msg) {
+  if (versusPanel.hidden) togglePanel(versusPanel, refreshVersusUI);
+  if (msg) netStatus(msg);
+  netStatusEl.scrollIntoView({ block: "center" });
+}
+function openNetLink() {
+  const link = location.hash, kind = (/^#(bbo|bba)=/.exec(link) || [])[1];
+  if (!kind) return;
+  try { history.replaceState({ bb: 0 }, "", location.href.split("#")[0]); } catch (e) {}
+  if (liveOnline()) return;                       // süren maç bozulmasın
+  if (kind === "bbo") {
+    setRole("guest", "");
+    $("net-invcode").value = link;
+    showNet();
+    makeCode(NET_ANSWER).then(() => showNet());
+  } else if (net.role === "host") { showNet(); acceptAnswer(link); }
+  else unpackCode("BBA1:", link).then(() => {
+    store.set("bb_netans", [...store.get("bb_netans", []), link].slice(-6));
+    showNet(tr("↩️ Cevap alındı: odayı kurduğun sekmeye dön, arkadaşın kendiliğinden bağlanır. Olmazsa bağlantıyı \"Bağla\"nın yanındaki kutuya yapıştır."));
+  }, err => showNet(tr("⚠️ Cevap kodu geçersiz: {err}", { err: err.message })));
+}
+window.addEventListener("hashchange", openNetLink);
+setTimeout(openNetLink);                          // bütün modüller yüklenince
 onClick("net-start", startNetBattle);
 calmAsks.push(askTwice("lb-clear", tr("Emin misin? Tekrar tıkla"), () => {
   leaderboard[lbMode] = [];
