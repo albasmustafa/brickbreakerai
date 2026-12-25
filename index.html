@@ -71,6 +71,15 @@ body.focus.zonehint #touchhint { display: block; }
   body.big canvas { width: min(calc(100vw - 8px), calc((100vh - 8px) * 4 / 3)); width: min(calc(100vw - 8px), calc((100dvh - 8px) * 4 / 3)); }
 }
 
+/* Yan tutulan telefonda menü, oyun sonu ve pakt seçimi: tuval tüm yükseklikte solda, düğmeler sağda (altta dursalar tuval 130 piksele iniyordu) */
+@media (orientation: landscape) and (max-height: 540px) and (pointer: coarse) {
+  body:not(.big):not(.fsplay) { display: grid; grid-template-columns: auto minmax(0, 340px); grid-auto-rows: min-content; align-content: center; justify-content: center; gap: 8px 12px; padding: 4px; }
+  body:not(.big):not(.fsplay) #arena { grid-column: 1; grid-row: 1 / span 9; align-self: start; position: sticky; top: 4px; }
+  body:not(.big):not(.fsplay) :is(#arena, canvas) { width: min(calc(100vw - 196px), calc((100vh - 8px) * 4 / 3)); width: min(calc(100vw - 196px), calc((100dvh - 8px) * 4 / 3)); }
+  body:not(.big):not(.fsplay) :is(#toolbar, #mediabar, #pactbar) { grid-column: 2; width: auto; max-width: none; }
+  body:not(.big) #pactbar .pact-label { white-space: normal; }
+}
+
 /* Araç çubuğu ve medya çubuğu */
 #toolbar, #mediabar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; width: 800px; max-width: calc(100vw - 32px); }
 #toolbar { width: max-content; max-width: calc(100vw - 32px); }   /* 9 düğme tek satıra sığsın */
@@ -609,7 +618,8 @@ function lgrad(x0, y0, x1, y1, stops, g = ctx) {
 // Yazı en çok maxW genişliğe sığar: çevirilerde uzun metin taşmaz, yazı boyutu küçülür
 // Telefonda tuval 370 px'e iner: yazılar okunmaz olmasın diye skor alanı ve kartlar büyütülür
 let smallUi = false;
-const measureUi = () => { smallUi = canvas.clientWidth > 0 && canvas.clientWidth < 520; };
+const coarse = window.matchMedia ? matchMedia("(pointer: coarse)") : { matches: false };
+const measureUi = () => { smallUi = canvas.clientWidth > 0 && canvas.clientWidth < (coarse.matches ? 600 : 520); };   // büyük telefon yan tutulunca tuval 563 px
 window.addEventListener("resize", measureUi);
 if (window.ResizeObserver) new ResizeObserver(measureUi).observe(canvas);
 const uiK = () => (smallUi ? 1.5 : 1);
