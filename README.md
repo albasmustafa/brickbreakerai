@@ -236,6 +236,7 @@ Kendi bölümünü çiz, test et ve arkadaşınla paylaş.
 - **Klavye ve oyun kolu:** oklar kareler arasında gezer, Enter / boşluk (kolda A) seçili tuğlayı koyar; silmek için Silgi seçilir.
 - **Paylaşılan bağlantı** oyun zaten açıkken de çalışır: bölüm editöre yüklenir, oyun duraklar, yarım kalan çizimin “Geri al” ile döner. Bozuk bağlantıda uyarı çıkar.
 - **▶ Test et** bölümü hemen oynatır. Test koşusu rekora ve kariyere sayılmaz; bitince editöre geri dönersin.
+- **⏱ Süre yarışı:** her çizimin en iyi süresi saklanır (`bb_edtimes`; tuğlalar değişince yeniden başlar) ve kodla, bağlantıyla birlikte gider. Arkadaşın bölümü açınca **🎯 Geçilecek süre** görünür, geçerse bildirim çıkar. Oyun sonundaki **📤** de bölümün bağlantısını paylaşır. Eski kodlar aynen çalışır.
 - **💾 Kaydet** ile bu cihazda 30 bölüme kadar saklanır. Aynı adda başka bir bölümün varsa üstüne yazmadan önce sorar; **🗑 Sil** iki dokunuşla onaylıdır (tema ve hayalet silmede de öyle).
 - **📤 Kodu al** `BBL1:` kodu, **🔗 Bağlantı** tıklanınca bölümü açan bir adres verir. Gelen kodu kutuya yapıştırıp **📥 Yükle**.
 
