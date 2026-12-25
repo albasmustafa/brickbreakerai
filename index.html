@@ -11299,7 +11299,7 @@ let theme = (() => {
   return validTheme(t) ? t : { ...THEMES[(parseInt(store.get("bb_theme", 0)) || 0) % THEMES.length] }; // eski sürüm: hazır tema sırası
 })();
 const T = () => theme;
-const hpColor = hp => (cvdOn() ? CVD_HP[clamp(hp, 1, 3)] : hp === 3 ? T().b3 : hp === 2 ? T().b2 : T().b1);
+const hpColor = hp => (cvdOn() ? CVD_HP[clamp(hp, 1, 3)] : hp >= 3 ? T().b3 : hp === 2 ? T().b2 : T().b1);
 
 // Tema hem tuvali hem sayfa arayüzünü (CSS değişkenleri) boyar
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');   // mobil tarayıcı çubuğu da temayla uyumlu olsun
@@ -11821,7 +11821,7 @@ function makeBrick(r, c, ch) {
   if (b.twin) b.wasTwin = true;
   if (b.virus) b.spreadAt = 0;
   if (b.healer) b.healPulseAt = 0;
-  b.maxHp = b.hp;
+  b.maxHp = b.baseHp = b.hp;      // baseHp: buz, virüs ve zırh maxHp'yi büyütür; tuğlanın asıl canı bu
   return b;
 }
 // Özel tuğlaların rengi temadan bağımsız sabit kimlik taşır
@@ -11864,7 +11864,7 @@ function seedVirusBricks(count = pactMods().virusBricks) {
   const plain = plainBricks();
   for (let i = 0; i < count && plain.length; i++) {
     const b = plain.splice((gameRandom() * plain.length) | 0, 1)[0];
-    Object.assign(b, BRICK_TYPES.V, { hp: 2, maxHp: 2, spreadAt: 0, cracks: null, colFade: 0 });
+    Object.assign(b, BRICK_TYPES.V, { hp: 2, maxHp: 2, baseHp: 2, spreadAt: 0, cracks: null, colFade: 0 });
   }
 }
 
@@ -14353,15 +14353,18 @@ function hitUfo() {
   addFloater(u.x + u.w / 2, u.y - 10, tr("UFO DÜŞTÜ! +750"), "#80ffdb");
   dropPowerupAt(u.x + u.w / 2, u.y + u.h, true);
 }
-// DİRİLİŞ: kırılmış 3 tuğla geri gelir (içinde top olanlar hariç)
+// DİRİLİŞ: kırılmış 3 tuğla bölüm başındaki haliyle geri gelir (içinde top olanlar hariç)
 function reviveBricks() {
   const dead = bricks.filter(b => b.dead && !b.unbreakable && b.y + BRICK.h < 400 &&   // inen duvarda rakete çok yakın olan dönmez
     !balls.some(ba => ba.x + ba.r > b.x && ba.x - ba.r < b.x + BRICK.w && ba.y + ba.r > b.y && ba.y - ba.r < b.y + BRICK.h));
   for (let i = 0; i < 3 && dead.length; i++) {
     const b = dead.splice((gameRandom() * dead.length) | 0, 1)[0];
-    Object.assign(b, { dead: false, hp: b.maxHp, cracks: null, flash: 1 });
+    Object.assign(b, { dead: false, hp: b.baseHp, maxHp: b.baseHp, cracks: null, flash: 1, frozen: false, infFlash: 0, healAt: 0, spreadAt: 0, healPulseAt: 0 });
+    if (b.armored) b.armorHp = b.maxArmor;
+    if (b.wasTwin) b.twin = true;
     spawnParticles(b.x, b.y, CURSE_COLOR, 10);
   }
+  linkTwins();                  // dirilen ikizler yeniden eşlenir
 }
 // ZIRHLANMA: tuğlalar +1 dayanıklılık (en çok 3)
 function armorBricks() {
@@ -17214,7 +17217,7 @@ function codexBump(id) {
   }
 }
 const brickCodexKey = b => b.unbreakable ? "X" : b.explosive ? "E" : b.electric ? "Z" : b.gold ? "$" : b.splitter ? "+" : b.regen ? "H"
-  : b.armored ? "A" : b.wasTwin ? "T" : b.ice ? "I" : b.virus ? "V" : b.healer ? "S" : String(b.maxHp);
+  : b.armored ? "A" : b.wasTwin ? "T" : b.ice ? "I" : b.virus ? "V" : b.healer ? "S" : String(b.baseHp);
 
 // --- Koleksiyon paneli ---
 const codexPanel = $("codexpanel"), codexGrid = $("codex-grid"), codexProgress = $("codex-progress"), codexNote = $("codex-note");
@@ -18835,7 +18838,7 @@ function pactFair(m) {
 // Pakt, bölüm kurulduktan sonra seçilir: bedeli o anki bölüme de işle (sonrakiler kurulurken zaten uygulanır)
 function pactToLevel(m) {
   if (m.brickHpAdd) for (const b of plainBricks()) {
-    b.hp = b.maxHp = clamp(b.maxHp + m.brickHpAdd, 1, 3);
+    b.hp = b.maxHp = b.baseHp = clamp(b.maxHp + m.brickHpAdd, 1, 3);
   }
   if (m.virusBricks) seedVirusBricks(m.virusBricks);
   if (m.noCurses && director.challenge && director.challenge.id === "curse") startDirectorChallenge(state.level);   // lanetsiz lanet görevi olmaz

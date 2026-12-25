@@ -55,7 +55,7 @@ Bu dosya, modüllere ayrılmış proje sürümünden derlenir: `/run/media/albas
 - **Efektler:** her isabette tuğla bir an parlar; kırılmada parçacık + dönen parçalar; kenar vuruşu/patlama/kayıp ekranı sarsar; top izi.
 - **Rekor:** `localStorage` (`bb_highscore`), oyun sonunda "YENİ REKOR" işareti.
 
-## Bölümler (29)
+## Bölümler (30)
 
 - **1–11. bölümler:** harita bölümleri (satır = sıra, karakter = tuğla türü); 5. ve 10. bölüm boss, 11. bölüm *Siber Labirent*. Yeni nesil tuğlalar 2/6/9/11. bölümlerde gelir.
 - **CORE/BREAK (12. bölüm):** koyu arka planda tam **3379 turuncu pikselden** dairesel çekirdek; x3 ve ↔ (geniş raket) küpleri çok denemede birikir, temizleyince **ALL CLEAR!** + top saçılımı.
@@ -131,7 +131,7 @@ Oyun sırasında rastgele aralıklarla bir **lanet** gelir: ekranın ortasında 
 | ZIK ZIK top | 8 sn | Topun uçuş yolu dalgalanır; nişan almak zorlaşır |
 | Tavan çöküyor | anlık | Tüm tuğlalar bir sıra aşağı iner (piksel duvarlarda çıkmaz) |
 | Düşen duvar | 12 sn | Duvar ~4 sn'de bir sıra iner; bitirmeden düşersek raket tehlikede (piksel duvarlarda çıkmaz) |
-| Diriliş | anlık | Kırılmış 3 tuğla geri gelir (duvar indiyse inmiş yerlerine) |
+| Diriliş | anlık | Kırılmış 3 tuğla bölüm başındaki haliyle geri gelir: kalkanı dolu, ikizi bağlı, buzu çözülmüş (duvar indiyse inmiş yerlerine) |
 | Zırhlanma | anlık | Tuğlalar +1 dayanıklılık kazanır (en çok 3) |
 | UFO baskını | anlık | Geçen UFO kötü kapsül bırakır; 2 vuruşta düşer, +750 ve iyi kapsül |
 
