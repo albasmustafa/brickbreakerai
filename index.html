@@ -11941,7 +11941,7 @@ function buildLevel(n) {
   seedVirusBricks();       // VİRÜS SALGINI paktı: klasik koşuda da her bölümde virüs ekler (pakt yoksa dokunmaz)
   linkTwins();
   state.boss = def.boss ? makeBoss(def.boss, cycle) : null;
-  buildPixelWall(!song && def.pixel);   // TÜNEL FIRTINASI duvarı (diğer bölümlerde kapanır)
+  buildPixelWall(!song && def.pixel, cdef || song ? 0 : cycle);   // TÜNEL FIRTINASI duvarı (diğer bölümlerde kapanır)
   buildZones(n);
   state.buildFade = 0;          // tuğlalar satır satır belirsin
   state.lvStart = null; state.lvCombo = 0;   // bölüm sonu kartı: süre ilk fırlatışta başlar
@@ -13249,7 +13249,14 @@ const PX_GREENS = ["#2fbf4f", "#35c956", "#2bb549", "#3dd25e", "#29b247", "#43d8
 const PX_YELLOWS = ["#ffd60a", "#ffdd26", "#f9cd08", "#ffe34d", "#f2c506", "#ffe86a"];    // Ejder Arenası: sarı tuğlalar
 const PX_REDS = ["#e63946", "#ea4350", "#df323f", "#ef505c", "#d92c39", "#f25b66"];       // Labirent: kırmızı ızgara
 const PX_PALETTES = { core: PX_ORANGES, h: PX_GREENS, ejder: PX_YELLOWS, labirent: PX_REDS };
-const PX_COLORS = () => PX_PALETTES[pxWall.mode] || PX_BLUES;
+// Sonraki turlarda (31. bölümden sonra) duvarın rengi değişir: mor · nane · gül · limon; sonra başa döner
+const PX_TOURS = [
+  ["#8b3ff0", "#9a55f5", "#a868ff", "#7d34dd", "#b37bff", "#9148ea"], ["#12b89a", "#1cc9a9", "#26d9b8", "#0fa88c", "#3fe3c5", "#17c0a1"],
+  ["#e8407f", "#f0528d", "#f7659c", "#d93673", "#ff7dae", "#e54a86"], ["#86c232", "#93cf3f", "#a1dc4d", "#79b328", "#b1e862", "#8bc938"],
+];
+const PX_COLORS = () => (pxWall.tour ? PX_TOURS[(pxWall.tour - 1) % PX_TOURS.length] : PX_PALETTES[pxWall.mode] || PX_BLUES);
+// Siluet düşmanlar: H Duvarı'nda hep, sonraki turlarda altı açık bütün piksel duvarlarda
+const pxHasFoes = () => pxWall.mode === "h" || (pxWall.tour > 0 && !["ejder", "labirent"].includes(pxWall.mode));
 const CUBE_KINDS = {
   plus: { label: "+3", color: "#ffd60a" }, mul: { label: "x3", color: "#ff8c1a" },
   fire: { label: "▲", color: "#ff6b35" },                                                  // koridor küpü: ateş
@@ -13504,7 +13511,8 @@ function pxBeam() {                          // Kamehameha: Goku'nun ellerinden 
   ctx.restore();
 }
 
-function buildPixelWall(on) {
+function buildPixelWall(on, tour = 0) {
+  pxWall.tour = on ? tour : 0;
   Object.assign(pxWall, { sfxAt: -1, enterSfxAt: -1, clankAt: -1, giftWait: 0, active: !!on, mode: on || null, burns: [], cubes: [], dirty: [], pend: 0, flushAt: 0, statAcc: 0, entered: false, chained: false,
                           finale: false, storm: false, maxed: false, won: false, peak: 1,
                           zones: null, juice: !!PX_SKIN[on], foes: [], foeSpawns: 0, foeTimer: 0, ki: 0, beam: null });
@@ -13994,7 +14002,7 @@ function pxGift(dt) {
 function pxUpdate(dt) {
   const P = pxWall;
   if (!P.active) return;
-  if (P.mode === "h") pxFoes(dt);
+  if (pxHasFoes()) pxFoes(dt);
   pxGift(dt);
   if (P.mode === "ejder") pxKi();
   if (P.burns.length) {                               // zincir cephesi ilerler
@@ -14174,7 +14182,7 @@ function drawPixelWall() {
   ctx.globalAlpha = 1;
   for (const q of P.cubes) if (q.st === "fall") drawCube(q.x, q.y, q, q.rot, 1);
   if (P.mode === "ejder") { pxGround(); pxDuel(); pxKiBar(); if (P.beam) pxBeam(); }   // zemin, dövüş, Ki barı, Kamehameha
-  if (P.mode === "h") for (const f of P.foes) {
+  if (pxHasFoes()) for (const f of P.foes) {
     const img = pxFoeSprite(f.kind * 2 + (Math.floor(f.t * 6) % 2)), fw = img.width / DPR, fh = img.height / DPR;
     ctx.drawImage(img, f.x - fw / 2, f.y + Math.sin(f.t * 3) * 8 - fh / 2, fw, fh);
   }
