@@ -55,6 +55,7 @@ Bu dosya, modüllere ayrılmış proje sürümünden derlenir: `/run/media/albas
 - **Ağır çekim:** son tuğla kırılınca ve boss ölünce zaman yavaşlar, ekran hafif yakınlaşır; büyük patlamalarda an donması.
 - **Efektler:** her isabette tuğla bir an parlar; kırılmada parçacık + dönen parçalar; kenar vuruşu/patlama/kayıp ekranı sarsar; top izi.
 - **Rekor:** `localStorage` (`bb_highscore`), oyun sonunda "YENİ REKOR" işareti.
+- **Yeni tuğla tanıtımı:** bölümde daha önce hiç kırmadığın özel bir tuğla varsa, top fırlatılmadan önce adı ve ne yaptığı yazar (en çok 3 tür, telefonda 2; bir kez kırınca bir daha çıkmaz). Günlük koşuda ve kapışmada çıkmaz.
 
 ## Bölümler (30)
 

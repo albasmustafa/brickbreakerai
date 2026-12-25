@@ -16954,6 +16954,31 @@ function drawPowerHint() {
   outlinedText(h.text, W / 2, H - 120, smallUi ? "bold 24px monospace" : "bold 15px monospace", h.bad ? "#ff4d6d" : "#ffffff");
   ctx.globalAlpha = 1;
 }
+// Bölüm başında: henüz hiç kırılmamış özel tuğla türleri, ne yaptıklarıyla (en çok 3, telefonda 2; bir kez kırılınca bir daha çıkmaz)
+function drawBrickIntro() {
+  if (state.lvStart != null || battle.active || run.daily || !pactBar.hidden) return;
+  const fresh = [];
+  for (const c of CODEX_BRICKS) {
+    if (fresh.length === (smallUi ? 2 : 3) || "123".includes(c.key) || codexCard(c.id).count) continue;
+    const b = bricks.find(q => !q.dead && brickCodexKey(q) === c.key);
+    if (b) fresh.push([b, c]);
+  }
+  if (!fresh.length) return;
+  const px = smallUi ? 23 : 13, rowH = smallUi ? 64 : 24, bw = smallUi ? 60 : 34, maxT = W - 60 - bw - 34;
+  const fit = t => { const font = fitFont(t, "bold " + px + "px monospace", maxT); ctx.font = font; return [t, font, ctx.measureText(t).width]; };
+  const rows = fresh.map(([b, c]) => [b, smallUi ? [fit(c.name), fit(c.desc)] : [fit(c.name + ": " + c.desc)]]);   // telefonda ad ve açıklama ayrı satırda
+  const w = Math.max(...rows.flatMap(q => q[1].map(l => l[2]))) + bw + 34, h = rows.length * rowH + 12, x = W / 2 - w / 2, y = H - (smallUi ? 172 : 150) - h;
+  fillRR(x, y, w, h, 10, hexToRgba(T().board, 0.88));
+  ctx.strokeStyle = hexToRgba(T().accent, 0.6);
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  rows.forEach(([b, lines], i) => {
+    const cy = y + 6 + (i + 0.5) * rowH;
+    blitBrick(brickSprite(brickColor(b), brickKind(b)), x + 12, cy - BRICK.h * bw / BRICK.w / 2, bw / BRICK.w);
+    lines.forEach(([t, font], l) => text(t, x + 22 + bw, cy + px * 0.35 + (l - (lines.length - 1) / 2) * 28, font, lines.length > 1 && !l ? T().b2 : T().text, "left", maxT));
+  });
+  ctx.textAlign = "center";
+}
 function drawScreens() {
   drawPowerHint();
   const pulse = 0.65 + 0.35 * Math.sin(state.time * 4), m = state.mode;
@@ -16999,6 +17024,7 @@ function drawScreens() {
   } else if (m === "serve" && battle.active && battle.countdown > 0) {
     drawCountdown();
   } else if (m === "serve") {
+    drawBrickIntro();
     ctx.globalAlpha = pulse;
     outlinedText(lastInputPad ? tr("topu fırlat: {k}", { k: "A" }) : lastInputTouch ? tr("topu fırlat: dokun") : tr("topu fırlat: tıkla / boşluk"), W / 2, H - 90, smallUi ? "bold 30px monospace" : "bold 17px monospace", T().text);
     ctx.globalAlpha = 1;
