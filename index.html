@@ -19040,7 +19040,8 @@ const saveVs = () => store.set("bb_versus", vsCfg);
 
 const battle = { active: false, online: false, ranked: false, over: false, players: [], clock: 0, duration: 180, countdown: 0,
                  charge: 0, results: null, feed: [], syncAt: 0, uiAt: 0, myPlace: 0, rated: null };
-const net = { role: null, myId: "me", peers: new Map(), slots: [], hostLink: null, nextGuest: 1, slotSeq: 1, lobby: [] };
+// myId: oynanan maçtaki kimlik (botlu maçta "me") · roomId: odadaki kimlik; odadayken botlu maç açmak onu bozmaz
+const net = { role: null, myId: "me", roomId: "me", peers: new Map(), slots: [], hostLink: null, nextGuest: 1, slotSeq: 1, lobby: [] };
 const pById = id => battle.players.find(p => p.id === id);
 const meP = () => pById(net.myId);
 const fmtTime = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
@@ -19087,6 +19088,13 @@ function startRankedBattle() {
 }
 // Kapışmadan çık (sonuç ekranından menüye dönerken ya da yeni maç öncesi); bitmemiş dereceli maç son sıra sayılır
 function closeBattle() {
+  if (liveOnline()) {           // odada kalıp başka moda geçti: öbür oyuncular donuk bir rakip görmesin
+    if (net.role === "guest") battleEliminated();
+    else if (net.role === "host") {
+      Object.assign(meP() || {}, { alive: false, lives: 0, elimAt: battle.clock });
+      netBroadcast({ t: "end", quit: true, list: ranking().map(({ id, name, color, score, alive, kind }) => ({ id, name, color, score, alive, kind })) });
+    }
+  }
   if (battle.active && !battle.over) careerAbandon();
   Object.assign(battle, { active: false, over: false, players: [], results: null });
   oppPanel.hidden = true;
@@ -19102,7 +19110,7 @@ function endBattle(remoteList) {
   if (battle.over) return;
   battle.over = true;
   const list = remoteList || ranking().map(({ id, name, color, score, alive, kind }) => ({ id, name, color, score, alive, kind }));
-  if (!remoteList && net.role === "host") netBroadcast({ t: "end", list });
+  if (!remoteList && net.role === "host" && battle.online) netBroadcast({ t: "end", list });
   battle.results = list;
   battle.myPlace = list.findIndex(p => p.id === net.myId) + 1;
   state.lbRank = recordScore("kapisma", { score: state.score, level: state.level, place: battle.myPlace, of: list.length });
@@ -19219,7 +19227,7 @@ function updateBattle(dt) {
       } else if (Math.ceil(battle.countdown) !== before && before <= 3) sfx("countdown");
     } else {
       battle.clock += dt;
-      if (net.role !== "guest") { for (const p of battle.players) if (p.kind === "bot") simBot(p, dt); checkBattleEnd(); }
+      if (!(net.role === "guest" && battle.online)) { for (const p of battle.players) if (p.kind === "bot") simBot(p, dt); checkBattleEnd(); }
     }
   }
   if (battle.online && now >= battle.syncAt) { battle.syncAt = now + 250; netSync(); }
@@ -19310,7 +19318,7 @@ function onPeerClosed(slot) {
   if (net.role === "host" && slot.id) {
     net.peers.delete(slot.id);
     const p = pById(slot.id);
-    if (p && p.alive && battle.active && !battle.over) { eliminate(p); pushFeed("{name} bağlantısı koptu", { name: p.name }); checkBattleEnd(); }
+    if (p && p.alive && liveOnline()) { eliminate(p); pushFeed("{name} bağlantısı koptu", { name: p.name }); checkBattleEnd(); }
     netStatus(tr("⚠️ {name} ayrıldı.", { name: slot.name || tr("Bir oyuncu") }));
     broadcastLobby();
   } else if (net.role === "guest") {
@@ -19318,8 +19326,8 @@ function onPeerClosed(slot) {
     netStatus(tr("⚠️ Oda sahibiyle bağlantı koptu."));
     net.lobby = [];
     renderLobby();
-    if (battle.active) toast(tr("⚠️ Oda sahibiyle bağlantı koptu."), "", "#ff4d6d");
-    if (battle.active && !battle.over) { careerVoidMatch(); endBattle(); }
+    if (battle.active && battle.online) toast(tr("⚠️ Oda sahibiyle bağlantı koptu."), "", "#ff4d6d");
+    if (liveOnline()) { careerVoidMatch(); endBattle(); }
   }
 }
 async function hostInvite() {
@@ -19350,7 +19358,7 @@ async function guestJoin(code) {
 function netLeave() {
   sayBye();
   for (const s of [...net.slots, net.hostLink]) if (s) { s.gone = true; setTimeout(() => { try { s.pc.close(); } catch (e) {} }, 300); }   // veda yola çıksın
-  Object.assign(net, { role: null, myId: "me", slots: [], hostLink: null, lobby: [], nextGuest: 1 });
+  Object.assign(net, { role: null, myId: "me", roomId: "me", slots: [], hostLink: null, lobby: [], nextGuest: 1 });
   net.peers.clear();
   if (battle.active && battle.online) { closeBattle(); toMenu(); }   // koşu klasik oyun gibi sürüp kaydın ve rekorun üstüne yazmasın
 }
@@ -19368,11 +19376,13 @@ function startNetBattle() {
     const skill = vsCfg.skill === "karisik" ? "usta" : vsCfg.skill;
     roster.push({ id: "b" + (i + 1), name: names[i], kind: "bot", skill, lp: BOT_SKILL[skill].elo, color: PLAYER_COLORS[roster.length % PLAYER_COLORS.length] });
   }
+  closeBattle();                // süren maçın bitişi, yeni maçın başlangıcından önce yola çıksın
   netBroadcast({ t: "start", players: roster, dur: vsCfg.dur, ranked: vsCfg.ranked });
   beginNetBattle(roster, vsCfg.dur, vsCfg.ranked);
 }
 function beginNetBattle(roster, dur, ranked) {
   closeBattle();
+  net.myId = net.roomId;
   startBattle(roster.map(r => makePlayer(r.id, r.name, r.color, r.id === net.myId ? "me" : r.kind === "bot" ? "bot" : "human", r.skill, r.lp)), true, dur, ranked);
 }
 // Skor eşitlemesi: misafir kendi durumunu yollar, oda sahibi herkesinkini (botlar dahil) yayınlar
@@ -19413,10 +19423,11 @@ function handleNet(slot, m) {
       if (p && p.alive) { p.score = num(m.score); eliminate(p); checkBattleEnd(); }
     }
   } else if (net.role === "guest") {
-    if (m.t === "welcome") net.myId = m.id;
+    if (m.t === "welcome") net.roomId = m.id;
     else if (m.t === "roster") { net.lobby = (m.players || []).map(p => ({ ...p, name: String(p.name).slice(0, 16) })); renderLobby(); }
     else if (m.t === "start") beginNetBattle(m.players || [], num(m.dur) || 180, !!m.ranked);
-    else if (m.t === "sts" && battle.active) {
+    else if (!(battle.active && battle.online)) return;   // gerisi maçın iletileri: misafir o sırada başka mod oynuyorsa ona dokunmaz
+    else if (m.t === "sts") {
       for (const r of m.list || []) {
         const p = r.id !== net.myId && pById(r.id);
         if (p) Object.assign(p, { score: num(r.score), level: num(r.level), lives: num(r.lives), alive: !!r.alive, left: num(r.left), elimAt: num(r.elimAt), debuffUntil: num(r.debuffUntil) });
@@ -19428,7 +19439,10 @@ function handleNet(slot, m) {
       if (m.p && typeof m.p === "object") for (const k in m.p) p[k] = String(m.p[k]).slice(0, 30);
       if (typeof m.k === "string") pushFeed(m.k.slice(0, 80), p, true); else pushFeed(String(m.text).slice(0, 60), null, true);
     }
-    else if (m.t === "end") endBattle(m.list || []);
+    else if (m.t === "end" && !battle.over) {
+      if (m.quit) { toast(tr("⚠️ {name} ayrıldı.", { name: (pById("h") || {}).name || tr("Bir oyuncu") }), "", "#ff4d6d"); careerVoidMatch(); }   // oda sahibi maçı bıraktı: puan işlemez
+      endBattle(m.list || []);
+    }
   }
 }
 
@@ -19472,7 +19486,7 @@ function refreshVersusUI() {
   renderLeaderboard();
 }
 const renderLobby = () => $("net-players").replaceChildren(...(net.role === "host" ? lobbyPlayers() : net.lobby).map(p =>
-  el("span", { className: "netp", textContent: (p.id === "h" ? "🏠 " : "👤 ") + p.name + (p.id === net.myId ? " " + tr("(sen)") : "") + (Number.isFinite(p.lp) ? " · " + tierTag(p.lp) : "") })));
+  el("span", { className: "netp", textContent: (p.id === "h" ? "🏠 " : "👤 ") + p.name + (p.id === net.roomId ? " " + tr("(sen)") : "") + (Number.isFinite(p.lp) ? " · " + tierTag(p.lp) : "") })));
 function renderLeaderboard() {
   const row = (tag, cells) => el("tr", {}, ...cells.map(c => el(tag, { textContent: c })));
   const kap = lbMode === "kapisma", rows = leaderboard[lbMode].map((r, i) => {
@@ -19487,7 +19501,7 @@ for (const b of versusPanel.querySelectorAll("[data-lb]")) b.addEventListener("c
 onClick("vs-start", startBotBattle);
 onClick("rank-start", startRankedBattle);
 onClick("rank-career", () => togglePanel(careerPanel, renderCareer));
-const setRole = (role, msg) => { netLeave(); net.role = role; if (role === "host") net.myId = "h"; netStatus(msg); refreshVersusUI(); };
+const setRole = (role, msg) => { netLeave(); net.role = role; if (role === "host") net.roomId = "h"; netStatus(msg); refreshVersusUI(); };
 onClick("net-host", () => setRole("host", tr("🏠 Oda kuruldu. \"Davet kodu oluştur\"a bas, kodu arkadaşına gönder.")));
 onClick("net-join", () => setRole("guest", tr("🔗 Arkadaşının davet kodunu yapıştır, cevap kodunu ona geri gönder.")));
 onClick("net-leave", () => setRole(null, tr("Odadan ayrıldın.")));
