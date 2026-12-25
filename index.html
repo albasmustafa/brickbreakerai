@@ -56,7 +56,7 @@ body.tall canvas { width: min(800px, 100vw - 16px); }
 body.tallmenu canvas { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }      /* menüyü parmakla kaydırınca sayfa kayar */
 @media (orientation: portrait) and (pointer: coarse) {      /* düğmeler satırı doldurur: iki kenar düz durur. Ses ipucu gerekmez: ilk dokunuş zaten açar */
   #toolbar { width: calc(100vw - 16px); max-width: 800px; }
-  #toolbar button { flex: 1 1 auto; }
+  #toolbar button, #toolpair { flex: 1 1 auto; }
   #audiohint { display: none; }
 }
 /* Açılış ekranı: dosya inerken (yavaş ağda birkaç sn) boş tuval ve çalışmayan düğmeler yerine; oyun hazır olunca body.ready kapatır */
@@ -118,6 +118,8 @@ body.tall.focus :is(#toolbar, #mediabar) { display: none; }      /* sayfa ekrand
 /* Araç çubuğu ve medya çubuğu */
 #toolbar, #mediabar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; width: 800px; max-width: calc(100vw - 32px); }
 #toolbar { width: max-content; max-width: calc(100vw - 32px); }   /* 9 düğme tek satıra sığsın */
+#toolpair { display: flex; gap: 6px; }       /* 🖥️ ve 🎥 hep yan yana: alt satırda tek simge kalmasın */
+#toolpair:not(:has(button:not([hidden]))) { display: none; }
 #toolbar .badge { margin-left: 6px; padding: 1px 6px; border-radius: 8px; font-size: 11px; font-weight: bold; background: #1a1a2e; color: #ffd166; box-shadow: 0 0 0 1px #ffd166; }
 #toolbar .badge[hidden] { display: none; }
 /* Oyun akarken düğmeler geri çekilir, üstüne gelince açılır */
@@ -630,7 +632,10 @@ function setRenderScale(d) {
 }
 setRenderScale(DPR);
 
-const STEP = 1 / 120;                        // sabit fizik adımı (120 Hz)
+const STEP = 1 / 120;                        // fizik adımının hedefi (120 Hz)
+// Süreyi eşit adımlara böler: ekran kaç Hz olursa olsun her karede tam o kareye düşen yol alınır. Sabit adım 75, 90 ve 144 Hz'de
+// kimi karede bir, kimi karede iki ya da sıfır düşüyordu: top titriyor, ağır çekim her ekranda takılıyordu
+const eachStep = (t, fn) => { const n = Math.max(1, Math.round(t / STEP)); for (let i = 0; i < n; i++) fn(t / n); };
 const BASE_SPEED = 340, MAX_SPEED = 640;     // topun bölüm başı ve en yüksek hızı (px/s)
 const PADDLE_H = 14, PADDLE_W = 100, PADDLE_WIDE = 160;
 const SLOW_FACTOR = 0.65, SLOW_TIME = 8, WIDE_TIME = 10;
@@ -740,9 +745,13 @@ function lgrad(x0, y0, x1, y1, stops, g = ctx) {
 }
 // Yazı en çok maxW genişliğe sığar: çevirilerde uzun metin taşmaz, yazı boyutu küçülür
 // Telefonda tuval 370 px'e iner: yazılar okunmaz olmasın diye skor alanı ve kartlar büyütülür
-let smallUi = false;
+let smallUi = false, fieldK = 1;     // fieldK: düşen kapsül ve küplerin büyütmesi (1.8: dik telefon, 1: 680 pikselden geniş tuval)
 const coarse = window.matchMedia ? matchMedia("(pointer: coarse)") : { matches: false };
-const measureUi = () => { smallUi = canvas.clientWidth > 0 && canvas.clientWidth < (coarse.matches ? 600 : 520); };   // büyük telefon yan tutulunca tuval 563 px
+const measureUi = () => {
+  const w = canvas.clientWidth;
+  smallUi = w > 0 && w < (coarse.matches ? 600 : 520);         // büyük telefon yan tutulunca tuval 563 px
+  fieldK = w > 0 ? clamp(680 / w, 1, 1.8) : 1;
+};
 window.addEventListener("resize", measureUi);
 if (window.ResizeObserver) new ResizeObserver(measureUi).observe(canvas);
 const uiK = () => (smallUi ? 1.5 : 1);
@@ -16434,7 +16443,11 @@ function pickPower(goodOnly) {
   for (const [k, p] of entries) if ((r -= p.w) < 0) return k;
   return "W";
 }
-const dropPower = (x, y, type) => powerups.push({ x: x - 31, y, w: 62, h: 18, vy: 150 * fallMul(), type });
+// Telefonda kapsül 29×8 piksele iniyor, yazısı okunmuyordu: küçük tuvalde büyük düşer (yakalama alanı da onunla büyür)
+function dropPower(x, y, type, vy = 150) {
+  const w = 62 + 37.5 * (fieldK - 1), h = 18 * fieldK;
+  powerups.push({ x: clamp(x - w / 2, 4, W - w - 4), y, w, h, vy: vy * fallMul(), type });
+}
 const dropPowerupAt = (x, y, goodOnly) => dropPower(x, y, pickPower(goodOnly));
 function applyPower(type) {
   const P = POWERS[type];
@@ -16758,10 +16771,10 @@ function moveRescue(b, dt) {
   const m = mag();
   b.dx = (b.x < W / 2 ? 0.25 : -0.25) * m;     // sahanın içine doğru, dike yakın
   b.dy = Math.sqrt(m * m - b.dx * b.dx);
+  const ox = b.x, oy = b.y;
   b.x = clamp(b.x + b.dx * dt, state.inset + b.r, W - state.inset - b.r);
   b.y += b.dy * dt;
-  b.trail.push({ x: b.x, y: b.y });
-  while (b.trail.length > TRAIL_LEN[settings.trail]) b.trail.shift();
+  leaveTrail(b, ox, oy, dt, TRAIL_LEN[settings.trail]);
   if (b.y >= fy(RESCUE_Y)) { b.rescue = false; b.usefulAt = state.time; }
 }
 // SON DARBE: en çok 6 tuğla kaldı ve 8 sn'dir hiçbirine değilmedi → yıldırım birine vurur (piksel
@@ -16808,6 +16821,16 @@ function updateLastBlow(dt) {
   state.sealed = sealed;
 }
 
+// İz noktaları oyun süresiyle STEP'te bir bırakılır: her ekranda ve ağır çekimde aynı boyda, eşit aralıklı kalır
+function leaveTrail(b, ox, oy, dt, len) {
+  if (!b.trail.length) { b.trailT = 0; b.trail.push({ x: b.x, y: b.y }); }     // yeni top ya da portal: eski yerle arası çizilmez
+  else for (b.trailT += dt; b.trailT >= STEP; ) {
+    b.trailT -= STEP;
+    const k = b.trailT / dt;
+    b.trail.push({ x: b.x + (ox - b.x) * k, y: b.y + (oy - b.y) * k });
+  }
+  while (b.trail.length > len) b.trail.shift();
+}
 function moveBall(b, dt) {
   b.r += ((fxOn("big") ? 15 : 8) - b.r) * Math.min(1, dt * 8);
   if (b.stuck) {
@@ -16832,7 +16855,7 @@ function moveBall(b, dt) {
   const wind = curseOn("ruzgar") ? state.windDir * 280 : 0, grav = curseOn("agir") ? 300 : 0;
   const wl = state.inset, wr = W - state.inset;
   // Tünelleme koruması: hareket top yarıçapından küçük alt adımlara bölünür
-  const n = Math.max(1, Math.ceil(m * dt / 6)), sdt = dt / n;
+  const n = Math.max(1, Math.ceil(m * dt / 6)), sdt = dt / n, x0 = b.x, y0 = b.y;
   for (let i = 0; i < n && !b.gone; i++) {
     if (b.spin) rotate(b, b.spin * sdt);                // falso: kavisli uçuş
     for (const h of holes) {                            // kara delik yönü büker, çok yaklaşırsa fırlatır
@@ -16896,9 +16919,8 @@ function moveBall(b, dt) {
     if (b.y - b.r > H + 20) b.gone = true;              // bu top kayboldu
   }
   if (b.gone) return;
-  b.trail.push({ x: b.x, y: b.y });
-  while (b.trail.length > TRAIL_LEN[settings.trail]) b.trail.shift();
-  if (fire && particles.length < 380) {
+  leaveTrail(b, x0, y0, dt, TRAIL_LEN[settings.trail]);
+  if (fire && particles.length < 380 && Math.random() * STEP < dt) {
     particles.push({ x: b.x + rnd(-b.r, b.r) * 0.6, y: b.y + rnd(-b.r, b.r) * 0.6, vx: rnd(-40, 40), vy: rnd(-200, -80),
                      size: rnd(2, 5), life: rnd(0.15, 0.35), color: Math.random() < 0.5 ? "#ff6b35" : "#ffd166" });
   }
@@ -17276,6 +17298,8 @@ const CUBE_SKIN = {
   labirent: { mul: "#2ec4b6", num: "#ff5d8f", eksi: "#8d5524" },
 };
 const cubeColor = q => (CUBE_SKIN[pxWall.mode] || {})[q.kind] || CUBE_KINDS[q.kind].color;
+// Telefonda 15 px'lik küp 7 piksele iniyordu: duvarda biraz, düşerken iki kat büyür
+const cubeK = q => 1 + (fieldK - 1) * (0.5 + (q.st === "fall" ? clamp((q.vy - 40) / 160, 0, 0.75) : 0));
 const cubeLabel = q => (q.kind === "num" ? String(q.n || 5) : CUBE_KINDS[q.kind].label);
 // Mod görünümü: turuncu raket (uç kapakları açık sarı) ve top rengi. Labirent'te raket 9 px inceldir.
 const PX_SKIN = {
@@ -18018,7 +18042,7 @@ function pxUpdate(dt) {
     q.pop = Math.max(0, q.pop - dt * 3);
     if (q.st === "idle") {
       if (state.mode !== "playing") continue;
-      const hit = balls.find(b => !b.decoy && Math.abs(b.x - q.hx) < CUBE / 2 + b.r && Math.abs(b.y - q.hy) < CUBE / 2 + b.r);
+      const h = CUBE / 2 * cubeK(q), hit = balls.find(b => !b.decoy && Math.abs(b.x - q.hx) < h + b.r && Math.abs(b.y - q.hy) < h + b.r);
       if (hit) {
         Object.assign(q, { st: "fall", x: q.hx, y: q.hy, vy: 40, rot: 0 });
         sfx("power");
@@ -18028,7 +18052,7 @@ function pxUpdate(dt) {
       q.vy = Math.min(q.vy + 520 * fallMul() * dt, 320 * fallMul());
       q.y += q.vy * dt;
       q.rot += dt * 5;
-      const h = CUBE / 2;
+      const h = CUBE / 2 * cubeK(q);
       if (state.mode !== "playing") Object.assign(q, { st: "wait", at: state.time + 1 });
       else if (q.y + h >= paddle.y && q.y - h <= paddle.y + paddle.h && eachPad(() => {
         if (q.x + h < paddle.x || q.x - h > paddle.x + paddle.w) return false;
@@ -18187,9 +18211,9 @@ function drawPixelWall() {
   ctx.restore();
   // Bekleyen küpler duvarın altında da olabilir: kesme dikdörtgeninin dışında çizilir (bölüm belirirken saydam)
   ctx.globalAlpha = reveal;
-  for (const q of P.cubes) if (q.st === "idle") drawCube(q.hx, q.hy + Math.sin(state.time * 4 + q.ph) * 0.8, q, 0, q.pop > 0 ? Math.max(0.01, easeOutBack(1 - q.pop)) : 1);
+  for (const q of P.cubes) if (q.st === "idle") drawCube(q.hx, q.hy + Math.sin(state.time * 4 + q.ph) * 0.8, q, 0, (q.pop > 0 ? Math.max(0.01, easeOutBack(1 - q.pop)) : 1) * cubeK(q));
   ctx.globalAlpha = 1;
-  for (const q of P.cubes) if (q.st === "fall") drawCube(q.x, q.y, q, q.rot, 1);
+  for (const q of P.cubes) if (q.st === "fall") drawCube(q.x, q.y, q, q.rot, cubeK(q));
   if (P.mode === "ejder") { pxGround(); pxDuel(); pxKiBar(); if (P.beam) pxBeam(); }   // zemin, dövüş, Ki barı, Kamehameha
   if (pxHasFoes()) for (const f of P.foes) {
     const img = pxFoeSprite(f.kind * 2 + (Math.floor(f.t * 6) % 2)), fw = img.width / DPR, fh = img.height / DPR;
@@ -18400,7 +18424,7 @@ function updateUfo(dt) {
   if ((u.dropAt -= dt) <= 0 && u.drops < 3 && u.x > 40 && u.x < W - 100) {
     u.dropAt = 1.5;
     u.drops++;
-    powerups.push({ x: u.x + u.w / 2 - 31, y: u.y + u.h, w: 62, h: 18, vy: 170 * fallMul(), type: gpick(["R", "N", "Z", "C"]) });
+    dropPower(u.x + u.w / 2, u.y + u.h, gpick(["R", "N", "Z", "C"]), 170);
     sfx("ufo");
   }
   if (u.x < -90 || u.x > W + 30) state.ufo = null;
@@ -18555,7 +18579,7 @@ function drawBlackout() { if (blackedOut()) { ctx.fillStyle = "rgba(0,0,0,0.97)"
 // ======================================================================
 // js/update.js
 // ======================================================================
-// 11. GÜNCELLEME: sabit adımlı (120 Hz) dünya güncellemesi
+// 11. GÜNCELLEME: dünyanın bir fizik adımı (dt: 4-12 ms, bkz. eachStep; hiçbir şey adım sayısına bağlı olmasın)
 // ======================================================================
 function movePaddle(dt, dir) {
   const lo = padLo(), hi = padHi();
@@ -19805,18 +19829,21 @@ function drawPowerups() {
   for (const p of powerups) {
     const P = POWERS[p.type], col = p.type === "Q" ? hslHex(state.time * 360, 85, 62) : P.color;
     const x = p.x, y = p.y + Math.sin(state.time * 6 + p.x * 0.05) * 1.5, w = p.w, h = p.h;   // hafifçe süzülür
-    fillRR(x - 4, y - 4, w + 8, h + 8, 13, hexToRgba(col, 0.22));                           // hale
-    fillRR(x, y, w, h, 9, lgrad(0, y, 0, y + h, [[0, shade(col, 0.35)], [0.6, col], [1, shade(col, -0.35)]]));
-    fillRR(x + 6, y + 2, w - 12, h * 0.36, 4, "rgba(255,255,255,0.4)");
+    fillRR(x - 4, y - 4, w + 8, h + 8, h / 2 + 4, hexToRgba(col, 0.22));                    // hale
+    fillRR(x, y, w, h, h / 2, lgrad(0, y, 0, y + h, [[0, shade(col, 0.35)], [0.6, col], [1, shade(col, -0.35)]]));
+    fillRR(x + h / 3, y + 2, w - h / 1.5, h * 0.36, h * 0.18, "rgba(255,255,255,0.4)");
     if (P.bad) {                // kötü kapsül: kesikli uyarı çerçevesi
       ctx.strokeStyle = "#ff4d6d";
       ctx.lineWidth = 2;
       ctx.setLineDash([4, 3]);
-      rrPath(x + 1, y + 1, w - 2, h - 2, 8);
+      rrPath(x + 1, y + 1, w - 2, h - 2, h / 2 - 1);
       ctx.stroke();
       ctx.setLineDash([]);
     }
-    text(P.label, x + w / 2, y + 13, "bold 11px monospace", P.bad || dotColorFor(col) !== HP_DOT.dark ? "#ffffff" : "#16213e", "center", w - 6);
+    ctx.font = fitFont(P.label, "bold " + Math.round(h * 0.61) + "px monospace", (w - 7) * 1.25);      // uzun çeviri önce küçülür, sonra daralır: boyu okunur kalsın
+    ctx.textAlign = "center";
+    ctx.fillStyle = P.bad || dotColorFor(col) !== HP_DOT.dark ? "#ffffff" : "#16213e";
+    ctx.fillText(P.label, x + w / 2, y + h * 0.72, w - 7);
   }
 }
 
@@ -20917,7 +20944,7 @@ settingsPanel.append(el("div", { className: "setrow" }, el("button", { id: "rese
 
 // --- Görünüm önizlemesi: seçilen ya da denenen kilitli top, iz, raket ve tuğla, oyundaki ölçüsüyle ---
 const lookCanvas = el("canvas", {}), lookCtx = lookCanvas.getContext("2d"), lookNote = el("div", { className: "setnote" });
-const LOOK_H = 132, lookPose = { t: 0, acc: 0, x: 40, y: 60, vx: 270, vy: 120, r: 8, rot: 0, px: 0, trail: [] };
+const LOOK_H = 132, lookPose = { t: 0, x: 40, y: 60, vx: 270, vy: 120, r: 8, rot: 0, px: 0, trail: [] };
 const LOOK_BRICKS = [{ hp: 3 }, { hp: 2 }, { hp: 1 }, { hp: 1, explosive: true }, { hp: 1, gold: true }, { hp: 1 }, { hp: 2 }, { hp: 3 }, { hp: 1, electric: true }, { hp: 1 }]
   .map((b, col) => ({ row: 0, col, maxHp: b.hp, ...b }));
 let lookTry = null;             // denenen kilitli görünüm: { key, v }
@@ -20940,17 +20967,17 @@ function drawLooks(dt) {        // her karede; panel kapalıyken ya da kutu gör
   const p = lookPose, g = lookCtx, val = k => (lookTry && lookTry.key === k ? lookTry.v : settings[k]), len = TRAIL_LEN[val("trail")], padY = LOOK_H - 24;
   const still = lookStill.matches && p.trail.length >= len;        // hareket azaltılmışsa iz tamamlanınca durur
   if (!still) p.t += dt;
-  for (p.acc = still ? 0 : p.acc + dt; p.acc >= STEP; p.acc -= STEP) {
-    p.x += p.vx * STEP;
-    p.y += p.vy * STEP;
-    p.rot += 4 * STEP;
+  if (!still) eachStep(dt, d => {
+    const ox = p.x, oy = p.y;
+    p.x += p.vx * d;
+    p.y += p.vy * d;
+    p.rot += 4 * d;
     if (p.x < 14 || p.x > w - 14) { p.x = clamp(p.x, 14, w - 14); p.vx = Math.abs(p.vx) * (p.x < w / 2 ? 1 : -1); }
     if (p.y < 24 + BRICK.h) p.vy = Math.abs(p.vy);
     if (p.y > padY - p.r) p.vy = -Math.abs(p.vy);
-    p.px += (clamp(p.x - PADDLE_W / 2, 8, w - PADDLE_W - 8) - p.px) * 10 * STEP;
-    p.trail.push({ x: p.x, y: p.y });
-    while (p.trail.length > len) p.trail.shift();
-  }
+    p.px += (clamp(p.x - PADDLE_W / 2, 8, w - PADDLE_W - 8) - p.px) * 10 * d;
+    leaveTrail(p, ox, oy, d, len);
+  });
   if (lookCanvas.width !== Math.round(w * DPR) || lookCanvas.height !== LOOK_H * DPR) { lookCanvas.width = Math.round(w * DPR); lookCanvas.height = LOOK_H * DPR; }
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   g.globalAlpha = 1;
@@ -24721,6 +24748,11 @@ function recSize() {
 }
 const recBtn = toolBtn("🎥", tr("Oynayışını sesiyle video olarak kaydeder (V)"), () => toggleRec());
 recBtn.hidden = !recOk;
+{
+  const pair = el("span", { id: "toolpair" });
+  fsBtn.before(pair);
+  pair.append(fsBtn, recBtn);
+}
 function recUi() {
   const txt = rec ? "⏹ " + fmtTime(rec.t) : "🎥";
   if (recBtn.textContent !== txt) recBtn.textContent = txt;
@@ -24833,7 +24865,7 @@ window.addEventListener("beforeunload", e => { if (rec) e.preventDefault(); }); 
 // ======================================================================
 // js/main.js
 // ======================================================================
-// 17. ANA DÖNGÜ: sabit adımlı fizik + değişken kare çizimi
+// 17. ANA DÖNGÜ: kareye bölünen fizik adımları (eachStep) + kare çizimi
 // ======================================================================
 buildLevel(1);
 balls = [newBall(true)];
@@ -24871,7 +24903,8 @@ function frame(now) {
   if (state.mode === "playing" || state.mode === "serve" || state.mode === "levelclear") {
     const gs = state.mode === "levelclear" ? 1 : gameSpeed();       // adım sayısı değil boyu küçülür: yavaş oyun da akıcı kalır
     if (gs < 1 && state.mode === "playing") { run.noTime = state.level; run.slowed = true; }
-    for (acc += dt * scale; acc >= STEP; acc -= STEP) update(STEP * gs);
+    acc += dt * scale;
+    if (acc > 0.001) { eachStep(acc, d => update(d * gs)); acc = 0; }
   } else {
     acc = 0;
     if (state.mode !== "paused") updateEffects(dt);   // menüde yıldızlar kayar, oyun sonunda parçacıklar donmaz
