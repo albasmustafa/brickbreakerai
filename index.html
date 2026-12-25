@@ -621,7 +621,7 @@ function colorGap(a, b) {
   return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
 }
 function hslHex(h, s, l) {
-  h = ((h % 360) + 360) % 360; s /= 100; l /= 100;
+  h = ((h % 360) + 360) % 360; s = clamp(s, 0, 100) / 100; l = clamp(l, 0, 100) / 100;   // sınırı aşan değer geçersiz renk üretir, tuval hata verir
   const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
   const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
   return "#" + [0, 8, 4].map(n => Math.round(f(n) * 255).toString(16).padStart(2, "0")).join("");
@@ -13242,7 +13242,7 @@ const randomTheme = () => setTheme(genTheme((Math.random() * 1e9) | 0));
 // --- Sonsuz tema üreteci: tohumdan uyumlu ve okunaklı bir palet ---
 // Renk tahtaya karşı yeterli kontrasta gelene kadar açılır (koyu tahta) ya da koyulaşır (açık tahta)
 function ensureContrast(h, s, l, board, min, dark) {
-  let c = hslHex(h, s, l);
+  let c = hslHex(h, s, (l = clamp(l, 5, 95)));   // bembeyaz ya da simsiyah tuğla çıkmasın
   for (let i = 0; i < 25 && contrast(c, board) < min; i++) c = hslHex(h, s, (l = clamp(l + (dark ? 3 : -3), 0, 100)));
   return c;
 }
@@ -21853,8 +21853,9 @@ initStars();
   window.addEventListener("pageshow", () => store.set("bb_pending", null));
   document.addEventListener("visibilitychange", () => { if (document.hidden) stashRun(); else store.set("bb_pending", null); });
 }
-let last = performance.now(), acc = 0;
+let last = performance.now(), acc = 0, drawError = "";
 function frame(now) {
+  requestAnimationFrame(frame);   // en başta: tek bir hata oyunu sonsuza dek dondurmasın
   const dt = Math.min((now - last) / 1000, 0.05);
   last = now;
   pollGamepad();
@@ -21879,12 +21880,14 @@ function frame(now) {
   updateMusic(dt);
   updateTune();
   if (!(state.resumeIn > 0)) updateBattle(dt);
-  draw();
+  try { draw(); } catch (e) {
+    for (let i = 0; i < 60; i++) ctx.restore();   // yarıda kalan çizimin save()'leri birikmesin
+    if (drawError !== e.message) { drawError = e.message; setTimeout(() => { throw e; }); }   // konsola bir kez
+  }
   updateAwake();
   updateFullscreen();
   updateCursor();
   updateBack();
-  requestAnimationFrame(frame);
 }
 nameRows();                      // bütün paneller kuruldu
 setupBack();
