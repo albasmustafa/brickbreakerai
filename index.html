@@ -522,9 +522,14 @@ function seeded(seed) {
 }
 // Kalıcı kayıt: gizli pencerede ya da engelliyken sessizce varsayılana döner
 const store = {
-  get(key, fallback) { try { const v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
-  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} },
+  seen: {},                      // bu sekmenin en son okuduğu / yazdığı ham kayıt
+  get(key, fallback) { try { const v = this.seen[key] = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
+  set(key, value) { try { const v = JSON.stringify(value); localStorage.setItem(key, v); this.seen[key] = v; } catch (e) {} },
 };
+// Oyun iki sekmede açıksa: başka sekme bir kaydı değiştirince bu sekme de yeniden okur (syncStore, arayüz).
+// Yoksa unutulan eski sekme, belleğindeki eski kariyeri yazıp yeni ilerlemeyi silerdi
+const storeLoaders = {};
+const liveLoad = (key, load) => { storeLoaders[key] = load; load(); };
 
 // --- Renk (hepsi #rrggbb alır) ---
 // WCAG göreli parlaklık: kontrast hesabı ve nokta rengi eşiği bunu kullanır
@@ -11273,7 +11278,8 @@ function themeName(t) {
 }
 const validTheme = t => !!t && typeof t.name === "string" && THEME_KEYS.every(k => /^#[0-9a-f]{6}$/i.test(t[k]));
 // Kimlikler: hazır "p…", kayıtlı "c…", rastgele "r<tohum>", kaydedilmemiş düzenleme "e"
-let customThemes = (() => { const c = store.get("bb_custom_themes", []); return Array.isArray(c) ? c.filter(validTheme).slice(0, MAX_CUSTOM_THEMES) : []; })();
+let customThemes = [];
+liveLoad("bb_custom_themes", () => { const c = store.get("bb_custom_themes", []); customThemes = Array.isArray(c) ? c.filter(validTheme).slice(0, MAX_CUSTOM_THEMES) : []; });
 let theme = (() => {
   const t = store.get("bb_theme_cur", null);
   return validTheme(t) ? t : { ...THEMES[(parseInt(store.get("bb_theme", 0)) || 0) % THEMES.length] }; // eski sürüm: hazır tema sırası
@@ -11397,7 +11403,7 @@ for (const row of SETTING_ROWS) if (row.key) {
   OPT[row.key] = row;
   settings[row.key] = row.def;
 }
-{ // Kayıtlı ayarları yükle, yalnızca geçerli değerleri al
+liveLoad("bb_settings", () => { // Kayıtlı ayarları yükle, yalnızca geçerli değerleri al
   const saved = store.get("bb_settings", {}) || {};
   for (const k in OPT) {
     const row = OPT[k], v = saved[k];
@@ -11405,7 +11411,7 @@ for (const row of SETTING_ROWS) if (row.key) {
   }
   // Eski sürüm raket sesini ayrı anahtarda düz metin olarak saklıyordu
   try { const old = localStorage.getItem("paddleSound"); if (!("paddleSound" in saved) && OPT.paddleSound.opts.some(o => o[0] === old)) settings.paddleSound = old; } catch (e) {}
-}
+});
 const saveSettings = () => store.set("bb_settings", settings);
 // Görünüm seçenekleri (ilk değer varsayılan) — "Görünümü varsayılana döndür" bunları sıfırlar
 const LOOKS = {};
@@ -11926,6 +11932,7 @@ function clearEffects() {
 // Her modun rekoru ayrı: hayatta kalma ×1.5 puan, kampanya ve kapışma başka oyunlar; klasik rekorun üstüne yazmasınlar
 const recordKey = () => (battle.active ? "kapisma" : weekly.active ? "hafta" : run.survival ? "kalma" : run.campaign ? "kampanya" :
                          run.practice || run.song ? null : "klasik");
+liveLoad("bb_highscore", () => { state.high = parseInt(store.get("bb_highscore", 0)) || 0; });
 const modeBest = k => (k === "hafta" ? weekly.best : k && k !== "klasik" ? (leaderboard[k][0] || { score: 0 }).score : state.high);
 const setRecordBase = () => { state.startHigh = modeBest(recordKey()); };          // mod bayrağı kurulduktan sonra çağrılır
 const shownRecord = () => { const k = recordKey(); return k && k !== "klasik" ? Math.max(state.startHigh, state.score) : state.high; };
@@ -12161,7 +12168,7 @@ const classicRun = () => !battle.active && !run.daily && !run.practice && !run.s
                          !weekly.active && !songLevel.active && !editor.playing;
 const RUN_FIELDS = ["lifeLost", "bricks", "goldBricks", "powers", "bosses", "bestCombo", "zapBricks", "twinBricks", "virusBricks", "specials", "beats", "walls", "pactOfferLevel"];
 const SAVED_STATE = ["score", "time", "startHigh", "diffSpeed", "diffPaddle", "diffDrop", "diffCurseGap", "diffScoreMul", "cursesSurvived"];
-let savedRun = (() => {         // bozuk ya da elle değiştirilmiş kayıt oyunu bozmasın
+const readRun = () => {         // bozuk ya da elle değiştirilmiş kayıt oyunu bozmasın
   const v = store.get("bb_run", null);
   const num = (o, ks) => o && ks.every(k => Number.isFinite(o[k]) && o[k] >= 0);
   if (!v || !Number.isInteger(v.level) || v.level < 2 || v.level > 9999 || !Number.isInteger(v.lives) || v.lives < 1) return null;
@@ -12170,7 +12177,9 @@ let savedRun = (() => {         // bozuk ya da elle değiştirilmiş kayıt oyun
   v.lives = Math.min(v.lives, MAX_LIVES);
   v.ghost = v.ghost.filter(g => Array.isArray(g) && g.length >= 5 && g.every(Number.isFinite)).slice(0, 2400);
   return v;
-})();
+};
+let savedRun = null;
+liveLoad("bb_run", () => { savedRun = readRun(); });
 const canResume = () => !!savedRun && savedRun.lives > 0;
 const only = (o, ks) => Object.fromEntries(ks.map(k => [k, o[k]]));
 function saveRun() {
@@ -16725,10 +16734,23 @@ function pollGamepad() {
 // Sekme değişince / pencere odağı gidince otomatik duraklat; basılı kalan tuşları unut
 function autoPause() {
   pauseGame();
+  if (state.mode !== "menu" && state.mode !== "gameover") { if (!run.practice) saveCareer(); saveCodex(); }   // öbür sekme güncel sayaçları görsün
   for (const k in keys) keys[k] = false;
 }
 document.addEventListener("visibilitychange", () => { if (document.hidden) autoPause(); });
 window.addEventListener("blur", autoPause);
+// Başka sekmenin yazdığı kaydı bu sekmenin belleğine al
+function syncStore(key) {
+  let raw;
+  try { raw = localStorage.getItem(key); } catch (e) { return; }
+  if (!storeLoaders[key] || raw === (store.seen[key] ?? null)) return;
+  storeLoaders[key]();
+  if (key === "bb_settings") { applyFxVolume(); applyGfx(); refreshRows(settingsPanel, settings); $("fxvol").value = $("fxvol").nextElementSibling.textContent = settings.fxVol; }
+  if (key === "bb_custom_themes") refreshThemeUI();
+  if (key === "bb_leaderboard") renderLeaderboard();
+}
+window.addEventListener("storage", e => { if (e.key) syncStore(e.key); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) for (const k in storeLoaders) syncStore(k); });   // uyutulan sekme olayı kaçırmış olabilir
 
 // EKRAN AÇIK KALSIN: oyun kolu ve klavyede cihaz dokunuş görmez, oyunun ortasında ekranı karartabilir.
 // Yalnız oynarken istenir; top AWAKE_IDLE sn fırlatılmadan beklerse bırakılır (unutulan oyun pili bitirmesin)
@@ -16822,8 +16844,8 @@ function resetCareer() {
   Object.assign(career, { lp: START_LP, peak: START_LP, history: [], ach: {}, pending: null });
   for (const k of [...Object.keys(STATS), "streak"]) career.stats[k] = 0;
 }
-resetCareer();
-{ // Kayıtlı kariyeri yükle, yalnızca geçerli değerleri al
+liveLoad("bb_career", () => { // Kayıtlı kariyeri yükle, yalnızca geçerli değerleri al
+  resetCareer();
   const saved = store.get("bb_career", null) || {}, num = v => (Number.isFinite(v) ? v : null);
   if (num(saved.lp) !== null) career.lp = clamp(Math.round(saved.lp), 0, 5000);
   career.peak = Math.max(career.lp, num(saved.peak) || 0);
@@ -16831,8 +16853,8 @@ resetCareer();
   if (Array.isArray(saved.history)) career.history = saved.history.filter(h => h && typeof h === "object").slice(0, MAX_HISTORY);
   for (const a of ACHIEVEMENTS) if (saved.ach && saved.ach[a.id]) career.ach[a.id] = saved.ach[a.id];
   if (saved.pending && num(saved.pending.delta) !== null) career.pending = saved.pending;
-}
-// Bölüm bitince, menüye dönünce, oyun ve maç sonunda, başarım açılınca kaydedilir (sayfa kapanırken değil: açık başka bir sekmenin kaydını ezmesin)
+});
+// Bölüm bitince, menüye dönünce, oyun ve maç sonunda, başarım açılınca ve sekmeden ayrılınca (autoPause) kaydedilir
 const saveCareer = () => store.set("bb_career", career);
 
 // --- Bildirimler: tuvalin üstünde sırayla, tek tek görünen kartlar (tam ekranda da) ---
@@ -17127,7 +17149,7 @@ const CODEX_BY_ID = Object.fromEntries(CODEX_CARDS.map(c => [c.id, c]));
 const CODEX_LEVELS = [0, 1, 5, 15];
 const codex = { cards: {}, camp: true };   // camp: kampanya kartları eklendi (eski kayıtlarda yok)
 // Kayıtlı koleksiyonu yükle; yalnızca bilinen kartları ve geçerli sayıları al
-const codexSaved = store.get("bb_codex", null);
+let codexSaved = null;
 function loadCodex(list) {
   const cards = codexSaved && codexSaved.cards;
   if (cards && typeof cards === "object") for (const c of list) {
@@ -17135,7 +17157,7 @@ function loadCodex(list) {
     if (v && Number.isFinite(+v.count) && +v.count > 0) codex.cards[c.id] = { count: Math.floor(+v.count) };
   }
 }
-loadCodex(CODEX_CARDS);
+liveLoad("bb_codex", () => { codexSaved = store.get("bb_codex", null); codex.cards = {}; loadCodex(CODEX_CARDS); });
 // Sonraki modüllerin kartları (kampanya boss'ları)
 function addCodexCards(list) {
   for (const c of list) { CODEX_CARDS.push(c); CODEX_BY_ID[c.id] = c; }
@@ -17215,8 +17237,8 @@ function cleanGhost(rec, score, level, date) {
 }
 { // Kayıtlı hayaletleri yükle
   const load = k => { const v = store.get(k, null); return v && cleanGhost(v.rec, v.score, v.level, v.date); };
-  ghost.best = load("bb_ghost") || ghost.best;
-  ghost.rival = load("bb_rival") || null;
+  liveLoad("bb_ghost", () => { ghost.best = load("bb_ghost") || { rec: [], score: 0, level: 1, date: 0 }; });
+  liveLoad("bb_rival", () => { ghost.rival = load("bb_rival") || null; });
 }
 const racer = () => ghost.rival || ghost.best;      // yeni koşuda yarışan hayalet
 // Yalnızca klasik koşu: hayatta kalma ve kampanya başka duvarlarda geçer, kaydı klasik hayaletin yerine yazılmamalı
@@ -17380,7 +17402,7 @@ function loadWeekly() {
   } else { weekly.best = 0; weekly.attempts = 0; weekly.last = null; }
 }
 const saveWeekly = () => store.set("bb_weekly", { key: weekly.key, best: weekly.best, last: weekly.last, attempts: weekly.attempts });
-loadWeekly();
+liveLoad("bb_weekly", loadWeekly);
 
 function startWeekly() {
   if (weekly.active) return false;
@@ -17666,7 +17688,7 @@ const yesterdayOf = today => {
 const streakAfter = (last, streak, today) => (last === today ? streak : last === yesterdayOf(today) ? streak + 1 : 1);
 
 const daily = { date: "", used: false, score: 0, best: 0, streak: 0, last: "" };
-(() => {
+liveLoad("bb_daily", () => {
   const v = store.get("bb_daily", null);
   if (!v || typeof v !== "object") return;
   const validDay = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
@@ -17677,7 +17699,7 @@ const daily = { date: "", used: false, score: 0, best: 0, streak: 0, last: "" };
   daily.score = num(v.score);
   daily.best = num(v.best);
   daily.streak = num(v.streak);
-})();
+});
 const saveDaily = () => store.set("bb_daily", daily);
 const dailyUsed = () => daily.date === localDate() && daily.used;
 const hazardLevel = () => (run.daily ? "kabus" : weekly.active || battle.active ? "normal" : settings.hazards);   // haftalık koşu ve kapışma ayardan etkilenmez
@@ -17728,10 +17750,10 @@ function unlockedLevel() {
 
 // Bölüm başına en iyi süre (sn): klasik ve pratik koşuda, hazır 30 bölüm için. Pratiğe bir hedef verir
 const levelTimes = {};
-{
+liveLoad("bb_times", () => {
   const v = store.get("bb_times", null);
   if (v && typeof v === "object") for (let n = 1; n <= LEVELS.length; n++) if (Number.isFinite(v[n]) && v[n] > 0) levelTimes[n] = v[n];
-}
+});
 const fmtTenths = t => Math.floor(t / 60) + ":" + (t % 60).toFixed(1).padStart(4, "0");
 let lastTime = null;               // bölüm sonu kartı: { t, best, isNew }
 function recordLevelTime() {
@@ -17896,13 +17918,15 @@ const CAMPAIGN = [
 // --- Kalıcı ilerleme: yıldızlar ve açılan dünyalar ---
 const campaign = { world: 1, stage: 1, stageLost: 0, bestCombo: 0, lastStars: 3, missed: [] };
 function campaignDef() { return CAMPAIGN[run.world - 1].levels[run.cstage - 1]; }
-let campSave = (() => {
+let campSave = null;
+const readCampaign = () => {
   const v = store.get("bb_campaign", null);
   if (v && typeof v === "object" && v.stars && typeof v.stars === "object" && Number.isFinite(+v.unlocked)) {
     return { stars: v.stars, unlocked: clamp(Math.round(+v.unlocked), 1, 8), done: !!v.done };
   }
   return { stars: {}, unlocked: 1, done: false };
-})();
+};
+liveLoad("bb_campaign", () => { campSave = readCampaign(); });
 const saveCampaign = () => store.set("bb_campaign", campSave);
 const campStars = (w, s) => (campSave.stars[w] || [0, 0, 0, 0, 0])[s - 1] || 0;
 const campWorldStars = w => (campSave.stars[w] || [0, 0, 0, 0, 0]).reduce((a, b) => a + b, 0);
@@ -18385,7 +18409,7 @@ function updateBattle(dt) {
 
 // --- Liderlik tablosu (bu cihazda) ---
 const leaderboard = { klasik: [], kapisma: [], kalma: [], kampanya: [] };
-{ const l = store.get("bb_leaderboard", null); if (l) for (const k in leaderboard) if (Array.isArray(l[k])) leaderboard[k] = l[k].filter(r => r && Number.isFinite(r.score)).slice(0, 10); }
+liveLoad("bb_leaderboard", () => { const l = store.get("bb_leaderboard", null); if (l) for (const k in leaderboard) if (Array.isArray(l[k])) leaderboard[k] = l[k].filter(r => r && Number.isFinite(r.score)).slice(0, 10); });
 function recordScore(mode, entry) {
   if (!entry.score) return 0;
   const row = { name: vsCfg.name, date: Date.now(), ...entry }, list = leaderboard[mode];
