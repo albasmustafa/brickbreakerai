@@ -305,6 +305,10 @@ input[type="range"] { accent-color: var(--accent); }
 /* Uzun panelde (dikey flex) kod kutuları ezilmesin */
 .panel > * { flex-shrink: 0; }
 .panel textarea { width: 100%; min-height: 54px; }
+#recpanel { width: min(560px, calc(100vw - 24px)); }
+#recpanel .row { display: flex; gap: 8px; }
+#recpanel .row button { flex: 1; padding: 10px 6px; font-size: 14px; }
+#recpanel video { width: 100%; max-height: 60vh; border-radius: 10px; background: #000000; }
 /* Dokunmatikte panel düğmeleri parmak boyunda; editör ızgarası kendi ölçüsünde kalır */
 @media (pointer: coarse) {
   .panel button:not(.ed-cell):not(#ed-grid button), .panel select, .panel input[type=text] { min-height: 40px; }
@@ -1771,6 +1775,10 @@ const I18N_KEYS = [
 "Bitirmek için ⏹ ya da V", // 995
 "⚠️ Video kaydedilemedi", // 996
 "📼 Video indirildi", // 997
+"🎥 Videon hazır", // 998
+"📤 Paylaş", // 999
+"💾 İndir", // 1000
+"Skor kartı resmi de panoda", // 1001
 ];
 const I18N_DATA = {};
 
@@ -2268,6 +2276,10 @@ I18N_DATA.en = {
 995: "To finish: ⏹ or V",
 996: "⚠️ Couldn't record the video",
 997: "📼 Video downloaded",
+998: "🎥 Your video is ready",
+999: "📤 Share",
+1000: "💾 Download",
+1001: "The score card image is on the clipboard too",
 };
 
 // ======================================================================
@@ -2764,6 +2776,10 @@ I18N_DATA.de = {
 995: "Zum Beenden: ⏹ oder V",
 996: "⚠️ Video konnte nicht aufgenommen werden",
 997: "📼 Video heruntergeladen",
+998: "🎥 Dein Video ist fertig",
+999: "📤 Teilen",
+1000: "💾 Herunterladen",
+1001: "Das Bild der Punktekarte ist auch in der Zwischenablage",
 };
 
 // ======================================================================
@@ -3260,6 +3276,10 @@ I18N_DATA.fr = {
 995: "Pour finir : ⏹ ou V",
 996: "⚠️ Impossible d'enregistrer la vidéo",
 997: "📼 Vidéo téléchargée",
+998: "🎥 Ta vidéo est prête",
+999: "📤 Partager",
+1000: "💾 Télécharger",
+1001: "L'image de ta carte de score est aussi copiée",
 };
 
 // ======================================================================
@@ -3756,6 +3776,10 @@ I18N_DATA.es = {
 995: "Para terminar: ⏹ o V",
 996: "⚠️ No se pudo grabar el vídeo",
 997: "📼 Vídeo descargado",
+998: "🎥 Tu vídeo está listo",
+999: "📤 Compartir",
+1000: "💾 Descargar",
+1001: "La imagen de tu puntuación también está copiada",
 };
 
 // ======================================================================
@@ -4252,6 +4276,10 @@ I18N_DATA.it = {
 995: "Per finire: ⏹ o V",
 996: "⚠️ Impossibile registrare il video",
 997: "📼 Video scaricato",
+998: "🎥 Il tuo video è pronto",
+999: "📤 Condividi",
+1000: "💾 Scarica",
+1001: "Copiata anche l'immagine del punteggio",
 };
 
 // ======================================================================
@@ -4748,6 +4776,10 @@ I18N_DATA.pt = {
 995: "Para terminar: ⏹ ou V",
 996: "⚠️ Não foi possível gravar o vídeo",
 997: "📼 Vídeo baixado",
+998: "🎥 Seu vídeo está pronto",
+999: "📤 Compartilhar",
+1000: "💾 Baixar",
+1001: "A imagem da pontuação também foi copiada",
 };
 
 // ======================================================================
@@ -5244,6 +5276,10 @@ I18N_DATA.ru = {
 995: "Закончить: ⏹ или V",
 996: "⚠️ Не удалось записать видео",
 997: "📼 Видео скачано",
+998: "🎥 Твоё видео готово",
+999: "📤 Поделиться",
+1000: "💾 Скачать",
+1001: "Картинка со счётом тоже в буфере обмена",
 };
 
 // ======================================================================
@@ -5740,6 +5776,10 @@ I18N_DATA.uk = {
 995: "Закінчити: ⏹ або V",
 996: "⚠️ Не вдалося записати відео",
 997: "📼 Відео завантажено",
+998: "🎥 Твоє відео готове",
+999: "📤 Поділитися",
+1000: "💾 Завантажити",
+1001: "Картинка з рахунком теж у буфері обміну",
 };
 
 // ======================================================================
@@ -6236,6 +6276,10 @@ I18N_DATA.pl = {
 995: "Aby zakończyć: ⏹ lub V",
 996: "⚠️ Nie udało się nagrać wideo",
 997: "📼 Wideo pobrane",
+998: "🎥 Twoje wideo jest gotowe",
+999: "📤 Udostępnij",
+1000: "💾 Pobierz",
+1001: "Obrazek z wynikiem też jest w schowku",
 };
 
 // ======================================================================
@@ -6732,6 +6776,10 @@ I18N_DATA.nl = {
 995: "Stoppen: ⏹ of V",
 996: "⚠️ Video opnemen is mislukt",
 997: "📼 Video gedownload",
+998: "🎥 Je video is klaar",
+999: "📤 Delen",
+1000: "💾 Downloaden",
+1001: "De afbeelding van je score staat ook op het klembord",
 };
 
 // ======================================================================
@@ -7228,6 +7276,10 @@ I18N_DATA.sv = {
 995: "Avsluta: ⏹ eller V",
 996: "⚠️ Det gick inte att spela in videon",
 997: "📼 Videon har laddats ner",
+998: "🎥 Din video är klar",
+999: "📤 Dela",
+1000: "💾 Ladda ner",
+1001: "Bilden med din poäng finns också i urklipp",
 };
 
 // ======================================================================
@@ -7724,6 +7776,10 @@ I18N_DATA.el = {
 995: "Για τέλος: ⏹ ή V",
 996: "⚠️ Δεν ήταν δυνατή η εγγραφή βίντεο",
 997: "📼 Το βίντεο κατέβηκε",
+998: "🎥 Το βίντεό σου είναι έτοιμο",
+999: "📤 Κοινοποίηση",
+1000: "💾 Λήψη",
+1001: "Και η εικόνα του σκορ είναι στο πρόχειρο",
 };
 
 // ======================================================================
@@ -8220,6 +8276,10 @@ I18N_DATA.cs = {
 995: "Ukončení: ⏹ nebo V",
 996: "⚠️ Video se nepodařilo nahrát",
 997: "📼 Video staženo",
+998: "🎥 Tvoje video je hotové",
+999: "📤 Sdílet",
+1000: "💾 Stáhnout",
+1001: "Ve schránce je i obrázek se skóre",
 };
 
 // ======================================================================
@@ -8716,6 +8776,10 @@ I18N_DATA.ro = {
 995: "Ca să termini: ⏹ sau V",
 996: "⚠️ Videoclipul nu a putut fi înregistrat",
 997: "📼 Videoclip descărcat",
+998: "🎥 Videoclipul tău e gata",
+999: "📤 Distribuie",
+1000: "💾 Descarcă",
+1001: "Și imaginea cu scorul e în clipboard",
 };
 
 // ======================================================================
@@ -9212,6 +9276,10 @@ I18N_DATA.hu = {
 995: "Befejezés: ⏹ vagy V",
 996: "⚠️ Nem sikerült felvenni a videót",
 997: "📼 A videó letöltve",
+998: "🎥 Kész a videód",
+999: "📤 Megosztás",
+1000: "💾 Letöltés",
+1001: "Az eredménykártya képe is a vágólapon van",
 };
 
 // ======================================================================
@@ -9708,6 +9776,10 @@ I18N_DATA.az = {
 995: "Bitirmək üçün ⏹ və ya V",
 996: "⚠️ Video yazıla bilmədi",
 997: "📼 Video endirildi",
+998: "🎥 Videon hazırdır",
+999: "📤 Paylaş",
+1000: "💾 Endir",
+1001: "Xal kartının şəkli də buferdədir",
 };
 
 // ======================================================================
@@ -10204,6 +10276,10 @@ I18N_DATA.ar = {
 995: "للإنهاء: ⏹ أو V",
 996: "⚠️ تعذّر تسجيل الفيديو",
 997: "📼 تم تنزيل الفيديو",
+998: "🎥 الفيديو جاهز",
+999: "📤 مشاركة",
+1000: "💾 تنزيل",
+1001: "صورة بطاقة النتيجة في الحافظة أيضًا",
 };
 
 // ======================================================================
@@ -10700,6 +10776,10 @@ I18N_DATA.fa = {
 995: "برای پایان: ⏹ یا V",
 996: "⚠️ ضبط ویدیو ممکن نشد",
 997: "📼 ویدیو دانلود شد",
+998: "🎥 ویدیوی تو آماده است",
+999: "📤 اشتراک‌گذاری",
+1000: "💾 دانلود",
+1001: "تصویر کارت امتیاز هم در کلیپ‌بورد است",
 };
 
 // ======================================================================
@@ -11196,6 +11276,10 @@ I18N_DATA.hi = {
 995: "खत्म करने के लिए: ⏹ या V",
 996: "⚠️ वीडियो रिकॉर्ड नहीं हो सका",
 997: "📼 वीडियो डाउनलोड हुआ",
+998: "🎥 तुम्हारा वीडियो तैयार है",
+999: "📤 साझा करो",
+1000: "💾 डाउनलोड करो",
+1001: "स्कोर कार्ड की तस्वीर भी क्लिपबोर्ड पर है",
 };
 
 // ======================================================================
@@ -11692,6 +11776,10 @@ I18N_DATA.id = {
 995: "Untuk selesai: ⏹ atau V",
 996: "⚠️ Video gagal direkam",
 997: "📼 Video diunduh",
+998: "🎥 Videomu sudah siap",
+999: "📤 Bagikan",
+1000: "💾 Unduh",
+1001: "Gambar kartu skor juga ada di papan klip",
 };
 
 // ======================================================================
@@ -12188,6 +12276,10 @@ I18N_DATA.vi = {
 995: "Để kết thúc: ⏹ hoặc V",
 996: "⚠️ Không quay được video",
 997: "📼 Đã tải video xuống",
+998: "🎥 Video của bạn đã sẵn sàng",
+999: "📤 Chia sẻ",
+1000: "💾 Tải xuống",
+1001: "Ảnh thẻ điểm cũng đã có trong bộ nhớ tạm",
 };
 
 // ======================================================================
@@ -12684,6 +12776,10 @@ I18N_DATA.zh = {
 995: "结束：⏹ 或 V",
 996: "⚠️ 无法录制视频",
 997: "📼 视频已下载",
+998: "🎥 你的视频好了",
+999: "📤 分享",
+1000: "💾 下载",
+1001: "得分卡图片也已复制到剪贴板",
 };
 
 // ======================================================================
@@ -13180,6 +13276,10 @@ I18N_DATA.ja = {
 995: "終えるには⏹かV",
 996: "⚠️ 動画を録画できなかった",
 997: "📼 動画をダウンロードした",
+998: "🎥 動画ができた",
+999: "📤 共有",
+1000: "💾 ダウンロード",
+1001: "スコアカードの画像もコピーした",
 };
 
 // ======================================================================
@@ -13676,6 +13776,10 @@ I18N_DATA.ko = {
 995: "끝내려면: ⏹ 또는 V",
 996: "⚠️ 영상을 녹화하지 못했어",
 997: "📼 영상을 다운로드했어",
+998: "🎥 영상이 준비됐어",
+999: "📤 공유",
+1000: "💾 다운로드",
+1001: "점수 카드 이미지도 클립보드에 있어",
 };
 
 // ======================================================================
@@ -19187,9 +19291,10 @@ document.addEventListener("click", () => {
 let panelOpener = null;          // paneli açan düğme: kapanınca odak oraya döner (klavye kullanıcısı)
 function closePanels() {
   calmAll();
-  const wasOpen = panels.some(p => !p.hidden);
+  const shown = panels.filter(p => !p.hidden), wasOpen = shown.length > 0;
   for (const p of panels) p.hidden = true;
   backdrop.hidden = true;
+  for (const p of shown) if (p.onClosed) p.onClosed();
   if (wasOpen && kbNav && panelOpener && document.body.contains(panelOpener) && document.activeElement && document.activeElement !== document.body) panelOpener.focus();
   else if (wasOpen && document.activeElement && document.activeElement.closest && document.activeElement.closest(".panel")) document.activeElement.blur();
   panelOpener = null;
@@ -19507,7 +19612,7 @@ function replayPlan() {
   return run.survival ? startSurvival : run.rush ? startRush : startGame;
 }
 // Skoru paylaş: telefonda paylaşım menüsü açılır, bilgisayarda metin panoya kopyalanır
-function shareText() {
+function shareParts() {
   const lvl = tr("Bölüm {n}", { n: state.level }), mode = battle.active ? "⚔ #" + battle.myPlace + "/" + battle.results.length
     : run.daily ? tr("☀️ GÜNLÜK MEYDAN OKUMA") + " " + new Date(daily.date + "T12:00").toLocaleDateString(LOCALE) + " · " + lvl
     : weekly.active ? tr("🗓 HAFTALIK TOHUM") + " · " + lvl
@@ -19517,16 +19622,19 @@ function shareText() {
     : run.rush ? tr("👹 Boss Koşusu") + " · " + rushCount()
     : run.practice ? tr("Bölüm {n} pratiği", { n: (state.level - 1) % LEVELS.length + 1 })
     : (run.survival ? tr("🔥 HAYATTA KALMA") : tr("Klasik")) + " · " + lvl;
-  const stats = tr("{n} puan", { n: fmtNum(state.score) }) + " · 🔥 ×" + run.bestCombo + " · ⏱ " + fmtTime(Math.round(state.time));
-  return ["🧱 Brick Breaker AI", (run.auto ? tr("🤖 Yapay zekâ") + " · " : "") + mode, stats, state.newRecord ? tr("🏆 YENİ REKOR!") : "",
-          /^https?:$/.test(location.protocol) ? (run.custom && editor.playKey === edKey() ? editorLink() : location.origin + location.pathname) : ""].filter(Boolean).join("\n");
+  const web = /^https?:$/.test(location.protocol), level = web && run.custom && editor.playKey === edKey() ? editorLink() : "";   // level: bölümün kendisi bağlantıda
+  return { mode: (run.auto ? tr("🤖 Yapay zekâ") + " · " : "") + mode, record: state.newRecord ? tr("🏆 YENİ REKOR!") : "", level, link: web ? location.origin + location.pathname : "" };
+}
+function shareText() {
+  const p = shareParts(), stats = tr("{n} puan", { n: fmtNum(state.score) }) + " · 🔥 ×" + run.bestCombo + " · ⏱ " + fmtTime(Math.round(state.time));
+  return ["🧱 Brick Breaker AI", p.mode, stats, p.record, p.level || p.link].filter(Boolean).join("\n");
 }
 let touching = false;                            // paylaşım menüsü parmak kalkınca açılabilir (tarayıcı kuralı)
 document.addEventListener("touchstart", () => { touching = true; }, true);
 for (const ev of ["touchend", "touchcancel"]) document.addEventListener(ev, () => { touching = false; }, true);
 function shareScore() {
   if (touching) { document.addEventListener("touchend", shareScore, { once: true }); return; }
-  const t = shareText(), copied = ok => toast(ok ? tr("📋 Skorun panoya kopyalandı") : tr("⚠️ Skor kopyalanamadı"), "", ok ? "#06d6a0" : "#ff4d6d");
+  const t = shareText(), copied = (ok, sub = "") => toast(ok ? tr("📋 Skorun panoya kopyalandı") : tr("⚠️ Skor kopyalanamadı"), sub, ok ? "#06d6a0" : "#ff4d6d");
   const copyOld = () => {                        // pano izni yoksa eski yöntem
     const a = el("textarea", { value: t });
     document.body.append(a);
@@ -19536,8 +19644,15 @@ function shareScore() {
     a.remove();
     copied(ok);
   };
-  const copy = () => (navigator.clipboard ? navigator.clipboard.writeText(t).then(() => copied(true), copyOld) : copyOld());
-  if (lastInputTouch && navigator.share) navigator.share({ text: t }).catch(e => { if (e.name !== "AbortError") copy(); });   // vazgeçmek hata değil
+  const copyText = () => (navigator.clipboard ? navigator.clipboard.writeText(t).then(() => copied(true), copyOld) : copyOld());
+  let card = null;                               // editör bölümünde yalnız yazı: bazı uygulamalar resim gelince bağlantıyı atar
+  try { if (!shareParts().level) card = shareCardFile(); } catch (e) {}
+  const copy = () => {
+    if (!card || !navigator.clipboard || !navigator.clipboard.write || !window.ClipboardItem) return copyText();
+    navigator.clipboard.write([new ClipboardItem({ "text/plain": new Blob([t], { type: "text/plain" }), "image/png": card })])
+      .then(() => copied(true, tr("Skor kartı resmi de panoda")), copyText);
+  };
+  if (lastInputTouch && navigator.share) navigator.share(card && canShareFile(card) ? { files: [card], text: t } : { text: t }).catch(e => { if (e.name !== "AbortError") copy(); });   // vazgeçmek hata değil
   else copy();
 }
 function replayRun() {
@@ -22697,6 +22812,59 @@ applyGfx();
 window.addEventListener("resize", applyGfx);
 
 // ======================================================================
+// js/sharecard.js
+// ======================================================================
+// SKOR KARTI: oyun sonundaki 📤 yazının yanında kare bir resim de verir (telefonda paylaşım menüsüne, bilgisayarda panoya).
+// Renkler temadan gelir; dosya tıklama anında hazır olsun diye (tarayıcı kuralı) eşzamanlı üretilir.
+// ======================================================================
+const CARD = 1080;
+function drawShareCard() {
+  const cv = el("canvas", { width: CARD, height: CARD }), g = cv.getContext("2d"), t = T(), mid = CARD / 2, p = shareParts();
+  const put = (str, y, px, color, maxW = CARD - 120, x = mid) => {
+    g.direction = x === mid && /[\u0590-\u08ff]/.test(str) ? "rtl" : "ltr";      // Arapça ve Farsçada noktalama ve tarih doğru yanda dursun
+    g.font = fitFont(str, "bold " + px + "px monospace", maxW);
+    g.fillStyle = color;
+    g.textAlign = "center";
+    g.fillText(str, x, y);
+  };
+  g.fillStyle = t.bg;
+  g.fillRect(0, 0, CARD, CARD);
+  fillRR(24, 24, CARD - 48, CARD - 48, 40, lgrad(0, 0, 0, CARD, [t.board, shade(t.board, -0.25)], g), g);
+  g.strokeStyle = t.accent;
+  g.lineWidth = 5;
+  g.stroke();
+  // Üstte duvar: eksik tuğlalar skordan gelir, her kart biraz farklı durur
+  const bw = 112, bh = 44, gap = 12, x0 = mid - (8 * bw + 7 * gap) / 2;
+  for (let row = 0; row < 3; row++) for (let c = 0; c < 8; c++) {
+    if (row && ((state.score / 10 | 0) + c * 7 + row * 5) % (row === 2 ? 2 : 5) === 0) continue;
+    const x = x0 + c * (bw + gap), y = 72 + row * (bh + gap), col = [t.b3, t.b2, t.b1][row];
+    fillRR(x, y, bw, bh, 9, lgrad(0, y, 0, y + bh, [shade(col, 0.22), col, shade(col, -0.2)], g), g);
+  }
+  put("BRICK BREAKER AI", 335, 82, lgrad(190, 0, 890, 0, [ink(t.ex), ink(t.accent)], g));
+  put(p.mode, 405, 38, ink(t.text));
+  put(tr("Skor"), 500, 34, ink(t.dim));
+  put(fmtNum(state.score), 650, 170, ink(t.accent));
+  if (p.record) put(p.record, 725, 46, ink(t.b2));
+  const pills = ["🔥 ×" + run.bestCombo, "⏱ " + fmtTime(Math.round(state.time)), "🧱 " + fmtNum(run.bricks)], pw = 300;
+  pills.forEach((q, i) => {
+    const x = mid + (i - 1) * (pw + 20);
+    fillRR(x - pw / 2, 770, pw, 96, 24, hexToRgba(t.accent, 0.14), g);
+    put(q, 834, 46, ink(t.text), pw - 36, x);
+  });
+  // Altta raket ve top
+  circle(mid + 70, 925, 17, ink(t.ball), g);
+  fillRR(mid - 110, 950, 220, 24, 12, ink(t.pad), g);
+  put(p.link ? p.link.replace(/^https?:\/\//, "").replace(/\/$/, "") : new Date().toLocaleDateString(LOCALE).replace(/[\u200e\u200f]/g, ""), 1024, 28, ink(t.dim));
+  return cv;
+}
+function shareCardFile() {
+  const raw = atob(drawShareCard().toDataURL("image/png").split(",")[1]), a = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) a[i] = raw.charCodeAt(i);
+  return new File([a], "brickbreaker-" + localDate() + ".png", { type: "image/png" });
+}
+const canShareFile = file => { try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { return false; } };
+
+// ======================================================================
 // js/recorder.js
 // ======================================================================
 // VİDEO ÇEKİMİ (🎥 / V): oynayış, oyunun sesi ve arka plan müziğiyle cihaza video olarak iner; hiçbir yere yüklenmez.
@@ -22717,7 +22885,7 @@ function recUi() {
 }
 function toggleRec() {
   if (!recOk) return;
-  if (rec) return recStop();
+  if (rec) return recStop(true);
   try {
     const cv = el("canvas", { width: REC_W, height: REC_H }), g = cv.getContext("2d", { alpha: false });
     const stream = cv.captureStream(REC_FPS), c = getAudio(), out = c.createMediaStreamDestination();
@@ -22732,7 +22900,7 @@ function toggleRec() {
       audioTail.disconnect(out);
       stream.getTracks().forEach(t => t.stop());
       if (rec === now) { rec = null; recUi(); }          // kaydedici kendiliğinden durduysa
-      recSave(new Blob(chunks, { type: (r.mimeType || mimeType || "video/webm").split(";")[0] }), now.t);
+      recSave(new Blob(chunks, { type: (r.mimeType || mimeType || "video/webm").split(";")[0] }), now.t, now.byUser);
     };
     rec = now;
     recDraw();
@@ -22741,18 +22909,53 @@ function toggleRec() {
   } catch (e) { rec = null; toast(tr("⚠️ Video kaydedilemedi"), "", "#ff4d6d"); }
   recUi();
 }
-function recStop() {
+function recStop(byUser) {
   const now = rec;
   rec = null;
   recUi();
+  if (now) now.byUser = byUser;
   if (now && now.r.state !== "inactive") now.r.stop();
 }
-function recSave(blob, t) {
+function recSave(blob, t, byUser) {
   if (!blob.size) return toast(tr("⚠️ Video kaydedilemedi"), "", "#ff4d6d");
-  const url = URL.createObjectURL(blob), d = new Date(), two = n => String(n).padStart(2, "0");
-  el("a", { href: url, download: "brickbreaker-" + localDate() + "-" + two(d.getHours()) + two(d.getMinutes()) + two(d.getSeconds()) + (blob.type.includes("mp4") ? ".mp4" : ".webm") }).click();
+  const d = new Date(), two = n => String(n).padStart(2, "0");
+  const file = new File([blob], "brickbreaker-" + localDate() + "-" + two(d.getHours()) + two(d.getMinutes()) + two(d.getSeconds()) + (blob.type.includes("mp4") ? ".mp4" : ".webm"), { type: blob.type });
+  if (byUser && lastInputTouch && canShareFile(file)) recShow(file, t); else recDownload(file, t);
+}
+function recDownload(file, t) {
+  const url = URL.createObjectURL(file);
+  el("a", { href: url, download: file.name }).click();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
-  toast(tr("📼 Video indirildi"), fmtTime(t) + " · " + (blob.size / 1e6).toFixed(1) + " MB", "#06d6a0");
+  toast(tr("📼 Video indirildi"), fmtTime(t) + " · " + (file.size / 1e6).toFixed(1) + " MB", "#06d6a0");
+}
+// Telefonda önce izlenir, sonra paylaşılır / indirilir / silinir. Panel başka yoldan kapanırsa video kaybolmaz, iner
+const recPanel = el("section", { id: "recpanel", className: "panel", hidden: true });
+recPanel.setAttribute("role", "dialog");
+document.body.append(recPanel);
+setupPanel(recPanel, tr("🎥 Videon hazır"));
+const recView = el("video", { controls: true, playsInline: true, loop: true });
+let recReady = null;                             // { file, t }
+const recDone = () => { recReady = null; closePanels(); };
+recPanel.append(recView, el("div", { className: "row" },
+  el("button", { className: "active", textContent: tr("📤 Paylaş"), onclick: () => {
+    const now = recReady;
+    if (now) navigator.share({ files: [now.file] }).then(() => { if (recReady === now) recDone(); }, e => { if (e.name !== "AbortError" && recReady === now) closePanels(); });
+  } }),
+  el("button", { textContent: tr("💾 İndir"), onclick: closePanels }),
+  el("button", { textContent: tr("🗑 Sil"), onclick: recDone })));
+recPanel.onClosed = () => {
+  const now = recReady;
+  recReady = null;
+  recView.pause();
+  URL.revokeObjectURL(recView.src);
+  recView.removeAttribute("src");
+  recView.load();
+  if (now) recDownload(now.file, now.t);
+};
+function recShow(file, t) {
+  togglePanel(recPanel);
+  recReady = { file, t };
+  recView.src = URL.createObjectURL(file);
 }
 function recDraw() {
   const { g } = rec, vid = $("stage").classList.contains("hasbg") && bgvid.readyState >= 2 && bgvid.videoWidth;
