@@ -247,6 +247,7 @@ Kendi bölümünü çiz, test et ve arkadaşınla paylaş.
 - **Klavye ve oyun kolu:** oklar kareler arasında gezer, Enter / boşluk (kolda A) seçili tuğlayı koyar; silmek için Silgi seçilir.
 - **Paylaşılan bağlantı** oyun zaten açıkken de çalışır: bölüm editöre yüklenir, oyun duraklar, yarım kalan çizimin “Geri al” ile döner. Bozuk bağlantıda uyarı çıkar.
 - **▶ Test et** bölümü hemen oynatır. Test koşusu rekora ve kariyere sayılmaz; bitince editöre geri dönersin.
+- **🤖 Yapay zekâ denesin** bölümünü yapay zekâya oynatır; oyun sonu kartı geçip geçemediğini, süresini ve kalan canını yazar. Süresi yarışa katılmaz. İzlerken dokunup devralabilirsin.
 - **⏱ Süre yarışı:** her çizimin en iyi süresi saklanır (`bb_edtimes`; tuğlalar değişince yeniden başlar) ve kodla, bağlantıyla birlikte gider. Arkadaşın bölümü açınca **🎯 Geçilecek süre** görünür, geçerse bildirim çıkar. Oyun sonundaki **📤** de bölümün bağlantısını paylaşır. Eski kodlar aynen çalışır.
 - **💾 Kaydet** ile bu cihazda 30 bölüme kadar saklanır. Aynı adda başka bir bölümün varsa üstüne yazmadan önce sorar; **🗑 Sil** iki dokunuşla onaylıdır (tema ve hayalet silmede de öyle).
 - **📤 Kodu al** `BBL1:` kodu, **🔗 Bağlantı** tıklanınca bölümü açan bir adres verir. Gelen kodu kutuya yapıştırıp **📥 Yükle**.
@@ -332,7 +333,7 @@ Efektler: yıldız alanı, tuğlaların bölüm başında satır satır belirmes
 - **HUD:** skor/rekor (skor sayacı gerçeğe doğru tık tık işleyerek artar), combo hapı (combo arttığı an zıplar), kalan süresini çubukla gösteren efekt hapları, bölüm rozeti (boss bölümünde degrade can çubuğu), çizilmiş kalpler (tek can kalınca nabız atar). Oyun sırasında rekorunu ilk geçtiğin an 🏆 duyurusu düşer ve ses çalar.
 - **Top ve raket** zemine gölge düşürür; daire top parlak küre gibi çizilir. Kapsüller parlak hap görünümünde, hafifçe süzülür.
 - **Ekranlar:** menü, duraklatma, bölüm sonu ve oyun sonu degrade başlıklı kartlarda; her ekran değişiminde kart büyüyerek belirir. Menüdeki gösterge gerçek tuğla görselleriyle çizilir. Skor yazıları kenarlıklı ve büyüyerek belirir; her bölüm "BÖLÜM N" duyurusuyla başlar.
-- **Bildirimler** oyun sürerken bölüm rozetiyle kalpler arasında küçük durur, tuğlaları örtmez; telefonda kısalır ("🏅 İlk Tuğla", "📖 ★3 Karanlık") ki ad kesilmesin. Bölüm sonu kartı süreyi, bölümün en iyi combosunu ve kalan canı gösterir.
+- **Bildirimler** oyun sürerken bölüm rozetiyle kalpler arasında küçük durur, tuğlaları örtmez. Telefonda oynarken tuvalin dışındaki boşluğa çıkar (dik tutuşta altına, yan tutuşta soluna) ve açıklamasıyla görünür; kapışmada orada rakip kartları olduğu için tuvalin üstünde kısa kalır ("🏅 İlk Tuğla"). Bölüm sonu kartı süreyi, bölümün en iyi combosunu ve kalan canı gösterir.
 - **Telefon görünümü:** tuval 520 px'ten darsa menü sadeleşip büyür (büyük mod ve "Yeni oyun" hapları); skor, kalpler, ipuçları ve kartlar da okunur boyda çizilir.
 - **HiDPI:** tuval ekranda kapladığı gerçek piksel kadar (1× – 2×) çizilir: yüksek çözünürlüklü ekranlarda bulanıklaşmaz, telefonda ekranın gösteremeyeceği pikseller boşuna çizilip pil harcamaz.
 - **Okunur yazılar:** temanın soluk, vurgu ya da rozet rengi zeminde kaybolacaksa (açık temalar, Gameboy) skor, menü, kart ve panel yazıları okunana dek kendiliğinden koyulaşır ya da açılır (en az 4:1); temanın renkleri değişmez.
