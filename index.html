@@ -13717,7 +13717,7 @@ const LEVELS = [
   { pixel: "core", map: [] },    // 12: CORE/BREAK — koyu boşlukta 3379 turuncu pikselden dairesel çekirdek; x3 ve ↔ küpleri
   { pixel: "tunnel", map: [] },   // 13: TÜNEL FIRTINASI — binlerce piksel tuğla, çelik L ve sarmal tüneller (js/tunnel.js)
   { pixel: "koridor", map: [] },  // 14: CR7 KORİDORU — tamı tamına mavi duvar, ortada dar dikey koridor; +3/×3/ateş küpleri
-  { pixel: "mikro", map: [] },    // 15: MİKRO DUVAR — minik (4 px) tuğlalar ve boşluklu çelik kaburgalar; top zor girer
+  { pixel: "mikro", map: [] },    // 15: MİKRO DUVAR — minik (4 px) tuğlalar ve boşluklu çelik kaburgalar; top üç bacadan girer
   { pixel: "mozaik", map: [] },   // 16: MOZAİK DUVAR — 28 px fayanslar mavi/çelik/boşluk salınımıyla; küçük parçalar her yanda
   { pixel: "adalar", map: [] },   // 17: ADALAR DUVARI — serpilmiş elmas tuğla takımları, kimi çelik çekirdekli
   { pixel: "halka", map: [] },      // 18: HALKA — kalın dairesel hat, altta delik; top oradan içeri girer
@@ -13791,7 +13791,7 @@ const newBall = stuck => ({ x: W / 2, y: H - 60, r: 8, dx: 0, dy: 0, stuck: !!st
 const levelSpeed = l => Math.min(BASE_SPEED * state.diffSpeed * 1.07 ** (l - 1) * pactSpeedMul(), MAX_SPEED);
 // Hedef hız: bölüm hızı + vuruş başı hızlanma, yavaşlatma/hızlandırma çarpanlarıyla
 // Bu duvarlarda top içeri zor girer (çelik, dar koridor), kısa boşlukta sürekli geri döner: biraz yavaş uçar ki yetişilebilsin
-const PX_PACE = { mikro: 0.8, labirent: 0.8, koridor: 0.88 };
+const PX_PACE = { mikro: 0.8, labirent: 0.8, koridor: 0.88, tunnel: 0.88 };
 const mag = () => state.speed * (pxWall.active && PX_PACE[pxWall.mode] || 1) * (fxOn("slow") ? SLOW_FACTOR : 1) * (fxOn("haste") ? 1.3 : 1)
              * (run.survival ? Math.min(1.8, 1 + state.time * 0.012) : 1);   // HAYATTA KALMA: süreyle hızlanır
 function setSpeed(b, m) {
@@ -15499,7 +15499,7 @@ function pxFoes(dt) {
 
 // --- EJDER ARENASI: Ki enerjisi, dövüş animasyonu, zemin ---
 // Kırılan her tuğla Ki'yi doldurur; dolunca Kamehameha, en çok tuğla kalan 80 px'lik şeridi yakar.
-const KI_PER_BRICK = 0.0015;
+const KI_PER_BRICK = 0.008;      // ışının yaktıkları sayılmaz: yoksa bar kendi kendini doldururdu
 function pxKi() {
   const P = pxWall;
   if (P.ki < 1 || state.mode !== "playing") return;
@@ -15513,7 +15513,7 @@ function pxKi() {
     const c = i % cols;
     if (P.grid[i] !== PX_BLUE || c < best || c >= best + bw) continue;
     P.grid[i] = PX_BURN;
-    P.burns.push({ i, t: state.time + 0.05 + (c - best) / bw * 0.5 + grnd(0, 0.25), e: 0 });
+    P.burns.push({ i, t: state.time + 0.05 + (c - best) / bw * 0.5 + grnd(0, 0.25), e: 0, ki: true });
   }
   P.beam = { x: PX.x + (best + bw / 2) * P.s, t: state.time };
   callout("🐉 KAMEHAMEHA!", "#4cc9f0");
@@ -15665,16 +15665,21 @@ function buildPixelWall(on, tour = 0) {
     return { pts, segs };
   });
   if (on === "mikro") pxWall.zones = [[0, cols - 1, 0, run.campaign ? rows : 54]];   // ilk kaburgayı geçen top zinciri tutuşturur (çelik yayılmayı böler)
-  if (on === "mikro") {   // kaburgalar: her 11. sıra çelik — yalnız üç boşluktan geçilir; topun duvara girmesi zordur
-    const gaps = [[21, 41], [92, 112], [148, 168]];
+  if (on === "mikro") {   // kaburgalar: her 11. sıra çelik — yalnız üç boşluktan geçilir; alt banttaki üç baca bu boşluklara çıkar
+    const gaps = [[21, 41], [92, 112], [148, 168]], SHAFT = 5, mid = ([a, b]) => (a + b) / 2;
     if (run.campaign) grid.fill(PX_HOLLOW, 44 * cols);   // kampanyada (3-3) duvar daha kısa: komşu bölümlerin iki katı can yiyordu
     for (const rr of run.campaign ? [22] : [11, 22, 33, 44, 55]) for (let c = 0; c < cols; c++) {
       if (gaps.some(([a, b]) => c >= a && c < b)) continue;
       const i = rr * cols + c;
       if (grid[i] === PX_BLUE) grid[i] = PX_STEEL;
     }
-    for (const [kind, [a, b]] of [["fire", gaps[0]], ["plus", gaps[1]], ["mul", gaps[2]]]) {
-      const hx = PX.x + (a + b) / 2 * s, hy = PX.y + 11 * s + 22;
+    // Bacalar: alt banttan ilk kaburganın boşluklarına 44 px'lik üç açık yol. Giren top zinciri tutuşturur; küpler ağızlarında durur
+    if (!run.campaign) for (const g of gaps) {
+      for (let rr = 55; rr < rows; rr++) grid.fill(PX_EMPTY, rr * cols + mid(g) - SHAFT, rr * cols + mid(g) + SHAFT + 1);
+      pxWall.zones.push([mid(g) - SHAFT, mid(g) + SHAFT, 55, rows - 1]);
+    }
+    for (const [kind, g] of [["fire", gaps[0]], ["plus", gaps[1]], ["mul", gaps[2]]]) {
+      const hx = PX.x + (mid(g) + 0.5) * s, hy = run.campaign ? PX.y + 11 * s + 22 : PX.y + (rows - 4) * s;
       pxWall.cubes.push({ kind, hx, hy, x: hx, y: hy, vy: 0, rot: 0, st: "idle", at: 0, pop: 0, ph: rand() * 6 });
     }
   }
@@ -15906,6 +15911,9 @@ function pxOverlap(x, y, r, steelOnly, out) {
   return hit;
 }
 
+// İçeriden kırılan hücrenin zinciri kaç hücre yayılır (yoksa 5): bu duvarlar komşularından 3-10 kat çok can yiyordu
+const PX_SPREAD = { mikro: 10, tunnel: 9, koridor: 9, core: 12, ejder: 10, labirent: 14 };
+
 // Fizik kancası (moveBall'un her alt adımında): tünel rehberliği, duvar çarpışması, oyma
 const pxHits = [];
 function pxBall(b, ox, oy, sdt) {
@@ -15936,7 +15944,7 @@ function pxBall(b, ox, oy, sdt) {
       broke++;
       if (inside) {
         if (!pxWall.chained) { pxWall.chained = true; callout(tr("ZİNCİR REAKSİYON!"), "#4cc9f0"); sfx("boom"); addShake(6); pxIgnite(i, 14); addShock(b.x, b.y, "#4cc9f0"); if (pxWall.mode === "koridor" && typeof cr7Cheer === "function") cr7Cheer(1.4); }
-        else pxIgnite(i, 5);
+        else pxIgnite(i, PX_SPREAD[pxWall.mode] || 5);
       }
     }
     if (broke) b.usefulAt = state.time;
@@ -15991,7 +15999,7 @@ function pxExit(b, g) {
   if (particles.length < 300) spawnParticles(b.x - 10, b.y - 10, "#9fd3ff", 8, 20, 20);
 }
 
-function pxBreak(i) {
+function pxBreak(i, byKi) {
   const P = pxWall, t = P.grid[i];
   if (t !== PX_BLUE && t !== PX_BURN) return false;
   P.grid[i] = PX_EMPTY;
@@ -16000,7 +16008,7 @@ function pxBreak(i) {
   if (i >= P.cols) P.dirty.push(i - P.cols);          // üst ve alt komşunun kenarı artık boşluğa bakıyor
   if (i + P.cols < P.grid.length) P.dirty.push(i + P.cols);
   P.pend += 4 * (isFever() ? 2 : 1);
-  if (P.mode === "ejder") P.ki = Math.min(1, P.ki + KI_PER_BRICK);
+  if (P.mode === "ejder" && !byKi) P.ki = Math.min(1, P.ki + KI_PER_BRICK);
   if (++P.statAcc >= 20) { P.statAcc = 0; run.bricks++; track("bricks"); }   // 20 piksel = 1 tuğla (kariyer sayacı şişmesin)
   if (particles.length < 260 && Math.random() < (P.juice ? 1 : 0.5)) {   // yeni modlarda her kırılma parçacık saçar
 spawnParticles(PX.x + (i % pxWall.cols) * pxWall.s, PX.y + ((i / pxWall.cols) | 0) * pxWall.s,
@@ -16096,7 +16104,7 @@ function pxCatch(q) {
 const CUBE_GIFT_AFTER = 18, CUBE_GIFT_LOST = 3;
 const cubeGiftAfter = () => (PX_PACE[pxWall.mode] ? 9 : CUBE_GIFT_AFTER);      // zor girilen duvarlarda daha sık
 // Final zincirinin başladığı kalan oran (yoksa %3): bu duvarlarda dağınık kırıntılar sürenin yarısını yiyordu
-const PX_FINALE = { core: 0.12, ejder: 0.12, labirent: 0.12 };
+const PX_FINALE = { core: 0.2, ejder: 0.15, labirent: 0.2, tunnel: 0.15, koridor: 0.1, mikro: 0.12 };
 function pxGift(dt) {
   const P = pxWall;
   if (state.mode !== "playing") return;
@@ -16119,7 +16127,7 @@ function pxUpdate(dt) {
   if (P.burns.length) {                               // zincir cephesi ilerler
     const due = [];
     P.burns = P.burns.filter(b => (b.t <= state.time ? (due.push(b), false) : true));
-    for (const b of due) if (pxBreak(b.i) && b.e > 0) pxIgnite(b.i, b.e);
+    for (const b of due) if (pxBreak(b.i, b.ki) && b.e > 0) pxIgnite(b.i, b.e);
   }
   // Az kalınca kalanların hepsi tutuşur: son kırıntıları kovalamak gerekmez
   if (!P.finale && state.mode === "playing" && P.left > 0 && P.left <= P.total * (PX_FINALE[P.mode] || 0.03)) {
@@ -20457,7 +20465,7 @@ function startCampaign(world, stage = 1) {
 // Bölüm temizlendi: yıldızları hesapla, kaydet ve duyur (levelCleared çağırır)
 // 3. yıldız: tuğla bölümünde 8 combo; boss ve piksel duvarda (combo neredeyse yapılamaz) süre sınırı, sn. 0 = combo
 // Süreler gecikmeli botla ölçüldü: yaklaşık üç denemede bir tutsun. Kalkanı ya da kaçışı uzun süren boss'lar kendi süresini taşır
-const STAR_WALL = { adalar: 100, koridor: 85 };
+const STAR_WALL = { adalar: 100, koridor: 45, mikro: 30 };
 const starTime = () => (state.boss ? bossPar() : pxWall.mode ? STAR_WALL[pxWall.mode] || 60 : 0);
 const stageTime = () => (state.lvStart == null ? 0 : state.time - state.lvStart);
 const starGoal = () => { const n = starTime(); return n ? tr("3. yıldız: {n} sn içinde bitir", { n }) : tr("3. yıldız: 8 combo yap"); };
@@ -20639,7 +20647,7 @@ function resetDirectorRun() {
 
 // Boss'u yenme süresi (sn): görev ve kampanya yıldızı aynı sayıyı kullanır. Gecikmeli botla ölçüldü: iki üç denemede bir tutar
 const bossPar = () => run.campaign && campaignDef().star || 30 + Math.round(state.boss.maxHp * 0.07) * 10;
-const CUBE_GOAL = { core: 20, tunnel: 20, mikro: 20, h: 20, labirent: 20, ejder: 30 };   // uzun süren duvarlarda daha çok küp düşer (ötekiler 12)
+const CUBE_GOAL = { core: 16, tunnel: 16, koridor: 8, mikro: 15, h: 20, ejder: 25 };   // uzun süren duvarlarda daha çok küp düşer (ötekiler 12)
 // Süreli tuğla görevi (sn): klasik bölümde hedef tuğlaların kırılma süresi, gecikmeli botun ortancası
 const FAST_TIME = { 3: 30, 4: 50, 6: 40, 7: 20, 8: 20, 9: 45, 11: 15 };
 const CURSED_BRICKS = 10;
