@@ -85,7 +85,7 @@ body.focus.zonehint #touchhint { display: block; }
 .pact-card:not(:disabled):hover { transform: translateY(-2px); border-color: var(--c); box-shadow: 0 8px 18px -10px var(--c); }
 .pact-card { display: flex; flex-direction: column; gap: 2px; text-align: left; min-width: 150px; max-width: 220px; padding: 6px 9px;
   background: var(--panel2); border: 1px solid var(--c); border-left: 4px solid var(--c); border-radius: 9px; }
-.pact-card strong { color: var(--c); font-size: 12px; }
+.pact-card strong { color: var(--c); color: color-mix(in srgb, var(--c), var(--uitext) var(--inkmix, 0%)); font-size: 12px; }
 .pact-card span { font-size: 11px; color: var(--uidim); line-height: 1.35; }
 #audiohint { flex: 1 0 100%; text-align: center; }   /* kendi satırında: düğmeler tek sırada kalsın */
 #audiohint, #mediastatus { font-size: 12px; color: var(--uidim); }
@@ -98,12 +98,12 @@ body.focus.zonehint #touchhint { display: block; }
   background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(3px); }
 #lastcard { width: min(520px, calc(100vw - 32px)); display: flex; flex-direction: column; gap: 10px; padding: 18px;
   background: var(--panel); border: 1px solid #ff5d8f; border-radius: 14px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 30px -10px #ff5d8f; }
-#lastcard strong { color: #ff5d8f; font-size: 18px; letter-spacing: 0.08em; }
+#lastcard strong { color: #ff5d8f; color: color-mix(in srgb, #ff5d8f, var(--uitext) var(--inkmix, 0%)); font-size: 18px; letter-spacing: 0.08em; }
 #lastcard p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--uidim); }
 .last-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .last-actions button { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; font-size: 13px; }
 .last-actions button small { font-size: 10px; color: var(--uidim); }
-#last-continue { border-color: #ff5d8f; color: #ff9fb8; }
+#last-continue { border-color: #ff5d8f; color: #ff9fb8; color: color-mix(in srgb, #ff9fb8, var(--uitext) var(--inkmix, 0%)); }
 #last-end { border-color: var(--line); }
 
 /* Paneller: ekranın ortasında açılan pencereler */
@@ -127,7 +127,7 @@ body.focus.zonehint #touchhint { display: block; }
 .panel button.active { background: var(--accent); color: var(--accent-ink); }
 .setrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .setrow .label { width: 150px; }
-.sethead { color: var(--accent); font-weight: bold; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 2px; }
+.sethead { color: var(--accent-text, var(--accent)); font-weight: bold; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 2px; }
 .setnote { font-size: 12px; color: var(--uidim); line-height: 1.5; }
 #fxvol { flex: 1; }
 .rangeval { width: 34px; font-size: 13px; text-align: right; }
@@ -159,7 +159,7 @@ body.focus.zonehint #touchhint { display: block; }
 .rank-icon { font-size: 30px; line-height: 1; }
 .rank-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
 .rank-name { font-size: 14px; }
-.rank-name strong { color: var(--c); }
+.rank-name strong { color: var(--c); color: color-mix(in srgb, var(--c), var(--uitext) var(--inkmix, 0%)); }
 .rank-bar { height: 6px; background: rgba(0, 0, 0, 0.35); border-radius: 3px; overflow: hidden; }
 .rank-bar span { display: block; height: 100%; background: var(--c); }
 .rank-sub { font-size: 11px; color: var(--uidim); }
@@ -186,7 +186,7 @@ body.focus.zonehint #touchhint { display: block; }
 .codex-card.got:hover { transform: translateY(-2px); box-shadow: inset 3px 0 0 #c77dff, 0 8px 18px -10px #c77dff; }
 .codex-icon { font-size: 24px; line-height: 1; }
 .codex-card strong { font-size: 12px; color: var(--uitext); }
-.codex-count { font-size: 10px; color: #c77dff; }
+.codex-count { font-size: 10px; color: #c77dff; color: color-mix(in srgb, #c77dff, var(--uitext) var(--inkmix, 0%)); }
 .codex-desc { font-size: 10px; color: var(--uidim); line-height: 1.35; }
 
 /* Meydan okuma: günlük kart + bölüm ızgarası */
@@ -195,7 +195,7 @@ body.focus.zonehint #touchhint { display: block; }
 #level-grid small { display: block; font-size: 10px; font-weight: normal; opacity: 0.8; }
 #level-grid button:not(:disabled):hover { transform: translateY(-2px); }
 #daily-card, #weekly-card { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: var(--panel2); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; font-size: 12px; }
-#daily-card strong, #weekly-card strong { font-size: 14px; color: var(--accent); }
+#daily-card strong, #weekly-card strong { font-size: 14px; color: var(--accent-text, var(--accent)); }
 #daily-card span, #weekly-card span { color: var(--uidim); }
 #toasts { position: absolute; z-index: 5; top: 44px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; width: max-content; max-width: 90%; pointer-events: none; }
 /* Oyun sürerken bildirim tuğlaları örtmez: bölüm rozetiyle kalpler arasındaki boşlukta küçük durur */
@@ -280,7 +280,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .camp-world { border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 10px; padding: 8px 10px;
   display: flex; flex-direction: column; gap: 6px; background: var(--panel2); }
 .camp-world.locked { opacity: 0.55; }
-.camp-world > strong { font-size: 13px; color: var(--c); }
+.camp-world > strong { font-size: 13px; color: var(--c); color: color-mix(in srgb, var(--c), var(--uitext) var(--inkmix, 0%)); }
 .camp-levels { display: flex; gap: 6px; flex-wrap: wrap; }
 .camp-levels button { min-width: 76px; font-size: 12px; }
 </style>
@@ -583,7 +583,20 @@ function fitFont(s, font, maxW) {
   ctx.font = font.replace(m[0], Math.max(7, Math.floor(+m[1] * maxW / w * 10) / 10) + "px");
   return ctx.font;
 }
-function text(s, x, y, font, color, align = "center", maxW = W - 24) { ctx.font = fitFont(s, font, maxW); ctx.fillStyle = color; ctx.textAlign = align; ctx.fillText(s, x, y); }
+// Tahtanın (ya da kartın) üstündeki yazı rengi: temada soluk kalıyorsa okunana dek yazı rengine doğru koyulaşır / açılır.
+// Beyaz ve koyu yazılar dolu düğme, küp ve kapsül üstündedir: dokunulmaz
+const INK_MIN = 4;
+let inkBoard = "", inkCache = {};
+function ink(color, board = theme.board) {
+  if (board !== inkBoard) { inkBoard = board; inkCache = {}; }
+  if (inkCache[color]) return inkCache[color];
+  let c = color;
+  const to = relLum(board) > 0.25 ? 0 : 255, from = rgbOf(color);
+  for (let k = 0.08; contrast(c, board) < INK_MIN && k < 1; k += 0.08) c = "#" + from.map(v => Math.round(v + (to - v) * k).toString(16).padStart(2, "0")).join("");
+  return (inkCache[color] = c);
+}
+const textInk = c => { if (c[0] !== "#" || c.length !== 7 || c === theme.bg || c === theme.board) return c; const l = relLum(c); return l < 0.03 || l > 0.85 ? c : ink(c); };
+function text(s, x, y, font, color, align = "center", maxW = W - 24) { ctx.font = fitFont(s, font, maxW); ctx.fillStyle = textInk(color); ctx.textAlign = align; ctx.fillText(s, x, y); }
 // Bir noktanın çevresinde ölçekle (yakınlaşma efektleri)
 function zoomAt(z, cx = W / 2, cy = H / 2) { ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy); }
 
@@ -11295,7 +11308,7 @@ function applyTheme() {
   document.body.style.background = r.background = t.bg;
   if (themeColorMeta) themeColorMeta.content = t.bg;
   const vars = {
-    "--board": hexToRgba(t.board, 0.8), "--boardvid": hexToRgba(t.board, 0.62), "--uitext": t.text, "--uidim": t.dim,
+    "--board": hexToRgba(t.board, 0.8), "--boardvid": hexToRgba(t.board, 0.62), "--uitext": t.text, "--uidim": ink(t.dim), "--accent-text": ink(t.accent), "--inkmix": relLum(t.board) > 0.25 ? "50%" : "0%",
     "--accent": t.accent, "--accent-ink": relLum(t.accent) > 0.35 ? "#111111" : "#ffffff", "--panel": t.board,
     "--panel2": t.bg, "--panel-soft": hexToRgba(t.board, 0.6), "--line": hexToRgba(t.un, 0.7),
   };
@@ -15981,7 +15994,7 @@ function updateMusicInfo(force) {
   if (!p) { musicInfo.textContent = ""; return; }
   const bpm = Math.round(music.bpm || p.bpm || 0);
   musicInfo.textContent = "♪ " + profileName(p) + (bpm ? " · " + bpm + " BPM" : "") + (p.pending && music.on ? " " + tr("({n} sn)", { n: Math.max(0, Math.ceil(PROFILE_LISTEN - music.listen)) }) : "");
-  musicInfo.style.color = hslHex(p.hue, 80, 65);
+  musicInfo.style.color = ink(hslHex(p.hue, 80, 65));
 }
 
 // --- Müzik efekti çizimleri ---

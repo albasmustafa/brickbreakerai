@@ -314,6 +314,7 @@ Efektler: yıldız alanı, tuğlaların bölüm başında satır satır belirmes
 - **Bildirimler** oyun sürerken bölüm rozetiyle kalpler arasında küçük durur, tuğlaları örtmez. Bölüm sonu kartı süreyi, bölümün en iyi combosunu ve kalan canı gösterir.
 - **Telefon görünümü:** tuval 520 px'ten darsa menü sadeleşip büyür (büyük mod ve "Yeni oyun" hapları); skor, kalpler, ipuçları ve kartlar da okunur boyda çizilir.
 - **HiDPI:** tuval ekranın piksel yoğunluğunda (en çok 2×) çizilir, yüksek çözünürlüklü ekranlarda bulanıklaşmaz.
+- **Okunur yazılar:** temanın soluk, vurgu ya da rozet rengi zeminde kaybolacaksa (açık temalar, Gameboy) skor, menü, kart ve panel yazıları okunana dek kendiliğinden koyulaşır ya da açılır (en az 4:1); temanın renkleri değişmez.
 - **Sayfa arayüzü** temaya uyar: düğmeler, paneller, kenarlıklar ve vurgu rengi temadan gelir; tema değişince mobil tarayıcı çubuğu da (theme-color) birlikte boyanır. Paneller karartma üzerine yumuşakça büyüyerek açılır, son top bahsi kartı da öyle. Tuval pencereye sığar (genişliği hem pencere genişliğine hem yüksekliğine göre ayarlanır), tam ekran desteklenir.
 - **Görsel kalite paketi:** 4 duraklı degrade + AO'lu tuğla sprite'ları, hücre AO'su, ısıl zincir renkleri (beyaz sıcak→turuncu) + kor izleri, top ışık kaynağı, kırılma şok halkaları, renk körü dostu şekil kodu ayarı.
 - **Görsel cila:** kartlarda ışık süpürmesi, toplarda parıltı halesi, duvarlarda gölge + tam bevel hücreler, yıldızlarda raketi izleyen paralaks.
