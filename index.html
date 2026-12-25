@@ -197,6 +197,11 @@ body.focus.zonehint #touchhint { display: block; }
 .codex-card.got:hover { transform: translateY(-2px); box-shadow: inset 3px 0 0 #c77dff, 0 8px 18px -10px #c77dff; }
 .codex-icon { font-size: 24px; line-height: 1; }
 .codex-card strong { font-size: 12px; color: var(--uitext); }
+/* Nasıl oynanır: kısa kural kartları */
+#help-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.help-card { padding: 10px 12px; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; }
+.help-card strong { display: block; margin-bottom: 5px; font-size: 14px; color: var(--accent-text); }
+.help-card p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--uitext); }
 .codex-count { font-size: 10px; color: #c77dff; color: color-mix(in srgb, #c77dff, var(--uitext) var(--inkmix, 0%)); }
 .codex-desc { font-size: 10px; color: var(--uidim); line-height: 1.35; }
 
@@ -415,6 +420,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   <div class="setnote">Rekorlar, kariyer, koleksiyon, kampanya, temalar ve bölümler yalnızca bu tarayıcıda durur. Kaybetmemek ya da başka cihaza taşımak için yedek dosyası indir.</div>
   <div class="setnote" id="bk-msg" role="status"></div>
 </section>
+<section id="helppanel" class="panel" role="dialog" aria-label="❓ Nasıl oynanır" hidden><div id="help-grid"></div></section>
 <section id="codexpanel" class="panel" role="dialog" aria-label="Koleksiyon" hidden>
   <div class="setrow"><span class="label">Koleksiyon</span><strong id="codex-progress"></strong></div>
   <div class="setrow" id="codex-tabs">
@@ -1652,6 +1658,22 @@ const I18N_KEYS = [
 "Kırdığın 3 tuğla geri gelir.", // 949
 "Tuğlalar bir vuruş daha dayanır.", // 950
 "Kötü kapsül bırakır; iki kez vur, düşsün.", // 951
+"❓ Nasıl oynanır", // 952
+"Raket ve top", // 953
+"Raketi fare, parmak ya da ← → ile götür. Tıkla, dokun ya da boşluğa bas: top fırlar. Top aşağı düşerse can gider.", // 954
+"Nişan", // 955
+"Topa raketin ortasıyla vurursan dik, kenara yakın vurursan eğik gider. En uç SMASH yapar: top hızlanır.", // 956
+"Raket hareket ederken vur: top havada kavis çizer, duvardan beklenmedik açıyla seker.", // 957
+"Rakete değmeden üst üste kırdıkça puan 8 kata kadar büyür. 10 combo'da ÇILGIN MOD açılır: ateş topu ve iki kat puan.", // 958
+"Duvar şeritleri", // 959
+"Yan duvarlardaki pembe şerit topu hızla fırlatır, yeşil kavis verir, mor topu karşı duvardan çıkarır.", // 960
+"Düşen kapsülü raketle yakala. Kesikli kırmızı çerçeveliler zararlıdır, ama yakalayınca +250 puan verir.", // 961
+"Ara ara gelen süreli engellerdir. Lanet sürerken kırdığın her tuğla bir buçuk kat puan verir.", // 962
+"Mermilerinden kaç: değerse raket kısa süre sersemler. Canı yarıya inince öfkelenir ve hızlanır.", // 963
+"Piksel duvarlar", // 964
+"12. bölümden sonra binlerce minik tuğla gelir. Düşen küpleri raketle yakala: +3 ve ×3 topları çoğaltır.", // 965
+"Kaldığın yerden", // 966
+"Klasik oyun 2. bölümden itibaren her bölüm başında kaydedilir. Uzun süre tuğla kıramazsan oyun kapsül, küp ya da yıldırımla yardım eder.", // 967
 ];
 const I18N_DATA = {};
 
@@ -2103,6 +2125,22 @@ I18N_DATA.en = {
 949: "3 bricks you broke come back.",
 950: "Bricks take one more hit.",
 951: "It drops bad capsules; hit it twice to down it.",
+952: "❓ How to play",
+953: "Paddle and ball",
+954: "Move the paddle with the mouse, a finger or ← →. Click, tap or press space to launch. If the ball falls, you lose a life.",
+955: "Aiming",
+956: "Hit with the middle of the paddle and the ball goes straight up; near the edge it goes at an angle. The very tip is a SMASH: the ball speeds up.",
+957: "Hit while the paddle is moving: the ball curves in the air and bounces off walls at an unexpected angle.",
+958: "Break bricks in a row without touching the paddle and points grow up to 8 times. At 10 combo you go into FRENZY: fireballs and double points.",
+959: "Wall strips",
+960: "On the side walls, pink flings the ball, green curves it, and purple sends it out of the opposite wall.",
+961: "Catch falling capsules with the paddle. The ones with a dashed red border are harmful, but catching them gives +250 points.",
+962: "Timed obstacles that show up now and then. Every brick you break during a curse gives one and a half times the points.",
+963: "Dodge the shots: a hit stuns the paddle for a moment. At half health the boss gets angry and speeds up.",
+964: "Pixel walls",
+965: "After level 12 come thousands of tiny bricks. Catch the falling cubes with the paddle: +3 and ×3 multiply the balls.",
+966: "Pick up where you left off",
+967: "From level 2 on, the classic game is saved at the start of every level. If you can't hit a brick for a long time, the game helps with a capsule, a cube or lightning.",
 };
 
 // ======================================================================
@@ -2553,6 +2591,22 @@ I18N_DATA.de = {
 949: "3 zerstörte Steine kommen zurück.",
 950: "Steine halten einen Treffer mehr aus.",
 951: "Wirft schlechte Kapseln ab; triff es zweimal.",
+952: "❓ So wird gespielt",
+953: "Schläger und Ball",
+954: "Bewege den Schläger mit Maus, Finger oder ← →. Klicke, tippe oder drücke die Leertaste zum Abschießen. Fällt der Ball, verlierst du ein Leben.",
+955: "Zielen",
+956: "Mit der Mitte des Schlägers fliegt der Ball gerade nach oben, nahe am Rand schräg. Die äußerste Spitze ist ein SMASH: Der Ball wird schneller.",
+957: "Triff mit bewegtem Schläger: Der Ball fliegt eine Kurve und prallt in unerwartetem Winkel von der Wand ab.",
+958: "Zerstöre Steine am Stück, ohne den Schläger zu berühren: bis zu 8-fache Punkte. Ab 10er-Combo beginnt der Rausch: Feuerball und doppelte Punkte.",
+959: "Wandstreifen",
+960: "An den Seitenwänden schleudert Rosa den Ball weg, Grün gibt ihm eine Kurve, Lila lässt ihn aus der Wand gegenüber kommen.",
+961: "Fange fallende Kapseln mit dem Schläger. Die mit rot gestricheltem Rand sind schädlich, bringen beim Fangen aber +250 Punkte.",
+962: "Zeitlich begrenzte Hindernisse, die ab und zu auftauchen. Jeder Stein, den du währenddessen zerstörst, bringt anderthalbfache Punkte.",
+963: "Weiche den Schüssen aus: Ein Treffer betäubt den Schläger kurz. Bei halber Energie wird der Boss wütend und schneller.",
+964: "Pixelwände",
+965: "Nach Level 12 kommen Tausende winziger Steine. Fange die fallenden Würfel mit dem Schläger: +3 und ×3 vermehren die Bälle.",
+966: "Weiterspielen",
+967: "Das klassische Spiel wird ab Level 2 zu Beginn jedes Levels gespeichert. Triffst du lange keinen Stein, hilft das Spiel mit Kapsel, Würfel oder Blitz.",
 };
 
 // ======================================================================
@@ -3003,6 +3057,22 @@ I18N_DATA.fr = {
 949: "3 briques cassées reviennent.",
 950: "Les briques résistent à un coup de plus.",
 951: "Il lâche de mauvaises capsules ; touche-le 2 fois.",
+952: "❓ Comment jouer",
+953: "Raquette et balle",
+954: "Déplace la raquette avec la souris, le doigt ou ← →. Clique, touche ou appuie sur espace pour lancer. Si la balle tombe, tu perds une vie.",
+955: "Viser",
+956: "Avec le milieu de la raquette, la balle part tout droit ; près du bord, elle part en biais. Le bout extrême fait un SMASH : la balle accélère.",
+957: "Frappe en bougeant la raquette : la balle décrit une courbe et rebondit sur les murs à un angle inattendu.",
+958: "Casse des briques à la suite sans toucher la raquette : jusqu'à 8 fois plus de points. À 10 de combo, c'est la frénésie : balle de feu et points doublés.",
+959: "Bandes murales",
+960: "Sur les murs latéraux, le rose propulse la balle, le vert la courbe et le violet la fait sortir du mur d'en face.",
+961: "Attrape les capsules avec la raquette. Celles au bord rouge pointillé sont nuisibles, mais les attraper rapporte +250 points.",
+962: "Des obstacles temporaires qui surgissent de temps en temps. Chaque brique cassée pendant une malédiction rapporte une fois et demie les points.",
+963: "Évite les tirs : un impact étourdit la raquette un instant. À la moitié de sa vie, le boss s'énerve et accélère.",
+964: "Murs de pixels",
+965: "Après le niveau 12 arrivent des milliers de briques minuscules. Attrape les cubes avec la raquette : +3 et ×3 multiplient les balles.",
+966: "Reprendre la partie",
+967: "Dès le niveau 2, la partie classique est sauvegardée au début de chaque niveau. Si tu ne touches aucune brique pendant longtemps, le jeu t'aide avec une capsule, un cube ou un éclair.",
 };
 
 // ======================================================================
@@ -3453,6 +3523,22 @@ I18N_DATA.es = {
 949: "Vuelven 3 ladrillos rotos.",
 950: "Los ladrillos aguantan un golpe más.",
 951: "Suelta cápsulas malas; dale dos veces.",
+952: "❓ Cómo se juega",
+953: "Pala y bola",
+954: "Mueve la pala con el ratón, el dedo o ← →. Haz clic, toca o pulsa espacio para lanzar. Si la bola cae, pierdes una vida.",
+955: "Apuntar",
+956: "Con el centro de la pala la bola sale recta; cerca del borde sale inclinada. La punta hace un SMASH: la bola acelera.",
+957: "Golpea con la pala en movimiento: la bola hace una curva y rebota en las paredes con un ángulo inesperado.",
+958: "Rompe ladrillos seguidos sin tocar la pala y los puntos crecen hasta 8 veces. Con 10 de combo llega el frenesí: bola de fuego y puntos dobles.",
+959: "Franjas de pared",
+960: "En las paredes laterales, la rosa lanza la bola, la verde la curva y la morada la saca por la pared contraria.",
+961: "Atrapa las cápsulas con la pala. Las de borde rojo discontinuo son dañinas, pero atraparlas da +250 puntos.",
+962: "Obstáculos temporales que aparecen de vez en cuando. Cada ladrillo que rompas durante una maldición da una vez y media los puntos.",
+963: "Esquiva los disparos: si te dan, la pala queda aturdida un momento. Con media vida, el jefe se enfurece y acelera.",
+964: "Muros de píxeles",
+965: "Después del nivel 12 llegan miles de ladrillos diminutos. Atrapa los cubos con la pala: +3 y ×3 multiplican las bolas.",
+966: "Seguir donde lo dejaste",
+967: "Desde el nivel 2, la partida clásica se guarda al empezar cada nivel. Si pasas mucho tiempo sin dar a un ladrillo, el juego ayuda con una cápsula, un cubo o un rayo.",
 };
 
 // ======================================================================
@@ -3903,6 +3989,22 @@ I18N_DATA.it = {
 949: "Tornano 3 mattoni rotti.",
 950: "I mattoni reggono un colpo in più.",
 951: "Lascia capsule cattive; colpiscilo due volte.",
+952: "❓ Come si gioca",
+953: "Racchetta e palla",
+954: "Muovi la racchetta con il mouse, il dito o ← →. Clicca, tocca o premi spazio per lanciare. Se la palla cade, perdi una vita.",
+955: "Mirare",
+956: "Con il centro della racchetta la palla va dritta, vicino al bordo va in diagonale. La punta estrema fa uno SMASH: la palla accelera.",
+957: "Colpisci muovendo la racchetta: la palla curva in aria e rimbalza sui muri con un angolo inatteso.",
+958: "Rompi mattoni di fila senza toccare la racchetta: i punti crescono fino a 8 volte. A 10 di combo scatta la frenesia: palla di fuoco e punti doppi.",
+959: "Strisce sui muri",
+960: "Sui muri laterali il rosa lancia via la palla, il verde la fa curvare, il viola la fa uscire dal muro opposto.",
+961: "Prendi le capsule con la racchetta. Quelle col bordo rosso tratteggiato sono dannose, ma prenderle dà +250 punti.",
+962: "Ostacoli a tempo che compaiono ogni tanto. Ogni mattone rotto durante una maledizione vale una volta e mezza i punti.",
+963: "Schiva i colpi: se ti prendono, la racchetta resta stordita per un attimo. A metà vita il boss si arrabbia e accelera.",
+964: "Muri di pixel",
+965: "Dopo il livello 12 arrivano migliaia di mattoncini. Prendi i cubi con la racchetta: +3 e ×3 moltiplicano le palle.",
+966: "Riprendere la partita",
+967: "Dal livello 2 la partita classica viene salvata all'inizio di ogni livello. Se non colpisci mattoni per molto tempo, il gioco ti aiuta con una capsula, un cubo o un fulmine.",
 };
 
 // ======================================================================
@@ -4353,6 +4455,22 @@ I18N_DATA.pt = {
 949: "3 tijolos quebrados voltam.",
 950: "Os tijolos aguentam mais um golpe.",
 951: "Solta cápsulas ruins; acerte duas vezes.",
+952: "❓ Como jogar",
+953: "Raquete e bola",
+954: "Mova a raquete com o mouse, o dedo ou ← →. Clique, toque ou aperte espaço para lançar. Se a bola cair, você perde uma vida.",
+955: "Mirar",
+956: "Com o meio da raquete a bola sobe reta; perto da borda ela sai inclinada. A ponta faz um SMASH: a bola acelera.",
+957: "Acerte com a raquete em movimento: a bola faz uma curva e quica nas paredes em um ângulo inesperado.",
+958: "Quebre tijolos seguidos sem tocar na raquete e os pontos crescem até 8 vezes. Com 10 de combo vem o frenesi: bola de fogo e pontos em dobro.",
+959: "Faixas da parede",
+960: "Nas paredes laterais, a rosa arremessa a bola, a verde faz a bola curvar e a roxa a tira pela parede oposta.",
+961: "Pegue as cápsulas com a raquete. As de borda vermelha tracejada são ruins, mas pegá-las dá +250 pontos.",
+962: "Obstáculos temporários que aparecem de vez em quando. Cada tijolo quebrado durante uma maldição vale uma vez e meia os pontos.",
+963: "Desvie dos tiros: se acertarem, a raquete fica atordoada por um instante. Com metade da vida, o chefe se irrita e acelera.",
+964: "Paredes de pixels",
+965: "Depois da fase 12 vêm milhares de tijolinhos. Pegue os cubos com a raquete: +3 e ×3 multiplicam as bolas.",
+966: "Continuar de onde parou",
+967: "A partir da fase 2, o jogo clássico é salvo no começo de cada fase. Se você ficar muito tempo sem acertar um tijolo, o jogo ajuda com uma cápsula, um cubo ou um raio.",
 };
 
 // ======================================================================
@@ -4803,6 +4921,22 @@ I18N_DATA.ru = {
 949: "Возвращаются 3 разбитых кирпича.",
 950: "Кирпичи держат на удар больше.",
 951: "Бросает плохие капсулы; попади дважды.",
+952: "❓ Как играть",
+953: "Ракетка и мяч",
+954: "Двигай ракетку мышью, пальцем или ← →. Клик, касание или пробел запускают мяч. Если мяч упадёт, теряешь жизнь.",
+955: "Прицел",
+956: "От середины ракетки мяч летит прямо вверх, ближе к краю — под углом. Самый кончик даёт СМЭШ: мяч ускоряется.",
+957: "Бей движущейся ракеткой: мяч летит по дуге и отскакивает от стен под неожиданным углом.",
+958: "Разбивай кирпичи подряд, не касаясь ракетки: очки растут до 8 раз. При комбо 10 начинается безумие: огненный мяч и двойные очки.",
+959: "Полосы на стенах",
+960: "На боковых стенах розовая полоса выстреливает мяч, зелёная закручивает, фиолетовая выпускает его из противоположной стены.",
+961: "Лови падающие капсулы ракеткой. Капсулы с красной пунктирной рамкой вредны, но за них дают +250 очков.",
+962: "Временные помехи, которые иногда появляются. Каждый кирпич, разбитый во время проклятия, даёт в полтора раза больше очков.",
+963: "Уклоняйся от выстрелов: попадание ненадолго оглушает ракетку. На половине здоровья босс злится и ускоряется.",
+964: "Пиксельные стены",
+965: "После 12-го уровня появляются тысячи крошечных кирпичей. Лови кубики ракеткой: +3 и ×3 умножают мячи.",
+966: "Продолжить игру",
+967: "Со 2-го уровня классическая игра сохраняется в начале каждого уровня. Если долго не попадаешь по кирпичам, игра поможет капсулой, кубиком или молнией.",
 };
 
 // ======================================================================
@@ -5253,6 +5387,22 @@ I18N_DATA.uk = {
 949: "Повертаються 3 розбиті цеглини.",
 950: "Цеглини тримають на удар більше.",
 951: "Кидає погані капсули; влуч двічі.",
+952: "❓ Як грати",
+953: "Ракетка і м'яч",
+954: "Рухай ракетку мишею, пальцем або ← →. Клік, дотик чи пробіл запускають м'яч. Якщо м'яч упаде, втрачаєш життя.",
+955: "Приціл",
+956: "Від середини ракетки м'яч летить прямо вгору, ближче до краю — під кутом. Самий кінчик дає СМЕШ: м'яч прискорюється.",
+957: "Бий рухомою ракеткою: м'яч летить дугою і відскакує від стін під несподіваним кутом.",
+958: "Розбивай цеглини поспіль, не торкаючись ракетки: очки зростають до 8 разів. При комбо 10 починається шаленство: вогняний м'яч і подвійні очки.",
+959: "Смуги на стінах",
+960: "На бічних стінах рожева смуга вистрілює м'яч, зелена закручує, фіолетова випускає його з протилежної стіни.",
+961: "Лови капсули ракеткою. Капсули з червоною пунктирною рамкою шкідливі, але за них дають +250 очок.",
+962: "Тимчасові перешкоди, що інколи з'являються. Кожна цеглина, розбита під час прокляття, дає в півтора раза більше очок.",
+963: "Ухиляйся від пострілів: влучання ненадовго приголомшує ракетку. На половині здоров'я бос злиться і прискорюється.",
+964: "Піксельні стіни",
+965: "Після 12-го рівня з'являються тисячі крихітних цеглин. Лови кубики ракеткою: +3 і ×3 множать м'ячі.",
+966: "Продовжити гру",
+967: "З 2-го рівня класична гра зберігається на початку кожного рівня. Якщо довго не влучаєш у цеглини, гра допоможе капсулою, кубиком або блискавкою.",
 };
 
 // ======================================================================
@@ -5703,6 +5853,22 @@ I18N_DATA.pl = {
 949: "Wracają 3 rozbite cegły.",
 950: "Cegły wytrzymują jedno trafienie więcej.",
 951: "Zrzuca złe kapsuły; traf dwa razy.",
+952: "❓ Jak grać",
+953: "Paletka i piłka",
+954: "Ruszaj paletką myszą, palcem lub ← →. Kliknij, dotknij albo naciśnij spację, by wystrzelić. Gdy piłka spadnie, tracisz życie.",
+955: "Celowanie",
+956: "Środkiem paletki piłka leci prosto w górę, bliżej krawędzi pod kątem. Sam czubek to SMECZ: piłka przyspiesza.",
+957: "Uderz paletką w ruchu: piłka leci łukiem i odbija się od ścian pod nieoczekiwanym kątem.",
+958: "Rozbijaj cegły pod rząd bez dotykania paletki, a punkty wzrosną nawet 8 razy. Przy combo 10 zaczyna się szał: ognista piłka i podwójne punkty.",
+959: "Paski na ścianach",
+960: "Na bocznych ścianach różowy wystrzeliwuje piłkę, zielony ją podkręca, a fioletowy wypuszcza ją z przeciwnej ściany.",
+961: "Łap kapsułki paletką. Te z czerwoną przerywaną ramką są szkodliwe, ale złapanie daje +250 punktów.",
+962: "Czasowe przeszkody, które pojawiają się co jakiś czas. Każda cegła rozbita w czasie klątwy daje półtora raza więcej punktów.",
+963: "Unikaj pocisków: trafienie na chwilę ogłusza paletkę. Przy połowie życia boss wpada w złość i przyspiesza.",
+964: "Pikselowe ściany",
+965: "Po 12. poziomie pojawiają się tysiące malutkich cegieł. Łap kostki paletką: +3 i ×3 mnożą piłki.",
+966: "Graj dalej",
+967: "Od 2. poziomu klasyczna gra zapisuje się na początku każdego poziomu. Gdy długo nie trafiasz w cegły, gra pomoże kapsułką, kostką lub piorunem.",
 };
 
 // ======================================================================
@@ -6153,6 +6319,22 @@ I18N_DATA.nl = {
 949: "3 gebroken stenen komen terug.",
 950: "Stenen kunnen één klap meer hebben.",
 951: "Laat slechte capsules vallen; raak hem twee keer.",
+952: "❓ Hoe speel je",
+953: "Batje en bal",
+954: "Beweeg het batje met de muis, je vinger of ← →. Klik, tik of druk op spatie om te schieten. Valt de bal, dan verlies je een leven.",
+955: "Richten",
+956: "Met het midden van het batje gaat de bal recht omhoog, dicht bij de rand schuin. Het uiterste puntje is een SMASH: de bal versnelt.",
+957: "Raak terwijl het batje beweegt: de bal maakt een bocht en kaatst onder een onverwachte hoek van de muur.",
+958: "Breek stenen achter elkaar zonder het batje te raken: tot 8 keer zoveel punten. Bij combo 10 begint de razernij: vuurbal en dubbele punten.",
+959: "Muurstroken",
+960: "Op de zijmuren schiet roze de bal weg, geeft groen hem effect en laat paars hem uit de muur ertegenover komen.",
+961: "Vang vallende capsules met het batje. Die met een rode streepjesrand zijn schadelijk, maar vangen levert +250 punten op.",
+962: "Tijdelijke hindernissen die af en toe opduiken. Elke steen die je tijdens een vloek breekt, levert anderhalf keer zoveel punten op.",
+963: "Ontwijk de schoten: een treffer verdooft het batje even. Op halve levens wordt de baas boos en sneller.",
+964: "Pixelmuren",
+965: "Na level 12 komen duizenden piepkleine stenen. Vang de kubussen met het batje: +3 en ×3 vermenigvuldigen de ballen.",
+966: "Verder waar je was",
+967: "Vanaf level 2 wordt het klassieke spel aan het begin van elk level opgeslagen. Raak je lang geen steen, dan helpt het spel met een capsule, kubus of bliksem.",
 };
 
 // ======================================================================
@@ -6603,6 +6785,22 @@ I18N_DATA.sv = {
 949: "3 krossade tegelstenar kommer tillbaka.",
 950: "Tegelstenarna tål en träff till.",
 951: "Släpper dåliga kapslar; träffa den två gånger.",
+952: "❓ Så spelar du",
+953: "Racket och boll",
+954: "Flytta racketen med musen, fingret eller ← →. Klicka, tryck eller tryck på mellanslag för att skjuta. Faller bollen förlorar du ett liv.",
+955: "Sikta",
+956: "Med mitten av racketen går bollen rakt upp, nära kanten går den snett. Allra ytterst blir det en SMASH: bollen får mer fart.",
+957: "Slå med racketen i rörelse: bollen kurvar i luften och studsar mot väggen i oväntad vinkel.",
+958: "Krossa tegel i rad utan att röra racketen så växer poängen upp till 8 gånger. Vid combo 10 börjar vansinnesläget: eldboll och dubbla poäng.",
+959: "Väggremsor",
+960: "På sidoväggarna slungar rosa iväg bollen, grön ger den skruv och lila skickar ut den ur väggen mittemot.",
+961: "Fånga kapslar med racketen. De med röd streckad kant är skadliga, men ger +250 poäng när du fångar dem.",
+962: "Tidsbegränsade hinder som dyker upp då och då. Varje tegel du krossar under en förbannelse ger en och en halv gånger poängen.",
+963: "Undvik skotten: en träff bedövar racketen en stund. Vid halva livet blir bossen arg och snabbare.",
+964: "Pixelväggar",
+965: "Efter nivå 12 kommer tusentals små tegel. Fånga kuberna med racketen: +3 och ×3 ger fler bollar.",
+966: "Fortsätt där du slutade",
+967: "Från nivå 2 sparas det klassiska spelet i början av varje nivå. Om du inte träffar något på länge hjälper spelet till med en kapsel, en kub eller en blixt.",
 };
 
 // ======================================================================
@@ -7053,6 +7251,22 @@ I18N_DATA.el = {
 949: "Επιστρέφουν 3 σπασμένα τούβλα.",
 950: "Τα τούβλα αντέχουν ένα χτύπημα ακόμη.",
 951: "Ρίχνει κακές κάψουλες· χτύπα το δύο φορές.",
+952: "❓ Πώς παίζεται",
+953: "Ρακέτα και μπάλα",
+954: "Κούνα τη ρακέτα με το ποντίκι, το δάχτυλο ή τα ← →. Κλικ, άγγιγμα ή κενό εκτοξεύει την μπάλα. Αν πέσει, χάνεις μια ζωή.",
+955: "Στόχευση",
+956: "Με το κέντρο της ρακέτας η μπάλα πάει ευθεία, κοντά στην άκρη πάει λοξά. Η άκρη άκρη κάνει ΚΑΡΦΙ: η μπάλα επιταχύνει.",
+957: "Χτύπα με τη ρακέτα σε κίνηση: η μπάλα διαγράφει καμπύλη και αναπηδά στους τοίχους σε απρόσμενη γωνία.",
+958: "Σπάσε τούβλα στη σειρά χωρίς να αγγίξεις τη ρακέτα: οι πόντοι φτάνουν ως 8 φορές. Στο κόμπο 10 αρχίζει η φρενίτιδα: πύρινη μπάλα και διπλοί πόντοι.",
+959: "Λωρίδες τοίχου",
+960: "Στους πλαϊνούς τοίχους η ροζ εκτοξεύει την μπάλα, η πράσινη της δίνει καμπύλη και η μοβ τη βγάζει από τον απέναντι τοίχο.",
+961: "Πιάσε τις κάψουλες με τη ρακέτα. Όσες έχουν κόκκινο διακεκομμένο πλαίσιο κάνουν κακό, αλλά δίνουν +250 πόντους.",
+962: "Προσωρινά εμπόδια που εμφανίζονται πού και πού. Κάθε τούβλο που σπας σε κατάρα δίνει μιάμιση φορά τους πόντους.",
+963: "Απόφυγε τις βολές: αν σε πετύχουν, η ρακέτα ζαλίζεται για λίγο. Στη μισή ζωή το αφεντικό θυμώνει και επιταχύνει.",
+964: "Τοίχοι από πίξελ",
+965: "Μετά το επίπεδο 12 έρχονται χιλιάδες μικροσκοπικά τούβλα. Πιάσε τους κύβους με τη ρακέτα: τα +3 και ×3 πολλαπλασιάζουν τις μπάλες.",
+966: "Συνέχισε από εκεί που ήσουν",
+967: "Από το επίπεδο 2 το κλασικό παιχνίδι αποθηκεύεται στην αρχή κάθε επιπέδου. Αν για ώρα δεν πετυχαίνεις τούβλο, το παιχνίδι βοηθά με κάψουλα, κύβο ή κεραυνό.",
 };
 
 // ======================================================================
@@ -7503,6 +7717,22 @@ I18N_DATA.cs = {
 949: "Vrátí se 3 rozbité cihly.",
 950: "Cihly vydrží o zásah víc.",
 951: "Shazuje špatné kapsle; tref ho dvakrát.",
+952: "❓ Jak hrát",
+953: "Pálka a míček",
+954: "Hýbej pálkou myší, prstem nebo ← →. Klikni, klepni nebo stiskni mezerník a míček vyletí. Když spadne, ztratíš život.",
+955: "Míření",
+956: "Středem pálky letí míček rovně vzhůru, blíž k okraji šikmo. Úplná špička je SMEČ: míček zrychlí.",
+957: "Udeř pálkou v pohybu: míček letí obloukem a od stěn se odráží v nečekaném úhlu.",
+958: "Rozbíjej cihly v řadě bez dotyku pálky a body porostou až 8krát. Při kombu 10 začne šílenství: ohnivý míček a dvojnásobné body.",
+959: "Pruhy na stěnách",
+960: "Na bočních stěnách růžový míček vystřelí, zelený mu dá faleš a fialový ho pustí z protější stěny.",
+961: "Chytej kapsle pálkou. Ty s červeným čárkovaným okrajem škodí, ale za chycení je +250 bodů.",
+962: "Dočasné překážky, které se občas objeví. Každá cihla rozbitá během kletby dá jedenapůlkrát víc bodů.",
+963: "Vyhýbej se střelám: zásah pálku na chvíli omráčí. Při polovině života se boss rozzuří a zrychlí.",
+964: "Pixelové zdi",
+965: "Po 12. úrovni přijdou tisíce drobných cihel. Chytej kostky pálkou: +3 a ×3 znásobí míčky.",
+966: "Pokračuj, kde jsi skončil",
+967: "Klasická hra se od 2. úrovně ukládá na začátku každé úrovně. Když dlouho netrefíš cihlu, hra pomůže kapslí, kostkou nebo bleskem.",
 };
 
 // ======================================================================
@@ -7953,6 +8183,22 @@ I18N_DATA.ro = {
 949: "3 cărămizi sparte revin.",
 950: "Cărămizile rezistă la încă o lovitură.",
 951: "Aruncă capsule rele; lovește-l de două ori.",
+952: "❓ Cum se joacă",
+953: "Paletă și minge",
+954: "Mișcă paleta cu mouse-ul, degetul sau ← →. Clic, atingere sau spațiu lansează mingea. Dacă mingea cade, pierzi o viață.",
+955: "Țintire",
+956: "Cu mijlocul paletei mingea merge drept în sus, aproape de margine merge oblic. Vârful face un SMASH: mingea accelerează.",
+957: "Lovește cu paleta în mișcare: mingea face o curbă și ricoșează din pereți la un unghi neașteptat.",
+958: "Sparge cărămizi la rând fără să atingi paleta: punctele cresc de până la 8 ori. La combo 10 începe frenezia: minge de foc și puncte duble.",
+959: "Benzi pe pereți",
+960: "Pe pereții laterali, rozul aruncă mingea, verdele îi dă efect, iar movul o scoate prin peretele opus.",
+961: "Prinde capsulele cu paleta. Cele cu margine roșie întreruptă sunt dăunătoare, dar dacă le prinzi primești +250 de puncte.",
+962: "Obstacole temporare care apar din când în când. Fiecare cărămidă spartă în timpul unui blestem dă de o dată și jumătate mai multe puncte.",
+963: "Ferește-te de proiectile: dacă te lovesc, paleta amețește o clipă. La jumătate de viață, boss-ul se înfurie și accelerează.",
+964: "Ziduri de pixeli",
+965: "După nivelul 12 vin mii de cărămizi minuscule. Prinde cuburile cu paleta: +3 și ×3 înmulțesc mingile.",
+966: "Continuă de unde ai rămas",
+967: "De la nivelul 2, jocul clasic se salvează la începutul fiecărui nivel. Dacă nu lovești mult timp nicio cărămidă, jocul te ajută cu o capsulă, un cub sau un fulger.",
 };
 
 // ======================================================================
@@ -8403,6 +8649,22 @@ I18N_DATA.hu = {
 949: "3 széttört tégla visszatér.",
 950: "A téglák eggyel több ütést bírnak.",
 951: "Rossz kapszulákat dob; találd el kétszer.",
+952: "❓ Hogyan játssz",
+953: "Ütő és labda",
+954: "Mozgasd az ütőt egérrel, ujjal vagy a ← → gombokkal. Kattints, koppints vagy nyomj szóközt az indításhoz. Ha a labda leesik, életet vesztesz.",
+955: "Célzás",
+956: "Az ütő közepével a labda egyenesen felfelé megy, a széléhez közel ferdén. A legszéle SMASH: a labda felgyorsul.",
+957: "Üss mozgó ütővel: a labda ívben száll, és váratlan szögben pattan le a falról.",
+958: "Törj téglákat egymás után az ütő érintése nélkül: a pont akár 8-szoros lehet. 10-es kombónál jön az őrület: tűzlabda és dupla pont.",
+959: "Falcsíkok",
+960: "Az oldalfalakon a rózsaszín kilövi a labdát, a zöld megpörgeti, a lila a szemközti falból engedi ki.",
+961: "Kapd el a kapszulákat az ütővel. A piros szaggatott keretűek ártanak, de elkapva +250 pontot adnak.",
+962: "Időleges akadályok, amelyek néha felbukkannak. Átok alatt minden széttört tégla másfélszeres pontot ad.",
+963: "Kerüld a lövedékeket: a találat rövid időre elkábítja az ütőt. Fél életnél a boss dühös lesz és felgyorsul.",
+964: "Pixelfalak",
+965: "A 12. szint után apró téglák ezrei jönnek. Kapd el a kockákat az ütővel: a +3 és a ×3 megsokszorozza a labdákat.",
+966: "Folytasd, ahol abbahagytad",
+967: "A klasszikus játék a 2. szinttől minden szint elején mentődik. Ha sokáig nem találsz el téglát, a játék kapszulával, kockával vagy villámmal segít.",
 };
 
 // ======================================================================
@@ -8853,6 +9115,22 @@ I18N_DATA.az = {
 949: "Qırdığın 3 kərpic qayıdır.",
 950: "Kərpiclər bir zərbə artıq dözür.",
 951: "Pis kapsul atır; iki dəfə vur, düşsün.",
+952: "❓ Necə oynanır",
+953: "Raket və top",
+954: "Raketi siçanla, barmaqla və ya ← → ilə hərəkət etdir. Kliklə, toxun və ya boşluğa bas: top atılır. Top düşsə, can gedir.",
+955: "Nişan",
+956: "Topa raketin ortası ilə vursan düz, kənara yaxın vursan əyri gedir. Ən uc SMEŞ edir: top sürətlənir.",
+957: "Raket hərəkət edərkən vur: top havada əyri uçur və divardan gözlənilməz bucaqla sıçrayır.",
+958: "Raketə dəymədən ardıcıl qırdıqca xal 8 qata qədər artır. 10 komboda dəli rejim başlayır: od topu və ikiqat xal.",
+959: "Divar zolaqları",
+960: "Yan divarlardakı çəhrayı zolaq topu sürətlə atır, yaşıl əyir, bənövşəyi isə topu qarşı divardan çıxarır.",
+961: "Düşən kapsulu raketlə tut. Qırmızı qırıq xətli çərçivəlilər zərərlidir, amma tutanda +250 xal verir.",
+962: "Arabir gələn müvəqqəti maneələrdir. Lənət zamanı qırdığın hər kərpic bir yarım qat xal verir.",
+963: "Güllələrdən qaç: dəysə, raket qısa müddət sərsəmləyir. Canı yarıya enəndə boss qəzəblənir və sürətlənir.",
+964: "Piksel divarlar",
+965: "12-ci səviyyədən sonra minlərlə xırda kərpic gəlir. Düşən kubları raketlə tut: +3 və ×3 topları çoxaldır.",
+966: "Qaldığın yerdən",
+967: "Klassik oyun 2-ci səviyyədən etibarən hər səviyyənin əvvəlində saxlanılır. Uzun müddət kərpic qıra bilməsən, oyun kapsul, kub və ya ildırımla kömək edir.",
 };
 
 // ======================================================================
@@ -9303,6 +9581,22 @@ I18N_DATA.ar = {
 949: "تعود 3 طوبات كسرتها.",
 950: "يتحمل الطوب ضربة إضافية.",
 951: "يُسقط كبسولات سيئة؛ اضربه مرتين.",
+952: "❓ كيف تلعب",
+953: "المضرب والكرة",
+954: "حرّك المضرب بالفأرة أو الإصبع أو ← →. انقر أو المس أو اضغط المسافة لإطلاق الكرة. إذا سقطت الكرة تخسر حياة.",
+955: "التصويب",
+956: "اضرب بوسط المضرب فتصعد الكرة مستقيمة، وقرب الحافة تذهب مائلة. الطرف الأقصى سحق: تتسارع الكرة.",
+957: "اضرب والمضرب يتحرك: تنحني الكرة في الهواء وترتد عن الجدران بزاوية غير متوقعة.",
+958: "حطّم الطوب تباعًا دون لمس المضرب فتزيد النقاط حتى 8 أضعاف. عند كومبو 10 يبدأ الجنون: كرة نارية ونقاط مضاعفة.",
+959: "شرائط الجدران",
+960: "على الجدارين الجانبيين: الوردي يقذف الكرة، والأخضر يحنيها، والبنفسجي يخرجها من الجدار المقابل.",
+961: "التقط الكبسولات بالمضرب. ذات الإطار الأحمر المتقطع ضارة، لكن التقاطها يمنح +250 نقطة.",
+962: "عوائق مؤقتة تظهر من حين لآخر. كل طوبة تحطمها أثناء اللعنة تمنح مرة ونصف من النقاط.",
+963: "تفادَ الطلقات: الإصابة تدوّخ المضرب لحظة. عند نصف الصحة يغضب الزعيم ويتسارع.",
+964: "جدران البكسل",
+965: "بعد المستوى 12 تأتي آلاف الطوب الصغير. التقط المكعبات بالمضرب: ‎+3 و×3 تكثّر الكرات.",
+966: "تابع من حيث توقفت",
+967: "تُحفظ اللعبة الكلاسيكية من المستوى 2 في بداية كل مستوى. إذا لم تصب أي طوبة لوقت طويل، تساعدك اللعبة بكبسولة أو مكعب أو صاعقة.",
 };
 
 // ======================================================================
@@ -9753,6 +10047,22 @@ I18N_DATA.fa = {
 949: "۳ آجر شکسته برمی‌گردند.",
 950: "آجرها یک ضربه بیشتر تاب می‌آورند.",
 951: "کپسول بد می‌اندازد؛ دو بار بزنش.",
+952: "❓ چطور بازی کنیم",
+953: "راکت و توپ",
+954: "راکت را با ماوس، انگشت یا ← → حرکت بده. کلیک، لمس یا فاصله توپ را پرتاب می‌کند. اگر توپ بیفتد، یک جان کم می‌شود.",
+955: "نشانه‌گیری",
+956: "با وسط راکت توپ راست بالا می‌رود و نزدیک لبه کج می‌رود. نوک راکت کوبش است: توپ سریع‌تر می‌شود.",
+957: "با راکت در حال حرکت بزن: توپ در هوا قوس برمی‌دارد و با زاویه‌ای غیرمنتظره از دیوار برمی‌گردد.",
+958: "بدون تماس با راکت پشت سر هم آجر بشکن تا امتیاز تا ۸ برابر شود. در کمبوی ۱۰ دیوانگی شروع می‌شود: توپ آتشین و امتیاز دوبرابر.",
+959: "نوارهای دیوار",
+960: "روی دیوارهای کناری، صورتی توپ را پرتاب می‌کند، سبز به آن پیچ می‌دهد و بنفش آن را از دیوار روبه‌رو بیرون می‌آورد.",
+961: "کپسول‌ها را با راکت بگیر. آن‌هایی که قاب قرمز خط‌چین دارند زیان‌آورند، اما گرفتنشان ۲۵۰+ امتیاز دارد.",
+962: "مانع‌های موقتی که گاهی ظاهر می‌شوند. هر آجری که هنگام نفرین بشکنی یک و نیم برابر امتیاز دارد.",
+963: "از گلوله‌ها فرار کن: اگر بخورند راکت لحظه‌ای گیج می‌شود. در نیمه‌ی جان، رئیس عصبانی و سریع‌تر می‌شود.",
+964: "دیوارهای پیکسلی",
+965: "بعد از مرحله‌ی ۱۲ هزاران آجر ریز می‌آید. مکعب‌ها را با راکت بگیر: ۳+ و ×۳ توپ‌ها را زیاد می‌کنند.",
+966: "ادامه از همان‌جا",
+967: "بازی کلاسیک از مرحله‌ی ۲ در آغاز هر مرحله ذخیره می‌شود. اگر مدت زیادی به آجری نزنی، بازی با کپسول، مکعب یا صاعقه کمک می‌کند.",
 };
 
 // ======================================================================
@@ -10203,6 +10513,22 @@ I18N_DATA.hi = {
 949: "टूटी हुई 3 ईंटें लौट आती हैं।",
 950: "ईंटें एक और वार सहती हैं।",
 951: "ख़राब कैप्सूल गिराता है; दो बार मारो।",
+952: "❓ कैसे खेलें",
+953: "पैडल और गेंद",
+954: "पैडल को माउस, उंगली या ← → से हिलाओ। क्लिक, टैप या स्पेस से गेंद छोड़ो। गेंद गिरी तो एक जान जाती है।",
+955: "निशाना",
+956: "पैडल के बीच से गेंद सीधी ऊपर जाती है, किनारे के पास से तिरछी। बिल्कुल सिरे से स्मैश होता है: गेंद तेज़ हो जाती है।",
+957: "पैडल चलाते हुए मारो: गेंद हवा में मुड़ती है और दीवार से अनोखे कोण पर उछलती है।",
+958: "पैडल को छुए बिना लगातार ईंटें तोड़ो, अंक 8 गुना तक बढ़ते हैं। 10 कॉम्बो पर उन्माद मोड शुरू: आग की गेंद और दोगुने अंक।",
+959: "दीवार की पट्टियाँ",
+960: "बगल की दीवारों पर गुलाबी पट्टी गेंद को तेज़ फेंकती है, हरी उसे मोड़ती है, बैंगनी उसे सामने की दीवार से निकालती है।",
+961: "गिरते कैप्सूल पैडल से पकड़ो। लाल टूटी रेखा वाले नुकसान करते हैं, पर पकड़ने पर +250 अंक मिलते हैं।",
+962: "कभी-कभी आने वाली कुछ देर की बाधाएँ। श्राप के दौरान तोड़ी हर ईंट डेढ़ गुना अंक देती है।",
+963: "गोलियों से बचो: लगने पर पैडल थोड़ी देर सुन्न हो जाता है। आधी जान पर बॉस गुस्से में तेज़ हो जाता है।",
+964: "पिक्सेल दीवारें",
+965: "स्तर 12 के बाद हज़ारों छोटी ईंटें आती हैं। क्यूब पैडल से पकड़ो: +3 और ×3 गेंदें बढ़ाते हैं।",
+966: "जहाँ छोड़ा वहीं से",
+967: "क्लासिक खेल स्तर 2 से हर स्तर की शुरुआत में सहेजा जाता है। देर तक ईंट न लगे तो खेल कैप्सूल, क्यूब या बिजली से मदद करता है।",
 };
 
 // ======================================================================
@@ -10653,6 +10979,22 @@ I18N_DATA.id = {
 949: "3 bata yang pecah kembali.",
 950: "Bata tahan satu pukulan lagi.",
 951: "Menjatuhkan kapsul buruk; kenai dua kali.",
+952: "❓ Cara bermain",
+953: "Pemukul dan bola",
+954: "Gerakkan pemukul dengan mouse, jari, atau ← →. Klik, sentuh, atau tekan spasi untuk meluncurkan bola. Jika bola jatuh, nyawa berkurang.",
+955: "Membidik",
+956: "Dengan bagian tengah pemukul bola naik lurus, dekat tepi bola miring. Ujung paling luar adalah SMES: bola makin cepat.",
+957: "Pukul saat pemukul bergerak: bola melengkung di udara dan memantul dari dinding dengan sudut tak terduga.",
+958: "Hancurkan bata berturut-turut tanpa menyentuh pemukul: poin naik hingga 8 kali. Di combo 10 mulai mode gila: bola api dan poin ganda.",
+959: "Garis dinding",
+960: "Di dinding samping, merah muda melontarkan bola, hijau membelokkannya, dan ungu mengeluarkannya dari dinding seberang.",
+961: "Tangkap kapsul dengan pemukul. Yang berbingkai merah putus-putus berbahaya, tetapi menangkapnya memberi +250 poin.",
+962: "Rintangan sementara yang muncul sesekali. Setiap bata yang hancur saat kutukan memberi poin satu setengah kali.",
+963: "Hindari tembakan: jika kena, pemukul pusing sebentar. Saat nyawanya tinggal setengah, bos marah dan makin cepat.",
+964: "Dinding piksel",
+965: "Setelah level 12 datang ribuan bata mungil. Tangkap kubus dengan pemukul: +3 dan ×3 memperbanyak bola.",
+966: "Lanjutkan permainan",
+967: "Mulai level 2, permainan klasik disimpan di awal setiap level. Jika lama tidak mengenai bata, permainan membantu dengan kapsul, kubus, atau petir.",
 };
 
 // ======================================================================
@@ -11103,6 +11445,22 @@ I18N_DATA.vi = {
 949: "3 viên gạch đã vỡ quay lại.",
 950: "Gạch chịu thêm một cú đánh.",
 951: "Nó thả viên nang xấu; bắn trúng hai lần.",
+952: "❓ Cách chơi",
+953: "Vợt và bóng",
+954: "Di chuyển vợt bằng chuột, ngón tay hoặc ← →. Nhấp, chạm hoặc nhấn phím cách để phóng bóng. Bóng rơi thì mất một mạng.",
+955: "Nhắm",
+956: "Đánh bằng giữa vợt thì bóng đi thẳng lên, gần mép thì đi chéo. Đầu mút là SMASH: bóng tăng tốc.",
+957: "Đánh khi vợt đang di chuyển: bóng bay cong và bật khỏi tường ở góc bất ngờ.",
+958: "Phá gạch liên tiếp mà không chạm vợt, điểm tăng tới 8 lần. Đạt combo 10 thì vào chế độ điên cuồng: bóng lửa và gấp đôi điểm.",
+959: "Dải trên tường",
+960: "Ở tường hai bên, dải hồng bắn bóng đi, dải xanh lá làm bóng cong, dải tím đưa bóng ra từ tường đối diện.",
+961: "Hứng viên nang bằng vợt. Viên có viền đỏ nét đứt gây hại, nhưng hứng được thì +250 điểm.",
+962: "Chướng ngại tạm thời thỉnh thoảng xuất hiện. Mỗi viên gạch phá trong lúc bị nguyền cho gấp rưỡi điểm.",
+963: "Tránh đạn: trúng đạn thì vợt choáng một lúc. Khi còn nửa máu, trùm nổi giận và nhanh hơn.",
+964: "Tường pixel",
+965: "Sau màn 12 là hàng nghìn viên gạch tí hon. Hứng khối lập phương bằng vợt: +3 và ×3 nhân số bóng.",
+966: "Chơi tiếp chỗ dừng",
+967: "Từ màn 2, trò chơi cổ điển được lưu ở đầu mỗi màn. Nếu lâu không trúng gạch, trò chơi sẽ giúp bằng viên nang, khối lập phương hoặc tia sét.",
 };
 
 // ======================================================================
@@ -11553,6 +11911,22 @@ I18N_DATA.zh = {
 949: "3 块打碎的砖会回来。",
 950: "砖块能多挨一下。",
 951: "它会扔坏胶囊；击中两次就掉落。",
+952: "❓ 玩法说明",
+953: "球拍和球",
+954: "用鼠标、手指或 ← → 移动球拍。点击、轻触或按空格发球。球掉下去会失去一条命。",
+955: "瞄准",
+956: "用球拍中间击球，球笔直向上；靠近边缘则斜着飞。最边上是扣杀：球会加速。",
+957: "移动球拍时击球：球会在空中划出弧线，并以意想不到的角度从墙上弹回。",
+958: "不碰球拍连续击碎砖块，得分最高可达 8 倍。连击 10 次进入狂热模式：火球加双倍得分。",
+959: "墙上的彩带",
+960: "两侧墙上，粉色把球弹射出去，绿色让球拐弯，紫色让球从对面的墙出来。",
+961: "用球拍接住落下的胶囊。红色虚线框的有害，但接住可得 +250 分。",
+962: "不时出现的限时障碍。诅咒期间击碎的每块砖得 1.5 倍分数。",
+963: "躲开子弹：被击中球拍会短暂眩晕。血量剩一半时，首领会发怒并加速。",
+964: "像素墙",
+965: "第 12 关之后会出现成千上万块小砖。用球拍接住方块：+3 和 ×3 会增加球的数量。",
+966: "接着玩",
+967: "从第 2 关起，经典模式会在每关开始时存档。如果很久打不到砖，游戏会用胶囊、方块或闪电帮你。",
 };
 
 // ======================================================================
@@ -12003,6 +12377,22 @@ I18N_DATA.ja = {
 949: "壊したレンガが3つ戻る。",
 950: "レンガが1発分かたくなる。",
 951: "悪いカプセルを落とす。2回当てよう。",
+952: "❓ 遊び方",
+953: "パドルとボール",
+954: "マウス、指、← → でパドルを動かします。クリック、タップ、スペースで発射。ボールが落ちるとライフが減ります。",
+955: "ねらい方",
+956: "パドルの中央で打つとまっすぐ、端の近くで打つと斜めに飛びます。いちばん端はスマッシュ：ボールが加速します。",
+957: "パドルを動かしながら打つと、ボールがカーブし、壁で思わぬ角度に跳ね返ります。",
+958: "パドルに触れずに続けて壊すと得点が最大 8 倍に。10 コンボでフィーバーモード：火の玉と得点 2 倍。",
+959: "壁の帯",
+960: "左右の壁のピンクはボールを弾き飛ばし、緑は曲げ、紫は反対側の壁から出します。",
+961: "落ちてくるカプセルをパドルで取ろう。赤い破線の枠は有害ですが、取ると +250 点もらえます。",
+962: "ときどき現れる時間制限つきの障害です。呪いの間に壊したブロックは得点が 1.5 倍になります。",
+963: "弾をよけよう：当たるとパドルが少しの間しびれます。体力が半分になるとボスは怒って速くなります。",
+964: "ピクセルの壁",
+965: "レベル 12 以降は何千もの小さなブロックが登場。落ちるキューブをパドルで取ると、+3 と ×3 でボールが増えます。",
+966: "続きから遊ぶ",
+967: "クラシックはレベル 2 から各レベルの最初に保存されます。長い間ブロックに当たらないと、カプセルやキューブ、稲妻が助けてくれます。",
 };
 
 // ======================================================================
@@ -12453,6 +12843,22 @@ I18N_DATA.ko = {
 949: "깨진 벽돌 3개가 돌아와요.",
 950: "벽돌이 한 대 더 버텨요.",
 951: "나쁜 캡슐을 떨어뜨려요. 두 번 맞히세요.",
+952: "❓ 게임 방법",
+953: "패들과 공",
+954: "마우스, 손가락 또는 ← → 로 패들을 움직이세요. 클릭, 터치 또는 스페이스로 공을 쏩니다. 공이 떨어지면 목숨을 잃습니다.",
+955: "조준",
+956: "패들 가운데로 치면 똑바로, 가장자리 가까이로 치면 비스듬히 날아갑니다. 맨 끝은 스매시: 공이 빨라집니다.",
+957: "패들을 움직이며 치면 공이 휘어 날아가고 벽에서 뜻밖의 각도로 튕깁니다.",
+958: "패들에 닿지 않고 연달아 깨면 점수가 최대 8배까지 커집니다. 10콤보가 되면 광란 모드: 불공과 점수 2배.",
+959: "벽의 띠",
+960: "양옆 벽의 분홍 띠는 공을 튕겨 날리고, 초록 띠는 휘게 하고, 보라 띠는 반대쪽 벽으로 내보냅니다.",
+961: "떨어지는 캡슐을 패들로 받으세요. 빨간 점선 테두리는 해롭지만 받으면 +250점을 줍니다.",
+962: "가끔 나타나는 시간제 방해물입니다. 저주 중에 깬 벽돌은 점수를 1.5배 줍니다.",
+963: "탄을 피하세요: 맞으면 패들이 잠시 기절합니다. 체력이 절반이 되면 보스가 화나서 빨라집니다.",
+964: "픽셀 벽",
+965: "12레벨 이후에는 아주 작은 벽돌 수천 개가 나옵니다. 떨어지는 큐브를 패들로 받으세요: +3과 ×3이 공을 늘립니다.",
+966: "이어서 하기",
+967: "클래식 게임은 2레벨부터 레벨이 시작될 때마다 저장됩니다. 오랫동안 벽돌을 맞히지 못하면 캡슐, 큐브나 번개가 도와줍니다.",
 };
 
 // ======================================================================
@@ -16875,9 +17281,10 @@ const LEGEND = [
 // Menü mod hapları: Kolay / Orta / Zor — tıklayınca seçilir, yeni oyunda uygulanır (ui.js yakalar)
 let menuModeBoxes = [];
 // Yarım koşu varken ana eylem "devam et"tir; yeni oyun bu hapla ya da N tuşuyla başlar
+// Yarım koşu varsa "Yeni oyun", yoksa "Nasıl oynanır" düğmesi durur
 let menuNewBox = null;
 function drawMenuNew(top = H / 2 - 17, k = 1) {
-  const label = tr("Yeni oyun") + (lastInputTouch ? "" : lastInputPad ? " (X)" : " (N)");
+  const label = canResume() ? tr("Yeni oyun") + (lastInputTouch ? "" : lastInputPad ? " (X)" : " (N)") : tr("❓ Nasıl oynanır");
   const font = "bold " + 12 * k + "px monospace";
   ctx.font = font;
   const w = ctx.measureText(label).width + 28 * k, h = 21 * k, x = W / 2 - w / 2, y = top;
@@ -16897,9 +17304,9 @@ function drawSmallMenu(pulse) {
   menuNewBox = null;
   ctx.globalAlpha = pulse;
   text("▶ " + (more ? tr("Devam et: Bölüm {n} · {s} puan", { n: savedRun.level, s: fmtNum(savedRun.state.score) }) : tr("Yeni oyun için dokun")),
-       cx, more ? 262 : 290, "bold 38px monospace", T().text, "center", 690);
+       cx, more ? 262 : 268, "bold 38px monospace", T().text, "center", 690);
   ctx.globalAlpha = 1;
-  if (more) drawMenuNew(286, 2.4);
+  drawMenuNew(more ? 286 : 302, 2.4);
   const tier = tierOf(career.lp);
   text("🏆 " + tr("REKOR {n}", { n: fmtNum(state.high) }) + "   " + tier.icon + " " + tr(tier.name), cx, 398, "bold 28px monospace", T().b2, "center", 690);
   drawMenuModes(446, 2.6);
@@ -17029,9 +17436,9 @@ function drawScreens() {
     ctx.globalAlpha = pulse;
     menuNewBox = null;
     if (canResume()) text("▶  " + tr("Devam et: Bölüm {n} · {s} puan", { n: savedRun.level, s: fmtNum(savedRun.state.score) }), W / 2, H / 2 - 24, "bold 20px monospace", T().text, "center", 600);
-    else text("▶  " + (lastInputTouch ? tr("Yeni oyun için dokun") : tr("Yeni oyun için tıkla veya boşluk")), W / 2, H / 2 - 12, "bold 20px monospace", T().text, "center", 600);
+    else text("▶  " + (lastInputTouch ? tr("Yeni oyun için dokun") : tr("Yeni oyun için tıkla veya boşluk")), W / 2, H / 2 - 24, "bold 20px monospace", T().text, "center", 600);
     ctx.globalAlpha = 1;
-    if (canResume()) drawMenuNew();
+    drawMenuNew();
     text(tr("← → / fare: raket • boşluk: fırlat • P/Esc: duraklat • T/R: tema • F: tam ekran"), W / 2, H / 2 + 18, "13px monospace", T().dim, "center", 610);
     text(tr("Raketi hareket ettirerek vur: FALSO!   Uçtan vur: SMASH!"), W / 2, H / 2 + 40, "14px monospace", T().dim, "center", 610);
     const tier = tierOf(career.lp);
@@ -18011,7 +18418,7 @@ function canvasButton(clientX, clientY) {
     return b ? b.act : null;
   }
   if (state.mode !== "menu") return null;
-  if (menuNewBox && inside(menuNewBox)) return () => startGame();
+  if (menuNewBox && inside(menuNewBox)) return () => (canResume() ? startGame() : togglePanel(helpPanel));
   const hit = menuModeBoxes.find(inside);
   return hit ? () => { if (settings.difficulty !== hit.v) { settings.difficulty = hit.v; saveSettings(); sfx("power"); } } : null;
 }
@@ -18726,6 +19133,24 @@ calmAsks.push(askTwice("codex-reset", tr("Emin misin? Tüm kartlar silinir — t
   saveCodex();
   renderCodex();
 }));
+
+// --- Nasıl oynanır: menüdeki düğme ve Ayarlar'ın başındaki düğme açar ---
+const helpPanel = $("helppanel");
+const bare = s => s.replace(/^\S+\s/, "");       // sekme adının başındaki simgeyi atar
+$("help-grid").append(...[
+  ["🏓", tr("Raket ve top"), tr("Raketi fare, parmak ya da ← → ile götür. Tıkla, dokun ya da boşluğa bas: top fırlar. Top aşağı düşerse can gider.")],
+  ["🎯", tr("Nişan"), tr("Topa raketin ortasıyla vurursan dik, kenara yakın vurursan eğik gider. En uç SMASH yapar: top hızlanır.")],
+  ["🌀", tr("FALSO"), tr("Raket hareket ederken vur: top havada kavis çizer, duvardan beklenmedik açıyla seker.")],
+  ["🔥", tr("COMBO"), tr("Rakete değmeden üst üste kırdıkça puan 8 kata kadar büyür. 10 combo'da ÇILGIN MOD açılır: ateş topu ve iki kat puan.")],
+  ["🚧", tr("Duvar şeritleri"), tr("Yan duvarlardaki pembe şerit topu hızla fırlatır, yeşil kavis verir, mor topu karşı duvardan çıkarır.")],
+  ["💊", bare(tr("💊 Kapsüller")), tr("Düşen kapsülü raketle yakala. Kesikli kırmızı çerçeveliler zararlıdır, ama yakalayınca +250 puan verir.")],
+  ["🔮", tr("Lanetler"), tr("Ara ara gelen süreli engellerdir. Lanet sürerken kırdığın her tuğla bir buçuk kat puan verir.")],
+  ["👹", bare(tr("👹 Bosslar")), tr("Mermilerinden kaç: değerse raket kısa süre sersemler. Canı yarıya inince öfkelenir ve hızlanır.")],
+  ["🟦", tr("Piksel duvarlar"), tr("12. bölümden sonra binlerce minik tuğla gelir. Düşen küpleri raketle yakala: +3 ve ×3 topları çoğaltır.")],
+  ["💾", tr("Kaldığın yerden"), tr("Klasik oyun 2. bölümden itibaren her bölüm başında kaydedilir. Uzun süre tuğla kıramazsan oyun kapsül, küp ya da yıldırımla yardım eder.")],
+].map(([icon, name, desc]) => el("div", { className: "help-card" }, el("strong", { textContent: icon + " " + name }), el("p", { textContent: desc }))));
+setupPanel(helpPanel, tr("❓ Nasıl oynanır"));
+settingsPanel.querySelector(".setrow").before(el("div", { className: "setrow" }, el("button", { id: "open-help", textContent: tr("❓ Nasıl oynanır"), onclick: () => togglePanel(helpPanel) })));
 
 // ======================================================================
 // js/ghost.js
