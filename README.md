@@ -266,6 +266,7 @@ Web Audio ile sentezlenir; her yüzeyin kendi sesi vardır: yan duvar (tok), tav
 
 - **Raket sesi** (⚙️ Ayarlar → Raket sesi): 🎲 Rastgele, Pop, Bip, Lazer, Tık, Bas, Zil, Boing, Pluck, 8-bit — seçince önizleme çalar; oyunda her vuruşta küçük rastgele ton farkıyla çalar.
 - **🔊 Sesler açık/kapalı** düğmesi tüm oyun seslerini susturur (`bb_muted`), seçim kalıcıdır.
+- **Sınırlayıcı:** efektler ve arka plan müziği hoparlöre giderken ortak bir sınırlayıcıdan geçer; zincirleme patlamalar ve top fırtınaları müzikle üst üste binince ses cızırdamaz.
 
 ## Arka plan medyası
 

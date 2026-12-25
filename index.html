@@ -13273,7 +13273,7 @@ const PARTICLE_MUL = { az: 0.4, normal: 1, cok: 2, asiri: 4 };
 // ======================================================================
 // 4. SES: Web Audio ile sentez (ses dosyası yok)
 // ======================================================================
-let actx = null, master = null, noiseBuf = null;
+let actx = null, master = null, audioOut = null, noiseBuf = null;
 let muted = store.get("bb_muted", 0) == 1;
 // Sessize alma + efekt seviyesi ana kazancı belirler; arka plan medyası kendi sürgüsünü kullanır
 const applyFxVolume = () => { if (master) master.gain.value = muted ? 0 : FX_GAIN_MAX * settings.fxVol / 100; };
@@ -13286,8 +13286,15 @@ function getAudio() {
     comp.ratio.value = 4;
     master = actx.createGain();
     applyFxVolume();
+    // Son durak: efektler ve müzik üst üste binince ses kırpılıp cızırdamasın. trim, sınırlayıcının kendi eklediği kazancı geri alır
+    audioOut = actx.createDynamicsCompressor();
+    Object.entries({ threshold: -2, knee: 0, ratio: 20, attack: 0.001, release: 0.1 }).forEach(([k, v]) => (audioOut[k].value = v));
+    const trim = actx.createGain();
+    trim.gain.value = 0.88;
     master.connect(comp);
-    comp.connect(actx.destination);
+    comp.connect(audioOut);
+    audioOut.connect(trim);
+    trim.connect(actx.destination);
   }
   if (actx.state === "suspended") actx.resume();
   return actx;
@@ -17850,7 +17857,7 @@ function attachMusic(el, key) {
     music.freq = new Uint8Array(music.analyser.frequencyBinCount);
     music.gain = c.createGain();
     music.analyser.connect(music.gain);
-    music.gain.connect(c.destination);
+    music.gain.connect(audioOut);
   }
   if (!music.sources.has(el)) {
     try {
