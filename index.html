@@ -50,6 +50,7 @@ canvas {
   background: var(--board); border-radius: 14px; touch-action: none;
 }
 #stage.hasbg canvas { background: var(--boardvid); }
+#stage.rec::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 2px solid #e94560; border-radius: inherit; pointer-events: none; }   /* 🎥 çekim sürüyor (videoda görünmez) */
 /* Tam ekran: bütün sayfa büyür (paneller, pakt kartları ve bildirimler görünür kalsın). Oynarken (fsplay) tuval ekranı kaplar, durunca çubuklar gelir */
 body.fs canvas { width: min(calc(100vw - 32px), calc((100vh - 160px) * 4 / 3)); }
 body.fsplay { padding: 0; gap: 0; height: 100vh; overflow: hidden; }
@@ -1751,6 +1752,12 @@ const I18N_KEYS = [
 "Oyun hızı her şeyi yavaşlatır: top, boss ve kapsüller; raketin hızı düşmez. Puan aynı oranda azalır, bölüm süresi rekora yazılmaz. Günlük, haftalık ve kapışmada geçerli değildir.", // 989
 "Biraz yavaş", // 990
 "Çok yavaş", // 991
+"Oynayışını sesiyle video olarak kaydeder (V)", // 992
+"🎥 Kayıt başladı", // 993
+"Bitirmek için duraklat, ⏹ düğmesine dokun", // 994
+"Bitirmek için ⏹ ya da V", // 995
+"⚠️ Video kaydedilemedi", // 996
+"📼 Video indirildi", // 997
 ];
 const I18N_DATA = {};
 
@@ -2242,6 +2249,12 @@ I18N_DATA.en = {
 989: "Game speed slows everything down: ball, bosses and capsules; your paddle keeps its speed. Points drop by the same ratio and level times aren't recorded. Doesn't apply to daily, weekly and battle runs.",
 990: "A bit slow",
 991: "Very slow",
+992: "Records your play as a video with sound (V)",
+993: "🎥 Recording started",
+994: "To finish, pause and tap ⏹",
+995: "To finish: ⏹ or V",
+996: "⚠️ Couldn't record the video",
+997: "📼 Video downloaded",
 };
 
 // ======================================================================
@@ -2732,6 +2745,12 @@ I18N_DATA.de = {
 989: "Die Spielgeschwindigkeit verlangsamt alles: Ball, Bosse und Kapseln; dein Schläger bleibt gleich schnell. Die Punkte sinken im selben Verhältnis, Levelzeiten werden nicht gewertet. Gilt nicht für Tages-, Wochen- und Duellspiele.",
 990: "Etwas langsam",
 991: "Sehr langsam",
+992: "Nimmt dein Spiel mit Ton als Video auf (V)",
+993: "🎥 Aufnahme gestartet",
+994: "Zum Beenden pausieren und ⏹ antippen",
+995: "Zum Beenden: ⏹ oder V",
+996: "⚠️ Video konnte nicht aufgenommen werden",
+997: "📼 Video heruntergeladen",
 };
 
 // ======================================================================
@@ -3222,6 +3241,12 @@ I18N_DATA.fr = {
 989: "La vitesse du jeu ralentit tout : balle, boss et capsules ; ta raquette garde sa vitesse. Les points baissent dans la même proportion et les temps de niveau ne sont pas enregistrés. Sans effet en défi du jour, de la semaine et en duel.",
 990: "Un peu lent",
 991: "Très lent",
+992: "Enregistre ta partie en vidéo avec le son (V)",
+993: "🎥 Enregistrement lancé",
+994: "Pour finir, mets en pause et touche ⏹",
+995: "Pour finir : ⏹ ou V",
+996: "⚠️ Impossible d'enregistrer la vidéo",
+997: "📼 Vidéo téléchargée",
 };
 
 // ======================================================================
@@ -3712,6 +3737,12 @@ I18N_DATA.es = {
 989: "La velocidad del juego lo ralentiza todo: bola, jefes y cápsulas; tu pala mantiene su velocidad. Los puntos bajan en la misma proporción y no se guardan los tiempos de nivel. No se aplica al reto diario, al semanal ni a los duelos.",
 990: "Algo lento",
 991: "Muy lento",
+992: "Graba tu partida en vídeo con sonido (V)",
+993: "🎥 Grabación iniciada",
+994: "Para terminar, pausa y toca ⏹",
+995: "Para terminar: ⏹ o V",
+996: "⚠️ No se pudo grabar el vídeo",
+997: "📼 Vídeo descargado",
 };
 
 // ======================================================================
@@ -4202,6 +4233,12 @@ I18N_DATA.it = {
 989: "La velocità di gioco rallenta tutto: palla, boss e capsule; la racchetta mantiene la sua velocità. I punti calano nella stessa proporzione e i tempi dei livelli non vengono registrati. Non vale per sfida del giorno, della settimana e duelli.",
 990: "Un po' lento",
 991: "Molto lento",
+992: "Registra la tua partita in video con l'audio (V)",
+993: "🎥 Registrazione avviata",
+994: "Per finire, metti in pausa e tocca ⏹",
+995: "Per finire: ⏹ o V",
+996: "⚠️ Impossibile registrare il video",
+997: "📼 Video scaricato",
 };
 
 // ======================================================================
@@ -4692,6 +4729,12 @@ I18N_DATA.pt = {
 989: "A velocidade do jogo deixa tudo mais lento: bola, chefes e cápsulas; sua raquete mantém a velocidade. Os pontos caem na mesma proporção e os tempos das fases não são gravados. Não vale no desafio diário, no semanal nem nos duelos.",
 990: "Um pouco lento",
 991: "Muito lento",
+992: "Grava sua partida em vídeo com som (V)",
+993: "🎥 Gravação iniciada",
+994: "Para terminar, pause e toque em ⏹",
+995: "Para terminar: ⏹ ou V",
+996: "⚠️ Não foi possível gravar o vídeo",
+997: "📼 Vídeo baixado",
 };
 
 // ======================================================================
@@ -5182,6 +5225,12 @@ I18N_DATA.ru = {
 989: "Скорость игры замедляет всё: мяч, боссов и капсулы; ракетка остаётся быстрой. Очки уменьшаются в той же пропорции, время уровня не записывается. Не действует в ежедневной, недельной игре и в битве.",
 990: "Чуть медленно",
 991: "Очень медленно",
+992: "Записывает твою игру на видео со звуком (V)",
+993: "🎥 Запись началась",
+994: "Чтобы закончить, поставь паузу и нажми ⏹",
+995: "Закончить: ⏹ или V",
+996: "⚠️ Не удалось записать видео",
+997: "📼 Видео скачано",
 };
 
 // ======================================================================
@@ -5672,6 +5721,12 @@ I18N_DATA.uk = {
 989: "Швидкість гри сповільнює все: м'яч, босів і капсули; ракетка лишається швидкою. Очки зменшуються в тій самій пропорції, час рівня не записується. Не діє в щоденній, тижневій грі та в битві.",
 990: "Трохи повільно",
 991: "Дуже повільно",
+992: "Записує твою гру на відео зі звуком (V)",
+993: "🎥 Запис почався",
+994: "Щоб закінчити, постав паузу й торкнися ⏹",
+995: "Закінчити: ⏹ або V",
+996: "⚠️ Не вдалося записати відео",
+997: "📼 Відео завантажено",
 };
 
 // ======================================================================
@@ -6162,6 +6217,12 @@ I18N_DATA.pl = {
 989: "Szybkość gry spowalnia wszystko: piłkę, bossy i kapsułki; paletka zachowuje swoją szybkość. Punkty maleją w tej samej proporcji, a czasy poziomów nie są zapisywane. Nie działa w grze dnia, tygodnia i w bitwie.",
 990: "Trochę wolno",
 991: "Bardzo wolno",
+992: "Nagrywa twoją grę jako wideo z dźwiękiem (V)",
+993: "🎥 Nagrywanie rozpoczęte",
+994: "Aby zakończyć, wstrzymaj grę i dotknij ⏹",
+995: "Aby zakończyć: ⏹ lub V",
+996: "⚠️ Nie udało się nagrać wideo",
+997: "📼 Wideo pobrane",
 };
 
 // ======================================================================
@@ -6652,6 +6713,12 @@ I18N_DATA.nl = {
 989: "De spelsnelheid vertraagt alles: bal, bazen en capsules; je racket houdt zijn snelheid. Punten dalen in dezelfde verhouding en leveltijden worden niet bewaard. Geldt niet voor dag-, week- en gevechtspotjes.",
 990: "Iets langzaam",
 991: "Heel langzaam",
+992: "Neemt je spel op als video met geluid (V)",
+993: "🎥 Opname gestart",
+994: "Pauzeer en tik op ⏹ om te stoppen",
+995: "Stoppen: ⏹ of V",
+996: "⚠️ Video opnemen is mislukt",
+997: "📼 Video gedownload",
 };
 
 // ======================================================================
@@ -7142,6 +7209,12 @@ I18N_DATA.sv = {
 989: "Spelhastigheten saktar ner allt: boll, bossar och kapslar; din racket behåller sin fart. Poängen minskar lika mycket och nivåtider sparas inte. Gäller inte dagens, veckans och stridsspel.",
 990: "Lite långsam",
 991: "Mycket långsam",
+992: "Spelar in ditt spel som video med ljud (V)",
+993: "🎥 Inspelningen har startat",
+994: "Pausa och tryck på ⏹ för att avsluta",
+995: "Avsluta: ⏹ eller V",
+996: "⚠️ Det gick inte att spela in videon",
+997: "📼 Videon har laddats ner",
 };
 
 // ======================================================================
@@ -7632,6 +7705,12 @@ I18N_DATA.el = {
 989: "Η ταχύτητα παιχνιδιού επιβραδύνει τα πάντα: μπάλα, αρχηγούς και κάψουλες· η ρακέτα σου κρατά την ταχύτητά της. Οι πόντοι μειώνονται στην ίδια αναλογία και οι χρόνοι επιπέδων δεν καταγράφονται. Δεν ισχύει σε ημερήσιο, εβδομαδιαίο και μάχη.",
 990: "Λίγο αργά",
 991: "Πολύ αργά",
+992: "Καταγράφει το παιχνίδι σου σε βίντεο με ήχο (V)",
+993: "🎥 Η εγγραφή ξεκίνησε",
+994: "Για τέλος, κάνε παύση και πάτα ⏹",
+995: "Για τέλος: ⏹ ή V",
+996: "⚠️ Δεν ήταν δυνατή η εγγραφή βίντεο",
+997: "📼 Το βίντεο κατέβηκε",
 };
 
 // ======================================================================
@@ -8122,6 +8201,12 @@ I18N_DATA.cs = {
 989: "Rychlost hry zpomalí všechno: míček, bossy i kapsle; tvoje pálka zůstane rychlá. Body klesnou ve stejném poměru a časy úrovní se nezapisují. Neplatí pro denní, týdenní hru a bitvu.",
 990: "Trochu pomalu",
 991: "Velmi pomalu",
+992: "Nahraje tvou hru jako video se zvukem (V)",
+993: "🎥 Nahrávání začalo",
+994: "Ukončíš pozastavením a klepnutím na ⏹",
+995: "Ukončení: ⏹ nebo V",
+996: "⚠️ Video se nepodařilo nahrát",
+997: "📼 Video staženo",
 };
 
 // ======================================================================
@@ -8612,6 +8697,12 @@ I18N_DATA.ro = {
 989: "Viteza jocului încetinește tot: mingea, boșii și capsulele; paleta ta își păstrează viteza. Punctele scad în aceeași proporție, iar timpii nivelurilor nu se înregistrează. Nu se aplică la provocarea zilnică, săptămânală și la dueluri.",
 990: "Puțin lent",
 991: "Foarte lent",
+992: "Înregistrează jocul tău ca video cu sunet (V)",
+993: "🎥 Înregistrarea a început",
+994: "Ca să termini, pune pauză și atinge ⏹",
+995: "Ca să termini: ⏹ sau V",
+996: "⚠️ Videoclipul nu a putut fi înregistrat",
+997: "📼 Videoclip descărcat",
 };
 
 // ======================================================================
@@ -9102,6 +9193,12 @@ I18N_DATA.hu = {
 989: "A játéksebesség mindent lelassít: a labdát, a bossokat és a kapszulákat; az ütőd sebessége megmarad. A pontok ugyanilyen arányban csökkennek, a pályaidők nem kerülnek rögzítésre. A napi, heti játékban és a csatában nem érvényes.",
 990: "Kicsit lassú",
 991: "Nagyon lassú",
+992: "Videóra veszi a játékodat hanggal (V)",
+993: "🎥 A felvétel elindult",
+994: "Befejezés: állítsd meg a játékot, és érintsd meg: ⏹",
+995: "Befejezés: ⏹ vagy V",
+996: "⚠️ Nem sikerült felvenni a videót",
+997: "📼 A videó letöltve",
 };
 
 // ======================================================================
@@ -9592,6 +9689,12 @@ I18N_DATA.az = {
 989: "Oyun sürəti hər şeyi yavaşladır: topu, bossları və kapsulları; raketin sürəti azalmır. Xal eyni nisbətdə azalır, mərhələ vaxtı rekorda yazılmır. Günlük, həftəlik oyunda və döyüşdə keçərli deyil.",
 990: "Bir az yavaş",
 991: "Çox yavaş",
+992: "Oyununu səslə birlikdə video kimi yazır (V)",
+993: "🎥 Yazma başladı",
+994: "Bitirmək üçün fasilə ver, ⏹ düyməsinə toxun",
+995: "Bitirmək üçün ⏹ və ya V",
+996: "⚠️ Video yazıla bilmədi",
+997: "📼 Video endirildi",
 };
 
 // ======================================================================
@@ -10082,6 +10185,12 @@ I18N_DATA.ar = {
 989: "سرعة اللعبة تبطئ كل شيء: الكرة والزعماء والكبسولات، أما مضربك فيحتفظ بسرعته. تقل النقاط بالنسبة نفسها ولا تُسجَّل أوقات المراحل. لا تسري على التحدي اليومي والأسبوعي والمعركة.",
 990: "بطيء قليلًا",
 991: "بطيء جدًا",
+992: "يسجّل لعبك فيديو مع الصوت (V)",
+993: "🎥 بدأ التسجيل",
+994: "للإنهاء أوقف اللعبة مؤقتًا والمس ⏹",
+995: "للإنهاء: ⏹ أو V",
+996: "⚠️ تعذّر تسجيل الفيديو",
+997: "📼 تم تنزيل الفيديو",
 };
 
 // ======================================================================
@@ -10572,6 +10681,12 @@ I18N_DATA.fa = {
 989: "سرعت بازی همه چیز را کند می‌کند: توپ، باس‌ها و کپسول‌ها؛ سرعت راکت تو کم نمی‌شود. امتیاز به همان نسبت کم می‌شود و زمان مرحله ثبت نمی‌شود. در بازی روزانه، هفتگی و نبرد اثر ندارد.",
 990: "کمی آهسته",
 991: "خیلی آهسته",
+992: "بازی تو را با صدا به‌صورت ویدیو ضبط می‌کند (V)",
+993: "🎥 ضبط شروع شد",
+994: "برای پایان، بازی را متوقف کن و ⏹ را لمس کن",
+995: "برای پایان: ⏹ یا V",
+996: "⚠️ ضبط ویدیو ممکن نشد",
+997: "📼 ویدیو دانلود شد",
 };
 
 // ======================================================================
@@ -11062,6 +11177,12 @@ I18N_DATA.hi = {
 989: "गेम की गति सब कुछ धीमा करती है: गेंद, बॉस और कैप्सूल; तुम्हारे रैकेट की गति कम नहीं होती। अंक उसी अनुपात में घटते हैं और लेवल का समय दर्ज नहीं होता। रोज़ाना, साप्ताहिक और मुकाबले में लागू नहीं।",
 990: "थोड़ा धीमा",
 991: "बहुत धीमा",
+992: "तुम्हारे खेल को आवाज़ के साथ वीडियो में रिकॉर्ड करता है (V)",
+993: "🎥 रिकॉर्डिंग शुरू",
+994: "खत्म करने के लिए रोको और ⏹ छुओ",
+995: "खत्म करने के लिए: ⏹ या V",
+996: "⚠️ वीडियो रिकॉर्ड नहीं हो सका",
+997: "📼 वीडियो डाउनलोड हुआ",
 };
 
 // ======================================================================
@@ -11552,6 +11673,12 @@ I18N_DATA.id = {
 989: "Kecepatan game memperlambat semuanya: bola, bos, dan kapsul; raketmu tetap cepat. Poin turun dengan rasio yang sama dan waktu level tidak dicatat. Tidak berlaku untuk tantangan harian, mingguan, dan pertarungan.",
 990: "Agak lambat",
 991: "Sangat lambat",
+992: "Merekam permainanmu jadi video bersuara (V)",
+993: "🎥 Perekaman dimulai",
+994: "Untuk selesai, jeda lalu sentuh ⏹",
+995: "Untuk selesai: ⏹ atau V",
+996: "⚠️ Video gagal direkam",
+997: "📼 Video diunduh",
 };
 
 // ======================================================================
@@ -12042,6 +12169,12 @@ I18N_DATA.vi = {
 989: "Tốc độ trò chơi làm chậm mọi thứ: bóng, trùm và viên nang; vợt của bạn vẫn giữ tốc độ. Điểm giảm theo cùng tỉ lệ và thời gian màn không được ghi. Không áp dụng cho thử thách ngày, tuần và trận đấu.",
 990: "Hơi chậm",
 991: "Rất chậm",
+992: "Quay lại màn chơi của bạn thành video có âm thanh (V)",
+993: "🎥 Đã bắt đầu quay",
+994: "Để kết thúc, tạm dừng rồi chạm ⏹",
+995: "Để kết thúc: ⏹ hoặc V",
+996: "⚠️ Không quay được video",
+997: "📼 Đã tải video xuống",
 };
 
 // ======================================================================
@@ -12532,6 +12665,12 @@ I18N_DATA.zh = {
 989: "游戏速度会放慢一切：球、首领和胶囊；你的球拍速度不变。得分按相同比例减少，关卡时间不计入纪录。不适用于每日、每周挑战和对战。",
 990: "稍慢",
 991: "很慢",
+992: "把你的游戏过程录成带声音的视频（V）",
+993: "🎥 开始录制",
+994: "要结束，请暂停并点击 ⏹",
+995: "结束：⏹ 或 V",
+996: "⚠️ 无法录制视频",
+997: "📼 视频已下载",
 };
 
 // ======================================================================
@@ -13022,6 +13161,12 @@ I18N_DATA.ja = {
 989: "ゲーム速度はボール、ボス、カプセルなどすべてを遅くする。ラケットの速さはそのまま。得点は同じ割合で減り、ステージのタイムは記録されない。デイリー、ウィークリー、対戦では無効。",
 990: "少し遅い",
 991: "とても遅い",
+992: "プレイを音声つきの動画に録画する（V）",
+993: "🎥 録画を開始",
+994: "終えるには一時停止して⏹をタップ",
+995: "終えるには⏹かV",
+996: "⚠️ 動画を録画できなかった",
+997: "📼 動画をダウンロードした",
 };
 
 // ======================================================================
@@ -13512,6 +13657,12 @@ I18N_DATA.ko = {
 989: "게임 속도는 공, 보스, 캡슐 등 모든 것을 느리게 해. 라켓 속도는 그대로야. 점수는 같은 비율로 줄고 스테이지 시간은 기록되지 않아. 일일, 주간, 대결에는 적용되지 않아.",
 990: "조금 느리게",
 991: "아주 느리게",
+992: "플레이를 소리와 함께 영상으로 녹화해 (V)",
+993: "🎥 녹화 시작",
+994: "끝내려면 일시정지하고 ⏹를 터치해",
+995: "끝내려면: ⏹ 또는 V",
+996: "⚠️ 영상을 녹화하지 못했어",
+997: "📼 영상을 다운로드했어",
 };
 
 // ======================================================================
@@ -13831,7 +13982,7 @@ const PARTICLE_MUL = { az: 0.4, normal: 1, cok: 2, asiri: 4 };
 // ======================================================================
 // 4. SES: Web Audio ile sentez (ses dosyası yok)
 // ======================================================================
-let actx = null, master = null, audioOut = null, noiseBuf = null;
+let actx = null, master = null, audioOut = null, audioTail = null, noiseBuf = null;     // audioTail: hoparlöre giden son düğüm (video kaydı buradan alır)
 let muted = store.get("bb_muted", 0) == 1;
 // Sessize alma + efekt seviyesi ana kazancı belirler; arka plan medyası kendi sürgüsünü kullanır
 const applyFxVolume = () => { if (master) master.gain.value = muted ? 0 : FX_GAIN_MAX * settings.fxVol / 100; };
@@ -13853,6 +14004,7 @@ function getAudio() {
     comp.connect(audioOut);
     audioOut.connect(trim);
     trim.connect(actx.destination);
+    audioTail = trim;
   }
   if (actx.state === "suspended") actx.resume();
   return actx;
@@ -19266,6 +19418,7 @@ document.addEventListener("keydown", e => {
   if (k === "t") cycleTheme();
   if (k === "r") randomTheme();
   if (k === "f") toggleFullscreen();
+  if (k === "v") toggleRec();
   if (panelOpen()) return;                         // panel açıkken oyun arkada beklesin
   if (run.auto && liveMode() && ["ArrowLeft", "ArrowRight", "a", "d"].includes(k)) return takeOver();   // raketi tutan devralır
   if (k === " ") userAction(true);
@@ -22531,6 +22684,96 @@ applyGfx();
 window.addEventListener("resize", applyGfx);
 
 // ======================================================================
+// js/recorder.js
+// ======================================================================
+// VİDEO ÇEKİMİ (🎥 / V): oynayış, oyunun sesi ve arka plan müziğiyle cihaza video olarak iner; hiçbir yere yüklenmez.
+// Tuvalin zemini CSS'te durduğundan (saydam) kareler önce zeminle ayrı bir tuvale çizilir; boyutu ekrandan bağımsızdır.
+// Oyun duraklayınca ya da panel açılınca kayıt da durur. Bellekte tutulduğu için en çok REC_MAX sn sürer.
+// ======================================================================
+const REC_W = 960, REC_H = 720, REC_FPS = 30, REC_MAX = 600, REC_BPS = 5e6;
+const REC_TYPES = ["video/mp4;codecs=avc1.4d401f,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+const recOk = !!(window.MediaRecorder && canvas.captureStream);
+let rec = null;                    // { r: MediaRecorder, g: kayıt tuvali, chunks, t: süre, due, hold }
+const recBtn = toolBtn("🎥", tr("Oynayışını sesiyle video olarak kaydeder (V)"), () => toggleRec());
+recBtn.hidden = !recOk;
+function recUi() {
+  const txt = rec ? "⏹ " + fmtTime(rec.t) : "🎥";
+  if (recBtn.textContent !== txt) recBtn.textContent = txt;
+  recBtn.classList.toggle("muted", !!rec);
+  $("stage").classList.toggle("rec", !!rec);
+}
+function toggleRec() {
+  if (!recOk) return;
+  if (rec) return recStop();
+  try {
+    const cv = el("canvas", { width: REC_W, height: REC_H }), g = cv.getContext("2d", { alpha: false });
+    const stream = cv.captureStream(REC_FPS), c = getAudio(), out = c.createMediaStreamDestination();
+    audioTail.connect(out);
+    out.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+    const mimeType = REC_TYPES.find(t => MediaRecorder.isTypeSupported(t)), chunks = [];
+    const r = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: REC_BPS });
+    const now = { r, g, chunks, t: 0, due: 1, hold: false };
+    r.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    r.onerror = () => recStop();
+    r.onstop = () => {
+      audioTail.disconnect(out);
+      stream.getTracks().forEach(t => t.stop());
+      if (rec === now) { rec = null; recUi(); }          // kaydedici kendiliğinden durduysa
+      recSave(new Blob(chunks, { type: (r.mimeType || mimeType || "video/webm").split(";")[0] }), now.t);
+    };
+    rec = now;
+    recDraw();
+    r.start(1000);
+    toast(tr("🎥 Kayıt başladı"), lastInputTouch ? tr("Bitirmek için duraklat, ⏹ düğmesine dokun") : tr("Bitirmek için ⏹ ya da V"), "#e94560");
+  } catch (e) { rec = null; toast(tr("⚠️ Video kaydedilemedi"), "", "#ff4d6d"); }
+  recUi();
+}
+function recStop() {
+  const now = rec;
+  rec = null;
+  recUi();
+  if (now && now.r.state !== "inactive") now.r.stop();
+}
+function recSave(blob, t) {
+  if (!blob.size) return toast(tr("⚠️ Video kaydedilemedi"), "", "#ff4d6d");
+  const url = URL.createObjectURL(blob), d = new Date(), two = n => String(n).padStart(2, "0");
+  el("a", { href: url, download: "brickbreaker-" + localDate() + "-" + two(d.getHours()) + two(d.getMinutes()) + two(d.getSeconds()) + (blob.type.includes("mp4") ? ".mp4" : ".webm") }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  toast(tr("📼 Video indirildi"), fmtTime(t) + " · " + (blob.size / 1e6).toFixed(1) + " MB", "#06d6a0");
+}
+function recDraw() {
+  const { g } = rec, vid = $("stage").classList.contains("hasbg") && bgvid.readyState >= 2 && bgvid.videoWidth;
+  g.fillStyle = T().bg;
+  g.fillRect(0, 0, REC_W, REC_H);
+  if (vid) {                       // arka plan videosu ekrandaki gibi kırpılarak sığar
+    const k = Math.max(REC_W / bgvid.videoWidth, REC_H / bgvid.videoHeight), w = bgvid.videoWidth * k, h = bgvid.videoHeight * k;
+    g.drawImage(bgvid, (REC_W - w) / 2, (REC_H - h) / 2, w, h);
+  }
+  g.fillStyle = hexToRgba(T().board, vid ? 0.62 : 0.8);
+  g.fillRect(0, 0, REC_W, REC_H);
+  g.drawImage(canvas, 0, 0, REC_W, REC_H);
+}
+function recHold(hold) {
+  if (rec.hold === hold || rec.r.state === "inactive") return;
+  rec.hold = hold;
+  if (hold) rec.r.pause(); else rec.r.resume();
+}
+function recFrame(dt) {            // ana döngüden, çizimden sonra
+  if (!rec) return;
+  recHold(state.mode === "paused" || panelOpen());
+  if (rec.hold) return;
+  rec.t += dt;
+  rec.due += dt;
+  if (rec.t >= REC_MAX) return recStop();
+  if (rec.due * REC_FPS < 0.95) return;
+  rec.due = 0;
+  recDraw();
+  recUi();
+}
+document.addEventListener("visibilitychange", () => { if (rec && document.hidden) recHold(true); });   // gizli sekmede kare çizilmez
+window.addEventListener("beforeunload", e => { if (rec) e.preventDefault(); });                         // çekim sürerken sayfa sessizce kapanmasın
+
+// ======================================================================
 // js/main.js
 // ======================================================================
 // 17. ANA DÖNGÜ: sabit adımlı fizik + değişken kare çizimi
@@ -22583,6 +22826,7 @@ function frame(now) {
     for (let i = 0; i < 60; i++) ctx.restore();   // yarıda kalan çizimin save()'leri birikmesin
     if (drawError !== e.message) { drawError = e.message; setTimeout(() => { throw e; }); }   // konsola bir kez
   }
+  recFrame(dt);
   updateAwake();
   updateFullscreen();
   updateCursor();
