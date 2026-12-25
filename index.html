@@ -190,6 +190,13 @@ body.tall .pact-card { flex: 1 1 0; min-width: 0; max-width: none; padding: 6px 
 @keyframes cardIn { from { opacity: 0; transform: scale(0.92); } }
 .panel-head { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 12px 0 8px; background: var(--panel); border-bottom: 1px solid var(--line); }
 .panel-head strong { font-size: 15px; letter-spacing: 0.04em; }
+/* Sekmeli panel: başlık ve sekmeler yerinde durur, yalnız açık sekme kayar; panelin boyu sekmeden sekmeye değişmez */
+.panel.tabbed { overflow: hidden; padding-bottom: 0; height: min(720px, calc(100vh - 32px)); height: min(720px, calc(100dvh - 32px)); }
+.tab { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 10px; margin: 0 -18px; padding: 2px 18px 18px; }
+.tab > * { flex: none; }
+.tab > .sethead:first-child { border-top: 0; padding-top: 0; }
+.tabs { flex: 1; display: flex; gap: 6px; margin: 0 12px; }
+.panel .tabs button { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; padding: 6px 11px; line-height: 1.15; }
 .panel button { background: var(--panel2); font-size: 12px; padding: 5px 11px; }
 .panel button.active { background: var(--accent); color: var(--accent-ink); }
 .setrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -197,8 +204,7 @@ body.tall .pact-card { flex: 1 1 0; min-width: 0; max-width: none; padding: 6px 
 .setrow .opts { flex: 1; display: flex; gap: 8px; flex-wrap: wrap; }   /* alta taşan seçenekler adın değil ilk seçeneğin altına iner */
 .sethead { color: var(--accent-text, var(--accent)); font-weight: bold; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 2px; }
 .setnote { font-size: 12px; color: var(--uidim); line-height: 1.5; }
-#looks { display: flex; flex-direction: column; gap: 10px; }
-#lookbox { position: sticky; top: 48px; z-index: 1; display: flex; flex-direction: column; gap: 6px; padding: 6px 0; background: var(--panel); }   /* önizleme, görünüm satırları boyunca başlığın altında kalır */
+#lookbox { position: sticky; top: 0; z-index: 1; display: flex; flex-direction: column; gap: 6px; padding: 6px 0; background: var(--panel); }   /* önizleme, görünüm satırları kayarken üstte kalır */
 #lookbox canvas { width: 100%; height: 122px; border: 1px solid var(--line); border-radius: 10px; }
 .panel button.locked { color: var(--uidim); border-style: dashed; }
 .panel button.trying { border-color: var(--accent); }
@@ -217,7 +223,7 @@ body.tall .pact-card { flex: 1 1 0; min-width: 0; max-width: none; padding: 6px 
 #th-colors { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; flex: 1; }
 #th-colors label { display: flex; align-items: center; gap: 6px; font-size: 12px; }
 #th-colors input[type=color] { width: 34px; height: 24px; border: 1px solid var(--line); border-radius: 4px; background: none; padding: 0; cursor: pointer; }
-#th-code, #net-answer, #net-invcode, #ghost-code { flex: 1; min-width: 180px; }
+#th-code, #net-answer, #net-invcode { flex: 1; min-width: 180px; }
 #weekly-codebox, #song-codebox, #ghost-code { width: 100%; height: 54px; resize: vertical; word-break: break-all; font-size: 10px; }
 
 /* Rekabet paneli */
@@ -261,7 +267,6 @@ body.tall .pact-card { flex: 1 1 0; min-width: 0; max-width: none; padding: 6px 
 .ach div .ach-gift { color: var(--accent-text, var(--accent)); }
 
 /* Koleksiyon: lanet / tuğla / boss kartları */
-#codex-tabs button.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 #codex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 7px; }
 .codex-card { display: flex; flex-direction: column; gap: 3px; padding: 8px 9px; background: var(--panel2); border: 1px solid var(--line);
   border-radius: 10px; min-height: 92px; }
@@ -374,11 +379,24 @@ input[type="range"] { accent-color: var(--accent); }
 @media (pointer: coarse) {
   .panel button:not(.ed-cell):not(#ed-grid button), .panel select, .panel input[type=text] { min-height: 40px; }
   .panel-head button { min-width: 44px; min-height: 44px; }
-  #lookbox { top: 60px; }
   .panel input[type=range] { height: 32px; }
 }
 /* Dar ekranda ayar adı kendi satırında: seçenekler hizalı akar */
 @media (max-width: 560px) { .setrow > .label:first-child { width: 100%; } .setrow .opts { flex-basis: 100%; } }
+/* Dar panelde sekmeler başlığın altında kendi sırasında: simge üstte, ad altta */
+@media (max-width: 740px) and (min-height: 521px) {
+  .tabbed > .panel-head { flex-wrap: wrap; row-gap: 8px; }
+  .tabs { order: 1; flex-basis: 100%; gap: 4px; margin: 0; }
+  .panel .tabs button { flex: 1 1 auto; flex-direction: column; gap: 3px; min-width: min-content; padding: 5px 2px; font-size: 11px; }     /* genişlik adın uzunluğuna göre: sözcük ortasından kırılmaz */
+  .tabs span { font-size: 17px; line-height: 1; }
+}
+@media (max-width: 340px) { .panel .tabs button { font-size: 10px; } }
+/* Yan tutulan telefonda her şey tek sırada: yer yetmezse panelin adı kısalır, sekmeler değil */
+@media (max-height: 520px) {
+  .tabbed > .panel-head strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tabs { flex: 1 0 auto; gap: 4px; }
+  .panel .tabs button { flex: none; gap: 4px; padding: 5px 7px; font-size: 11px; white-space: nowrap; }
+}
 /* Hareket azaltma tercihi: arayüz animasyonları kısalır, geçişler anına iner */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -406,7 +424,26 @@ select:hover { border-color: var(--accent); }
 #ed-grid .ed-slide.active { background: var(--accent); color: var(--accent-ink); }
 #ed-boss, #ed-templates, #ed-saved { display: flex; flex-wrap: wrap; gap: 5px; }
 #ed-code { width: 100%; min-height: 48px; }
-@media (max-width: 560px) { #ed-grid { gap: 2px; padding: 5px; grid-template-columns: repeat(10, 1fr) 20px; } #ed-grid .ed-cell { font-size: 9px; aspect-ratio: auto; height: 24px; } }
+#ed-msg { padding-bottom: 14px; }
+#ed-draw { gap: 8px; }
+#ed-msg:empty { display: none; }
+/* Telefonda çizim ekranı tek bakışa sığar: palet 5 sütun, ad altta; yan tutunca palet ve düğmeler solda, ızgara sağda */
+@media (max-width: 560px), (max-height: 520px) {
+  #ed-grid { gap: 2px; padding: 5px; grid-template-columns: repeat(10, 1fr) 20px; }
+  #ed-grid .ed-cell { font-size: 9px; aspect-ratio: auto; height: 23px; }
+  #ed-palette { grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; }
+  #ed-palette .ed-brush { flex-direction: column; justify-content: center; gap: 3px; padding: 3px 1px; font-size: 10px; }
+  #ed-palette .ed-brush > span:last-child { max-width: 100%; }
+  #ed-tools, #ed-run { gap: 5px; }
+  #ed-tools button, #ed-run button { flex: 1 1 auto; padding: 5px 2px; font-size: 11px; }
+}
+@media (max-height: 520px) and (min-width: 561px) {
+  #editorpanel { width: calc(100vw - 24px); }
+  #ed-tools button { font-size: 10px; }
+  #ed-draw { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: 12px; }
+  #ed-grid { grid-column: 2; grid-row: 1 / 6; align-self: start; }
+  #ed-grid .ed-cell { height: 19px; }
+}
 
 /* Erişilebilirlik: klavye odağı her düğmede görünür; ekran okuyucu için görünmez canlı bölge */
 body.padnav :focus { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -469,10 +506,12 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 <!-- Ayarlar: satırlar js/settings.js tablosundan üretilir -->
 <section id="settingspanel" class="panel" role="dialog" aria-label="Ayarlar" hidden></section>
 <section id="themepanel" class="panel" role="dialog" aria-label="Tema stüdyosu" hidden>
+  <div class="tab">
   <div class="setrow"><span class="label">Hazır + kayıtlı</span><div id="themegrid"></div></div>
   <div class="setrow"><span class="label">Rastgele öneriler</span><div id="suggestgrid"></div></div>
   <div class="setrow"><button id="th-random">🎲 Rastgele tema (R)</button><button id="th-reroll">🔄 Yeni öneriler</button></div>
-  <div class="sethead">Düzenle</div>
+  </div>
+  <div class="tab">
   <div class="setrow"><div id="th-colors"></div></div>
   <div class="setrow">
     <span class="label">Tema adı</span><input type="text" id="th-name" maxlength="30">
@@ -484,9 +523,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   </div>
   <div class="setnote" id="th-msg"></div>
   <div class="setnote">Hazır ya da rastgele bir temayı düzenlemek onu bozmaz; Kaydet ile kendi temana dönüşür. T: sıradaki tema · R: rastgele tema.</div>
+  </div>
 </section>
 <section id="versuspanel" class="panel" role="dialog" aria-label="Rekabet" hidden>
   <div class="setrow"><span class="label">Oyuncu adı</span><input type="text" id="vs-name" maxlength="16"></div>
+  <div class="tab">
   <div class="sethead">Dereceli lig</div>
   <div class="rank-slot"></div>
   <div class="setrow"><button id="rank-start">🏅 Dereceli maç (3 bot · 3 dk)</button><button id="rank-career">📊 Kariyer ve başarımlar</button></div>
@@ -494,6 +535,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   <div class="sethead">Botlarla kapışma (dostluk, puansız)</div>
   <div id="vs-rows"></div>
   <div class="setrow"><button id="vs-start">⚔ Botlarla kapışmayı başlat</button></div>
+  </div>
+  <div class="tab">
   <div class="sethead">Arkadaşlarla (çevrim içi)</div>
   <div class="setnote">Sunucu yok: oyunlar doğrudan birbirine bağlanır (WebRTC). Oda sahibi her arkadaşı için bir davet kodu üretir, arkadaşı bir cevap kodu üretip geri gönderir. Kodları istediğiniz mesajlaşma uygulamasıyla paylaşın. Bağlantı kurulurken adres öğrenmek için Google'ın genel STUN sunucusu kullanılır; oyun verisi oradan geçmez. En çok 4 oyuncu; çevrim içi maçta duraklatma yoktur.</div>
   <div class="setrow"><button id="net-host">🏠 Oda kur</button><button id="net-join">🔗 Odaya katıl</button><button id="net-leave">✕ Ayrıl</button></div>
@@ -511,57 +554,53 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
     <div class="setrow"><button id="net-reply" hidden>📤 Cevabı gönder</button></div>
   </div>
   <div id="net-players"></div>
+  </div>
+  <div class="tab">
   <div class="sethead">Liderlik tablosu</div>
   <div class="setrow"><button data-lb="klasik">Klasik</button><button data-lb="kontrol">🚩 Kontrol noktası</button><button data-lb="kalma">🔥 Hayatta Kalma</button><button data-lb="kampanya">🗺️ Kampanya</button><button data-lb="boss">👹 Boss Koşusu</button><button data-lb="ikili">👥 İki kişilik</button><button data-lb="kapisma">Kapışma</button></div>
   <table id="lb-table"></table>
   <div class="setrow"><button id="lb-clear">Bu tabloyu temizle</button></div>
+  </div>
 </section>
 <section id="careerpanel" class="panel" role="dialog" aria-label="Kariyer" hidden>
+  <div class="tab">
   <div class="rank-slot"></div>
   <div class="sethead">İstatistikler</div>
   <div id="cr-stats"></div>
   <div class="sethead">Son maçlar</div>
   <table id="cr-history"></table>
+  </div>
+  <div class="tab">
+  <div class="setrow"><button id="open-codex">📖 Koleksiyon</button></div>
   <div class="sethead" id="cr-achhead">Başarımlar</div>
   <div id="cr-ach"></div>
-  <div class="setnote">Kariyer bu cihazda saklanır. Sayaçlar her oyunda (klasik ve kapışma) canlı artar, başarımlar açıldığı anda tuvalin üstünde duyurulur.</div>
-  <div class="setrow"><button id="open-codex">📖 Koleksiyon</button><button id="cr-reset">Kariyeri sıfırla</button></div>
+  </div>
+  <div class="tab">
   <div class="sethead">İlerleme yedeği</div>
   <div class="setrow"><button id="bk-save">💾 Yedek dosyası indir</button><button id="bk-load">📂 Yedekten yükle</button></div>
   <div class="setnote">Rekorlar, kariyer, koleksiyon, kampanya, temalar ve bölümler yalnızca bu tarayıcıda durur. Kaybetmemek ya da başka cihaza taşımak için yedek dosyası indir.</div>
   <div class="setnote" id="bk-state"></div>
   <div class="setnote" id="bk-msg" role="status"></div>
+  <div class="sethead">Kariyer</div>
+  <div class="setnote">Kariyer bu cihazda saklanır. Sayaçlar her oyunda (klasik ve kapışma) canlı artar, başarımlar açıldığı anda tuvalin üstünde duyurulur.</div>
+  <div class="setrow"><button id="cr-reset">Kariyeri sıfırla</button></div>
+  </div>
 </section>
 <section id="helppanel" class="panel" role="dialog" aria-label="❓ Nasıl oynanır" hidden><div id="help-grid"></div><div class="sethead">🧱 Tuğlalar</div><div id="help-bricks"></div></section>
 <section id="codexpanel" class="panel" role="dialog" aria-label="Koleksiyon" hidden>
-  <div class="setrow"><span class="label">Koleksiyon</span><strong id="codex-progress"></strong></div>
-  <div class="setrow" id="codex-tabs">
-    <button data-codex="curse">🔮 Lanetler</button>
-    <button data-codex="brick">🧱 Tuğlalar</button>
-    <button data-codex="boss">👹 Bosslar</button>
-    <button data-codex="power">💊 Kapsüller</button>
-  </div>
+  <div class="tab">
+  <strong id="codex-progress"></strong>
   <div id="codex-grid"></div>
   <div class="setnote" id="codex-note"></div>
   <div class="setrow"><button id="codex-reset">Koleksiyonu sıfırla</button></div>
+  </div>
 </section>
 <section id="challengepanel" class="panel" role="dialog" aria-label="Meydan okuma" hidden>
+  <div class="tab">
   <div class="sethead">Günlük meydan okuma</div>
   <div id="daily-card"></div>
-  <div class="setrow"><button id="daily-start">☀️ Bugünün koşusunu başlat</button><button id="survival-start">🔥 Hayatta Kalma</button></div>
+  <div class="setrow"><button id="daily-start">☀️ Bugünün koşusunu başlat</button></div>
   <div class="setnote">Günde tek deneme · 1 can · Kabus lanetleri · +%15 hız. Deneme başladığı an kullanılmış sayılır.</div>
-  <div class="sethead">🗺️ Kampanya</div>
-  <div id="campaign-card"></div>
-  <div class="setrow"><button id="campaign-next"></button><button id="campaign-open">🗺️ Kampanya'yı aç</button></div>
-  <div class="sethead">👥 İki kişilik</div>
-  <div class="setrow"><button id="duo-start">👥 İki kişi oyna</button><button id="duo-ai">🤖 Yapay zekâyla birlikte oyna</button></div>
-  <div class="setnote">Aynı ekranda iki raket, ortak skor ve can. Soldaki A ve D ile, sağdaki ← → ya da fareyle oynar. Telefonda herkes kendi raketini sürükler. İlk oyun kolu soldaki, ikincisi sağdaki raketi yönetir.</div>
-  <div class="setnote">Yapışan topu herkes kendisi bırakır: soldaki W, sağdaki ↑ ya da tıklama ile. Altta kimin kaç puan kazandırdığı yazar; önde olan 👑 taşır.</div>
-  <div class="setnote">Yapay zekâ soldaki raketi oynar; bu koşuda rekor ve kariyer sayılmaz.</div>
-  <div class="sethead">👹 Boss Koşusu</div>
-  <div id="rush-best" class="setnote"></div>
-  <div class="setrow"><button id="rush-start">👹 Boss Koşusu</button></div>
-  <div class="setnote">Oyundaki bütün boss'lar art arda gelir, kolaydan zora. Her 3 boss'ta bir can kazanırsın. Pakt ve Son Top Bahsi yoktur.</div>
   <div class="sethead">🗓 Haftalık Kaos Tohumu</div>
   <div id="weekly-card" class="setnote"></div>
   <div class="setrow"><button id="weekly-start">🗓 Bu haftanın tohumunu oyna</button><button id="weekly-code">📤 Sonuç kodu</button><button id="weekly-import">📥 Kodu yükle</button></div>
@@ -569,48 +608,79 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   <div class="setnote" id="weekly-msg"></div>
   <div class="setnote">Her hafta aynı tohum: bölümler, kapsüller ve lanetler aynı sırayla gelir. Pakt, dramaturg, hayalet ve son top bahsi kapalıdır; herkes aynı koşuyu oynar.</div>
   <div class="setnote">Zorluk ve lanet ayarın bu koşuyu etkilemez: herkes Orta zorlukta, Normal lanetlerle oynar.</div>
+  </div>
+  <div class="tab">
+  <div class="sethead">🗺️ Kampanya</div>
+  <div id="campaign-card"></div>
+  <div class="setrow"><button id="campaign-next"></button><button id="campaign-open">🗺️ Kampanya'yı aç</button></div>
+  <div class="sethead">🔥 Hayatta Kalma</div>
+  <div id="survival-best" class="setnote"></div>
+  <div class="setrow"><button id="survival-start">🔥 Hayatta Kalma</button></div>
+  <div class="setnote">Tek canla ne kadar dayanırsın? Top gittikçe hızlanır, puan ×1.5. İlk 15 saniyede düşen top geri gelir. Pakt ve Son Top Bahsi yoktur.</div>
+  <div class="sethead">👹 Boss Koşusu</div>
+  <div id="rush-best" class="setnote"></div>
+  <div class="setrow"><button id="rush-start">👹 Boss Koşusu</button></div>
+  <div class="setnote">Oyundaki bütün boss'lar art arda gelir, kolaydan zora. Her 3 boss'ta bir can kazanırsın. Pakt ve Son Top Bahsi yoktur.</div>
+  <div class="sethead">👥 İki kişilik</div>
+  <div class="setrow"><button id="duo-start">👥 İki kişi oyna</button><button id="duo-ai">🤖 Yapay zekâyla birlikte oyna</button></div>
+  <div class="setnote">Aynı ekranda iki raket, ortak skor ve can. Soldaki A ve D ile, sağdaki ← → ya da fareyle oynar. Telefonda herkes kendi raketini sürükler. İlk oyun kolu soldaki, ikincisi sağdaki raketi yönetir.</div>
+  <div class="setnote">Yapışan topu herkes kendisi bırakır: soldaki W, sağdaki ↑ ya da tıklama ile. Altta kimin kaç puan kazandırdığı yazar; önde olan 👑 taşır.</div>
+  <div class="setnote">Yapay zekâ soldaki raketi oynar; bu koşuda rekor ve kariyer sayılmaz.</div>
+  <div class="sethead">🤖 Yapay zekâ</div>
+  <div class="setrow"><button id="ai-start">🤖 Yapay zekâyı izle</button></div>
+  <div class="setnote">Yapay zekâ 1. bölümden başlar, sen izlersin. İstediğin an ekrana dokunup devralabilirsin. Rekor, kariyer ve en iyi süre sayılmaz.</div>
+  </div>
+  <div class="tab">
+  <div class="sethead">Bölüm seçimi (pratik)</div>
+  <div id="level-grid"></div>
+  <div class="setrow"><button id="ai-pick" aria-pressed="false">Seçtiğim bölümü yapay zekâ oynasın</button></div>
+  <div class="setnote">Pratik koşularda rekor, liderlik tablosu, kariyer ve başarımlar sayılmaz. Bölümler, klasik oyunda ulaştığın en ileri bölüme kadar açılır.</div>
+  <div class="sethead">🌀 Özel duvarlar</div>
+  <div class="setrow"><button id="core-start">🟠 Core/Break'i oyna</button><button id="tunnel-start">🌀 Tünel Fırtınası'nı oyna</button><button id="koridor-start">⚽ CR7 Koridoru'nu oyna</button><button id="mikro-start">🔹 Mikro Duvar'ı oyna</button><button id="mozaik-start">🧩 Mozaik Duvar'ı oyna</button><button id="adalar-start">💠 Adalar Duvarı'nı oyna</button><button id="halka-start">⭕ Halka'yı oyna</button><button id="yildiz-start">⭐ Yıldız'ı oyna</button><button id="damla-start">💧 Damla'yı oyna</button><button id="ucgen-start">🔺 Üçgen'i oyna</button><button id="dikdortgen-start">⬛ Dikdörtgen'i oyna</button><button id="zikzak-start">⚡ Zikzak'ı oyna</button><button id="bomba-start">💥 Bomba'yı oyna</button><button id="kalp-start">❤ Kalp'i oyna</button><button id="yilan-start">🐍 Yılan'ı oyna</button><button id="h-start">🧱 H Duvarı'nı oyna</button><button id="ejder-start">🐉 Ejder Arenası'nı oyna</button><button id="labirent-start">🌀 Labirent'i oyna</button></div>
+  <div class="setnote">Binlerce mavi piksel tuğla ve içinden geçen kırılmaz çelik L ve sarmal tüneller. Topu tünele sok: çıkışa taşınır, duvarı içeriden oyar, zincir reaksiyon başlar. Çıkışlardaki sarı +3 ve turuncu x3 küpleri raketle yakala, 300 topa kadar fırtına. Klasik oyunda 12. bölüm; buradan her zaman pratik olarak açık.</div>
+  </div>
+  <div class="tab">
   <div class="sethead">🎵 Şarkıdan Bölüm</div>
   <div id="song-card" class="setnote"></div>
   <div class="setrow"><button id="song-pick">🎵 Şarkı seç</button><button id="song-start">▶ Şarkı bölümünü başlat</button><button id="song-code">📤 Bölüm kodu</button><button id="song-import">📥 Kodu yükle</button></div>
   <textarea id="song-codebox" placeholder="BBS1:... bölüm kodunu buraya yapıştır"></textarea>
   <div class="setnote" id="song-msg"></div>
   <div class="setnote">Şarkının BPM'i, bas ve tiz enerjisi 3 bölüme dönüşür; güçlü bir final varsa son bölüme boss eklenir. Aynı şarkı her zaman aynı bölümü üretir. Bölüm kodu arkadaşlarınla paylaşılabilir.</div>
-  <div class="sethead">🤖 Yapay zekâ</div>
-  <div class="setrow"><button id="ai-start">🤖 Yapay zekâyı izle</button><button id="ai-pick" aria-pressed="false">Seçtiğim bölümü yapay zekâ oynasın</button></div>
-  <div class="setnote">Yapay zekâ 1. bölümden başlar, sen izlersin. İstediğin an ekrana dokunup devralabilirsin. Rekor, kariyer ve en iyi süre sayılmaz.</div>
-  <div class="sethead">🌀 Özel duvarlar</div>
-  <div class="setrow"><button id="core-start">🟠 Core/Break'i oyna</button><button id="tunnel-start">🌀 Tünel Fırtınası'nı oyna</button><button id="koridor-start">⚽ CR7 Koridoru'nu oyna</button><button id="mikro-start">🔹 Mikro Duvar'ı oyna</button><button id="mozaik-start">🧩 Mozaik Duvar'ı oyna</button><button id="adalar-start">💠 Adalar Duvarı'nı oyna</button></div>
-  <div class="setrow"><button id="halka-start">⭕ Halka'yı oyna</button><button id="yildiz-start">⭐ Yıldız'ı oyna</button><button id="damla-start">💧 Damla'yı oyna</button></div>
-  <div class="setrow"><button id="ucgen-start">🔺 Üçgen'i oyna</button><button id="dikdortgen-start">⬛ Dikdörtgen'i oyna</button><button id="zikzak-start">⚡ Zikzak'ı oyna</button></div>
-  <div class="setrow"><button id="bomba-start">💥 Bomba'yı oyna</button><button id="kalp-start">❤ Kalp'i oyna</button><button id="yilan-start">🐍 Yılan'ı oyna</button></div>
-  <div class="setrow"><button id="h-start">🧱 H Duvarı'nı oyna</button><button id="ejder-start">🐉 Ejder Arenası'nı oyna</button><button id="labirent-start">🌀 Labirent'i oyna</button></div>
-  <div class="setnote">Binlerce mavi piksel tuğla ve içinden geçen kırılmaz çelik L ve sarmal tüneller. Topu tünele sok: çıkışa taşınır, duvarı içeriden oyar, zincir reaksiyon başlar. Çıkışlardaki sarı +3 ve turuncu x3 küpleri raketle yakala, 300 topa kadar fırtına. Klasik oyunda 12. bölüm; buradan her zaman pratik olarak açık.</div>
-  <div class="sethead">Bölüm seçimi (pratik)</div>
-  <div id="level-grid"></div>
-  <div class="setnote">Pratik koşularda rekor, liderlik tablosu, kariyer ve başarımlar sayılmaz. Bölümler, klasik oyunda ulaştığın en ileri bölüme kadar açılır.</div>
+  </div>
+  <div class="tab">
   <div class="sethead">👻 Hayalet Koşu</div>
   <div id="ghost-card" class="setnote"></div>
   <div class="setrow"><button id="ghost-export">📤 Hayalet kodu al</button><button id="ghost-import">📥 Kodu yükle</button><button id="ghost-clear">🗑 Sil</button></div>
   <textarea id="ghost-code" placeholder="BBG1:... hayalet kodunu buraya yapıştır"></textarea>
   <div class="setnote" id="ghost-msg"></div>
   <div class="setnote">Klasik koşunda en iyi skorun hayaleti kaydedilir; yeni koşuda yarı saydam rakip olarak aynı tempoyu gösterir. Kodla arkadaşına gönderebilirsin.</div>
+  </div>
 </section>
 <section id="editorpanel" class="panel" role="dialog" aria-label="Bölüm editörü" hidden>
-  <div class="setrow"><span class="label">Bölüm adı</span><input type="text" id="ed-name" maxlength="30" placeholder="Benim bölümüm"></div>
+  <div class="tab" id="ed-draw">
   <div id="ed-palette"></div>
   <div id="ed-grid"></div>
   <div class="setnote" id="ed-info"></div>
-  <div class="setrow"><button id="ed-mirror">🪞 Ayna</button><button id="ed-undo">↶ Geri al</button><button id="ed-clear">🧹 Temizle</button><button id="ed-random">🎲 Rastgele</button></div>
-  <div class="setrow"><span class="label">Boss</span><div id="ed-boss"></div></div>
-  <div class="setrow"><span class="label">Şablon</span><div id="ed-templates"></div></div>
-  <div class="setrow"><button id="ed-play">▶ Test et</button><button id="ed-ai">🤖 Yapay zekâ denesin</button><button id="ed-save">💾 Kaydet</button><button id="ed-delete">🗑 Sil</button></div>
+  <div class="setrow" id="ed-tools"><button id="ed-mirror">🪞 Ayna</button><button id="ed-undo">↶ Geri al</button><button id="ed-clear">🧹 Temizle</button><button id="ed-random">🎲 Rastgele</button></div>
+  <div class="setrow" id="ed-run"><button id="ed-play">▶ Test et</button><button id="ed-ai">🤖 Yapay zekâ denesin</button></div>
+  <div class="setnote">Paletten tuğla seç, ızgaraya tıkla ya da sürükle; sağ tık siler. Sıra sonundaki ↔ o sırayı kaydırır, Ayna açıkken çizdiğin sağ yarıya yansır. Test koşuları rekor ve kariyere sayılmaz.</div>
+  </div>
+  <div class="tab">
+  <div id="ed-boss"></div>
+  <div class="setnote">Boss seçilirse ilk 5 sıra boss'a ayrılır.</div>
+  </div>
+  <div class="tab">
+  <div class="setrow"><span class="label">Bölüm adı</span><input type="text" id="ed-name" maxlength="30" placeholder="Benim bölümüm"><button id="ed-save">💾 Kaydet</button><button id="ed-delete">🗑 Sil</button></div>
   <div class="sethead">Kayıtlı bölümlerim</div>
   <div id="ed-saved"></div>
+  <div class="sethead">Şablon</div>
+  <div id="ed-templates"></div>
   <div class="sethead">Paylaş</div>
   <div class="setrow"><button id="ed-export">📤 Kodu al</button><button id="ed-link">🔗 Bağlantı</button><button id="ed-import">📥 Yükle</button></div>
   <textarea id="ed-code" placeholder="BBL1:... bölüm kodunu ya da bağlantısını buraya yapıştır"></textarea>
+  <div class="setnote">Bağlantıyla açılan bölüm doğrudan editöre yüklenir.</div>
+  </div>
   <div class="setnote" id="ed-msg"></div>
-  <div class="setnote">Paletten tuğla seç, ızgaraya tıkla ya da sürükle; sağ tık siler. Sıra sonundaki ↔ o sırayı kaydırır, Ayna açıkken çizdiğin sağ yarıya yansır. Boss seçilirse ilk 5 sıra boss'a ayrılır. Test koşuları rekor ve kariyere sayılmaz. Bağlantıyla açılan bölüm doğrudan editöre yüklenir.</div>
 </section>
 
 <section id="campaignpanel" class="panel" role="dialog" aria-label="Kampanya" hidden>
@@ -1195,7 +1265,7 @@ const I18N_KEYS = [
 "Dramaturg", // 319
 "Hayalet koşu", // 320
 "HP noktacıkları", // 321
-"Zorluk yalnızca yeni oyunda uygulanır. Lanetler oyun sırasında rastgele gelen engellerdir (görünmez raket, karanlık, rüzgar…); aktifken kırılan tuğlalar ×1.5 puan verir. Efekt sesi arka plan müziğini etkilemez.", // 322
+"Zorluk yalnızca yeni oyunda uygulanır.", // 322
 "Görünüm", // 323
 "Top şekli", // 324
 "Top izi", // 325
@@ -1616,7 +1686,7 @@ const I18N_KEYS = [
 "▶ Test et", // 740
 "Kayıtlı bölümlerim", // 741
 "🔗 Bağlantı", // 742
-"Paletten tuğla seç, ızgaraya tıkla ya da sürükle; sağ tık siler. Sıra sonundaki ↔ o sırayı kaydırır, Ayna açıkken çizdiğin sağ yarıya yansır. Boss seçilirse ilk 5 sıra boss'a ayrılır. Test koşuları rekor ve kariyere sayılmaz. Bağlantıyla açılan bölüm doğrudan editöre yüklenir.", // 743
+"Paletten tuğla seç, ızgaraya tıkla ya da sürükle; sağ tık siler. Sıra sonundaki ↔ o sırayı kaydırır, Ayna açıkken çizdiğin sağ yarıya yansır. Test koşuları rekor ve kariyere sayılmaz.", // 743
 "Bölüm editörü", // 744
 "BBL1:... bölüm kodunu ya da bağlantısını buraya yapıştır", // 745
 "⚡ Düşük grafik moduna geçildi", // 746
@@ -1625,7 +1695,7 @@ const I18N_KEYS = [
 "topu fırlat: dokun", // 749
 "Grafik kalitesi", // 750
 "Dokunmatik", // 751
-"Otomatik grafik kalitesi oyun takılırsa kendiliğinden düşük kaliteye geçer (daha az parçacık, iz ve gölge yok). Dokunmatikte \"Kaydırarak\" seçilirse raket parmağın altına zıplamaz, parmağın kaydığı kadar gider: tuvalin her yerinden oynanır, parmak raketi örtmez.", // 752
+"Otomatik grafik kalitesi oyun takılırsa kendiliğinden düşük kaliteye geçer (daha az parçacık, iz ve gölge yok).", // 752
 "Otomatik", // 753
 "Yüksek", // 754
 "Düşük (yavaş cihaz)", // 755
@@ -1633,7 +1703,7 @@ const I18N_KEYS = [
 "Kaydırarak", // 757
 "Renk körü dostu", // 758
 "Parlama ve yanıp sönme", // 759
-"Renk körü dostu: tuğla dayanıklılık renkleri renk körlüğünde de ayırt edilen bir paletle (açık mavi, sarı, kızıl) çizilir ve her tuğlada kalan vuruş noktacıkları görünür. Parlama azaltılınca müzik flaşı kapanır, ÇILGIN MOD renkleri yavaş döner, hızlı yanıp sönmeler sabit renge döner.", // 760
+"Renk körü dostu: tuğla dayanıklılık renkleri renk körlüğünde de ayırt edilen bir paletle (açık mavi, sarı, kızıl) çizilir ve her tuğlada kalan vuruş noktacıkları görünür.", // 760
 "⚽ CR7 KORİDORU", // 761
 "YÖN", // 762
 "⚽ SIUUU!", // 763
@@ -1915,6 +1985,25 @@ const I18N_KEYS = [
 "← → raketi götürür, boşluk topu fırlatır, P duraklatır. Duraklatınca M ana menüye döner; menüde N yeni oyun başlatır. F tam ekran, T ve R tema değiştirir, V video kaydeder. Menülerde oklarla gez, Enter ile seç.", // 1039
 "Oyun kolu", // 1040
 "Sol çubuk raketi götürür, A topu fırlatır, Start duraklatır, B geri döner. Menülerde yönle gez, A ile seç; X yeni oyun başlatır, Y düğme çubuğuna geçer.", // 1041
+"Oyun", // 1042
+"Ses", // 1043
+"Ekran", // 1044
+"Yedek", // 1045
+"Bugün", // 1046
+"Modlar", // 1047
+"Bölümler", // 1048
+"Şarkı", // 1049
+"Hayalet", // 1050
+"Arkadaşlar", // 1051
+"Temalar", // 1052
+"Tek canla ne kadar dayanırsın? Top gittikçe hızlanır, puan ×1.5. İlk 15 saniyede düşen top geri gelir. Pakt ve Son Top Bahsi yoktur.", // 1053
+"Lanetler oyun sırasında rastgele gelen engellerdir (görünmez raket, karanlık, rüzgar…); aktifken kırılan tuğlalar ×1.5 puan verir.", // 1054
+"Efekt sesi arka plan müziğini etkilemez.", // 1055
+"Dokunmatikte \"Kaydırarak\" seçilirse raket parmağın altına zıplamaz, parmağın kaydığı kadar gider: tuvalin her yerinden oynanır, parmak raketi örtmez.", // 1056
+"Parlama azaltılınca müzik flaşı kapanır, ÇILGIN MOD renkleri yavaş döner, hızlı yanıp sönmeler sabit renge döner.", // 1057
+"Lanet Paktı açıkken ilk bölümde ve her 5 bölümde bir ödülü ve bedeli olan üç kart çıkar. Dramaturg her bölüme ödüllü küçük bir görev koyar. Hayalet koşu, en iyi klasik koşunu yarı saydam rakip olarak yanında oynatır.", // 1058
+"Boss seçilirse ilk 5 sıra boss'a ayrılır.", // 1059
+"Bağlantıyla açılan bölüm doğrudan editöre yüklenir.", // 1060
 ];
 const I18N_DATA = {};
 
@@ -1993,7 +2082,7 @@ I18N_DATA.en = {
 311: "Leaderboard: #{n} ({name})", 312: "click or press space for the menu",
 313: "Effects volume", 314: "Paddle sound", 315: "Screen shake", 316: "Difficulty", 317: "Curses", 318: "Curse Pact", 319: "Director",
 320: "Ghost run", 321: "HP dots",
-322: "Difficulty applies only to a new game. Curses are random obstacles that appear during play (invisible paddle, darkness, wind…); while one is active, broken bricks give ×1.5 points. Effects volume does not affect background music.",
+322: "Difficulty applies only to a new game.",
 323: "Appearance", 324: "Ball shape", 325: "Ball trail", 326: "Paddle", 327: "Brick style", 328: "Brick color", 329: "Background",
 330: "Particles", 331: "Auto theme", 332: "Music", 333: "Music effects", 334: "Song-based theme",
 335: "With music or a video with sound in the background, effects play to the beat and frequencies. Each song is listened to for its first 8 seconds and gets its own effect set and name based on its character (bass, speed, treble, calm, neon); the profile is saved. \"Full\" also adds a light beat flash — if you are sensitive to light, choose \"Light\".",
@@ -2148,7 +2237,7 @@ I18N_DATA.en = {
 740: "▶ Test",
 741: "My saved levels",
 742: "🔗 Link",
-743: "Pick a brick from the palette, then click or drag on the grid; right-click erases. The ↔ at the end of a row makes it slide; with Mirror on, what you draw is reflected to the right half. Choosing a boss reserves the top 5 rows for it. Test runs don't count toward records or career. A level opened from a link loads straight into the editor.",
+743: "Pick a brick from the palette, then click or drag on the grid; right-click erases. The ↔ at the end of a row makes it slide; with Mirror on, what you draw is reflected to the right half. Test runs don't count toward records or career.",
 744: "Level editor",
 745: "Paste a BBL1:... level code or link here",
 746: "⚡ Switched to low graphics",
@@ -2157,7 +2246,7 @@ I18N_DATA.en = {
 749: "launch the ball: tap",
 750: "Graphics quality",
 751: "Touch",
-752: "Automatic graphics quality switches to low quality by itself if the game stutters (fewer particles, no trails or shadows). With touch set to \"Swipe\", the paddle doesn't jump under your finger but moves as far as your finger slides: play from anywhere on the board without covering the paddle.",
+752: "Automatic graphics quality switches to low quality by itself if the game stutters (fewer particles, no trails or shadows).",
 753: "Automatic",
 754: "High",
 755: "Low (slow device)",
@@ -2165,7 +2254,7 @@ I18N_DATA.en = {
 757: "Swipe",
 758: "Colorblind-friendly",
 759: "Flashing and blinking",
-760: "Colorblind-friendly: brick durability colors use a palette that stays distinguishable with color blindness (light blue, yellow, vermilion), and every brick shows its remaining-hit dots. With reduced flashing, the music flash turns off, FRENZY MODE colors cycle slowly and fast blinking becomes a steady color.",
+760: "Colorblind-friendly: brick durability colors use a palette that stays distinguishable with color blindness (light blue, yellow, vermilion), and every brick shows its remaining-hit dots.",
 
 761: "⚽ CR7 CORRIDOR",
 762: "AIM",
@@ -2456,6 +2545,25 @@ I18N_DATA.en = {
 1039: "← → move the paddle, space launches the ball, P pauses. When paused, M goes to the main menu; in the menu, N starts a new game. F: fullscreen, T and R: change theme, V: record video. In menus, move with the arrows and select with Enter.",
 1040: "Gamepad",
 1041: "The left stick moves the paddle, A launches the ball, Start pauses, B goes back. In menus, move with the D-pad and select with A; X starts a new game, Y jumps to the button bar.",
+1042: "Game",
+1043: "Sound",
+1044: "Screen",
+1045: "Backup",
+1046: "Today",
+1047: "Modes",
+1048: "Levels",
+1049: "Song",
+1050: "Ghost",
+1051: "Friends",
+1052: "Themes",
+1053: "How long can you last on one life? The ball keeps speeding up and points count ×1.5. A ball lost in the first 15 seconds comes back. No pacts, no Last Ball Bet.",
+1054: "Curses are random obstacles that appear during play (invisible paddle, darkness, wind…); while one is active, broken bricks give ×1.5 points.",
+1055: "Effects volume does not affect background music.",
+1056: "With touch set to \"Swipe\", the paddle doesn't jump under your finger but moves as far as your finger slides: play from anywhere on the board without covering the paddle.",
+1057: "With reduced flashing, the music flash turns off, FRENZY MODE colors cycle slowly and fast blinking becomes a steady color.",
+1058: "Curse Pact: on the first level and every 5 levels, three cards appear, each with a reward and a price. Director adds a small bonus task to each level. Ghost run replays your best classic run as a translucent rival.",
+1059: "Choosing a boss reserves the top 5 rows for it.",
+1060: "A level opened from a link loads straight into the editor.",
 };
 
 // ======================================================================
@@ -2533,7 +2641,7 @@ I18N_DATA.de = {
 311: "Rangliste: #{n} ({name})", 312: "Klick oder Leertaste für das Menü",
 313: "Effektlautstärke", 314: "Schlägerklang", 315: "Bildschirmwackeln", 316: "Schwierigkeit", 317: "Flüche", 318: "Fluchpakt", 319: "Regie",
 320: "Geister-Run", 321: "HP-Punkte",
-322: "Die Schwierigkeit gilt erst für ein neues Spiel. Flüche sind zufällige Hindernisse während des Spiels (unsichtbarer Schläger, Dunkelheit, Wind…); solange einer aktiv ist, geben zerstörte Steine ×1,5 Punkte. Die Effektlautstärke beeinflusst die Hintergrundmusik nicht.",
+322: "Die Schwierigkeit gilt erst für ein neues Spiel.",
 323: "Aussehen", 324: "Ballform", 325: "Ballspur", 326: "Schläger", 327: "Steinstil", 328: "Steinfarbe", 329: "Hintergrund",
 330: "Partikel", 331: "Automatisches Thema", 332: "Musik", 333: "Musikeffekte", 334: "Thema passend zum Song",
 335: "Mit Musik oder einem Video mit Ton im Hintergrund spielen die Effekte zum Takt und zu den Frequenzen. Jeder Song wird in den ersten 8 Sekunden angehört und erhält je nach Charakter (Bass, Tempo, Höhen, ruhig, Neon) ein eigenes Effektset und einen Namen; das Profil wird gespeichert. „Voll“ fügt auch einen leichten Taktblitz hinzu — wenn du lichtempfindlich bist, wähle „Leicht“.",
@@ -2688,7 +2796,7 @@ I18N_DATA.de = {
 740: "▶ Testen",
 741: "Meine gespeicherten Level",
 742: "🔗 Link",
-743: "Wähle einen Stein aus der Palette und klicke oder ziehe im Raster; Rechtsklick löscht. Das ↔ am Reihenende lässt die Reihe gleiten; mit Spiegeln wird das Gezeichnete auf die rechte Hälfte gespiegelt. Ein Boss belegt die oberen 5 Reihen. Testläufe zählen nicht für Rekord und Karriere. Ein per Link geöffnetes Level landet direkt im Editor.",
+743: "Wähle einen Stein aus der Palette und klicke oder ziehe im Raster; Rechtsklick löscht. Das ↔ am Reihenende lässt die Reihe gleiten; mit Spiegeln wird das Gezeichnete auf die rechte Hälfte gespiegelt. Testläufe zählen nicht für Rekord und Karriere.",
 744: "Level-Editor",
 745: "BBL1:... Levelcode oder Link hier einfügen",
 746: "⚡ Auf niedrige Grafik umgeschaltet",
@@ -2697,7 +2805,7 @@ I18N_DATA.de = {
 749: "Ball abschießen: Tippen",
 750: "Grafikqualität",
 751: "Touch",
-752: "Bei automatischer Grafikqualität schaltet das Spiel bei Ruckeln von selbst auf niedrige Qualität (weniger Partikel, keine Spuren und Schatten). Wählst du bei Touch „Wischen“, springt der Schläger nicht unter den Finger, sondern bewegt sich so weit, wie der Finger gleitet: Du kannst überall auf der Spielfläche spielen, und der Finger verdeckt den Schläger nicht.",
+752: "Bei automatischer Grafikqualität schaltet das Spiel bei Ruckeln von selbst auf niedrige Qualität (weniger Partikel, keine Spuren und Schatten).",
 753: "Automatisch",
 754: "Hoch",
 755: "Niedrig (langsames Gerät)",
@@ -2705,7 +2813,7 @@ I18N_DATA.de = {
 757: "Wischen",
 758: "Farbenblind-freundlich",
 759: "Blitze und Blinken",
-760: "Farbenblind-freundlich: Die Haltbarkeitsfarben der Steine stammen aus einer Palette, die auch bei Farbenblindheit unterscheidbar bleibt (Hellblau, Gelb, Zinnoberrot), und jeder Stein zeigt Punkte für die verbleibenden Treffer. Mit reduzierten Blitzen ist der Musikblitz aus, die Farben im RAUSCHMODUS wechseln langsam und schnelles Blinken wird zu einer festen Farbe.",
+760: "Farbenblind-freundlich: Die Haltbarkeitsfarben der Steine stammen aus einer Palette, die auch bei Farbenblindheit unterscheidbar bleibt (Hellblau, Gelb, Zinnoberrot), und jeder Stein zeigt Punkte für die verbleibenden Treffer.",
 
 761: "⚽ CR7-KORRIDOR",
 762: "RICHTUNG",
@@ -2996,6 +3104,25 @@ I18N_DATA.de = {
 1039: "← → bewegen den Schläger, die Leertaste schießt den Ball ab, P pausiert. In der Pause führt M ins Hauptmenü; im Menü startet N ein neues Spiel. F: Vollbild, T und R: Thema wechseln, V: Video aufnehmen. In Menüs bewegst du dich mit den Pfeiltasten und wählst mit Enter.",
 1040: "Gamepad",
 1041: "Der linke Stick bewegt den Schläger, A schießt den Ball ab, Start pausiert, B geht zurück. In Menüs bewegst du dich mit dem Steuerkreuz und wählst mit A; X startet ein neues Spiel, Y springt zur Knopfleiste.",
+1042: "Spiel",
+1043: "Ton",
+1044: "Bildschirm",
+1045: "Sicherung",
+1046: "Heute",
+1047: "Modi",
+1048: "Level",
+1049: "Song",
+1050: "Geist",
+1051: "Freunde",
+1052: "Themen",
+1053: "Wie lange hältst du mit einem Leben durch? Der Ball wird immer schneller, Punkte zählen ×1,5. Ein in den ersten 15 Sekunden verlorener Ball kommt zurück. Ohne Pakte und ohne Letzter-Ball-Wette.",
+1054: "Flüche sind zufällige Hindernisse während des Spiels (unsichtbarer Schläger, Dunkelheit, Wind…); solange einer aktiv ist, geben zerstörte Steine ×1,5 Punkte.",
+1055: "Die Effektlautstärke beeinflusst die Hintergrundmusik nicht.",
+1056: "Wählst du bei Touch „Wischen“, springt der Schläger nicht unter den Finger, sondern bewegt sich so weit, wie der Finger gleitet: Du kannst überall auf der Spielfläche spielen, und der Finger verdeckt den Schläger nicht.",
+1057: "Mit reduzierten Blitzen ist der Musikblitz aus, die Farben im RAUSCHMODUS wechseln langsam und schnelles Blinken wird zu einer festen Farbe.",
+1058: "Fluchpakt: Im ersten Level und alle 5 Level erscheinen drei Karten mit Belohnung und Preis. Regie gibt jedem Level eine kleine Bonusaufgabe. Geister-Run lässt deinen besten klassischen Run als durchsichtigen Rivalen mitspielen.",
+1059: "Ein Boss belegt die oberen 5 Reihen.",
+1060: "Ein per Link geöffnetes Level landet direkt im Editor.",
 };
 
 // ======================================================================
@@ -3073,7 +3200,7 @@ I18N_DATA.fr = {
 311: "Classement : #{n} ({name})", 312: "clique ou appuie sur espace pour le menu",
 313: "Volume des effets", 314: "Son de la raquette", 315: "Tremblement de l'écran", 316: "Difficulté", 317: "Malédictions", 318: "Pacte maudit", 319: "Metteur en scène",
 320: "Partie fantôme", 321: "Pastilles de PV",
-322: "La difficulté ne s'applique qu'à une nouvelle partie. Les malédictions sont des obstacles aléatoires pendant la partie (raquette invisible, obscurité, vent…) ; tant qu'une est active, les briques cassées valent ×1,5 point. Le volume des effets n'affecte pas la musique de fond.",
+322: "La difficulté ne s'applique qu'à une nouvelle partie.",
 323: "Apparence", 324: "Forme de la balle", 325: "Traînée de la balle", 326: "Raquette", 327: "Style des briques", 328: "Couleur des briques", 329: "Arrière-plan",
 330: "Particules", 331: "Thème automatique", 332: "Musique", 333: "Effets musicaux", 334: "Thème selon la chanson",
 335: "Avec de la musique ou une vidéo sonore en fond, les effets suivent le rythme et les fréquences. Chaque chanson est écoutée pendant ses 8 premières secondes et reçoit son propre jeu d'effets et un nom selon son caractère (basses, vitesse, aigus, calme, néon) ; le profil est enregistré. « Complet » ajoute aussi un léger flash sur le rythme — si tu es sensible à la lumière, choisis « Léger ».",
@@ -3228,7 +3355,7 @@ I18N_DATA.fr = {
 740: "▶ Tester",
 741: "Mes niveaux enregistrés",
 742: "🔗 Lien",
-743: "Choisis une brique dans la palette, puis clique ou glisse sur la grille ; le clic droit efface. Le ↔ en bout de rangée la fait glisser ; avec Miroir, ce que tu dessines se reflète sur la moitié droite. Choisir un boss lui réserve les 5 rangées du haut. Les essais ne comptent ni pour le record ni pour la carrière. Un niveau ouvert par un lien arrive directement dans l'éditeur.",
+743: "Choisis une brique dans la palette, puis clique ou glisse sur la grille ; le clic droit efface. Le ↔ en bout de rangée la fait glisser ; avec Miroir, ce que tu dessines se reflète sur la moitié droite. Les essais ne comptent ni pour le record ni pour la carrière.",
 744: "Éditeur de niveaux",
 745: "BBL1:... colle ici un code ou un lien de niveau",
 746: "⚡ Passage en graphismes bas",
@@ -3237,7 +3364,7 @@ I18N_DATA.fr = {
 749: "lancer la balle : appui",
 750: "Qualité graphique",
 751: "Tactile",
-752: "En qualité graphique automatique, le jeu passe tout seul en qualité basse s'il saccade (moins de particules, ni traînées ni ombres). En tactile, avec « Glisser », la raquette ne saute pas sous ton doigt : elle se déplace autant que ton doigt glisse ; tu peux jouer n'importe où sur l'aire de jeu et ton doigt ne cache pas la raquette.",
+752: "En qualité graphique automatique, le jeu passe tout seul en qualité basse s'il saccade (moins de particules, ni traînées ni ombres).",
 753: "Automatique",
 754: "Élevée",
 755: "Basse (appareil lent)",
@@ -3245,7 +3372,7 @@ I18N_DATA.fr = {
 757: "Glisser",
 758: "Adapté aux daltoniens",
 759: "Flashs et clignotements",
-760: "Adapté aux daltoniens : les couleurs de résistance des briques utilisent une palette qui reste distinguable en cas de daltonisme (bleu clair, jaune, vermillon), et chaque brique affiche les points des coups restants. Avec les flashs réduits, le flash de la musique s'éteint, les couleurs du MODE FRÉNÉSIE tournent lentement et les clignotements rapides deviennent une couleur fixe.",
+760: "Adapté aux daltoniens : les couleurs de résistance des briques utilisent une palette qui reste distinguable en cas de daltonisme (bleu clair, jaune, vermillon), et chaque brique affiche les points des coups restants.",
 
 761: "⚽ COULOIR CR7",
 762: "DIRECTION",
@@ -3536,6 +3663,25 @@ I18N_DATA.fr = {
 1039: "← → déplacent la raquette, espace lance la balle, P met en pause. En pause, M ramène au menu principal ; dans le menu, N lance une nouvelle partie. F : plein écran, T et R : changer de thème, V : enregistrer une vidéo. Dans les menus, déplace-toi avec les flèches et valide avec Entrée.",
 1040: "Manette",
 1041: "Le stick gauche déplace la raquette, A lance la balle, Start met en pause, B revient en arrière. Dans les menus, déplace-toi avec la croix et valide avec A ; X lance une nouvelle partie, Y passe à la barre de boutons.",
+1042: "Jeu",
+1043: "Son",
+1044: "Écran",
+1045: "Sauvegarde",
+1046: "Du jour",
+1047: "Modes",
+1048: "Niveaux",
+1049: "Chanson",
+1050: "Fantôme",
+1051: "Amis",
+1052: "Thèmes",
+1053: "Combien de temps tiendras-tu avec une seule vie ? La balle accélère sans cesse et les points comptent ×1,5. Une balle perdue dans les 15 premières secondes revient. Sans pacte ni pari de la dernière balle.",
+1054: "Les malédictions sont des obstacles aléatoires pendant la partie (raquette invisible, obscurité, vent…) ; tant qu'une est active, les briques cassées valent ×1,5 point.",
+1055: "Le volume des effets n'affecte pas la musique de fond.",
+1056: "En tactile, avec « Glisser », la raquette ne saute pas sous ton doigt : elle se déplace autant que ton doigt glisse ; tu peux jouer n'importe où sur l'aire de jeu et ton doigt ne cache pas la raquette.",
+1057: "Avec les flashs réduits, le flash de la musique s'éteint, les couleurs du MODE FRÉNÉSIE tournent lentement et les clignotements rapides deviennent une couleur fixe.",
+1058: "Pacte maudit : au premier niveau puis tous les 5 niveaux, trois cartes apparaissent, chacune avec une récompense et un prix. Metteur en scène ajoute un petit défi bonus à chaque niveau. Partie fantôme rejoue ta meilleure partie classique comme rival translucide.",
+1059: "Choisir un boss lui réserve les 5 rangées du haut.",
+1060: "Un niveau ouvert par un lien arrive directement dans l'éditeur.",
 };
 
 // ======================================================================
@@ -3613,7 +3759,7 @@ I18N_DATA.es = {
 311: "Clasificación: #{n} ({name})", 312: "haz clic o pulsa espacio para ir al menú",
 313: "Volumen de efectos", 314: "Sonido de la pala", 315: "Temblor de pantalla", 316: "Dificultad", 317: "Maldiciones", 318: "Pacto maldito", 319: "Director",
 320: "Partida fantasma", 321: "Puntos de PV",
-322: "La dificultad solo se aplica en una partida nueva. Las maldiciones son obstáculos aleatorios durante el juego (pala invisible, oscuridad, viento…); mientras una está activa, los ladrillos rotos dan ×1,5 puntos. El volumen de efectos no afecta a la música de fondo.",
+322: "La dificultad solo se aplica en una partida nueva.",
 323: "Apariencia", 324: "Forma de la bola", 325: "Estela de la bola", 326: "Pala", 327: "Estilo de ladrillo", 328: "Color de ladrillo", 329: "Fondo",
 330: "Partículas", 331: "Tema automático", 332: "Música", 333: "Efectos musicales", 334: "Tema según la canción",
 335: "Con música o un vídeo con sonido de fondo, los efectos siguen el ritmo y las frecuencias. Cada canción se escucha durante sus primeros 8 segundos y recibe su propio conjunto de efectos y un nombre según su carácter (graves, velocidad, agudos, calma, neón); el perfil se guarda. «Completo» también añade un leve destello al ritmo; si eres sensible a la luz, elige «Suave».",
@@ -3768,7 +3914,7 @@ I18N_DATA.es = {
 740: "▶ Probar",
 741: "Mis niveles guardados",
 742: "🔗 Enlace",
-743: "Elige un ladrillo de la paleta y haz clic o arrastra sobre la cuadrícula; el clic derecho borra. El ↔ al final de una fila la hace deslizarse; con Espejo, lo que dibujas se refleja en la mitad derecha. Si eliges un jefe, las 5 filas superiores quedan para él. Las pruebas no cuentan para el récord ni la carrera. Un nivel abierto desde un enlace se carga directamente en el editor.",
+743: "Elige un ladrillo de la paleta y haz clic o arrastra sobre la cuadrícula; el clic derecho borra. El ↔ al final de una fila la hace deslizarse; con Espejo, lo que dibujas se refleja en la mitad derecha. Las pruebas no cuentan para el récord ni la carrera.",
 744: "Editor de niveles",
 745: "BBL1:... pega aquí un código o enlace de nivel",
 746: "⚡ Cambiado a gráficos bajos",
@@ -3777,7 +3923,7 @@ I18N_DATA.es = {
 749: "lanza la bola: toca",
 750: "Calidad gráfica",
 751: "Táctil",
-752: "Con la calidad gráfica automática, si el juego va a tirones pasa sola a calidad baja (menos partículas, sin estelas ni sombras). En táctil, si eliges «Deslizando», la pala no salta bajo tu dedo, sino que se mueve tanto como deslizas el dedo: puedes jugar desde cualquier punto del área de juego y el dedo no tapa la pala.",
+752: "Con la calidad gráfica automática, si el juego va a tirones pasa sola a calidad baja (menos partículas, sin estelas ni sombras).",
 753: "Automática",
 754: "Alta",
 755: "Baja (dispositivo lento)",
@@ -3785,7 +3931,7 @@ I18N_DATA.es = {
 757: "Deslizando",
 758: "Apto para daltónicos",
 759: "Destellos y parpadeos",
-760: "Apto para daltónicos: los colores de resistencia de los ladrillos usan una paleta que se distingue también con daltonismo (azul claro, amarillo, bermellón), y cada ladrillo muestra los puntos de golpes restantes. Con destellos reducidos, el destello de la música se apaga, los colores del MODO FRENESÍ cambian despacio y el parpadeo rápido se vuelve un color fijo.",
+760: "Apto para daltónicos: los colores de resistencia de los ladrillos usan una paleta que se distingue también con daltonismo (azul claro, amarillo, bermellón), y cada ladrillo muestra los puntos de golpes restantes.",
 
 761: "⚽ PASILLO CR7",
 762: "DIRECCIÓN",
@@ -4076,6 +4222,25 @@ I18N_DATA.es = {
 1039: "← → mueven la pala, espacio lanza la bola, P pausa. En pausa, M vuelve al menú principal; en el menú, N empieza una partida nueva. F: pantalla completa, T y R: cambiar de tema, V: grabar vídeo. En los menús muévete con las flechas y elige con Intro.",
 1040: "Mando",
 1041: "El stick izquierdo mueve la pala, A lanza la bola, Start pausa, B vuelve atrás. En los menús muévete con la cruceta y elige con A; X empieza una partida nueva, Y pasa a la barra de botones.",
+1042: "Juego",
+1043: "Sonido",
+1044: "Pantalla",
+1045: "Copia",
+1046: "Hoy",
+1047: "Modos",
+1048: "Niveles",
+1049: "Canción",
+1050: "Fantasma",
+1051: "Amigos",
+1052: "Temas",
+1053: "¿Cuánto aguantas con una sola vida? La bola va cada vez más rápido y los puntos valen ×1,5. Una bola perdida en los primeros 15 segundos vuelve. Sin pactos ni apuesta de la última bola.",
+1054: "Las maldiciones son obstáculos aleatorios durante el juego (pala invisible, oscuridad, viento…); mientras una está activa, los ladrillos rotos dan ×1,5 puntos.",
+1055: "El volumen de efectos no afecta a la música de fondo.",
+1056: "En táctil, si eliges «Deslizando», la pala no salta bajo tu dedo, sino que se mueve tanto como deslizas el dedo: puedes jugar desde cualquier punto del área de juego y el dedo no tapa la pala.",
+1057: "Con destellos reducidos, el destello de la música se apaga, los colores del MODO FRENESÍ cambian despacio y el parpadeo rápido se vuelve un color fijo.",
+1058: "Pacto maldito: en el primer nivel y cada 5 niveles aparecen tres cartas, cada una con recompensa y precio. Director añade un pequeño reto con premio a cada nivel. Partida fantasma repite tu mejor partida clásica como rival translúcido.",
+1059: "Si eliges un jefe, las 5 filas superiores quedan para él.",
+1060: "Un nivel abierto desde un enlace se carga directamente en el editor.",
 };
 
 // ======================================================================
@@ -4153,7 +4318,7 @@ I18N_DATA.it = {
 311: "Classifica: #{n} ({name})", 312: "clicca o premi spazio per il menu",
 313: "Volume effetti", 314: "Suono della racchetta", 315: "Scossa dello schermo", 316: "Difficoltà", 317: "Maledizioni", 318: "Patto maledetto", 319: "Regista",
 320: "Partita fantasma", 321: "Puntini PV",
-322: "La difficoltà vale solo per una nuova partita. Le maledizioni sono ostacoli casuali durante il gioco (racchetta invisibile, buio, vento…); finché una è attiva, i mattoni rotti valgono ×1,5 punti. Il volume degli effetti non influisce sulla musica di sottofondo.",
+322: "La difficoltà vale solo per una nuova partita.",
 323: "Aspetto", 324: "Forma della palla", 325: "Scia della palla", 326: "Racchetta", 327: "Stile dei mattoni", 328: "Colore dei mattoni", 329: "Sfondo",
 330: "Particelle", 331: "Tema automatico", 332: "Musica", 333: "Effetti musicali", 334: "Tema in base al brano",
 335: "Con musica o un video con audio in sottofondo, gli effetti seguono il ritmo e le frequenze. Ogni brano viene ascoltato per i primi 8 secondi e riceve un proprio set di effetti e un nome in base al suo carattere (bassi, velocità, alti, calmo, neon); il profilo viene salvato. «Completo» aggiunge anche un leggero lampo a tempo: se sei sensibile alla luce, scegli «Leggero».",
@@ -4308,7 +4473,7 @@ I18N_DATA.it = {
 740: "▶ Prova",
 741: "I miei livelli salvati",
 742: "🔗 Link",
-743: "Scegli un mattone dalla tavolozza, poi clicca o trascina sulla griglia; il clic destro cancella. Il ↔ a fine fila la fa scorrere; con Specchio attivo, ciò che disegni si riflette sulla metà destra. Scegliendo un boss, le 5 file in alto sono riservate a lui. Le prove non contano per record e carriera. Un livello aperto da un link si carica direttamente nell'editor.",
+743: "Scegli un mattone dalla tavolozza, poi clicca o trascina sulla griglia; il clic destro cancella. Il ↔ a fine fila la fa scorrere; con Specchio attivo, ciò che disegni si riflette sulla metà destra. Le prove non contano per record e carriera.",
 744: "Editor di livelli",
 745: "BBL1:... incolla qui un codice o un link di livello",
 746: "⚡ Passato alla grafica bassa",
@@ -4317,7 +4482,7 @@ I18N_DATA.it = {
 749: "lancia la palla: tocca",
 750: "Qualità grafica",
 751: "Touch",
-752: "Con la qualità grafica automatica, se il gioco scatta passa da solo alla qualità bassa (meno particelle, niente scie né ombre). Sul touch, se scegli «Trascinamento», la racchetta non salta sotto il dito ma si sposta quanto scorre il dito: puoi giocare da qualsiasi punto dell'area di gioco e il dito non copre la racchetta.",
+752: "Con la qualità grafica automatica, se il gioco scatta passa da solo alla qualità bassa (meno particelle, niente scie né ombre).",
 753: "Automatica",
 754: "Alta",
 755: "Bassa (dispositivo lento)",
@@ -4325,7 +4490,7 @@ I18N_DATA.it = {
 757: "Trascinamento",
 758: "Adatto ai daltonici",
 759: "Lampi e lampeggi",
-760: "Adatto ai daltonici: i colori di resistenza dei mattoni usano una tavolozza distinguibile anche con il daltonismo (azzurro, giallo, vermiglio), e ogni mattone mostra i puntini dei colpi rimasti. Con i lampi ridotti, il flash della musica si spegne, i colori della MODALITÀ FRENESIA cambiano lentamente e i lampeggi rapidi diventano un colore fisso.",
+760: "Adatto ai daltonici: i colori di resistenza dei mattoni usano una tavolozza distinguibile anche con il daltonismo (azzurro, giallo, vermiglio), e ogni mattone mostra i puntini dei colpi rimasti.",
 
 761: "⚽ CORRIDOIO CR7",
 762: "DIREZIONE",
@@ -4616,6 +4781,25 @@ I18N_DATA.it = {
 1039: "← → muovono la racchetta, spazio lancia la palla, P mette in pausa. In pausa, M torna al menu principale; nel menu, N avvia una nuova partita. F: schermo intero, T e R: cambia tema, V: registra un video. Nei menu muoviti con le frecce e scegli con Invio.",
 1040: "Gamepad",
 1041: "La levetta sinistra muove la racchetta, A lancia la palla, Start mette in pausa, B torna indietro. Nei menu muoviti con la croce direzionale e scegli con A; X avvia una nuova partita, Y passa alla barra dei pulsanti.",
+1042: "Gioco",
+1043: "Audio",
+1044: "Schermo",
+1045: "Backup",
+1046: "Oggi",
+1047: "Modalità",
+1048: "Livelli",
+1049: "Brano",
+1050: "Fantasma",
+1051: "Amici",
+1052: "Temi",
+1053: "Quanto resisti con una sola vita? La palla va sempre più veloce e i punti valgono ×1,5. Una palla persa nei primi 15 secondi torna indietro. Niente patti né scommessa dell'ultima palla.",
+1054: "Le maledizioni sono ostacoli casuali durante il gioco (racchetta invisibile, buio, vento…); finché una è attiva, i mattoni rotti valgono ×1,5 punti.",
+1055: "Il volume degli effetti non influisce sulla musica di sottofondo.",
+1056: "Sul touch, se scegli «Trascinamento», la racchetta non salta sotto il dito ma si sposta quanto scorre il dito: puoi giocare da qualsiasi punto dell'area di gioco e il dito non copre la racchetta.",
+1057: "Con i lampi ridotti, il flash della musica si spegne, i colori della MODALITÀ FRENESIA cambiano lentamente e i lampeggi rapidi diventano un colore fisso.",
+1058: "Patto maledetto: al primo livello e ogni 5 livelli compaiono tre carte, ognuna con un premio e un prezzo. Regista aggiunge a ogni livello una piccola missione bonus. Partita fantasma ripropone la tua migliore partita classica come rivale traslucido.",
+1059: "Scegliendo un boss, le 5 file in alto sono riservate a lui.",
+1060: "Un livello aperto da un link si carica direttamente nell'editor.",
 };
 
 // ======================================================================
@@ -4693,7 +4877,7 @@ I18N_DATA.pt = {
 311: "Ranking: #{n} ({name})", 312: "clique ou aperte espaço para o menu",
 313: "Volume dos efeitos", 314: "Som da raquete", 315: "Tremor da tela", 316: "Dificuldade", 317: "Maldições", 318: "Pacto maldito", 319: "Diretor",
 320: "Partida fantasma", 321: "Pontinhos de PV",
-322: "A dificuldade só vale para um novo jogo. Maldições são obstáculos aleatórios durante o jogo (raquete invisível, escuridão, vento…); enquanto uma está ativa, tijolos quebrados valem ×1,5 ponto. O volume dos efeitos não afeta a música de fundo.",
+322: "A dificuldade só vale para um novo jogo.",
 323: "Aparência", 324: "Formato da bola", 325: "Rastro da bola", 326: "Raquete", 327: "Estilo dos tijolos", 328: "Cor dos tijolos", 329: "Fundo",
 330: "Partículas", 331: "Tema automático", 332: "Música", 333: "Efeitos musicais", 334: "Tema conforme a música",
 335: "Com música ou um vídeo com som no fundo, os efeitos seguem a batida e as frequências. Cada música é ouvida nos primeiros 8 segundos e ganha seu próprio conjunto de efeitos e um nome conforme seu caráter (grave, velocidade, agudo, calma, neon); o perfil é salvo. \"Completo\" também adiciona um leve flash na batida — se você é sensível à luz, escolha \"Leve\".",
@@ -4848,7 +5032,7 @@ I18N_DATA.pt = {
 740: "▶ Testar",
 741: "Minhas fases salvas",
 742: "🔗 Link",
-743: "Escolha um tijolo na paleta e clique ou arraste na grade; o clique direito apaga. O ↔ no fim da fileira faz ela deslizar; com Espelho ligado, o que você desenha é refletido na metade direita. Escolher um chefe reserva as 5 fileiras de cima para ele. Testes não contam para recorde nem carreira. Uma fase aberta por link vai direto para o editor.",
+743: "Escolha um tijolo na paleta e clique ou arraste na grade; o clique direito apaga. O ↔ no fim da fileira faz ela deslizar; com Espelho ligado, o que você desenha é refletido na metade direita. Testes não contam para recorde nem carreira.",
 744: "Editor de fases",
 745: "BBL1:... cole aqui um código ou link de fase",
 746: "⚡ Gráficos baixos ativados",
@@ -4857,7 +5041,7 @@ I18N_DATA.pt = {
 749: "lance a bola: toque",
 750: "Qualidade gráfica",
 751: "Toque",
-752: "A qualidade gráfica automática muda sozinha para baixa se o jogo travar (menos partículas, sem rastro nem sombra). Com o toque em \"Deslizando\", a raquete não pula para baixo do dedo: ela anda o quanto o dedo desliza, então dá para jogar de qualquer ponto da tela sem cobrir a raquete.",
+752: "A qualidade gráfica automática muda sozinha para baixa se o jogo travar (menos partículas, sem rastro nem sombra).",
 753: "Automática",
 754: "Alta",
 755: "Baixa (aparelho lento)",
@@ -4865,7 +5049,7 @@ I18N_DATA.pt = {
 757: "Deslizando",
 758: "Para daltônicos",
 759: "Brilhos e piscadas",
-760: "Para daltônicos: as cores de resistência dos tijolos usam uma paleta que continua distinguível com daltonismo (azul-claro, amarelo, vermelhão), e cada tijolo mostra os pontinhos de golpes restantes. Com brilhos reduzidos, o flash da música desliga, as cores do MODO FRENESI giram devagar e as piscadas rápidas viram cor fixa.",
+760: "Para daltônicos: as cores de resistência dos tijolos usam uma paleta que continua distinguível com daltonismo (azul-claro, amarelo, vermelhão), e cada tijolo mostra os pontinhos de golpes restantes.",
 
 761: "⚽ CORREDOR CR7",
 762: "DIREÇÃO",
@@ -5156,6 +5340,25 @@ I18N_DATA.pt = {
 1039: "← → movem a raquete, espaço lança a bola, P pausa. Na pausa, M volta ao menu principal; no menu, N começa um novo jogo. F: tela cheia, T e R: mudar o tema, V: gravar vídeo. Nos menus, navegue com as setas e escolha com Enter.",
 1040: "Controle",
 1041: "O analógico esquerdo move a raquete, A lança a bola, Start pausa, B volta. Nos menus, navegue com o direcional e escolha com A; X começa um novo jogo, Y vai para a barra de botões.",
+1042: "Jogo",
+1043: "Som",
+1044: "Tela",
+1045: "Backup",
+1046: "Hoje",
+1047: "Modos",
+1048: "Fases",
+1049: "Música",
+1050: "Fantasma",
+1051: "Amigos",
+1052: "Temas",
+1053: "Quanto tempo você aguenta com uma só vida? A bola fica cada vez mais rápida e os pontos valem ×1,5. Uma bola perdida nos primeiros 15 segundos volta. Sem pactos nem aposta da última bola.",
+1054: "Maldições são obstáculos aleatórios durante o jogo (raquete invisível, escuridão, vento…); enquanto uma está ativa, tijolos quebrados valem ×1,5 ponto.",
+1055: "O volume dos efeitos não afeta a música de fundo.",
+1056: "Com o toque em \"Deslizando\", a raquete não pula para baixo do dedo: ela anda o quanto o dedo desliza, então dá para jogar de qualquer ponto da tela sem cobrir a raquete.",
+1057: "Com brilhos reduzidos, o flash da música desliga, as cores do MODO FRENESI giram devagar e as piscadas rápidas viram cor fixa.",
+1058: "Pacto maldito: na primeira fase e a cada 5 fases aparecem três cartas, cada uma com recompensa e preço. Diretor acrescenta uma pequena missão bônus a cada fase. Partida fantasma repete sua melhor partida clássica como um rival translúcido.",
+1059: "Escolher um chefe reserva as 5 fileiras de cima para ele.",
+1060: "Uma fase aberta por link vai direto para o editor.",
 };
 
 // ======================================================================
@@ -5233,7 +5436,7 @@ I18N_DATA.ru = {
 311: "Таблица лидеров: #{n} ({name})", 312: "меню: клик или пробел",
 313: "Громкость эффектов", 314: "Звук ракетки", 315: "Тряска экрана", 316: "Сложность", 317: "Проклятия", 318: "Пакт проклятий", 319: "Режиссёр",
 320: "Забег с призраком", 321: "Точки прочности",
-322: "Сложность применяется только к новой игре. Проклятия — случайные помехи во время игры (невидимая ракетка, тьма, ветер…); пока проклятие действует, разбитые кирпичи дают ×1,5 очка. Громкость эффектов не влияет на фоновую музыку.",
+322: "Сложность применяется только к новой игре.",
 323: "Внешний вид", 324: "Форма мяча", 325: "След мяча", 326: "Ракетка", 327: "Стиль кирпичей", 328: "Цвет кирпичей", 329: "Фон",
 330: "Частицы", 331: "Автотема", 332: "Музыка", 333: "Музыкальные эффекты", 334: "Тема по песне",
 335: "Если на фоне играет музыка или видео со звуком, эффекты двигаются в такт и по частотам. Первые 8 секунд каждой песни прослушиваются, и по её характеру (бас, темп, верха, спокойная, неон) она получает свой набор эффектов и название; профиль сохраняется. В режиме «Полные» есть и лёгкая вспышка в такт — если ты чувствителен к свету, выбери «Лёгкие».",
@@ -5388,7 +5591,7 @@ I18N_DATA.ru = {
 740: "▶ Тест",
 741: "Мои уровни",
 742: "🔗 Ссылка",
-743: "Выбери кирпич в палитре и щёлкай или веди по сетке; правый щелчок стирает. Кнопка ↔ в конце ряда заставляет его двигаться; с Зеркалом нарисованное отражается на правую половину. Если выбрать босса, верхние 5 рядов отводятся ему. Тестовые забеги не идут в рекорд и карьеру. Уровень, открытый по ссылке, сразу попадает в редактор.",
+743: "Выбери кирпич в палитре и щёлкай или веди по сетке; правый щелчок стирает. Кнопка ↔ в конце ряда заставляет его двигаться; с Зеркалом нарисованное отражается на правую половину. Тестовые забеги не идут в рекорд и карьеру.",
 744: "Редактор уровней",
 745: "BBL1:... вставь сюда код уровня или ссылку",
 746: "⚡ Включена низкая графика",
@@ -5397,7 +5600,7 @@ I18N_DATA.ru = {
 749: "запусти мяч: коснись",
 750: "Качество графики",
 751: "Сенсор",
-752: "При автоматическом качестве графики игра сама переходит на низкое, если тормозит (меньше частиц, без следов и теней). В режиме сенсора «Свайп» ракетка не прыгает под палец, а сдвигается настолько, насколько скользит палец: играть можно с любого места поля, палец не закрывает ракетку.",
+752: "При автоматическом качестве графики игра сама переходит на низкое, если тормозит (меньше частиц, без следов и теней).",
 753: "Авто",
 754: "Высокое",
 755: "Низкое (слабое устройство)",
@@ -5405,7 +5608,7 @@ I18N_DATA.ru = {
 757: "Свайп",
 758: "Для дальтоников",
 759: "Вспышки и мигание",
-760: "Для дальтоников: цвета прочности кирпичей берутся из палитры, различимой при дальтонизме (голубой, жёлтый, киноварь), и на каждом кирпиче видны точки оставшихся ударов. При ослабленных вспышках музыкальная вспышка выключается, цвета РЕЖИМА БЕЗУМИЯ меняются медленно, а быстрое мигание становится ровным цветом.",
+760: "Для дальтоников: цвета прочности кирпичей берутся из палитры, различимой при дальтонизме (голубой, жёлтый, киноварь), и на каждом кирпиче видны точки оставшихся ударов.",
 
 761: "⚽ КОРИДОР CR7",
 762: "КУРС",
@@ -5696,6 +5899,25 @@ I18N_DATA.ru = {
 1039: "← → двигают ракетку, пробел запускает мяч, P ставит на паузу. На паузе M возвращает в главное меню; в меню N начинает новую игру. F — полный экран, T и R — смена темы, V — запись видео. В меню двигайся стрелками, выбирай клавишей Enter.",
 1040: "Геймпад",
 1041: "Левый стик двигает ракетку, A запускает мяч, Start ставит на паузу, B возвращает назад. В меню двигайся крестовиной, выбирай кнопкой A; X начинает новую игру, Y переходит к панели кнопок.",
+1042: "Игра",
+1043: "Звук",
+1044: "Экран",
+1045: "Копия",
+1046: "Сегодня",
+1047: "Режимы",
+1048: "Уровни",
+1049: "Песня",
+1050: "Призрак",
+1051: "Друзья",
+1052: "Темы",
+1053: "Сколько ты продержишься с одной жизнью? Мяч всё время ускоряется, очки ×1,5. Мяч, упавший в первые 15 секунд, возвращается. Без пактов и ставки на последний мяч.",
+1054: "Проклятия — случайные помехи во время игры (невидимая ракетка, тьма, ветер…); пока проклятие действует, разбитые кирпичи дают ×1,5 очка.",
+1055: "Громкость эффектов не влияет на фоновую музыку.",
+1056: "В режиме сенсора «Свайп» ракетка не прыгает под палец, а сдвигается настолько, насколько скользит палец: играть можно с любого места поля, палец не закрывает ракетку.",
+1057: "При ослабленных вспышках музыкальная вспышка выключается, цвета РЕЖИМА БЕЗУМИЯ меняются медленно, а быстрое мигание становится ровным цветом.",
+1058: "Пакт проклятий: на первом уровне и каждые 5 уровней появляются три карты с наградой и ценой. Режиссёр добавляет на каждый уровень небольшое задание с бонусом. Забег с призраком повторяет твой лучший классический забег в виде полупрозрачного соперника.",
+1059: "Если выбрать босса, верхние 5 рядов отводятся ему.",
+1060: "Уровень, открытый по ссылке, сразу попадает в редактор.",
 };
 
 // ======================================================================
@@ -5773,7 +5995,7 @@ I18N_DATA.uk = {
 311: "Таблиця лідерів: #{n} ({name})", 312: "меню: клац або пробіл",
 313: "Гучність ефектів", 314: "Звук ракетки", 315: "Трусіння екрана", 316: "Складність", 317: "Прокльони", 318: "Пакт прокльонів", 319: "Режисер",
 320: "Забіг із привидом", 321: "Крапки міцності",
-322: "Складність застосовується лише до нової гри. Прокльони — випадкові перешкоди під час гри (невидима ракетка, темрява, вітер…); поки прокльон діє, розбиті цеглини дають ×1,5 очка. Гучність ефектів не впливає на фонову музику.",
+322: "Складність застосовується лише до нової гри.",
 323: "Вигляд", 324: "Форма м'яча", 325: "Слід м'яча", 326: "Ракетка", 327: "Стиль цеглин", 328: "Колір цеглин", 329: "Тло",
 330: "Частинки", 331: "Автотема", 332: "Музика", 333: "Музичні ефекти", 334: "Тема за піснею",
 335: "Якщо на тлі грає музика або відео зі звуком, ефекти рухаються в такт і за частотами. Перші 8 секунд кожної пісні прослуховуються, і за її характером (бас, темп, верхи, спокійна, неон) вона отримує свій набір ефектів і назву; профіль зберігається. У режимі «Повні» є й легкий спалах у такт — якщо ти чутливий до світла, обери «Легкі».",
@@ -5928,7 +6150,7 @@ I18N_DATA.uk = {
 740: "▶ Тест",
 741: "Мої рівні",
 742: "🔗 Посилання",
-743: "Обери цеглину в палітрі й клацай або веди по сітці; правий клік стирає. Кнопка ↔ у кінці ряду змушує його рухатися; з Дзеркалом намальоване віддзеркалюється на праву половину. Якщо обрати боса, верхні 5 рядів відводяться йому. Тестові забіги не йдуть у рекорд і кар'єру. Рівень, відкритий за посиланням, одразу потрапляє в редактор.",
+743: "Обери цеглину в палітрі й клацай або веди по сітці; правий клік стирає. Кнопка ↔ у кінці ряду змушує його рухатися; з Дзеркалом намальоване віддзеркалюється на праву половину. Тестові забіги не йдуть у рекорд і кар'єру.",
 744: "Редактор рівнів",
 745: "BBL1:... встав сюди код рівня або посилання",
 746: "⚡ Увімкнено низьку графіку",
@@ -5937,7 +6159,7 @@ I18N_DATA.uk = {
 749: "запусти м'яч: торкнись",
 750: "Якість графіки",
 751: "Сенсор",
-752: "За автоматичної якості графіки гра сама переходить на низьку, якщо гальмує (менше частинок, без слідів і тіней). У режимі сенсора «Свайп» ракетка не стрибає під палець, а зсувається настільки, наскільки ковзає палець: грати можна з будь-якого місця поля, палець не закриває ракетку.",
+752: "За автоматичної якості графіки гра сама переходить на низьку, якщо гальмує (менше частинок, без слідів і тіней).",
 753: "Авто",
 754: "Висока",
 755: "Низька (слабкий пристрій)",
@@ -5945,7 +6167,7 @@ I18N_DATA.uk = {
 757: "Свайп",
 758: "Для дальтоніків",
 759: "Спалахи й блимання",
-760: "Для дальтоніків: кольори міцності цеглин беруться з палітри, яку видно й при дальтонізмі (блакитний, жовтий, кіновар), а на кожній цеглині видно точки решти ударів. Коли спалахи слабші, музичний спалах вимикається, кольори РЕЖИМУ ШАЛЕНСТВА змінюються повільно, а швидке блимання стає рівним кольором.",
+760: "Для дальтоніків: кольори міцності цеглин беруться з палітри, яку видно й при дальтонізмі (блакитний, жовтий, кіновар), а на кожній цеглині видно точки решти ударів.",
 
 761: "⚽ КОРИДОР CR7",
 762: "КУРС",
@@ -6236,6 +6458,25 @@ I18N_DATA.uk = {
 1039: "← → рухають ракетку, пробіл запускає м'яч, P ставить на паузу. На паузі M повертає до головного меню; у меню N починає нову гру. F — повний екран, T і R — зміна теми, V — запис відео. У меню рухайся стрілками, обирай клавішею Enter.",
 1040: "Геймпад",
 1041: "Лівий стік рухає ракетку, A запускає м'яч, Start ставить на паузу, B повертає назад. У меню рухайся хрестовиною, обирай кнопкою A; X починає нову гру, Y переходить до панелі кнопок.",
+1042: "Гра",
+1043: "Звук",
+1044: "Екран",
+1045: "Копія",
+1046: "Сьогодні",
+1047: "Режими",
+1048: "Рівні",
+1049: "Пісня",
+1050: "Привид",
+1051: "Друзі",
+1052: "Теми",
+1053: "Скільки ти протримаєшся з одним життям? М'яч постійно прискорюється, очки ×1,5. М'яч, що впав у перші 15 секунд, повертається. Без пактів і ставки на останній м'яч.",
+1054: "Прокльони — випадкові перешкоди під час гри (невидима ракетка, темрява, вітер…); поки прокльон діє, розбиті цеглини дають ×1,5 очка.",
+1055: "Гучність ефектів не впливає на фонову музику.",
+1056: "У режимі сенсора «Свайп» ракетка не стрибає під палець, а зсувається настільки, наскільки ковзає палець: грати можна з будь-якого місця поля, палець не закриває ракетку.",
+1057: "Коли спалахи слабші, музичний спалах вимикається, кольори РЕЖИМУ ШАЛЕНСТВА змінюються повільно, а швидке блимання стає рівним кольором.",
+1058: "Пакт прокльонів: на першому рівні та кожні 5 рівнів з'являються три картки з нагородою й ціною. Режисер додає на кожен рівень невелике завдання з бонусом. Забіг із привидом повторює твій найкращий класичний забіг у вигляді напівпрозорого суперника.",
+1059: "Якщо обрати боса, верхні 5 рядів відводяться йому.",
+1060: "Рівень, відкритий за посиланням, одразу потрапляє в редактор.",
 };
 
 // ======================================================================
@@ -6313,7 +6554,7 @@ I18N_DATA.pl = {
 311: "Ranking: #{n} ({name})", 312: "menu: klik lub spacja",
 313: "Głośność efektów", 314: "Dźwięk paletki", 315: "Wstrząsy ekranu", 316: "Trudność", 317: "Klątwy", 318: "Pakt klątw", 319: "Reżyser",
 320: "Wyścig z duchem", 321: "Kropki wytrzymałości",
-322: "Trudność dotyczy tylko nowej gry. Klątwy to losowe przeszkody w trakcie gry (niewidzialna paletka, ciemność, wiatr…); gdy któraś działa, rozbite cegły dają ×1,5 punktu. Głośność efektów nie wpływa na muzykę w tle.",
+322: "Trudność dotyczy tylko nowej gry.",
 323: "Wygląd", 324: "Kształt piłki", 325: "Smuga piłki", 326: "Paletka", 327: "Styl cegieł", 328: "Kolor cegieł", 329: "Tło",
 330: "Cząsteczki", 331: "Automatyczny motyw", 332: "Muzyka", 333: "Efekty muzyczne", 334: "Motyw według piosenki",
 335: "Gdy w tle gra muzyka lub wideo z dźwiękiem, efekty podążają za rytmem i częstotliwościami. Każda piosenka jest słuchana przez pierwsze 8 sekund i według charakteru (bas, tempo, wysokie tony, spokój, neon) dostaje własny zestaw efektów i nazwę; profil jest zapisywany. Ustawienie „Pełne” dodaje też lekki błysk w rytm — jeśli jesteś wrażliwy na światło, wybierz „Lekkie”.",
@@ -6468,7 +6709,7 @@ I18N_DATA.pl = {
 740: "▶ Testuj",
 741: "Moje zapisane poziomy",
 742: "🔗 Link",
-743: "Wybierz cegłę z palety i klikaj lub przeciągaj po siatce; prawy przycisk usuwa. ↔ na końcu rzędu sprawia, że się przesuwa; z Lustrem rysunek odbija się na prawą połowę. Wybrany boss zajmuje 5 górnych rzędów. Próby nie liczą się do rekordu ani kariery. Poziom otwarty z linku trafia prosto do edytora.",
+743: "Wybierz cegłę z palety i klikaj lub przeciągaj po siatce; prawy przycisk usuwa. ↔ na końcu rzędu sprawia, że się przesuwa; z Lustrem rysunek odbija się na prawą połowę. Próby nie liczą się do rekordu ani kariery.",
 744: "Edytor poziomów",
 745: "BBL1:... wklej tu kod poziomu lub link",
 746: "⚡ Włączono niską grafikę",
@@ -6477,7 +6718,7 @@ I18N_DATA.pl = {
 749: "wystrzel piłkę: dotknij",
 750: "Jakość grafiki",
 751: "Dotyk",
-752: "Automatyczna jakość grafiki sama przełącza się na niską, gdy gra się zacina (mniej cząsteczek, bez śladów i cieni). Przy dotyku „Przesuwanie” paletka nie skacze pod palec, tylko przesuwa się o tyle, o ile przesunie się palec: grasz z dowolnego miejsca planszy, a palec nie zasłania paletki.",
+752: "Automatyczna jakość grafiki sama przełącza się na niską, gdy gra się zacina (mniej cząsteczek, bez śladów i cieni).",
 753: "Automatyczna",
 754: "Wysoka",
 755: "Niska (wolne urządzenie)",
@@ -6485,7 +6726,7 @@ I18N_DATA.pl = {
 757: "Przesuwanie",
 758: "Dla daltonistów",
 759: "Błyski i miganie",
-760: "Dla daltonistów: kolory wytrzymałości cegieł pochodzą z palety rozróżnialnej przy daltonizmie (jasnoniebieski, żółty, cynobrowy), a na każdej cegle widać kropki pozostałych trafień. Przy słabszych błyskach błysk muzyki się wyłącza, kolory TRYBU SZAŁU zmieniają się powoli, a szybkie miganie zamienia się w stały kolor.",
+760: "Dla daltonistów: kolory wytrzymałości cegieł pochodzą z palety rozróżnialnej przy daltonizmie (jasnoniebieski, żółty, cynobrowy), a na każdej cegle widać kropki pozostałych trafień.",
 
 761: "⚽ KORYTARZ CR7",
 762: "KIERUNEK",
@@ -6776,6 +7017,25 @@ I18N_DATA.pl = {
 1039: "← → ruszają paletką, spacja wystrzeliwuje piłkę, P pauzuje. W pauzie M wraca do menu głównego; w menu N zaczyna nową grę. F: pełny ekran, T i R: zmiana motywu, V: nagrywanie wideo. W menu poruszaj się strzałkami i wybieraj Enterem.",
 1040: "Pad",
 1041: "Lewa gałka rusza paletką, A wystrzeliwuje piłkę, Start pauzuje, B cofa. W menu poruszaj się krzyżakiem i wybieraj przyciskiem A; X zaczyna nową grę, Y przechodzi do paska przycisków.",
+1042: "Gra",
+1043: "Dźwięk",
+1044: "Ekran",
+1045: "Kopia",
+1046: "Dziś",
+1047: "Tryby",
+1048: "Poziomy",
+1049: "Piosenka",
+1050: "Duch",
+1051: "Znajomi",
+1052: "Motywy",
+1053: "Jak długo wytrzymasz z jednym życiem? Piłka stale przyspiesza, a punkty liczą się ×1,5. Piłka stracona w pierwszych 15 sekundach wraca. Bez paktów i zakładu o ostatnią piłkę.",
+1054: "Klątwy to losowe przeszkody w trakcie gry (niewidzialna paletka, ciemność, wiatr…); gdy któraś działa, rozbite cegły dają ×1,5 punktu.",
+1055: "Głośność efektów nie wpływa na muzykę w tle.",
+1056: "Przy dotyku „Przesuwanie” paletka nie skacze pod palec, tylko przesuwa się o tyle, o ile przesunie się palec: grasz z dowolnego miejsca planszy, a palec nie zasłania paletki.",
+1057: "Przy słabszych błyskach błysk muzyki się wyłącza, kolory TRYBU SZAŁU zmieniają się powoli, a szybkie miganie zamienia się w stały kolor.",
+1058: "Pakt klątw: na pierwszym poziomie i co 5 poziomów pojawiają się trzy karty z nagrodą i ceną. Reżyser dodaje do każdego poziomu małe zadanie z premią. Wyścig z duchem odtwarza twoją najlepszą klasyczną grę jako półprzezroczystego rywala.",
+1059: "Wybrany boss zajmuje 5 górnych rzędów.",
+1060: "Poziom otwarty z linku trafia prosto do edytora.",
 };
 
 // ======================================================================
@@ -6853,7 +7113,7 @@ I18N_DATA.nl = {
 311: "Ranglijst: #{n} ({name})", 312: "klik of druk op spatie voor het menu",
 313: "Effectvolume", 314: "Batjesgeluid", 315: "Schermschudden", 316: "Moeilijkheid", 317: "Vloeken", 318: "Vloekpact", 319: "Regie",
 320: "Spookrun", 321: "HP-stipjes",
-322: "Moeilijkheid geldt pas voor een nieuw spel. Vloeken zijn willekeurige obstakels tijdens het spel (onzichtbaar batje, duisternis, wind…); zolang er een actief is, leveren gebroken stenen ×1,5 punten op. Het effectvolume heeft geen invloed op de achtergrondmuziek.",
+322: "Moeilijkheid geldt pas voor een nieuw spel.",
 323: "Uiterlijk", 324: "Balvorm", 325: "Balspoor", 326: "Batje", 327: "Steenstijl", 328: "Steenkleur", 329: "Achtergrond",
 330: "Deeltjes", 331: "Automatisch thema", 332: "Muziek", 333: "Muziekeffecten", 334: "Thema per nummer",
 335: "Met muziek of een video met geluid op de achtergrond bewegen de effecten mee op de beat en de frequenties. Van elk nummer worden de eerste 8 seconden beluisterd; naar het karakter (bas, tempo, hoog, rustig, neon) krijgt het een eigen effectenset en naam; het profiel wordt bewaard. \"Volledig\" voegt ook een lichte flits op de beat toe — ben je gevoelig voor licht, kies dan \"Licht\".",
@@ -7008,7 +7268,7 @@ I18N_DATA.nl = {
 740: "▶ Testen",
 741: "Mijn opgeslagen levels",
 742: "🔗 Link",
-743: "Kies een steen uit het palet en klik of sleep over het raster; rechtsklikken wist. De ↔ aan het eind van een rij laat die schuiven; met Spiegel wordt wat je tekent naar de rechterhelft gespiegeld. Kies je een baas, dan zijn de bovenste 5 rijen voor hem. Testrondes tellen niet mee voor record en carrière. Een level dat via een link wordt geopend, komt meteen in de editor.",
+743: "Kies een steen uit het palet en klik of sleep over het raster; rechtsklikken wist. De ↔ aan het eind van een rij laat die schuiven; met Spiegel wordt wat je tekent naar de rechterhelft gespiegeld. Testrondes tellen niet mee voor record en carrière.",
 744: "Leveleditor",
 745: "BBL1:... plak hier een levelcode of link",
 746: "⚡ Overgeschakeld op lage graphics",
@@ -7017,7 +7277,7 @@ I18N_DATA.nl = {
 749: "lanceer de bal: tik",
 750: "Grafische kwaliteit",
 751: "Aanraken",
-752: "Automatische grafische kwaliteit schakelt vanzelf naar laag als het spel hapert (minder deeltjes, geen sporen of schaduwen). Met aanraken op \"Vegen\" springt het batje niet onder je vinger, maar beweegt het zo ver als je vinger schuift: speel overal op het bord zonder het batje te bedekken.",
+752: "Automatische grafische kwaliteit schakelt vanzelf naar laag als het spel hapert (minder deeltjes, geen sporen of schaduwen).",
 753: "Automatisch",
 754: "Hoog",
 755: "Laag (traag apparaat)",
@@ -7025,7 +7285,7 @@ I18N_DATA.nl = {
 757: "Vegen",
 758: "Kleurenblindvriendelijk",
 759: "Flitsen en knipperen",
-760: "Kleurenblindvriendelijk: de sterktekleuren van de stenen komen uit een palet dat ook bij kleurenblindheid te onderscheiden is (lichtblauw, geel, vermiljoen), en elke steen toont stipjes voor de resterende treffers. Met minder flitsen gaat de muziekflits uit, draaien de kleuren van RAZERNIJMODUS langzaam en wordt snel knipperen een vaste kleur.",
+760: "Kleurenblindvriendelijk: de sterktekleuren van de stenen komen uit een palet dat ook bij kleurenblindheid te onderscheiden is (lichtblauw, geel, vermiljoen), en elke steen toont stipjes voor de resterende treffers.",
 
 761: "⚽ CR7-GANG",
 762: "RICHTING",
@@ -7316,6 +7576,25 @@ I18N_DATA.nl = {
 1039: "← → bewegen het batje, spatie schiet de bal weg, P pauzeert. In pauze gaat M naar het hoofdmenu; in het menu start N een nieuw spel. F: volledig scherm, T en R: ander thema, V: video opnemen. Beweeg in menu's met de pijltjes en kies met Enter.",
 1040: "Gamepad",
 1041: "De linkerstick beweegt het batje, A schiet de bal weg, Start pauzeert, B gaat terug. Beweeg in menu's met het D-pad en kies met A; X start een nieuw spel, Y springt naar de knoppenbalk.",
+1042: "Spel",
+1043: "Geluid",
+1044: "Scherm",
+1045: "Back-up",
+1046: "Vandaag",
+1047: "Modi",
+1048: "Levels",
+1049: "Nummer",
+1050: "Spook",
+1051: "Vrienden",
+1052: "Thema's",
+1053: "Hoe lang hou je het vol met één leven? De bal wordt steeds sneller en punten tellen ×1,5. Een bal die in de eerste 15 seconden valt, komt terug. Geen pacten en geen laatste-balgok.",
+1054: "Vloeken zijn willekeurige obstakels tijdens het spel (onzichtbaar batje, duisternis, wind…); zolang er een actief is, leveren gebroken stenen ×1,5 punten op.",
+1055: "Het effectvolume heeft geen invloed op de achtergrondmuziek.",
+1056: "Met aanraken op \"Vegen\" springt het batje niet onder je vinger, maar beweegt het zo ver als je vinger schuift: speel overal op het bord zonder het batje te bedekken.",
+1057: "Met minder flitsen gaat de muziekflits uit, draaien de kleuren van RAZERNIJMODUS langzaam en wordt snel knipperen een vaste kleur.",
+1058: "Vloekpact: in het eerste level en elke 5 levels verschijnen drie kaarten met een beloning en een prijs. Regie geeft elk level een kleine bonusopdracht. Spookrun speelt je beste klassieke run opnieuw af als doorschijnende rivaal.",
+1059: "Kies je een baas, dan zijn de bovenste 5 rijen voor hem.",
+1060: "Een level dat via een link wordt geopend, komt meteen in de editor.",
 };
 
 // ======================================================================
@@ -7393,7 +7672,7 @@ I18N_DATA.sv = {
 311: "Topplista: #{n} ({name})", 312: "klicka eller tryck mellanslag för menyn",
 313: "Effektvolym", 314: "Rackljud", 315: "Skärmskakning", 316: "Svårighetsgrad", 317: "Förbannelser", 318: "Förbannelsepakt", 319: "Regi",
 320: "Spökrunda", 321: "HP-prickar",
-322: "Svårighetsgraden gäller bara nya spel. Förbannelser är slumpmässiga hinder under spelet (osynligt rack, mörker, vind…); medan en är aktiv ger krossade block ×1,5 poäng. Effektvolymen påverkar inte bakgrundsmusiken.",
+322: "Svårighetsgraden gäller bara nya spel.",
 323: "Utseende", 324: "Bollform", 325: "Bollspår", 326: "Rack", 327: "Blockstil", 328: "Blockfärg", 329: "Bakgrund",
 330: "Partiklar", 331: "Automatiskt tema", 332: "Musik", 333: "Musikeffekter", 334: "Tema efter låt",
 335: "Med musik eller en video med ljud i bakgrunden följer effekterna takten och frekvenserna. Varje låt lyssnas på under de första 8 sekunderna och får efter sin karaktär (bas, tempo, diskant, lugn, neon) en egen effektuppsättning och ett namn; profilen sparas. \"Full\" lägger också till en lätt blixt i takt — är du ljuskänslig, välj \"Lätt\".",
@@ -7548,7 +7827,7 @@ I18N_DATA.sv = {
 740: "▶ Testa",
 741: "Mina sparade nivåer",
 742: "🔗 Länk",
-743: "Välj ett block i paletten och klicka eller dra över rutnätet; högerklick suddar. ↔ i slutet av en rad får den att glida; med Spegel speglas det du ritar till högra halvan. Väljer du en boss reserveras de 5 översta raderna för den. Testrundor räknas inte till rekord eller karriär. En nivå som öppnas via länk hamnar direkt i redigeraren.",
+743: "Välj ett block i paletten och klicka eller dra över rutnätet; högerklick suddar. ↔ i slutet av en rad får den att glida; med Spegel speglas det du ritar till högra halvan. Testrundor räknas inte till rekord eller karriär.",
 744: "Nivåredigerare",
 745: "BBL1:... klistra in en nivåkod eller länk här",
 746: "⚡ Bytte till låg grafik",
@@ -7557,7 +7836,7 @@ I18N_DATA.sv = {
 749: "skjut ut bollen: tryck",
 750: "Grafikkvalitet",
 751: "Pekskärm",
-752: "Automatisk grafikkvalitet byter själv till låg om spelet hackar (färre partiklar, inga spår eller skuggor). Med pekskärm på \"Svep\" hoppar racket inte till fingret utan flyttas lika långt som fingret glider: spela var som helst på planen utan att täcka racket.",
+752: "Automatisk grafikkvalitet byter själv till låg om spelet hackar (färre partiklar, inga spår eller skuggor).",
 753: "Automatisk",
 754: "Hög",
 755: "Låg (långsam enhet)",
@@ -7565,7 +7844,7 @@ I18N_DATA.sv = {
 757: "Svep",
 758: "Färgblindvänlig",
 759: "Blixtar och blinkningar",
-760: "Färgblindvänlig: blockens hållbarhetsfärger tas från en palett som går att skilja åt även vid färgblindhet (ljusblå, gul, cinnoberröd), och varje block visar prickar för återstående träffar. Med minskade blixtar stängs musikblixten av, färgerna i VANSINNESLÄGE skiftar långsamt och snabbt blinkande blir en fast färg.",
+760: "Färgblindvänlig: blockens hållbarhetsfärger tas från en palett som går att skilja åt även vid färgblindhet (ljusblå, gul, cinnoberröd), och varje block visar prickar för återstående träffar.",
 
 761: "⚽ CR7-KORRIDOR",
 762: "RIKTNING",
@@ -7856,6 +8135,25 @@ I18N_DATA.sv = {
 1039: "← → flyttar racketen, mellanslag skjuter ut bollen, P pausar. I pausläge går M till huvudmenyn; i menyn startar N ett nytt spel. F: helskärm, T och R: byt tema, V: spela in video. I menyer flyttar du med pilarna och väljer med Enter.",
 1040: "Handkontroll",
 1041: "Vänster spak flyttar racketen, A skjuter ut bollen, Start pausar, B går tillbaka. I menyer flyttar du med styrkorset och väljer med A; X startar ett nytt spel, Y hoppar till knappraden.",
+1042: "Spel",
+1043: "Ljud",
+1044: "Skärm",
+1045: "Backup",
+1046: "Idag",
+1047: "Lägen",
+1048: "Nivåer",
+1049: "Låt",
+1050: "Spöke",
+1051: "Vänner",
+1052: "Teman",
+1053: "Hur länge klarar du dig på ett liv? Bollen går allt snabbare och poängen räknas ×1,5. En boll som tappas under de första 15 sekunderna kommer tillbaka. Inga pakter och inget sista bollen-vad.",
+1054: "Förbannelser är slumpmässiga hinder under spelet (osynligt rack, mörker, vind…); medan en är aktiv ger krossade block ×1,5 poäng.",
+1055: "Effektvolymen påverkar inte bakgrundsmusiken.",
+1056: "Med pekskärm på \"Svep\" hoppar racket inte till fingret utan flyttas lika långt som fingret glider: spela var som helst på planen utan att täcka racket.",
+1057: "Med minskade blixtar stängs musikblixten av, färgerna i VANSINNESLÄGE skiftar långsamt och snabbt blinkande blir en fast färg.",
+1058: "Förbannelsepakt: på första nivån och var femte nivå dyker tre kort med belöning och pris upp. Regi ger varje nivå ett litet bonusuppdrag. Spökrunda spelar upp din bästa klassiska omgång som en genomskinlig rival.",
+1059: "Väljer du en boss reserveras de 5 översta raderna för den.",
+1060: "En nivå som öppnas via länk hamnar direkt i redigeraren.",
 };
 
 // ======================================================================
@@ -7933,7 +8231,7 @@ I18N_DATA.el = {
 311: "Πίνακας κατάταξης: #{n} ({name})", 312: "κάνε κλικ ή πάτα κενό για το μενού",
 313: "Ένταση εφέ", 314: "Ήχος ρακέτας", 315: "Κούνημα οθόνης", 316: "Δυσκολία", 317: "Κατάρες", 318: "Σύμφωνο κατάρας", 319: "Σκηνοθέτης",
 320: "Διαδρομή φαντάσματος", 321: "Τελείες αντοχής",
-322: "Η δυσκολία ισχύει μόνο σε νέο παιχνίδι. Οι κατάρες είναι τυχαία εμπόδια κατά το παιχνίδι (αόρατη ρακέτα, σκοτάδι, άνεμος…)· όσο μία είναι ενεργή, τα σπασμένα τούβλα δίνουν ×1,5 πόντους. Η ένταση εφέ δεν επηρεάζει τη μουσική υπόκρουση.",
+322: "Η δυσκολία ισχύει μόνο σε νέο παιχνίδι.",
 323: "Εμφάνιση", 324: "Σχήμα μπάλας", 325: "Ίχνος μπάλας", 326: "Ρακέτα", 327: "Στυλ τούβλων", 328: "Χρώμα τούβλων", 329: "Φόντο",
 330: "Σωματίδια", 331: "Αυτόματο θέμα", 332: "Μουσική", 333: "Μουσικά εφέ", 334: "Θέμα ανά τραγούδι",
 335: "Με μουσική ή βίντεο με ήχο στο φόντο, τα εφέ ακολουθούν τον ρυθμό και τις συχνότητες. Κάθε τραγούδι ακούγεται στα πρώτα 8 δευτερόλεπτα και, ανάλογα με τον χαρακτήρα του (μπάσο, ταχύτητα, πρίμα, ήρεμο, νέον), παίρνει δικό του σετ εφέ και όνομα· το προφίλ αποθηκεύεται. Το «Πλήρη» προσθέτει και μια ελαφριά λάμψη στον ρυθμό — αν είσαι ευαίσθητος στο φως, διάλεξε «Ελαφριά».",
@@ -8088,7 +8386,7 @@ I18N_DATA.el = {
 740: "▶ Δοκιμή",
 741: "Τα επίπεδά μου",
 742: "🔗 Σύνδεσμος",
-743: "Διάλεξε τούβλο από την παλέτα και κάνε κλικ ή σύρε στο πλέγμα· το δεξί κλικ σβήνει. Το ↔ στο τέλος μιας σειράς την κάνει να γλιστράει· με τον Καθρέφτη, ό,τι σχεδιάζεις αντανακλάται στο δεξί μισό. Αν διαλέξεις αρχηγό, οι 5 πάνω σειρές κρατιούνται γι' αυτόν. Οι δοκιμές δεν μετράνε σε ρεκόρ και καριέρα. Ένα επίπεδο που ανοίγει από σύνδεσμο φορτώνεται κατευθείαν στον επεξεργαστή.",
+743: "Διάλεξε τούβλο από την παλέτα και κάνε κλικ ή σύρε στο πλέγμα· το δεξί κλικ σβήνει. Το ↔ στο τέλος μιας σειράς την κάνει να γλιστράει· με τον Καθρέφτη, ό,τι σχεδιάζεις αντανακλάται στο δεξί μισό. Οι δοκιμές δεν μετράνε σε ρεκόρ και καριέρα.",
 744: "Επεξεργαστής επιπέδων",
 745: "BBL1:... επικόλλησε εδώ κωδικό ή σύνδεσμο επιπέδου",
 746: "⚡ Πέρασμα σε χαμηλά γραφικά",
@@ -8097,7 +8395,7 @@ I18N_DATA.el = {
 749: "εκτόξευσε τη μπάλα: άγγιγμα",
 750: "Ποιότητα γραφικών",
 751: "Αφή",
-752: "Με αυτόματη ποιότητα γραφικών, αν το παιχνίδι κολλάει περνά μόνο του σε χαμηλή ποιότητα (λιγότερα σωματίδια, χωρίς ίχνη και σκιές). Με την αφή σε «Σύρσιμο» η ρακέτα δεν πηδά κάτω από το δάχτυλο, αλλά κινείται όσο γλιστρά το δάχτυλο: παίζεις από οπουδήποτε στο ταμπλό χωρίς να κρύβεις τη ρακέτα.",
+752: "Με αυτόματη ποιότητα γραφικών, αν το παιχνίδι κολλάει περνά μόνο του σε χαμηλή ποιότητα (λιγότερα σωματίδια, χωρίς ίχνη και σκιές).",
 753: "Αυτόματη",
 754: "Υψηλή",
 755: "Χαμηλή (αργή συσκευή)",
@@ -8105,7 +8403,7 @@ I18N_DATA.el = {
 757: "Σύρσιμο",
 758: "Φιλικό για αχρωματοψία",
 759: "Λάμψεις και αναβοσβήσματα",
-760: "Φιλικό για αχρωματοψία: τα χρώματα αντοχής των τούβλων παίρνονται από παλέτα που ξεχωρίζει και με αχρωματοψία (γαλάζιο, κίτρινο, κιννάβαρι), και κάθε τούβλο δείχνει τελείες για τα χτυπήματα που απομένουν. Με λιγότερες λάμψεις η λάμψη της μουσικής σβήνει, τα χρώματα της ΦΡΕΝΙΤΙΔΑΣ αλλάζουν αργά και το γρήγορο αναβόσβημα γίνεται σταθερό χρώμα.",
+760: "Φιλικό για αχρωματοψία: τα χρώματα αντοχής των τούβλων παίρνονται από παλέτα που ξεχωρίζει και με αχρωματοψία (γαλάζιο, κίτρινο, κιννάβαρι), και κάθε τούβλο δείχνει τελείες για τα χτυπήματα που απομένουν.",
 
 761: "⚽ ΔΙΑΔΡΟΜΟΣ CR7",
 762: "ΚΑΤΕΥΘΥΝΣΗ",
@@ -8396,6 +8694,25 @@ I18N_DATA.el = {
 1039: "Τα ← → κινούν τη ρακέτα, το κενό εκτοξεύει την μπάλα, το P κάνει παύση. Στην παύση το M γυρίζει στο κύριο μενού· στο μενού το N ξεκινά νέο παιχνίδι. F: πλήρης οθόνη, T και R: αλλαγή θέματος, V: εγγραφή βίντεο. Στα μενού κινήσου με τα βέλη και διάλεξε με Enter.",
 1040: "Χειριστήριο",
 1041: "Ο αριστερός μοχλός κινεί τη ρακέτα, το A εκτοξεύει την μπάλα, το Start κάνει παύση, το B γυρίζει πίσω. Στα μενού κινήσου με τον σταυρό και διάλεξε με A· το X ξεκινά νέο παιχνίδι, το Y πάει στη γραμμή κουμπιών.",
+1042: "Παιχνίδι",
+1043: "Ήχος",
+1044: "Οθόνη",
+1045: "Αντίγραφο",
+1046: "Σήμερα",
+1047: "Τρόποι",
+1048: "Επίπεδα",
+1049: "Τραγούδι",
+1050: "Φάντασμα",
+1051: "Φίλοι",
+1052: "Θέματα",
+1053: "Πόσο θα αντέξεις με μία ζωή; Η μπάλα επιταχύνει συνεχώς και οι πόντοι μετρούν ×1,5. Μια μπάλα που χάνεται στα πρώτα 15 δευτερόλεπτα επιστρέφει. Χωρίς συμφωνίες και στοίχημα τελευταίας μπάλας.",
+1054: "Οι κατάρες είναι τυχαία εμπόδια κατά το παιχνίδι (αόρατη ρακέτα, σκοτάδι, άνεμος…)· όσο μία είναι ενεργή, τα σπασμένα τούβλα δίνουν ×1,5 πόντους.",
+1055: "Η ένταση εφέ δεν επηρεάζει τη μουσική υπόκρουση.",
+1056: "Με την αφή σε «Σύρσιμο» η ρακέτα δεν πηδά κάτω από το δάχτυλο, αλλά κινείται όσο γλιστρά το δάχτυλο: παίζεις από οπουδήποτε στο ταμπλό χωρίς να κρύβεις τη ρακέτα.",
+1057: "Με λιγότερες λάμψεις η λάμψη της μουσικής σβήνει, τα χρώματα της ΦΡΕΝΙΤΙΔΑΣ αλλάζουν αργά και το γρήγορο αναβόσβημα γίνεται σταθερό χρώμα.",
+1058: "Σύμφωνο κατάρας: στο πρώτο επίπεδο και κάθε 5 επίπεδα εμφανίζονται τρεις κάρτες με ανταμοιβή και τίμημα. Ο Σκηνοθέτης βάζει σε κάθε επίπεδο μια μικρή αποστολή με μπόνους. Η Διαδρομή φαντάσματος παίζει ξανά την καλύτερη κλασική σου παρτίδα ως ημιδιάφανο αντίπαλο.",
+1059: "Αν διαλέξεις αρχηγό, οι 5 πάνω σειρές κρατιούνται γι' αυτόν.",
+1060: "Ένα επίπεδο που ανοίγει από σύνδεσμο φορτώνεται κατευθείαν στον επεξεργαστή.",
 };
 
 // ======================================================================
@@ -8473,7 +8790,7 @@ I18N_DATA.cs = {
 311: "Žebříček: #{n} ({name})", 312: "klikni nebo stiskni mezerník pro menu",
 313: "Hlasitost efektů", 314: "Zvuk pálky", 315: "Třesení obrazovky", 316: "Obtížnost", 317: "Kletby", 318: "Pakt kleteb", 319: "Režisér",
 320: "Běh s duchem", 321: "Tečky odolnosti",
-322: "Obtížnost platí jen pro novou hru. Kletby jsou náhodné překážky během hry (neviditelná pálka, tma, vítr…); dokud nějaká působí, rozbité cihly dávají ×1,5 bodu. Hlasitost efektů neovlivňuje hudbu v pozadí.",
+322: "Obtížnost platí jen pro novou hru.",
 323: "Vzhled", 324: "Tvar míčku", 325: "Stopa míčku", 326: "Pálka", 327: "Styl cihel", 328: "Barva cihel", 329: "Pozadí",
 330: "Částice", 331: "Automatický motiv", 332: "Hudba", 333: "Hudební efekty", 334: "Motiv podle skladby",
 335: "S hudbou nebo videem se zvukem v pozadí efekty sledují rytmus a frekvence. Každá skladba se prvních 8 sekund poslouchá a podle svého charakteru (basy, tempo, výšky, klid, neon) dostane vlastní sadu efektů a název; profil se uloží. Režim „Plné“ přidává i lehký záblesk do rytmu — pokud jsi citlivý na světlo, zvol „Lehké“.",
@@ -8628,7 +8945,7 @@ I18N_DATA.cs = {
 740: "▶ Zkusit",
 741: "Moje uložené úrovně",
 742: "🔗 Odkaz",
-743: "Vyber cihlu z palety a klikej nebo táhni po mřížce; pravé tlačítko maže. ↔ na konci řady ji rozjede; se Zrcadlem se nakreslené odrazí do pravé poloviny. Zvolený boss zabere horních 5 řad. Zkušební hry se nepočítají do rekordu ani kariéry. Úroveň otevřená z odkazu se načte rovnou do editoru.",
+743: "Vyber cihlu z palety a klikej nebo táhni po mřížce; pravé tlačítko maže. ↔ na konci řady ji rozjede; se Zrcadlem se nakreslené odrazí do pravé poloviny. Zkušební hry se nepočítají do rekordu ani kariéry.",
 744: "Editor úrovní",
 745: "BBL1:... sem vlož kód nebo odkaz úrovně",
 746: "⚡ Přepnuto na nízkou grafiku",
@@ -8637,7 +8954,7 @@ I18N_DATA.cs = {
 749: "odpal míček: klepni",
 750: "Kvalita grafiky",
 751: "Dotyk",
-752: "Automatická kvalita grafiky se sama přepne na nízkou, když se hra trhá (méně částic, žádné stopy ani stíny). S dotykem „Tažením“ pálka neskáče pod prst, ale posune se o tolik, o kolik se posune prst: hraješ odkudkoli z hrací plochy a prst pálku nezakrývá.",
+752: "Automatická kvalita grafiky se sama přepne na nízkou, když se hra trhá (méně částic, žádné stopy ani stíny).",
 753: "Automatická",
 754: "Vysoká",
 755: "Nízká (pomalé zařízení)",
@@ -8645,7 +8962,7 @@ I18N_DATA.cs = {
 757: "Tažením",
 758: "Pro barvoslepé",
 759: "Záblesky a blikání",
-760: "Pro barvoslepé: barvy odolnosti cihel jsou z palety rozlišitelné i při barvosleposti (světle modrá, žlutá, rumělková) a každá cihla ukazuje tečky zbývajících zásahů. Se slabšími záblesky se vypne hudební záblesk, barvy REŽIMU ŠÍLENSTVÍ se mění pomalu a rychlé blikání se změní na stálou barvu.",
+760: "Pro barvoslepé: barvy odolnosti cihel jsou z palety rozlišitelné i při barvosleposti (světle modrá, žlutá, rumělková) a každá cihla ukazuje tečky zbývajících zásahů.",
 
 761: "⚽ CHODBA CR7",
 762: "SMĚR",
@@ -8936,6 +9253,25 @@ I18N_DATA.cs = {
 1039: "← → hýbou pálkou, mezerník odpálí míček, P pozastaví hru. V pauze tě M vrátí do hlavního menu; v menu N spustí novou hru. F: celá obrazovka, T a R: změna motivu, V: nahrávání videa. V menu se pohybuj šipkami a vybírej klávesou Enter.",
 1040: "Gamepad",
 1041: "Levá páčka hýbe pálkou, A odpálí míček, Start pozastaví hru, B se vrátí zpět. V menu se pohybuj křížovým ovladačem a vybírej tlačítkem A; X spustí novou hru, Y přejde na lištu tlačítek.",
+1042: "Hra",
+1043: "Zvuk",
+1044: "Obraz",
+1045: "Záloha",
+1046: "Dnes",
+1047: "Režimy",
+1048: "Úrovně",
+1049: "Skladba",
+1050: "Duch",
+1051: "Přátelé",
+1052: "Motivy",
+1053: "Jak dlouho vydržíš s jedním životem? Míček stále zrychluje a body se počítají ×1,5. Míček ztracený v prvních 15 sekundách se vrátí. Bez paktů a sázky na poslední míček.",
+1054: "Kletby jsou náhodné překážky během hry (neviditelná pálka, tma, vítr…); dokud nějaká působí, rozbité cihly dávají ×1,5 bodu.",
+1055: "Hlasitost efektů neovlivňuje hudbu v pozadí.",
+1056: "S dotykem „Tažením“ pálka neskáče pod prst, ale posune se o tolik, o kolik se posune prst: hraješ odkudkoli z hrací plochy a prst pálku nezakrývá.",
+1057: "Se slabšími záblesky se vypne hudební záblesk, barvy REŽIMU ŠÍLENSTVÍ se mění pomalu a rychlé blikání se změní na stálou barvu.",
+1058: "Pakt kleteb: v první úrovni a pak každých 5 úrovní se objeví tři karty s odměnou a cenou. Režisér přidá do každé úrovně malý bonusový úkol. Běh s duchem přehrává tvou nejlepší klasickou hru jako průsvitného soupeře.",
+1059: "Zvolený boss zabere horních 5 řad.",
+1060: "Úroveň otevřená z odkazu se načte rovnou do editoru.",
 };
 
 // ======================================================================
@@ -9013,7 +9349,7 @@ I18N_DATA.ro = {
 311: "Clasament: #{n} ({name})", 312: "dă clic sau apasă spațiu pentru meniu",
 313: "Volumul efectelor", 314: "Sunetul paletei", 315: "Tremurul ecranului", 316: "Dificultate", 317: "Blesteme", 318: "Pactul blestemelor", 319: "Regizor",
 320: "Cursă cu fantomă", 321: "Puncte HP",
-322: "Dificultatea se aplică doar la un joc nou. Blestemele sunt obstacole aleatorii în timpul jocului (paletă invizibilă, întuneric, vânt…); cât timp unul e activ, cărămizile sparte dau ×1,5 puncte. Volumul efectelor nu afectează muzica de fundal.",
+322: "Dificultatea se aplică doar la un joc nou.",
 323: "Aspect", 324: "Forma mingii", 325: "Urma mingii", 326: "Paletă", 327: "Stilul cărămizilor", 328: "Culoarea cărămizilor", 329: "Fundal",
 330: "Particule", 331: "Temă automată", 332: "Muzică", 333: "Efecte muzicale", 334: "Temă după melodie",
 335: "Cu muzică sau un video cu sunet pe fundal, efectele urmează ritmul și frecvențele. Fiecare melodie e ascultată în primele 8 secunde și, după caracterul ei (bas, tempo, înalte, calm, neon), primește propriul set de efecte și un nume; profilul se salvează. „Complete” adaugă și un fulger ușor pe ritm — dacă ești sensibil la lumină, alege „Ușoare”.",
@@ -9168,7 +9504,7 @@ I18N_DATA.ro = {
 740: "▶ Testează",
 741: "Nivelurile mele salvate",
 742: "🔗 Link",
-743: "Alege o cărămidă din paletă, apoi dă clic sau trage pe grilă; clicul dreapta șterge. ↔ de la capătul unui rând îl face să alunece; cu Oglindă, ce desenezi se reflectă pe jumătatea dreaptă. Dacă alegi un șef, primele 5 rânduri îi sunt rezervate. Testele nu contează la record și carieră. Un nivel deschis dintr-un link se încarcă direct în editor.",
+743: "Alege o cărămidă din paletă, apoi dă clic sau trage pe grilă; clicul dreapta șterge. ↔ de la capătul unui rând îl face să alunece; cu Oglindă, ce desenezi se reflectă pe jumătatea dreaptă. Testele nu contează la record și carieră.",
 744: "Editor de niveluri",
 745: "Lipește aici un cod de nivel BBL1:... sau un link",
 746: "⚡ S-a trecut la grafică redusă",
@@ -9177,7 +9513,7 @@ I18N_DATA.ro = {
 749: "lansează mingea: atinge",
 750: "Calitatea graficii",
 751: "Atingere",
-752: "Calitatea automată a graficii trece singură la redusă dacă jocul sacadează (mai puține particule, fără urme și umbre). Cu atingerea pe „Glisare”, paleta nu sare sub deget, ci se mută cât alunecă degetul: joci de oriunde pe tablă fără să acoperi paleta.",
+752: "Calitatea automată a graficii trece singură la redusă dacă jocul sacadează (mai puține particule, fără urme și umbre).",
 753: "Automată",
 754: "Ridicată",
 755: "Redusă (dispozitiv lent)",
@@ -9185,7 +9521,7 @@ I18N_DATA.ro = {
 757: "Glisare",
 758: "Pentru daltoniști",
 759: "Străluciri și clipiri",
-760: "Pentru daltoniști: culorile de rezistență ale cărămizilor vin dintr-o paletă care se distinge și în daltonism (albastru deschis, galben, vermillon), iar fiecare cărămidă arată punctele loviturilor rămase. Cu străluciri reduse, blițul muzicii se oprește, culorile MODULUI FRENEZIE se schimbă încet, iar clipirile rapide devin o culoare fixă.",
+760: "Pentru daltoniști: culorile de rezistență ale cărămizilor vin dintr-o paletă care se distinge și în daltonism (albastru deschis, galben, vermillon), iar fiecare cărămidă arată punctele loviturilor rămase.",
 
 761: "⚽ CORIDOR CR7",
 762: "DIRECȚIE",
@@ -9476,6 +9812,25 @@ I18N_DATA.ro = {
 1039: "← → mișcă paleta, spațiu lansează mingea, P pune pauză. În pauză, M te duce la meniul principal; în meniu, N începe un joc nou. F: ecran complet, T și R: schimbă tema, V: înregistrează video. În meniuri mișcă-te cu săgețile și alege cu Enter.",
 1040: "Gamepad",
 1041: "Stick-ul stâng mișcă paleta, A lansează mingea, Start pune pauză, B merge înapoi. În meniuri mișcă-te cu D-pad-ul și alege cu A; X începe un joc nou, Y trece la bara de butoane.",
+1042: "Joc",
+1043: "Sunet",
+1044: "Ecran",
+1045: "Copie",
+1046: "Azi",
+1047: "Moduri",
+1048: "Niveluri",
+1049: "Melodie",
+1050: "Fantomă",
+1051: "Prieteni",
+1052: "Teme",
+1053: "Cât reziști cu o singură viață? Mingea accelerează tot mai mult, iar punctele valorează ×1,5. O minge pierdută în primele 15 secunde revine. Fără pacte și fără pariul ultimei mingi.",
+1054: "Blestemele sunt obstacole aleatorii în timpul jocului (paletă invizibilă, întuneric, vânt…); cât timp unul e activ, cărămizile sparte dau ×1,5 puncte.",
+1055: "Volumul efectelor nu afectează muzica de fundal.",
+1056: "Cu atingerea pe „Glisare”, paleta nu sare sub deget, ci se mută cât alunecă degetul: joci de oriunde pe tablă fără să acoperi paleta.",
+1057: "Cu străluciri reduse, blițul muzicii se oprește, culorile MODULUI FRENEZIE se schimbă încet, iar clipirile rapide devin o culoare fixă.",
+1058: "Pactul blestemelor: la primul nivel și la fiecare 5 niveluri apar trei cărți cu o recompensă și un preț. Regizorul adaugă fiecărui nivel o mică misiune cu bonus. Cursa cu fantomă redă cea mai bună partidă clasică a ta ca rival translucid.",
+1059: "Dacă alegi un șef, primele 5 rânduri îi sunt rezervate.",
+1060: "Un nivel deschis dintr-un link se încarcă direct în editor.",
 };
 
 // ======================================================================
@@ -9553,7 +9908,7 @@ I18N_DATA.hu = {
 311: "Ranglista: #{n} ({name})", 312: "kattints vagy nyomd meg a szóközt a menühöz",
 313: "Effektek hangereje", 314: "Ütőhang", 315: "Képernyőrázás", 316: "Nehézség", 317: "Átkok", 318: "Átokpaktum", 319: "Rendező",
 320: "Szellemfutam", 321: "Tartóssági pöttyök",
-322: "A nehézség csak új játékra érvényes. Az átkok játék közben véletlenül érkező akadályok (láthatatlan ütő, sötétség, szél…); amíg egy hat, az összetört téglák ×1,5 pontot érnek. Az effektek hangereje nem hat a háttérzenére.",
+322: "A nehézség csak új játékra érvényes.",
 323: "Megjelenés", 324: "Labda alakja", 325: "Labda nyoma", 326: "Ütő", 327: "Téglastílus", 328: "Téglaszín", 329: "Háttér",
 330: "Részecskék", 331: "Automatikus téma", 332: "Zene", 333: "Zenei effektek", 334: "Dalhoz illő téma",
 335: "Ha a háttérben zene vagy hangos videó szól, az effektek a ritmusra és a frekvenciákra mozognak. Minden dal első 8 másodpercét meghallgatjuk, és jellege szerint (basszus, tempó, magasak, nyugodt, neon) saját effektkészletet és nevet kap; a profil elmentődik. A „Teljes” beállítás enyhe ütemvillanást is ad — ha fényérzékeny vagy, válaszd az „Enyhe” beállítást.",
@@ -9708,7 +10063,7 @@ I18N_DATA.hu = {
 740: "▶ Próba",
 741: "Mentett pályáim",
 742: "🔗 Link",
-743: "Válassz téglát a palettáról, majd kattints vagy húzd a rácson; a jobb klikk töröl. A sor végi ↔ csúszóvá teszi a sort; Tükör módban a rajz a jobb felére tükröződik. Főellenség választásakor a felső 5 sor neki jut. A próbajátékok nem számítanak a csúcsba és a karrierbe. A linkről megnyitott pálya egyből a szerkesztőbe töltődik.",
+743: "Válassz téglát a palettáról, majd kattints vagy húzd a rácson; a jobb klikk töröl. A sor végi ↔ csúszóvá teszi a sort; Tükör módban a rajz a jobb felére tükröződik. A próbajátékok nem számítanak a csúcsba és a karrierbe.",
 744: "Pályaszerkesztő",
 745: "Illessz be ide egy BBL1:... pályakódot vagy linket",
 746: "⚡ Alacsony grafikára váltva",
@@ -9717,7 +10072,7 @@ I18N_DATA.hu = {
 749: "indítsd a labdát: koppintás",
 750: "Grafikai minőség",
 751: "Érintés",
-752: "Az automatikus grafikai minőség magától alacsonyra vált, ha a játék akadozik (kevesebb részecske, nincs csík és árnyék). Ha az érintés „Húzással” van beállítva, az ütő nem ugrik az ujjad alá, hanem annyit mozdul, amennyit az ujjad csúszik: a tábla bármely pontjáról játszhatsz, és az ujjad nem takarja az ütőt.",
+752: "Az automatikus grafikai minőség magától alacsonyra vált, ha a játék akadozik (kevesebb részecske, nincs csík és árnyék).",
 753: "Automatikus",
 754: "Magas",
 755: "Alacsony (lassú eszköz)",
@@ -9725,7 +10080,7 @@ I18N_DATA.hu = {
 757: "Húzással",
 758: "Színvak-barát",
 759: "Villanás és villogás",
-760: "Színvak-barát: a téglák tartóssági színei olyan palettából jönnek, amely színvaksággal is megkülönböztethető (világoskék, sárga, cinóbervörös), és minden téglán látszanak a hátralévő találatok pöttyei. Csökkentett villanásnál a zenei villanás kikapcsol, az ŐRÜLET MÓD színei lassan váltakoznak, a gyors villogásból pedig állandó szín lesz.",
+760: "Színvak-barát: a téglák tartóssági színei olyan palettából jönnek, amely színvaksággal is megkülönböztethető (világoskék, sárga, cinóbervörös), és minden téglán látszanak a hátralévő találatok pöttyei.",
 
 761: "⚽ CR7-FOLYOSÓ",
 762: "IRÁNY",
@@ -10016,6 +10371,25 @@ I18N_DATA.hu = {
 1039: "A ← → mozgatja az ütőt, a szóköz indítja a labdát, a P szünetet tart. Szünetben az M a főmenübe visz; a menüben az N új játékot indít. F: teljes képernyő, T és R: témaváltás, V: videófelvétel. A menükben a nyilakkal lépkedj, és Enterrel válassz.",
 1040: "Kontroller",
 1041: "A bal kar mozgatja az ütőt, az A indítja a labdát, a Start szünetet tart, a B visszalép. A menükben az iránygombokkal lépkedj, és az A-val válassz; az X új játékot indít, az Y a gombsorra ugrik.",
+1042: "Játék",
+1043: "Hang",
+1044: "Képernyő",
+1045: "Mentés",
+1046: "Ma",
+1047: "Módok",
+1048: "Pályák",
+1049: "Dal",
+1050: "Szellem",
+1051: "Barátok",
+1052: "Témák",
+1053: "Meddig bírod egyetlen élettel? A labda egyre gyorsul, a pontok ×1,5 szorzóval számítanak. Az első 15 másodpercben elveszített labda visszatér. Nincs paktum és utolsó labda fogadás.",
+1054: "Az átkok játék közben véletlenül érkező akadályok (láthatatlan ütő, sötétség, szél…); amíg egy hat, az összetört téglák ×1,5 pontot érnek.",
+1055: "Az effektek hangereje nem hat a háttérzenére.",
+1056: "Ha az érintés „Húzással” van beállítva, az ütő nem ugrik az ujjad alá, hanem annyit mozdul, amennyit az ujjad csúszik: a tábla bármely pontjáról játszhatsz, és az ujjad nem takarja az ütőt.",
+1057: "Csökkentett villanásnál a zenei villanás kikapcsol, az ŐRÜLET MÓD színei lassan váltakoznak, a gyors villogásból pedig állandó szín lesz.",
+1058: "Átokpaktum: az első pályán, majd 5 pályánként három kártya jelenik meg jutalommal és árral. A Rendező minden pályához ad egy kis bónuszfeladatot. A Szellemfutam a legjobb klasszikus futamodat játssza vissza áttetsző riválisként.",
+1059: "Főellenség választásakor a felső 5 sor neki jut.",
+1060: "A linkről megnyitott pálya egyből a szerkesztőbe töltődik.",
 };
 
 // ======================================================================
@@ -10093,7 +10467,7 @@ I18N_DATA.az = {
 311: "Liderlər cədvəli: #{n} ({name})", 312: "menyu üçün kliklə və ya boşluq",
 313: "Effekt səsi", 314: "Raket səsi", 315: "Ekran silkələnməsi", 316: "Çətinlik", 317: "Lənətlər", 318: "Lənət paktı", 319: "Rejissor",
 320: "Xəyalət qaçışı", 321: "HP nöqtələri",
-322: "Çətinlik yalnız yeni oyunda tətbiq olunur. Lənətlər oyun zamanı təsadüfi gələn maneələrdir (görünməz raket, qaranlıq, külək…); aktiv olarkən sınan kərpiclər ×1,5 xal verir. Effekt səsi fon musiqisinə təsir etmir.",
+322: "Çətinlik yalnız yeni oyunda tətbiq olunur.",
 323: "Görünüş", 324: "Topun forması", 325: "Topun izi", 326: "Raket", 327: "Kərpic üslubu", 328: "Kərpic rəngi", 329: "Fon",
 330: "Hissəciklər", 331: "Avtomatik tema", 332: "Musiqi", 333: "Musiqi effektləri", 334: "Mahnıya xas tema",
 335: "Fona musiqi və ya səsli video qoyanda effektlər ritmə və tezliklərə uyğun oynayır. Hər mahnı ilk 8 saniyədə dinlənir və xarakterinə görə (bas, sürət, zil, sakit, neon) öz effekt dəstini və adını alır; profil saxlanır. \"Tam\" ayarında yüngül ritm işığı da var — işığa həssassansa, \"Yüngül\"ü seç.",
@@ -10248,7 +10622,7 @@ I18N_DATA.az = {
 740: "▶ Sına",
 741: "Saxladığım mərhələlər",
 742: "🔗 Keçid",
-743: "Palitradan kərpic seç, şəbəkəyə klik et və ya sürüşdür; sağ klik silir. Sıranın sonundakı ↔ həmin sıranı sürüşdürür; Güzgü açıq olanda çəkdiyin sağ yarıya əks olunur. Boss seçsən, yuxarıdakı 5 sıra ona ayrılır. Sınaq oyunları rekorda və karyeraya sayılmır. Keçidlə açılan mərhələ birbaşa redaktora yüklənir.",
+743: "Palitradan kərpic seç, şəbəkəyə klik et və ya sürüşdür; sağ klik silir. Sıranın sonundakı ↔ həmin sıranı sürüşdürür; Güzgü açıq olanda çəkdiyin sağ yarıya əks olunur. Sınaq oyunları rekorda və karyeraya sayılmır.",
 744: "Mərhələ redaktoru",
 745: "BBL1:... mərhələ kodunu və ya keçidini bura yapışdır",
 746: "⚡ Aşağı qrafikaya keçildi",
@@ -10257,7 +10631,7 @@ I18N_DATA.az = {
 749: "topu at: toxun",
 750: "Qrafika keyfiyyəti",
 751: "Toxunma",
-752: "Avtomatik qrafika keyfiyyəti oyun ilişəndə özü aşağı keyfiyyətə keçir (daha az hissəcik, iz və kölgə yoxdur). Toxunma \"Sürüşdürərək\" olanda raket barmağın altına sıçramır, barmaq nə qədər sürüşsə o qədər gedir: lövhənin istənilən yerindən oynayırsan, barmaq raketi örtmür.",
+752: "Avtomatik qrafika keyfiyyəti oyun ilişəndə özü aşağı keyfiyyətə keçir (daha az hissəcik, iz və kölgə yoxdur).",
 753: "Avtomatik",
 754: "Yüksək",
 755: "Aşağı (zəif cihaz)",
@@ -10265,7 +10639,7 @@ I18N_DATA.az = {
 757: "Sürüşdürərək",
 758: "Rəng korluğuna uyğun",
 759: "Parıltı və yanıb-sönmə",
-760: "Rəng korluğuna uyğun: kərpiclərin möhkəmlik rəngləri rəng korluğunda da seçilən palitradan gəlir (açıq mavi, sarı, al qırmızı) və hər kərpicdə qalan zərbə nöqtələri görünür. Parıltı azaldılanda musiqi parıltısı sönür, DƏLİ REJİM rəngləri yavaş dəyişir, sürətli yanıb-sönmə sabit rəngə çevrilir.",
+760: "Rəng korluğuna uyğun: kərpiclərin möhkəmlik rəngləri rəng korluğunda da seçilən palitradan gəlir (açıq mavi, sarı, al qırmızı) və hər kərpicdə qalan zərbə nöqtələri görünür.",
 
 761: "⚽ CR7 KORİDORU",
 762: "İSTİQAMƏT",
@@ -10556,6 +10930,25 @@ I18N_DATA.az = {
 1039: "← → raketi hərəkət etdirir, boşluq topu atır, P fasilə verir. Fasilədə M ana menyuya qaytarır; menyuda N yeni oyun başladır. F: tam ekran, T və R: temanı dəyişir, V: video yazır. Menyularda oxlarla gəz, Enter ilə seç.",
 1040: "Oyun pultu",
 1041: "Sol çubuq raketi hərəkət etdirir, A topu atır, Start fasilə verir, B geri qayıdır. Menyularda istiqamət düymələri ilə gəz, A ilə seç; X yeni oyun başladır, Y düymə sırasına keçir.",
+1042: "Oyun",
+1043: "Səs",
+1044: "Ekran",
+1045: "Nüsxə",
+1046: "Bu gün",
+1047: "Rejimlər",
+1048: "Mərhələ",
+1049: "Mahnı",
+1050: "Xəyalət",
+1051: "Dostlar",
+1052: "Temalar",
+1053: "Bir canla nə qədər davam gətirərsən? Top getdikcə sürətlənir, xal ×1,5. İlk 15 saniyədə düşən top geri qayıdır. Pakt və Son Top Mərci yoxdur.",
+1054: "Lənətlər oyun zamanı təsadüfi gələn maneələrdir (görünməz raket, qaranlıq, külək…); aktiv olarkən sınan kərpiclər ×1,5 xal verir.",
+1055: "Effekt səsi fon musiqisinə təsir etmir.",
+1056: "Toxunma \"Sürüşdürərək\" olanda raket barmağın altına sıçramır, barmaq nə qədər sürüşsə o qədər gedir: lövhənin istənilən yerindən oynayırsan, barmaq raketi örtmür.",
+1057: "Parıltı azaldılanda musiqi parıltısı sönür, DƏLİ REJİM rəngləri yavaş dəyişir, sürətli yanıb-sönmə sabit rəngə çevrilir.",
+1058: "Lənət paktı: birinci mərhələdə və hər 5 mərhələdən bir mükafatı və bədəli olan üç kart çıxır. Rejissor hər mərhələyə mükafatlı kiçik tapşırıq qoyur. Xəyalət qaçışı ən yaxşı klassik qaçışını yarışəffaf rəqib kimi yanında oynadır.",
+1059: "Boss seçsən, yuxarıdakı 5 sıra ona ayrılır.",
+1060: "Keçidlə açılan mərhələ birbaşa redaktora yüklənir.",
 };
 
 // ======================================================================
@@ -10633,7 +11026,7 @@ I18N_DATA.ar = {
 311: "لوحة المتصدرين: #{n} ({name})", 312: "انقر أو اضغط المسافة للقائمة",
 313: "صوت المؤثرات", 314: "صوت المضرب", 315: "اهتزاز الشاشة", 316: "الصعوبة", 317: "اللعنات", 318: "ميثاق اللعنة", 319: "المخرج",
 320: "جولة الشبح", 321: "نقاط المتانة",
-322: "تُطبَّق الصعوبة في اللعبة الجديدة فقط. اللعنات عوائق عشوائية أثناء اللعب (مضرب خفي، ظلام، رياح…)؛ وما دامت إحداها نشطة يمنح الطوب المحطم نقاطًا ×1.5. صوت المؤثرات لا يؤثر في موسيقى الخلفية.",
+322: "تُطبَّق الصعوبة في اللعبة الجديدة فقط.",
 323: "المظهر", 324: "شكل الكرة", 325: "أثر الكرة", 326: "المضرب", 327: "نمط الطوب", 328: "لون الطوب", 329: "الخلفية",
 330: "الجسيمات", 331: "سمة تلقائية", 332: "الموسيقى", 333: "مؤثرات الموسيقى", 334: "سمة حسب الأغنية",
 335: "عند وضع موسيقى أو فيديو بصوت في الخلفية، تتحرك المؤثرات مع الإيقاع والترددات. يُستمع إلى كل أغنية في أول 8 ثوانٍ وتحصل حسب طابعها (باس، سرعة، حدّة، هدوء، نيون) على مجموعة مؤثرات واسم خاصين بها؛ ويُحفظ الملف الشخصي. في إعداد «كاملة» يوجد أيضًا وميض خفيف مع الإيقاع — إن كنت حساسًا للضوء فاختر «خفيفة».",
@@ -10788,7 +11181,7 @@ I18N_DATA.ar = {
 740: "▶ تجربة",
 741: "مراحلي المحفوظة",
 742: "🔗 رابط",
-743: "اختر طوبة من اللوحة ثم انقر أو اسحب على الشبكة؛ النقر بالزر الأيمن يمسح. الزر ↔ في نهاية الصف يجعله ينزلق؛ ومع المرآة ينعكس ما ترسمه على النصف الأيمن. اختيار زعيم يحجز له الصفوف الخمسة العليا. جولات التجربة لا تُحتسب في الرقم القياسي ولا المسيرة. المرحلة المفتوحة من رابط تُحمَّل مباشرة في المحرر.",
+743: "اختر طوبة من اللوحة ثم انقر أو اسحب على الشبكة؛ النقر بالزر الأيمن يمسح. الزر ↔ في نهاية الصف يجعله ينزلق؛ ومع المرآة ينعكس ما ترسمه على النصف الأيمن. جولات التجربة لا تُحتسب في الرقم القياسي ولا المسيرة.",
 744: "محرر المراحل",
 745: "BBL1:... الصق هنا رمز المرحلة أو رابطها",
 746: "⚡ تم التحويل إلى رسومات منخفضة",
@@ -10797,7 +11190,7 @@ I18N_DATA.ar = {
 749: "أطلق الكرة: المس",
 750: "جودة الرسومات",
 751: "اللمس",
-752: "الجودة التلقائية للرسومات تنتقل وحدها إلى الجودة المنخفضة إذا تقطّعت اللعبة (جسيمات أقل، بلا أثر ولا ظلال). ومع ضبط اللمس على «بالسحب» لا يقفز المضرب تحت إصبعك، بل يتحرك بقدر ما ينزلق إصبعك: العب من أي مكان في اللوحة دون أن تغطي المضرب.",
+752: "الجودة التلقائية للرسومات تنتقل وحدها إلى الجودة المنخفضة إذا تقطّعت اللعبة (جسيمات أقل، بلا أثر ولا ظلال).",
 753: "تلقائية",
 754: "عالية",
 755: "منخفضة (جهاز بطيء)",
@@ -10805,7 +11198,7 @@ I18N_DATA.ar = {
 757: "بالسحب",
 758: "مناسب لعمى الألوان",
 759: "الوميض والرمش",
-760: "مناسب لعمى الألوان: ألوان متانة الطوب تأتي من لوحة تبقى مميَّزة مع عمى الألوان (أزرق فاتح، أصفر، قرمزي)، ويُظهر كل طوبة نقاط الضربات المتبقية. ومع تخفيف الوميض يتوقف وميض الموسيقى، وتتبدّل ألوان وضع الجنون ببطء، ويصبح الرمش السريع لونًا ثابتًا.",
+760: "مناسب لعمى الألوان: ألوان متانة الطوب تأتي من لوحة تبقى مميَّزة مع عمى الألوان (أزرق فاتح، أصفر، قرمزي)، ويُظهر كل طوبة نقاط الضربات المتبقية.",
 
 761: "⚽ ممر CR7",
 762: "اتجاه",
@@ -11096,6 +11489,25 @@ I18N_DATA.ar = {
 1039: "← → يحرّكان المضرب، والمسافة تطلق الكرة، وP للإيقاف المؤقت. أثناء الإيقاف يعيدك M إلى القائمة الرئيسية، وفي القائمة يبدأ N لعبة جديدة. F: ملء الشاشة، وT وR: تغيير السمة، وV: تسجيل فيديو. في القوائم تنقّل بالأسهم واختر بـ Enter.",
 1040: "ذراع التحكم",
 1041: "العصا اليسرى تحرّك المضرب، وA يطلق الكرة، وStart للإيقاف المؤقت، وB للرجوع. في القوائم تنقّل بأزرار الاتجاه واختر بـ A، ويبدأ X لعبة جديدة، وينقلك Y إلى شريط الأزرار.",
+1042: "اللعبة",
+1043: "الصوت",
+1044: "الشاشة",
+1045: "نسخة",
+1046: "اليوم",
+1047: "الأوضاع",
+1048: "المراحل",
+1049: "أغنية",
+1050: "الشبح",
+1051: "الأصدقاء",
+1052: "السمات",
+1053: "كم ستصمد بحياة واحدة؟ تزداد سرعة الكرة باستمرار والنقاط ×1.5. الكرة التي تسقط في أول 15 ثانية تعود. بلا مواثيق وبلا رهان الكرة الأخيرة.",
+1054: "اللعنات عوائق عشوائية أثناء اللعب (مضرب خفي، ظلام، رياح…)؛ وما دامت إحداها نشطة يمنح الطوب المحطم نقاطًا ×1.5.",
+1055: "صوت المؤثرات لا يؤثر في موسيقى الخلفية.",
+1056: "ومع ضبط اللمس على «بالسحب» لا يقفز المضرب تحت إصبعك، بل يتحرك بقدر ما ينزلق إصبعك: العب من أي مكان في اللوحة دون أن تغطي المضرب.",
+1057: "ومع تخفيف الوميض يتوقف وميض الموسيقى، وتتبدّل ألوان وضع الجنون ببطء، ويصبح الرمش السريع لونًا ثابتًا.",
+1058: "ميثاق اللعنة: في المرحلة الأولى وكل 5 مراحل تظهر ثلاث بطاقات لكل منها مكافأة وثمن. يضيف المخرج إلى كل مرحلة مهمة صغيرة بمكافأة. جولة الشبح تعيد أفضل جولة كلاسيكية لك كمنافس شبه شفاف.",
+1059: "اختيار زعيم يحجز له الصفوف الخمسة العليا.",
+1060: "المرحلة المفتوحة من رابط تُحمَّل مباشرة في المحرر.",
 };
 
 // ======================================================================
@@ -11173,7 +11585,7 @@ I18N_DATA.fa = {
 311: "جدول برترین‌ها: #{n} ({name})", 312: "برای منو کلیک کن یا فاصله بزن",
 313: "صدای جلوه‌ها", 314: "صدای راکت", 315: "لرزش صفحه", 316: "سختی", 317: "نفرین‌ها", 318: "پیمان نفرین", 319: "کارگردان",
 320: "دور شبح", 321: "نقطه‌های استحکام",
-322: "سختی فقط در بازی تازه اعمال می‌شود. نفرین‌ها مانع‌های تصادفی حین بازی‌اند (راکت نامرئی، تاریکی، باد…)؛ تا وقتی یکی فعال است آجرهای شکسته ×۱٫۵ امتیاز می‌دهند. صدای جلوه‌ها روی موسیقی پس‌زمینه اثری ندارد.",
+322: "سختی فقط در بازی تازه اعمال می‌شود.",
 323: "ظاهر", 324: "شکل توپ", 325: "ردّ توپ", 326: "راکت", 327: "سبک آجر", 328: "رنگ آجر", 329: "پس‌زمینه",
 330: "ذرات", 331: "پوستهٔ خودکار", 332: "موسیقی", 333: "جلوه‌های موسیقی", 334: "پوسته بر اساس آهنگ",
 335: "وقتی موسیقی یا ویدیوی صدادار در پس‌زمینه پخش شود، جلوه‌ها با ضرب‌آهنگ و فرکانس‌ها حرکت می‌کنند. هر آهنگ در ۸ ثانیهٔ اول شنیده می‌شود و بر اساس حال‌وهوایش (بیس، سرعت، زیر، آرام، نئون) دستهٔ جلوه و نام خودش را می‌گیرد؛ نمایه ذخیره می‌شود. در حالت «کامل» یک درخشش ملایم روی ضرب هم هست — اگر به نور حساسی «ملایم» را انتخاب کن.",
@@ -11328,7 +11740,7 @@ I18N_DATA.fa = {
 740: "▶ امتحان",
 741: "مرحله‌های ذخیره‌شدهٔ من",
 742: "🔗 پیوند",
-743: "از پالت یک آجر انتخاب کن و روی شبکه کلیک کن یا بکش؛ کلیک راست پاک می‌کند. ↔ در انتهای هر ردیف آن را لغزان می‌کند؛ با آینه، آنچه می‌کشی در نیمهٔ راست بازتاب می‌شود. با انتخاب غول، ۵ ردیف بالا برای او کنار گذاشته می‌شود. بازی‌های آزمایشی در رکورد و کارنامه حساب نمی‌شوند. مرحله‌ای که از پیوند باز شود مستقیم در ویرایشگر بارگذاری می‌شود.",
+743: "از پالت یک آجر انتخاب کن و روی شبکه کلیک کن یا بکش؛ کلیک راست پاک می‌کند. ↔ در انتهای هر ردیف آن را لغزان می‌کند؛ با آینه، آنچه می‌کشی در نیمهٔ راست بازتاب می‌شود. بازی‌های آزمایشی در رکورد و کارنامه حساب نمی‌شوند.",
 744: "ویرایشگر مرحله",
 745: "BBL1:... کد یا پیوند مرحله را اینجا بچسبان",
 746: "⚡ گرافیک پایین فعال شد",
@@ -11337,7 +11749,7 @@ I18N_DATA.fa = {
 749: "پرتاب توپ: لمس",
 750: "کیفیت گرافیک",
 751: "لمسی",
-752: "کیفیت گرافیک خودکار اگر بازی گیر کند خودش به کیفیت پایین می‌رود (ذرات کمتر، بدون رد و سایه). اگر لمسی روی «کشیدنی» باشد راکت زیر انگشت نمی‌پرد، به اندازهٔ لغزیدن انگشت جابه‌جا می‌شود: از هر جای صفحه بازی کن، انگشت راکت را نمی‌پوشاند.",
+752: "کیفیت گرافیک خودکار اگر بازی گیر کند خودش به کیفیت پایین می‌رود (ذرات کمتر، بدون رد و سایه).",
 753: "خودکار",
 754: "بالا",
 755: "پایین (دستگاه کند)",
@@ -11345,7 +11757,7 @@ I18N_DATA.fa = {
 757: "کشیدنی",
 758: "مناسب کوررنگی",
 759: "درخشش و چشمک",
-760: "مناسب کوررنگی: رنگ‌های دوام آجرها از پالتی می‌آیند که با کوررنگی هم قابل تشخیص است (آبی روشن، زرد، شنگرفی) و روی هر آجر نقطه‌های ضربه‌های باقی‌مانده دیده می‌شود. با درخشش کمتر، فلش موسیقی خاموش می‌شود، رنگ‌های حالت جنون آهسته عوض می‌شوند و چشمک تند به رنگ ثابت تبدیل می‌شود.",
+760: "مناسب کوررنگی: رنگ‌های دوام آجرها از پالتی می‌آیند که با کوررنگی هم قابل تشخیص است (آبی روشن، زرد، شنگرفی) و روی هر آجر نقطه‌های ضربه‌های باقی‌مانده دیده می‌شود.",
 
 761: "⚽ راهروی CR7",
 762: "جهت",
@@ -11636,6 +12048,25 @@ I18N_DATA.fa = {
 1039: "← → راکت را حرکت می‌دهد، فاصله توپ را پرتاب می‌کند و P مکث می‌کند. در مکث، M به منوی اصلی برمی‌گرداند؛ در منو، N بازی تازه شروع می‌کند. F: تمام‌صفحه، T و R: تغییر پوسته، V: ضبط ویدیو. در منوها با کلیدهای جهت حرکت کن و با Enter انتخاب کن.",
 1040: "دستهٔ بازی",
 1041: "استیک چپ راکت را حرکت می‌دهد، A توپ را پرتاب می‌کند، Start مکث می‌کند و B برمی‌گردد. در منوها با دکمه‌های جهت حرکت کن و با A انتخاب کن؛ X بازی تازه شروع می‌کند و Y به نوار دکمه‌ها می‌رود.",
+1042: "بازی",
+1043: "صدا",
+1044: "صفحه",
+1045: "پشتیبان",
+1046: "امروز",
+1047: "حالت‌ها",
+1048: "مراحل",
+1049: "آهنگ",
+1050: "شبح",
+1051: "دوستان",
+1052: "پوسته‌ها",
+1053: "با یک جان چقدر دوام می‌آوری؟ توپ مدام تندتر می‌شود و امتیاز ×۱٫۵ است. توپی که در ۱۵ ثانیهٔ اول بیفتد برمی‌گردد. بدون پیمان و شرط توپ آخر.",
+1054: "نفرین‌ها مانع‌های تصادفی حین بازی‌اند (راکت نامرئی، تاریکی، باد…)؛ تا وقتی یکی فعال است آجرهای شکسته ×۱٫۵ امتیاز می‌دهند.",
+1055: "صدای جلوه‌ها روی موسیقی پس‌زمینه اثری ندارد.",
+1056: "اگر لمسی روی «کشیدنی» باشد راکت زیر انگشت نمی‌پرد، به اندازهٔ لغزیدن انگشت جابه‌جا می‌شود: از هر جای صفحه بازی کن، انگشت راکت را نمی‌پوشاند.",
+1057: "با درخشش کمتر، فلش موسیقی خاموش می‌شود، رنگ‌های حالت جنون آهسته عوض می‌شوند و چشمک تند به رنگ ثابت تبدیل می‌شود.",
+1058: "پیمان نفرین: در مرحلهٔ اول و هر ۵ مرحله، سه کارت با پاداش و بها ظاهر می‌شود. کارگردان به هر مرحله یک مأموریت کوچک جایزه‌دار اضافه می‌کند. دور شبح بهترین دور کلاسیکت را به شکل حریفی نیمه‌شفاف بازپخش می‌کند.",
+1059: "با انتخاب غول، ۵ ردیف بالا برای او کنار گذاشته می‌شود.",
+1060: "مرحله‌ای که از پیوند باز شود مستقیم در ویرایشگر بارگذاری می‌شود.",
 };
 
 // ======================================================================
@@ -11713,7 +12144,7 @@ I18N_DATA.hi = {
 311: "लीडरबोर्ड: #{n} ({name})", 312: "मेन्यू के लिए क्लिक करो या स्पेस दबाओ",
 313: "इफ़ेक्ट आवाज़", 314: "पैडल की आवाज़", 315: "स्क्रीन का हिलना", 316: "कठिनाई", 317: "श्राप", 318: "श्राप समझौता", 319: "निर्देशक",
 320: "भूत दौड़", 321: "HP बिंदु",
-322: "कठिनाई सिर्फ़ नए खेल पर लागू होती है। श्राप खेल के दौरान अचानक आने वाली बाधाएँ हैं (अदृश्य पैडल, अँधेरा, हवा…); जब कोई सक्रिय हो, तोड़ी गई ईंटें ×1.5 अंक देती हैं। इफ़ेक्ट आवाज़ पृष्ठभूमि संगीत पर असर नहीं डालती।",
+322: "कठिनाई सिर्फ़ नए खेल पर लागू होती है।",
 323: "रूप", 324: "गेंद का आकार", 325: "गेंद की लकीर", 326: "पैडल", 327: "ईंट की शैली", 328: "ईंट का रंग", 329: "पृष्ठभूमि",
 330: "कण", 331: "स्वचालित थीम", 332: "संगीत", 333: "संगीत इफ़ेक्ट", 334: "गाने के हिसाब से थीम",
 335: "पृष्ठभूमि में संगीत या आवाज़ वाला वीडियो चलाने पर इफ़ेक्ट ताल और आवृत्तियों के साथ चलते हैं। हर गाना पहले 8 सेकंड सुना जाता है और अपने मिज़ाज (बेस, रफ़्तार, तीखा, शांत, नियॉन) के हिसाब से अपना इफ़ेक्ट सेट और नाम पाता है; प्रोफ़ाइल सहेजी जाती है। \"पूरे\" में ताल पर हल्की चमक भी है — अगर रोशनी से परेशानी हो तो \"हल्के\" चुनो।",
@@ -11868,7 +12299,7 @@ I18N_DATA.hi = {
 740: "▶ टेस्ट",
 741: "मेरे सहेजे लेवल",
 742: "🔗 लिंक",
-743: "पैलेट से ईंट चुनो, फिर ग्रिड पर क्लिक करो या खींचो; राइट-क्लिक मिटाता है। पंक्ति के आखिर का ↔ उसे खिसकाता है; आईना चालू हो तो जो बनाओ वह दाएँ आधे में भी उभरता है। बॉस चुनने पर ऊपर की 5 पंक्तियाँ उसके लिए रहती हैं। टेस्ट रन रिकॉर्ड और करियर में नहीं गिने जाते। लिंक से खुला लेवल सीधे एडिटर में आता है।",
+743: "पैलेट से ईंट चुनो, फिर ग्रिड पर क्लिक करो या खींचो; राइट-क्लिक मिटाता है। पंक्ति के आखिर का ↔ उसे खिसकाता है; आईना चालू हो तो जो बनाओ वह दाएँ आधे में भी उभरता है। टेस्ट रन रिकॉर्ड और करियर में नहीं गिने जाते।",
 744: "लेवल एडिटर",
 745: "BBL1:... लेवल कोड या लिंक यहाँ चिपकाओ",
 746: "⚡ लो ग्राफ़िक्स चालू हुआ",
@@ -11877,7 +12308,7 @@ I18N_DATA.hi = {
 749: "गेंद छोड़ो: छुओ",
 750: "ग्राफ़िक्स क्वालिटी",
 751: "टच",
-752: "ऑटो ग्राफ़िक्स क्वालिटी में गेम अटके तो वह खुद लो क्वालिटी पर चला जाता है (कम कण, ट्रेल और छाया नहीं)। टच को \"खिसकाकर\" पर रखो तो रैकेट उंगली के नीचे नहीं कूदता, उंगली जितनी खिसके उतना चलता है: बोर्ड में कहीं से भी खेलो, उंगली रैकेट को नहीं ढकती।",
+752: "ऑटो ग्राफ़िक्स क्वालिटी में गेम अटके तो वह खुद लो क्वालिटी पर चला जाता है (कम कण, ट्रेल और छाया नहीं)।",
 753: "ऑटो",
 754: "हाई",
 755: "लो (धीमा डिवाइस)",
@@ -11885,7 +12316,7 @@ I18N_DATA.hi = {
 757: "खिसकाकर",
 758: "कलर-ब्लाइंड फ्रेंडली",
 759: "चमक और झपक",
-760: "कलर-ब्लाइंड फ्रेंडली: ईंटों की मज़बूती के रंग ऐसे पैलेट से आते हैं जो कलर ब्लाइंडनेस में भी अलग दिखें (हल्का नीला, पीला, सिंदूरी), और हर ईंट पर बची चोटों के बिंदु दिखते हैं। चमक कम करने पर संगीत की फ़्लैश बंद हो जाती है, उन्माद मोड के रंग धीरे बदलते हैं और तेज़ झपकना स्थिर रंग बन जाता है।",
+760: "कलर-ब्लाइंड फ्रेंडली: ईंटों की मज़बूती के रंग ऐसे पैलेट से आते हैं जो कलर ब्लाइंडनेस में भी अलग दिखें (हल्का नीला, पीला, सिंदूरी), और हर ईंट पर बची चोटों के बिंदु दिखते हैं।",
 
 761: "⚽ CR7 गलियारा",
 762: "दिशा",
@@ -12176,6 +12607,25 @@ I18N_DATA.hi = {
 1039: "← → पैडल हिलाते हैं, स्पेस गेंद छोड़ता है, P रोकता है। रुकने पर M मुख्य मेनू में ले जाता है; मेनू में N नया खेल शुरू करता है। F: फ़ुलस्क्रीन, T और R: थीम बदलो, V: वीडियो रिकॉर्ड करो। मेनू में तीरों से चलो और Enter से चुनो।",
 1040: "गेमपैड",
 1041: "बायाँ स्टिक पैडल हिलाता है, A गेंद छोड़ता है, Start रोकता है, B वापस जाता है। मेनू में D-pad से चलो और A से चुनो; X नया खेल शुरू करता है, Y बटन पट्टी पर ले जाता है।",
+1042: "खेल",
+1043: "आवाज़",
+1044: "स्क्रीन",
+1045: "बैकअप",
+1046: "आज",
+1047: "मोड",
+1048: "लेवल",
+1049: "गाना",
+1050: "भूत",
+1051: "दोस्त",
+1052: "थीम",
+1053: "एक जान में कितनी देर टिकोगे? गेंद लगातार तेज़ होती जाती है, अंक ×1.5। पहले 15 सेकंड में गिरी गेंद लौट आती है। न समझौता, न आख़िरी गेंद की बाज़ी।",
+1054: "श्राप खेल के दौरान अचानक आने वाली बाधाएँ हैं (अदृश्य पैडल, अँधेरा, हवा…); जब कोई सक्रिय हो, तोड़ी गई ईंटें ×1.5 अंक देती हैं।",
+1055: "इफ़ेक्ट आवाज़ पृष्ठभूमि संगीत पर असर नहीं डालती।",
+1056: "टच को \"खिसकाकर\" पर रखो तो रैकेट उंगली के नीचे नहीं कूदता, उंगली जितनी खिसके उतना चलता है: बोर्ड में कहीं से भी खेलो, उंगली रैकेट को नहीं ढकती।",
+1057: "चमक कम करने पर संगीत की फ़्लैश बंद हो जाती है, उन्माद मोड के रंग धीरे बदलते हैं और तेज़ झपकना स्थिर रंग बन जाता है।",
+1058: "श्राप समझौता: पहले लेवल में और हर 5 लेवल पर इनाम और क़ीमत वाले तीन कार्ड आते हैं। निर्देशक हर लेवल में बोनस वाला एक छोटा काम जोड़ता है। भूत दौड़ तुम्हारी सबसे अच्छी क्लासिक दौड़ को पारदर्शी प्रतिद्वंद्वी के रूप में दोहराती है।",
+1059: "बॉस चुनने पर ऊपर की 5 पंक्तियाँ उसके लिए रहती हैं।",
+1060: "लिंक से खुला लेवल सीधे एडिटर में आता है।",
 };
 
 // ======================================================================
@@ -12253,7 +12703,7 @@ I18N_DATA.id = {
 311: "Papan peringkat: #{n} ({name})", 312: "klik atau tekan spasi untuk ke menu",
 313: "Volume efek", 314: "Suara pemukul", 315: "Guncangan layar", 316: "Kesulitan", 317: "Kutukan", 318: "Pakta kutukan", 319: "Sutradara",
 320: "Balapan hantu", 321: "Titik ketahanan",
-322: "Kesulitan hanya berlaku di permainan baru. Kutukan adalah rintangan acak saat bermain (pemukul tak terlihat, gelap, angin…); selama ada yang aktif, bata yang hancur memberi poin ×1,5. Volume efek tidak memengaruhi musik latar.",
+322: "Kesulitan hanya berlaku di permainan baru.",
 323: "Tampilan", 324: "Bentuk bola", 325: "Jejak bola", 326: "Pemukul", 327: "Gaya bata", 328: "Warna bata", 329: "Latar",
 330: "Partikel", 331: "Tema otomatis", 332: "Musik", 333: "Efek musik", 334: "Tema sesuai lagu",
 335: "Saat ada musik atau video bersuara di latar, efek bergerak mengikuti ketukan dan frekuensi. Setiap lagu didengarkan 8 detik pertamanya dan, sesuai karakternya (bass, cepat, nada tinggi, tenang, neon), mendapat set efek dan nama sendiri; profilnya disimpan. Pengaturan \"Penuh\" juga menambah kilatan ringan di ketukan — jika kamu peka cahaya, pilih \"Ringan\".",
@@ -12408,7 +12858,7 @@ I18N_DATA.id = {
 740: "▶ Uji",
 741: "Level tersimpanku",
 742: "🔗 Tautan",
-743: "Pilih bata dari palet, lalu klik atau seret di kisi; klik kanan menghapus. ↔ di ujung baris membuatnya bergeser; dengan Cermin, gambarmu dipantulkan ke separuh kanan. Memilih bos menyisakan 5 baris teratas untuknya. Uji coba tidak dihitung untuk rekor dan karier. Level yang dibuka dari tautan langsung dimuat ke editor.",
+743: "Pilih bata dari palet, lalu klik atau seret di kisi; klik kanan menghapus. ↔ di ujung baris membuatnya bergeser; dengan Cermin, gambarmu dipantulkan ke separuh kanan. Uji coba tidak dihitung untuk rekor dan karier.",
 744: "Editor level",
 745: "BBL1:... tempel kode atau tautan level di sini",
 746: "⚡ Beralih ke grafis rendah",
@@ -12417,7 +12867,7 @@ I18N_DATA.id = {
 749: "luncurkan bola: ketuk",
 750: "Kualitas grafis",
 751: "Sentuh",
-752: "Kualitas grafis otomatis pindah sendiri ke rendah kalau game tersendat (partikel lebih sedikit, tanpa jejak dan bayangan). Dengan sentuh \"Geser\", pemukul tidak melompat ke bawah jarimu, tapi bergerak sejauh jarimu menggeser: main dari mana saja di papan tanpa menutupi pemukul.",
+752: "Kualitas grafis otomatis pindah sendiri ke rendah kalau game tersendat (partikel lebih sedikit, tanpa jejak dan bayangan).",
 753: "Otomatis",
 754: "Tinggi",
 755: "Rendah (perangkat lambat)",
@@ -12425,7 +12875,7 @@ I18N_DATA.id = {
 757: "Geser",
 758: "Ramah buta warna",
 759: "Kilatan dan kedipan",
-760: "Ramah buta warna: warna ketahanan bata memakai palet yang tetap terbedakan bagi buta warna (biru muda, kuning, merah vermilion), dan tiap bata menampilkan titik sisa pukulan. Dengan kilatan dikurangi, kilat musik mati, warna MODE GILA berganti pelan, dan kedipan cepat menjadi warna tetap.",
+760: "Ramah buta warna: warna ketahanan bata memakai palet yang tetap terbedakan bagi buta warna (biru muda, kuning, merah vermilion), dan tiap bata menampilkan titik sisa pukulan.",
 
 761: "⚽ KORIDOR CR7",
 762: "ARAH",
@@ -12716,6 +13166,25 @@ I18N_DATA.id = {
 1039: "← → menggerakkan pemukul, spasi meluncurkan bola, P menjeda. Saat jeda, M kembali ke menu utama; di menu, N memulai permainan baru. F: layar penuh, T dan R: ganti tema, V: rekam video. Di menu, pindah dengan tombol panah dan pilih dengan Enter.",
 1040: "Gamepad",
 1041: "Stik kiri menggerakkan pemukul, A meluncurkan bola, Start menjeda, B kembali. Di menu, pindah dengan tombol arah dan pilih dengan A; X memulai permainan baru, Y pindah ke bilah tombol.",
+1042: "Permainan",
+1043: "Suara",
+1044: "Layar",
+1045: "Cadangan",
+1046: "Hari ini",
+1047: "Mode",
+1048: "Level",
+1049: "Lagu",
+1050: "Hantu",
+1051: "Teman",
+1052: "Tema",
+1053: "Berapa lama kamu bertahan dengan satu nyawa? Bola makin lama makin cepat dan poin bernilai ×1,5. Bola yang jatuh dalam 15 detik pertama kembali. Tanpa pakta dan taruhan bola terakhir.",
+1054: "Kutukan adalah rintangan acak saat bermain (pemukul tak terlihat, gelap, angin…); selama ada yang aktif, bata yang hancur memberi poin ×1,5.",
+1055: "Volume efek tidak memengaruhi musik latar.",
+1056: "Dengan sentuh \"Geser\", pemukul tidak melompat ke bawah jarimu, tapi bergerak sejauh jarimu menggeser: main dari mana saja di papan tanpa menutupi pemukul.",
+1057: "Dengan kilatan dikurangi, kilat musik mati, warna MODE GILA berganti pelan, dan kedipan cepat menjadi warna tetap.",
+1058: "Pakta kutukan: di level pertama dan setiap 5 level muncul tiga kartu dengan hadiah dan harga. Sutradara menambahkan tugas bonus kecil di setiap level. Balapan hantu memutar ulang sesi klasik terbaikmu sebagai lawan tembus pandang.",
+1059: "Memilih bos menyisakan 5 baris teratas untuknya.",
+1060: "Level yang dibuka dari tautan langsung dimuat ke editor.",
 };
 
 // ======================================================================
@@ -12793,7 +13262,7 @@ I18N_DATA.vi = {
 311: "Bảng xếp hạng: #{n} ({name})", 312: "bấm hoặc nhấn phím cách để về menu",
 313: "Âm lượng hiệu ứng", 314: "Tiếng vợt", 315: "Rung màn hình", 316: "Độ khó", 317: "Lời nguyền", 318: "Hiệp ước nguyền", 319: "Đạo diễn",
 320: "Lượt bóng ma", 321: "Chấm độ bền",
-322: "Độ khó chỉ áp dụng cho ván mới. Lời nguyền là chướng ngại ngẫu nhiên khi chơi (vợt tàng hình, bóng tối, gió…); khi một lời nguyền đang có hiệu lực, gạch bị phá cho ×1,5 điểm. Âm lượng hiệu ứng không ảnh hưởng nhạc nền.",
+322: "Độ khó chỉ áp dụng cho ván mới.",
 323: "Giao diện", 324: "Hình dạng bóng", 325: "Vệt bóng", 326: "Vợt", 327: "Kiểu gạch", 328: "Màu gạch", 329: "Nền",
 330: "Hạt", 331: "Giao diện tự động", 332: "Âm nhạc", 333: "Hiệu ứng nhạc", 334: "Giao diện theo bài hát",
 335: "Khi phát nhạc hoặc video có tiếng ở nền, hiệu ứng chuyển động theo nhịp và tần số. Mỗi bài hát được nghe trong 8 giây đầu và, tùy tính chất (bass, tốc độ, âm cao, êm, neon), nhận bộ hiệu ứng và tên riêng; hồ sơ được lưu lại. Mức \"Đầy đủ\" có thêm chớp sáng nhẹ theo nhịp — nếu bạn nhạy cảm với ánh sáng, hãy chọn \"Nhẹ\".",
@@ -12948,7 +13417,7 @@ I18N_DATA.vi = {
 740: "▶ Chơi thử",
 741: "Màn đã lưu của tôi",
 742: "🔗 Liên kết",
-743: "Chọn gạch từ bảng rồi bấm hoặc kéo trên lưới; bấm chuột phải để xóa. Nút ↔ cuối hàng làm hàng đó trượt; khi bật Đối xứng, nét vẽ được phản chiếu sang nửa phải. Chọn trùm thì 5 hàng trên cùng dành cho trùm. Lượt chơi thử không tính kỷ lục và sự nghiệp. Màn mở từ liên kết được tải thẳng vào trình chỉnh.",
+743: "Chọn gạch từ bảng rồi bấm hoặc kéo trên lưới; bấm chuột phải để xóa. Nút ↔ cuối hàng làm hàng đó trượt; khi bật Đối xứng, nét vẽ được phản chiếu sang nửa phải. Lượt chơi thử không tính kỷ lục và sự nghiệp.",
 744: "Trình chỉnh màn",
 745: "BBL1:... dán mã hoặc liên kết màn vào đây",
 746: "⚡ Đã chuyển sang đồ họa thấp",
@@ -12957,7 +13426,7 @@ I18N_DATA.vi = {
 749: "phóng bóng: chạm",
 750: "Chất lượng đồ họa",
 751: "Cảm ứng",
-752: "Chất lượng đồ họa tự động sẽ tự chuyển sang thấp nếu trò chơi bị giật (ít hạt hơn, không vệt và bóng). Khi cảm ứng là \"Vuốt\", vợt không nhảy xuống dưới ngón tay mà di chuyển đúng bằng quãng ngón tay trượt: chơi từ bất kỳ đâu trên sân mà ngón tay không che vợt.",
+752: "Chất lượng đồ họa tự động sẽ tự chuyển sang thấp nếu trò chơi bị giật (ít hạt hơn, không vệt và bóng).",
 753: "Tự động",
 754: "Cao",
 755: "Thấp (máy yếu)",
@@ -12965,7 +13434,7 @@ I18N_DATA.vi = {
 757: "Vuốt",
 758: "Thân thiện mù màu",
 759: "Chớp sáng và nhấp nháy",
-760: "Thân thiện mù màu: màu độ bền của gạch lấy từ bảng màu vẫn phân biệt được khi mù màu (xanh nhạt, vàng, đỏ son), và mỗi viên gạch hiện chấm số lần đánh còn lại. Khi giảm chớp sáng, chớp nhạc tắt, màu CHẾ ĐỘ ĐIÊN CUỒNG đổi chậm và nhấp nháy nhanh thành màu cố định.",
+760: "Thân thiện mù màu: màu độ bền của gạch lấy từ bảng màu vẫn phân biệt được khi mù màu (xanh nhạt, vàng, đỏ son), và mỗi viên gạch hiện chấm số lần đánh còn lại.",
 
 761: "⚽ HÀNH LANG CR7",
 762: "HƯỚNG",
@@ -13256,6 +13725,25 @@ I18N_DATA.vi = {
 1039: "← → di chuyển vợt, phím cách phóng bóng, P tạm dừng. Khi tạm dừng, M về menu chính; trong menu, N bắt đầu ván mới. F: toàn màn hình, T và R: đổi giao diện, V: quay video. Trong menu, di chuyển bằng phím mũi tên và chọn bằng Enter.",
 1040: "Tay cầm",
 1041: "Cần trái di chuyển vợt, A phóng bóng, Start tạm dừng, B quay lại. Trong menu, di chuyển bằng phím điều hướng và chọn bằng A; X bắt đầu ván mới, Y chuyển sang thanh nút.",
+1042: "Trò chơi",
+1043: "Âm thanh",
+1044: "Màn hình",
+1045: "Sao lưu",
+1046: "Hôm nay",
+1047: "Chế độ",
+1048: "Màn chơi",
+1049: "Bài hát",
+1050: "Bóng ma",
+1051: "Bạn bè",
+1052: "Giao diện",
+1053: "Bạn trụ được bao lâu với một mạng? Bóng ngày càng nhanh, điểm ×1,5. Bóng rơi trong 15 giây đầu sẽ quay lại. Không có khế ước và cược bóng cuối.",
+1054: "Lời nguyền là chướng ngại ngẫu nhiên khi chơi (vợt tàng hình, bóng tối, gió…); khi một lời nguyền đang có hiệu lực, gạch bị phá cho ×1,5 điểm.",
+1055: "Âm lượng hiệu ứng không ảnh hưởng nhạc nền.",
+1056: "Khi cảm ứng là \"Vuốt\", vợt không nhảy xuống dưới ngón tay mà di chuyển đúng bằng quãng ngón tay trượt: chơi từ bất kỳ đâu trên sân mà ngón tay không che vợt.",
+1057: "Khi giảm chớp sáng, chớp nhạc tắt, màu CHẾ ĐỘ ĐIÊN CUỒNG đổi chậm và nhấp nháy nhanh thành màu cố định.",
+1058: "Hiệp ước nguyền: ở màn đầu và cứ 5 màn lại hiện ba thẻ có phần thưởng và cái giá. Đạo diễn thêm một nhiệm vụ thưởng nhỏ vào mỗi màn. Lượt bóng ma phát lại lượt cổ điển hay nhất của bạn như một đối thủ trong suốt.",
+1059: "Chọn trùm thì 5 hàng trên cùng dành cho trùm.",
+1060: "Màn mở từ liên kết được tải thẳng vào trình chỉnh.",
 };
 
 // ======================================================================
@@ -13333,7 +13821,7 @@ I18N_DATA.zh = {
 311: "排行榜：第 {n} 名（{name}）", 312: "点击或按空格返回菜单",
 313: "音效音量", 314: "球拍音效", 315: "屏幕震动", 316: "难度", 317: "诅咒", 318: "诅咒契约", 319: "导演",
 320: "幽灵赛跑", 321: "耐久点",
-322: "难度只在新游戏中生效。诅咒是游戏中随机出现的障碍（隐形球拍、黑暗、大风……）；诅咒生效期间，击碎的砖块得分 ×1.5。音效音量不影响背景音乐。",
+322: "难度只在新游戏中生效。",
 323: "外观", 324: "球的形状", 325: "球的拖尾", 326: "球拍", 327: "砖块风格", 328: "砖块颜色", 329: "背景",
 330: "粒子", 331: "自动主题", 332: "音乐", 333: "音乐效果", 334: "按歌曲定制主题",
 335: "背景播放音乐或有声视频时，效果会随节拍和频率变化。每首歌会听取前 8 秒，并按其风格（低音、速度、高音、舒缓、霓虹）获得专属的效果组合和名字；配置会被保存。“完整”档还会随节拍轻微闪光——如果你对光敏感，请选择“轻度”。",
@@ -13488,7 +13976,7 @@ I18N_DATA.zh = {
 740: "▶ 试玩",
 741: "我保存的关卡",
 742: "🔗 链接",
-743: "从调色板选一种砖，然后在网格上点击或拖动；右键擦除。行末的 ↔ 让这一行滑动；开启镜像时，画的内容会映到右半边。选择首领后，最上面 5 行留给首领。试玩不计入纪录和生涯。从链接打开的关卡会直接载入编辑器。",
+743: "从调色板选一种砖，然后在网格上点击或拖动；右键擦除。行末的 ↔ 让这一行滑动；开启镜像时，画的内容会映到右半边。试玩不计入纪录和生涯。",
 744: "关卡编辑器",
 745: "BBL1:... 在这里粘贴关卡代码或链接",
 746: "⚡ 已切换到低画质",
@@ -13497,7 +13985,7 @@ I18N_DATA.zh = {
 749: "发球：点击",
 750: "画质",
 751: "触控",
-752: "自动画质会在游戏卡顿时自动切到低画质（粒子更少，没有拖尾和阴影）。触控设为“滑动”时，球拍不会跳到手指下，而是随手指滑动的距离移动：在画面任何位置都能操作，手指不会挡住球拍。",
+752: "自动画质会在游戏卡顿时自动切到低画质（粒子更少，没有拖尾和阴影）。",
 753: "自动",
 754: "高",
 755: "低（慢设备）",
@@ -13505,7 +13993,7 @@ I18N_DATA.zh = {
 757: "滑动",
 758: "色盲友好",
 759: "闪光与闪烁",
-760: "色盲友好：砖块耐久颜色改用色盲也能分辨的配色（浅蓝、黄、朱红），每块砖都显示剩余击打点。减弱闪光后，音乐闪光关闭，狂热模式颜色缓慢变化，快速闪烁变成固定颜色。",
+760: "色盲友好：砖块耐久颜色改用色盲也能分辨的配色（浅蓝、黄、朱红），每块砖都显示剩余击打点。",
 
 761: "⚽ CR7走廊",
 762: "方向",
@@ -13796,6 +14284,25 @@ I18N_DATA.zh = {
 1039: "← → 移动球拍，空格发球，P 暂停。暂停时按 M 返回主菜单；在菜单中按 N 开始新游戏。F：全屏，T 和 R：更换主题，V：录制视频。在菜单中用方向键移动，按 Enter 选择。",
 1040: "手柄",
 1041: "左摇杆移动球拍，A 发球，Start 暂停，B 返回。在菜单中用方向键移动，按 A 选择；X 开始新游戏，Y 跳到按钮栏。",
+1042: "游戏",
+1043: "声音",
+1044: "屏幕",
+1045: "备份",
+1046: "今天",
+1047: "模式",
+1048: "关卡",
+1049: "歌曲",
+1050: "幽灵",
+1051: "好友",
+1052: "主题",
+1053: "只有一条命，你能坚持多久？球会越来越快，得分 ×1.5。前 15 秒内掉落的球会回来。没有契约和最后一球赌注。",
+1054: "诅咒是游戏中随机出现的障碍（隐形球拍、黑暗、大风……）；诅咒生效期间，击碎的砖块得分 ×1.5。",
+1055: "音效音量不影响背景音乐。",
+1056: "触控设为“滑动”时，球拍不会跳到手指下，而是随手指滑动的距离移动：在画面任何位置都能操作，手指不会挡住球拍。",
+1057: "减弱闪光后，音乐闪光关闭，狂热模式颜色缓慢变化，快速闪烁变成固定颜色。",
+1058: "诅咒契约：第一关以及每隔 5 关会出现三张有奖励也有代价的卡片。导演会给每一关加上一个有奖励的小任务。幽灵赛跑会把你最好的一局经典模式重放为半透明的对手。",
+1059: "选择首领后，最上面 5 行留给首领。",
+1060: "从链接打开的关卡会直接载入编辑器。",
 };
 
 // ======================================================================
@@ -13873,7 +14380,7 @@ I18N_DATA.ja = {
 311: "ランキング：{n}位（{name}）", 312: "クリックかスペースでメニューへ",
 313: "効果音の音量", 314: "パドルの音", 315: "画面の揺れ", 316: "難易度", 317: "呪い", 318: "呪いの契約", 319: "ディレクター",
 320: "ゴーストラン", 321: "耐久ドット",
-322: "難易度は新しいゲームから適用されます。呪いはプレイ中にランダムに来る妨害です（見えないパドル、暗闇、風…）。呪いが続いている間、壊したブロックは×1.5点になります。効果音の音量はBGMには影響しません。",
+322: "難易度は新しいゲームから適用されます。",
 323: "見た目", 324: "ボールの形", 325: "ボールの軌跡", 326: "パドル", 327: "ブロックのスタイル", 328: "ブロックの色", 329: "背景",
 330: "パーティクル", 331: "自動テーマ", 332: "音楽", 333: "音楽エフェクト", 334: "曲ごとのテーマ",
 335: "背景に音楽や音声付き動画を流すと、エフェクトがビートや周波数に合わせて動きます。各曲は最初の8秒を聴き取り、曲の性格（低音、スピード、高音、穏やか、ネオン）に応じて専用のエフェクトと名前が付きます。プロファイルは保存されます。「フル」ではビートに合わせた軽いフラッシュも入ります — 光に敏感な方は「ライト」を選んでください。",
@@ -14028,7 +14535,7 @@ I18N_DATA.ja = {
 740: "▶ テスト",
 741: "保存したステージ",
 742: "🔗 リンク",
-743: "パレットからブロックを選び、グリッドをクリックまたはドラッグ。右クリックで消去。段の端の ↔ でその段が左右に動きます。ミラーをオンにすると描いた内容が右半分に反転コピーされます。ボスを選ぶと上の5段はボス用になります。テストプレイは記録とキャリアに数えません。リンクから開いたステージはそのままエディターに読み込まれます。",
+743: "パレットからブロックを選び、グリッドをクリックまたはドラッグ。右クリックで消去。段の端の ↔ でその段が左右に動きます。ミラーをオンにすると描いた内容が右半分に反転コピーされます。テストプレイは記録とキャリアに数えません。",
 744: "ステージエディター",
 745: "BBL1:... ステージコードかリンクをここに貼り付け",
 746: "⚡ 低画質に切り替えました",
@@ -14037,7 +14544,7 @@ I18N_DATA.ja = {
 749: "ボール発射：タップ",
 750: "画質",
 751: "タッチ",
-752: "画質を自動にすると、ゲームがカクつくと自動で低画質に切り替わります（パーティクル減、軌跡と影なし）。タッチを「スワイプ」にすると、パドルは指の下に飛ばず、指が動いた分だけ動きます。画面のどこからでも操作でき、指でパドルが隠れません。",
+752: "画質を自動にすると、ゲームがカクつくと自動で低画質に切り替わります（パーティクル減、軌跡と影なし）。",
 753: "自動",
 754: "高",
 755: "低（遅い端末）",
@@ -14045,7 +14552,7 @@ I18N_DATA.ja = {
 757: "スワイプ",
 758: "色覚サポート",
 759: "フラッシュと点滅",
-760: "色覚サポート：ブロックの耐久色を色覚特性があっても見分けやすい配色（水色・黄・朱色）にし、各ブロックに残り打数の点を表示します。フラッシュを控えめにすると、音楽のフラッシュが消え、フィーバーモードの色がゆっくり変わり、速い点滅は一定の色になります。",
+760: "色覚サポート：ブロックの耐久色を色覚特性があっても見分けやすい配色（水色・黄・朱色）にし、各ブロックに残り打数の点を表示します。",
 
 761: "⚽ CR7回廊",
 762: "方向",
@@ -14336,6 +14843,25 @@ I18N_DATA.ja = {
 1039: "← → でパドルを動かし、スペースで発射、P で一時停止。一時停止中は M でメインメニューへ、メニューでは N で新しいゲーム。F：全画面、T と R：テーマ変更、V：動画を録画。メニューでは矢印キーで移動し、Enter で決定します。",
 1040: "コントローラー",
 1041: "左スティックでパドルを動かし、A で発射、Start で一時停止、B で戻ります。メニューでは十字キーで移動し、A で決定。X で新しいゲーム、Y でボタンの列へ移ります。",
+1042: "ゲーム",
+1043: "サウンド",
+1044: "画面",
+1045: "バックアップ",
+1046: "今日",
+1047: "モード",
+1048: "ステージ",
+1049: "曲",
+1050: "ゴースト",
+1051: "フレンド",
+1052: "テーマ",
+1053: "ライフ1つでどこまで耐えられる？ボールはどんどん速くなり、得点は×1.5。最初の15秒で落としたボールは戻ってくる。契約とラストボールの賭けはありません。",
+1054: "呪いはプレイ中にランダムに来る妨害です（見えないパドル、暗闇、風…）。呪いが続いている間、壊したブロックは×1.5点になります。",
+1055: "効果音の音量はBGMには影響しません。",
+1056: "タッチを「スワイプ」にすると、パドルは指の下に飛ばず、指が動いた分だけ動きます。画面のどこからでも操作でき、指でパドルが隠れません。",
+1057: "フラッシュを控えめにすると、音楽のフラッシュが消え、フィーバーモードの色がゆっくり変わり、速い点滅は一定の色になります。",
+1058: "呪いの契約：最初のステージと5ステージごとに、報酬と代償のあるカードが3枚出る。ディレクターは各ステージにボーナス付きの小さな課題を加える。ゴーストランは自己ベストのクラシックランを半透明のライバルとして再生する。",
+1059: "ボスを選ぶと上の5段はボス用になります。",
+1060: "リンクから開いたステージはそのままエディターに読み込まれます。",
 };
 
 // ======================================================================
@@ -14413,7 +14939,7 @@ I18N_DATA.ko = {
 311: "순위표: {n}위 ({name})", 312: "클릭하거나 스페이스를 눌러 메뉴로",
 313: "효과음 볼륨", 314: "패들 소리", 315: "화면 흔들림", 316: "난이도", 317: "저주", 318: "저주 계약", 319: "감독",
 320: "유령 런", 321: "내구도 점",
-322: "난이도는 새 게임부터 적용됩니다. 저주는 플레이 중 무작위로 오는 방해 요소입니다(투명 패들, 암흑, 바람…). 저주가 걸려 있는 동안 부순 벽돌은 점수 ×1.5입니다. 효과음 볼륨은 배경 음악에 영향을 주지 않습니다.",
+322: "난이도는 새 게임부터 적용됩니다.",
 323: "외형", 324: "공 모양", 325: "공 궤적", 326: "패들", 327: "벽돌 스타일", 328: "벽돌 색", 329: "배경",
 330: "파티클", 331: "자동 테마", 332: "음악", 333: "음악 효과", 334: "곡별 테마",
 335: "배경에 음악이나 소리가 있는 동영상을 틀면 효과가 비트와 주파수에 맞춰 움직입니다. 곡마다 처음 8초를 듣고 그 성격(베이스, 속도, 고음, 잔잔함, 네온)에 따라 고유한 효과 세트와 이름을 붙이며, 프로필은 저장됩니다. \"전체\"에서는 비트에 맞춘 약한 번쩍임도 있으니, 빛에 민감하다면 \"약하게\"를 고르세요.",
@@ -14568,7 +15094,7 @@ I18N_DATA.ko = {
 740: "▶ 테스트",
 741: "저장한 스테이지",
 742: "🔗 링크",
-743: "팔레트에서 벽돌을 고른 뒤 격자를 클릭하거나 드래그하세요. 오른쪽 클릭은 지웁니다. 줄 끝의 ↔는 그 줄을 좌우로 움직이게 합니다. 미러를 켜면 그린 내용이 오른쪽 절반에 대칭으로 복사됩니다. 보스를 고르면 위쪽 5줄은 보스 자리입니다. 테스트 플레이는 기록과 커리어에 반영되지 않습니다. 링크로 연 스테이지는 바로 에디터에 불러옵니다.",
+743: "팔레트에서 벽돌을 고른 뒤 격자를 클릭하거나 드래그하세요. 오른쪽 클릭은 지웁니다. 줄 끝의 ↔는 그 줄을 좌우로 움직이게 합니다. 미러를 켜면 그린 내용이 오른쪽 절반에 대칭으로 복사됩니다. 테스트 플레이는 기록과 커리어에 반영되지 않습니다.",
 744: "스테이지 에디터",
 745: "BBL1:... 스테이지 코드나 링크를 여기에 붙여 넣으세요",
 746: "⚡ 낮은 그래픽으로 전환됨",
@@ -14577,7 +15103,7 @@ I18N_DATA.ko = {
 749: "공 발사: 터치",
 750: "그래픽 품질",
 751: "터치",
-752: "그래픽 품질을 자동으로 두면 게임이 끊길 때 저절로 낮은 품질로 바뀝니다(파티클 감소, 잔상과 그림자 없음). 터치를 \"스와이프\"로 두면 패들이 손가락 아래로 튀지 않고 손가락이 미끄러진 만큼만 움직입니다. 화면 어디서든 조작할 수 있고 손가락이 패들을 가리지 않습니다.",
+752: "그래픽 품질을 자동으로 두면 게임이 끊길 때 저절로 낮은 품질로 바뀝니다(파티클 감소, 잔상과 그림자 없음).",
 753: "자동",
 754: "높음",
 755: "낮음(느린 기기)",
@@ -14585,7 +15111,7 @@ I18N_DATA.ko = {
 757: "스와이프",
 758: "색맹 친화",
 759: "번쩍임과 깜빡임",
-760: "색맹 친화: 벽돌 내구도 색을 색각 이상에서도 구분되는 팔레트(하늘색, 노랑, 주홍)로 그리고, 모든 벽돌에 남은 타격 점을 표시합니다. 번쩍임을 줄이면 음악 플래시가 꺼지고, 광란 모드 색이 천천히 바뀌며, 빠른 깜빡임은 고정 색이 됩니다.",
+760: "색맹 친화: 벽돌 내구도 색을 색각 이상에서도 구분되는 팔레트(하늘색, 노랑, 주홍)로 그리고, 모든 벽돌에 남은 타격 점을 표시합니다.",
 
 761: "⚽ CR7 회랑",
 762: "방향",
@@ -14876,6 +15402,25 @@ I18N_DATA.ko = {
 1039: "← → 로 패들을 움직이고, 스페이스로 공을 쏘고, P로 일시정지합니다. 일시정지 중에는 M으로 메인 메뉴로 가고, 메뉴에서는 N으로 새 게임을 시작합니다. F: 전체 화면, T와 R: 테마 바꾸기, V: 영상 녹화. 메뉴에서는 화살표로 이동하고 Enter로 선택하세요.",
 1040: "게임패드",
 1041: "왼쪽 스틱으로 패들을 움직이고, A로 공을 쏘고, Start로 일시정지, B로 뒤로 갑니다. 메뉴에서는 방향 버튼으로 이동하고 A로 선택하세요. X는 새 게임, Y는 버튼 줄로 이동합니다.",
+1042: "게임",
+1043: "소리",
+1044: "화면",
+1045: "백업",
+1046: "오늘",
+1047: "모드",
+1048: "스테이지",
+1049: "곡",
+1050: "유령",
+1051: "친구",
+1052: "테마",
+1053: "목숨 하나로 얼마나 버틸 수 있을까? 공이 점점 빨라지고 점수는 ×1.5야. 처음 15초 안에 떨어진 공은 돌아와. 계약과 마지막 공 내기는 없어요.",
+1054: "저주는 플레이 중 무작위로 오는 방해 요소입니다(투명 패들, 암흑, 바람…). 저주가 걸려 있는 동안 부순 벽돌은 점수 ×1.5입니다.",
+1055: "효과음 볼륨은 배경 음악에 영향을 주지 않습니다.",
+1056: "터치를 \"스와이프\"로 두면 패들이 손가락 아래로 튀지 않고 손가락이 미끄러진 만큼만 움직입니다. 화면 어디서든 조작할 수 있고 손가락이 패들을 가리지 않습니다.",
+1057: "번쩍임을 줄이면 음악 플래시가 꺼지고, 광란 모드 색이 천천히 바뀌며, 빠른 깜빡임은 고정 색이 됩니다.",
+1058: "저주 계약: 첫 스테이지와 5스테이지마다 보상과 대가가 있는 카드 세 장이 나와. 감독은 스테이지마다 보너스가 걸린 작은 과제를 더해. 유령 런은 네 최고의 클래식 런을 반투명한 라이벌로 다시 보여 줘.",
+1059: "보스를 고르면 위쪽 5줄은 보스 자리입니다.",
+1060: "링크로 연 스테이지는 바로 에디터에 불러옵니다.",
 };
 
 // ======================================================================
@@ -15121,30 +15666,42 @@ const parseOpts = s => s.split("|").map(p => {
   return [v === "true" ? true : v === "false" ? false : isNaN(v) ? v : +v, tr(label ?? v)];   // seçenek yazıları çevrilir (tools/i18n.mjs opts dizgelerini de okur)
 });
 const SETTING_ROWS = [
-  { key: "fxVol", label: tr("Efekt sesi"), range: [0, 100], def: 100 },
-  { key: "paddleSound", label: tr("Raket sesi"), def: "random", preview: true,
-    opts: "random:🎲 Rastgele|pop:Pop|bip:Bip|lazer:Lazer|tik:Tık|bas:Bas|zil:Zil|boing:Boing|pluck:Pluck|8bit:8-bit" },
-  { key: "shake", label: tr("Ekran sarsıntısı"), def: matchMedia("(prefers-reduced-motion: reduce)").matches ? "azaltilmis" : "acik",
-    opts: "acik:Açık|azaltilmis:Azaltılmış|kapali:Kapalı" },
+  { tab: "🎮", name: tr("Oyun") },
   { key: "difficulty", label: tr("Zorluk"), def: "normal", opts: "kolay:Kolay|normal:Orta|zor:Zor" },
+  { note: tr("Zorluk yalnızca yeni oyunda uygulanır.") },
   { key: "gameSpeed", label: tr("Oyun hızı"), def: 1, opts: "1:Normal|0.85:Biraz yavaş|0.7:Yavaş|0.55:Çok yavaş" },
   { note: tr("Oyun hızı her şeyi yavaşlatır: top, boss ve kapsüller; raketin hızı düşmez. Puan aynı oranda azalır, bölüm süresi rekora yazılmaz. Günlük, haftalık ve kapışmada geçerli değildir.") },
   { key: "hazards", label: tr("Lanetler"), def: "normal", opts: "kapali:Kapalı|az:Az|normal:Normal|kabus:Kâbus" },
+  { note: tr("Lanetler oyun sırasında rastgele gelen engellerdir (görünmez raket, karanlık, rüzgar…); aktifken kırılan tuğlalar ×1.5 puan verir.") },
   { key: "pacts", label: tr("Lanet Paktı"), def: "acik", opts: "acik:Açık|kapali:Kapalı" },
   { key: "director", label: tr("Dramaturg"), def: "acik", opts: "acik:Açık|kapali:Kapalı" },
   { key: "ghost", label: tr("Hayalet koşu"), def: "acik", opts: "acik:Açık|kapali:Kapalı" },
-  { key: "hpDots", label: tr("HP noktacıkları"), def: false, opts: "false:Kapalı|true:Açık" },
-  { key: "gfx", label: tr("Grafik kalitesi"), def: "oto", opts: "oto:Otomatik|yuksek:Yüksek|dusuk:Düşük (yavaş cihaz)" },
-  { key: "colorblind", label: tr("Renk körü dostu"), def: "kapali", opts: "kapali:Kapalı|acik:Açık" },
-  { key: "flashes", label: tr("Parlama ve yanıp sönme"), def: matchMedia("(prefers-reduced-motion: reduce)").matches ? "azaltilmis" : "normal",
-    opts: "normal:Normal|azaltilmis:Azaltılmış" },
+  { note: tr("Lanet Paktı açıkken ilk bölümde ve her 5 bölümde bir ödülü ve bedeli olan üç kart çıkar. Dramaturg her bölüme ödüllü küçük bir görev koyar. Hayalet koşu, en iyi klasik koşunu yarı saydam rakip olarak yanında oynatır.") },
   { key: "touch", label: tr("Dokunmatik"), def: "mutlak", opts: "mutlak:Parmağı izler|goreli:Kaydırarak" },
+  { note: tr("Dokunmatikte \"Kaydırarak\" seçilirse raket parmağın altına zıplamaz, parmağın kaydığı kadar gider: tuvalin her yerinden oynanır, parmak raketi örtmez.") },
   { key: "padSpeed", label: tr("Raket hızı (klavye, kol, kaydırma)"), def: "normal", opts: "yavas:Yavaş|normal:Normal|hizli:Hızlı|cokhizli:Çok hızlı" },
   { key: "haptics", label: tr("Titreşim"), def: matchMedia("(prefers-reduced-motion: reduce)").matches ? "kapali" : "acik", opts: "acik:Açık|kapali:Kapalı" },
-  { note: tr("Renk körü dostu: tuğla dayanıklılık renkleri renk körlüğünde de ayırt edilen bir paletle (açık mavi, sarı, kızıl) çizilir ve her tuğlada kalan vuruş noktacıkları görünür. Parlama azaltılınca müzik flaşı kapanır, ÇILGIN MOD renkleri yavaş döner, hızlı yanıp sönmeler sabit renge döner.") },
-  { note: tr("Otomatik grafik kalitesi oyun takılırsa kendiliğinden düşük kaliteye geçer (daha az parçacık, iz ve gölge yok). Dokunmatikte \"Kaydırarak\" seçilirse raket parmağın altına zıplamaz, parmağın kaydığı kadar gider: tuvalin her yerinden oynanır, parmak raketi örtmez.") },
-  { note: tr("Zorluk yalnızca yeni oyunda uygulanır. Lanetler oyun sırasında rastgele gelen engellerdir (görünmez raket, karanlık, rüzgar…); aktifken kırılan tuğlalar ×1.5 puan verir. Efekt sesi arka plan müziğini etkilemez.") },
-  { head: tr("Görünüm"), box: "looks" },
+  { tab: "🔊", name: tr("Ses") },
+  { key: "fxVol", label: tr("Efekt sesi"), range: [0, 100], def: 100 },
+  { note: tr("Efekt sesi arka plan müziğini etkilemez.") },
+  { key: "paddleSound", label: tr("Raket sesi"), def: "random", preview: true,
+    opts: "random:🎲 Rastgele|pop:Pop|bip:Bip|lazer:Lazer|tik:Tık|bas:Bas|zil:Zil|boing:Boing|pluck:Pluck|8bit:8-bit" },
+  { key: "tune", label: tr("Oyun müziği"), def: "kapali", opts: "kapali:Kapalı|kisik:Kısık|acik:Normal" },
+  { key: "musicFx", label: tr("Müzik efektleri"), def: "tam", opts: "kapali:Kapalı|hafif:Hafif|tam:Tam" },
+  { key: "songTheme", label: tr("Şarkıya özel tema"), def: "kapali", opts: "kapali:Kapalı|acik:Açık" },
+  { note: tr("Arka plana müzik ya da sesli video koyunca efektler vuruşa ve frekanslara göre oynar. Her şarkı ilk 8 saniyede dinlenip karakterine göre (bas, hız, tiz, sakin, neon) kendi efekt setini ve adını alır; profil kaydedilir. \"Tam\" ayarında hafif vuruş flaşı da vardır, ışığa duyarlıysan \"Hafif\"i seç.") },
+  { tab: "👁️", name: tr("Ekran") },
+  { key: "shake", label: tr("Ekran sarsıntısı"), def: matchMedia("(prefers-reduced-motion: reduce)").matches ? "azaltilmis" : "acik",
+    opts: "acik:Açık|azaltilmis:Azaltılmış|kapali:Kapalı" },
+  { key: "flashes", label: tr("Parlama ve yanıp sönme"), def: matchMedia("(prefers-reduced-motion: reduce)").matches ? "azaltilmis" : "normal",
+    opts: "normal:Normal|azaltilmis:Azaltılmış" },
+  { note: tr("Parlama azaltılınca müzik flaşı kapanır, ÇILGIN MOD renkleri yavaş döner, hızlı yanıp sönmeler sabit renge döner.") },
+  { key: "colorblind", label: tr("Renk körü dostu"), def: "kapali", opts: "kapali:Kapalı|acik:Açık" },
+  { note: tr("Renk körü dostu: tuğla dayanıklılık renkleri renk körlüğünde de ayırt edilen bir paletle (açık mavi, sarı, kızıl) çizilir ve her tuğlada kalan vuruş noktacıkları görünür.") },
+  { key: "hpDots", label: tr("HP noktacıkları"), def: false, opts: "false:Kapalı|true:Açık" },
+  { key: "gfx", label: tr("Grafik kalitesi"), def: "oto", opts: "oto:Otomatik|yuksek:Yüksek|dusuk:Düşük (yavaş cihaz)" },
+  { note: tr("Otomatik grafik kalitesi oyun takılırsa kendiliğinden düşük kaliteye geçer (daha az parçacık, iz ve gölge yok).") },
+  { tab: "🎨", name: tr("Görünüm"), box: "looks" },
   { key: "ballShape", look: true, label: tr("Top şekli"), def: "daire", opts: "daire:● Daire|kare:■ Kare|elmas:◆ Elmas|yildiz:★ Yıldız|halka:○ Halka" },
   { key: "trail", look: true, label: tr("Top izi"), def: "normal", opts: "normal:Normal|uzun:Uzun|gokkusagi:Gökkuşağı|kapali:Kapalı" },
   { key: "paddleStyle", look: true, label: tr("Raket"), def: "yuvarlak", opts: "yuvarlak:Parlak|koseli:Köşeli|neon:Neon|gokkusagi:Gökkuşağı" },
@@ -15154,11 +15711,6 @@ const SETTING_ROWS = [
   { key: "bgFx", look: true, label: tr("Arka plan"), def: "yildiz", opts: "yildiz:Yıldızlar|kar:Kar|kabarcik:Kabarcık|matrix:Matrix|izgara:Synthwave ızgara|kapali:Kapalı" },
   { key: "particles", look: true, label: tr("Parçacık"), def: "normal", opts: "az:Az|normal:Normal|cok:Çok|asiri:Aşırı" },
   { key: "autoTheme", look: true, label: tr("Otomatik tema"), def: "kapali", opts: "kapali:Kapalı|bolum:Her bölümde yeni rastgele tema" },
-  { head: tr("Müzik") },
-  { key: "tune", label: tr("Oyun müziği"), def: "kapali", opts: "kapali:Kapalı|kisik:Kısık|acik:Normal" },
-  { key: "musicFx", label: tr("Müzik efektleri"), def: "tam", opts: "kapali:Kapalı|hafif:Hafif|tam:Tam" },
-  { key: "songTheme", label: tr("Şarkıya özel tema"), def: "kapali", opts: "kapali:Kapalı|acik:Açık" },
-  { note: tr("Arka plana müzik ya da sesli video koyunca efektler vuruşa ve frekanslara göre oynar. Her şarkı ilk 8 saniyede dinlenip karakterine göre (bas, hız, tiz, sakin, neon) kendi efekt setini ve adını alır; profil kaydedilir. \"Tam\" ayarında hafif vuruş flaşı da vardır, ışığa duyarlıysan \"Hafif\"i seç.") },
 ];
 const settings = {}, OPT = {};
 for (const row of SETTING_ROWS) if (row.key) {
@@ -20008,7 +20560,7 @@ const bestOf = n => (n ? "🏆 " + fmtNum(n) : ""), bareIcon = s => s.replace("\
 const MENU_CARDS = [             // info: rekor ya da ilerleme; hot: bugün yapılacak bir şey var
   { icon: "🗺️", title: N_("🗺️ Kampanya"), color: "#4cc9f0", info: () => "★ " + localDigits(campTotalStars() + "/" + CAMP_STARS), act: () => togglePanel(campaignPanel, renderCampaignUI) },
   { icon: "☀️", title: N_("☀️ Günlük"), color: "#ffd166", info: () => (dailyUsed() ? "✓ " + fmtNum(daily.score) : bestOf(daily.best)), hot: () => !dailyUsed() && career.stats.games > 0,
-    act: () => togglePanel(challengePanel, renderChallenge) },        // tek deneme: önce kurallarını gör
+    act: () => { challengePanel.showTab(0); togglePanel(challengePanel, renderChallenge); } },        // tek deneme: önce kurallarını gör
   { icon: "⚔️", title: N_("⚔ Rekabet"), color: "#b388eb", info: () => tierTag(career.lp), act: () => togglePanel(versusPanel, refreshVersusUI) },
   { icon: "🔥", title: N_("🔥 Hayatta Kalma"), color: "#ff6b35", info: () => bestOf(modeBest("kalma")), act: startSurvival },
   { icon: "👹", title: N_("👹 Boss Koşusu"), color: "#ff4d6d", info: () => (rush.best ? "☠ " + localDigits(rush.best + "/" + RUSH.length) : ""), act: startRush },
@@ -20833,6 +21385,31 @@ function setupPanel(panel, title) {
     el("button", { className: "panel-x", textContent: "✕", title: tr("Kapat (Esc)"), onclick: closePanels })));
   panels.push(panel);
 }
+// Uzun panel sekmelere bölünür: .tab kutuları, adları sırayla [simge, ad]. Sekme düğmeleri başlıkta sabit durur, yalnız açık kutu kayar
+// (kutu tekse sekmeler onu paylaşır; onShow içeriğini yeniler)
+function setupTabs(panel, names, onShow) {
+  const boxes = [...panel.querySelectorAll(":scope > .tab")], bar = el("div", { className: "tabs" });
+  bar.setAttribute("role", "tablist");
+  names.forEach(([icon, name], i) => {
+    const b = bar.appendChild(el("button", { type: "button", id: panel.id + "-tab" + i, onclick: () => panel.showTab(i) }, el("span", { textContent: icon }), name)), box = boxes[i] || boxes[0];
+    b.setAttribute("role", "tab");
+    box.id = box.id || panel.id + "-box" + i;
+    b.setAttribute("aria-controls", box.id);
+    box.setAttribute("role", "tabpanel");
+  });
+  panel.classList.add("tabbed");
+  panel.querySelector(".panel-x").before(bar);
+  panel.showTab = n => {
+    panel.tab = n = (n + names.length) % names.length;
+    calmAll();
+    [...bar.children].forEach((b, i) => { b.classList.toggle("active", i === n); b.setAttribute("aria-selected", i === n); });
+    boxes.forEach((box, i) => { box.hidden = !!boxes[1] && i !== n; });
+    (boxes[n] || boxes[0]).setAttribute("aria-labelledby", bar.children[n].id);
+    if (!boxes[1]) boxes[0].scrollTop = 0;
+    if (onShow) onShow(n);
+  };
+  panel.showTab(0);
+}
 // Klavyeyle mi geziliyor? Fareyle basılan düğmede odak kalmaz: yoksa boşluk topu fırlatmak yerine o düğmeye yeniden basar
 let kbNav = false;
 document.addEventListener("pointerdown", () => { kbNav = false; }, true);
@@ -20867,21 +21444,17 @@ function togglePanel(panel, onOpen) {
   // Odak panelin ilk denetimine geçer (✕ düğmesi değil, içerik; yazı kutusu da değil: telefonda ekran klavyesi paneli örtüyordu)
   if (opener && opener !== document.body && opener.matches && opener.matches("button")) {
     panelOpener = opener;
-    const f = focusables(panel).filter(e => !e.classList.contains("panel-x") && !isTextBox(e));
-    (f[0] || panel.querySelector(".panel-x")).focus();
+    const f = focusables(panel).filter(e => !e.closest(".panel-head") && !isTextBox(e));
+    (f[0] || panel.querySelector(".tabs .active") || panel.querySelector(".panel-x")).focus();
   }
 }
 backdrop.addEventListener("click", closePanels);
 
 // --- Seçenek satırları (ayarlar ve rekabet paneli): her seçenek bir düğme, etkin olan vurgulu ---
 function buildRows(container, rows, target, onChange) {
-  let box = container;           // box: başlığın satırları kendi kutusunda durur (önizleme o kutu boyunca üstte kalır)
+  let box = container;           // box: her sekmenin satırları kendi kutusunda durur
   for (const row of rows) {
-    if (row.head) {
-      container.append(el("div", { className: "sethead", textContent: row.head }));
-      box = row.box ? container.appendChild(el("div", { id: row.box })) : container;
-      continue;
-    }
+    if (row.tab) { box = container.appendChild(el("div", { className: "tab", id: row.box || "" })); continue; }
     if (row.note) { box.append(el("div", { className: "setnote", textContent: row.note })); continue; }
     const line = el("div", { className: "setrow" }, el("span", { className: "label", textContent: row.label }));
     if (row.range) {
@@ -20939,11 +21512,6 @@ refreshThemeButton();
 
 // --- Ayarlar paneli: SETTING_ROWS tablosundan üretilir ---
 setupPanel(settingsPanel, tr("⚙️ Ayarlar"));
-// Dil seçimi: değişince sayfa seçilen dilde yeniden yüklenir
-settingsPanel.append(el("div", { className: "setrow" },
-  el("span", { className: "label", textContent: "🌐 " + tr("Dil") + (LANG === "en" ? "" : " · Language") }),
-  el("select", { id: "langsel", onchange: e => setLang(e.target.value) },
-    ...LANGS.map(l => el("option", { value: l.code, textContent: l.name, selected: l.code === LANG, lang: l.code, dir: l.rtl ? "rtl" : "ltr" })))));
 buildRows(settingsPanel, SETTING_ROWS, settings, row => {
   tryLook(null);
   saveSettings();
@@ -20953,12 +21521,18 @@ buildRows(settingsPanel, SETTING_ROWS, settings, row => {
   if (row.key === "gfx" && typeof applyGfx === "function") { Object.assign(perf, { step: 0, keep: 0, done: false, slowFor: 0 }); applyGfx(); }     // "Otomatik" yeniden seçilince baştan ölçer
   if (row.preview) playPaddleSound();   // raket sesi önizlemesi
 });
-settingsPanel.append(el("div", { className: "setrow" }, el("button", { id: "resetlooks", textContent: tr("Görünümü varsayılana döndür"), onclick: () => {
+// Dil seçimi: değişince sayfa seçilen dilde yeniden yüklenir
+settingsPanel.querySelector(".tab").prepend(el("div", { className: "setrow" },
+  el("span", { className: "label", textContent: "🌐 " + tr("Dil") + (LANG === "en" ? "" : " · Language") }),
+  el("select", { id: "langsel", onchange: e => setLang(e.target.value) },
+    ...LANGS.map(l => el("option", { value: l.code, textContent: l.name, selected: l.code === LANG, lang: l.code, dir: l.rtl ? "rtl" : "ltr" })))));
+$("looks").append(el("div", { className: "setrow" }, el("button", { id: "resetlooks", textContent: tr("Görünümü varsayılana döndür"), onclick: () => {
   for (const k in LOOKS) settings[k] = LOOKS[k][0];
   saveSettings();
   refreshRows(settingsPanel, settings);
   initStars();
 } })));
+setupTabs(settingsPanel, SETTING_ROWS.filter(row => row.tab).map(row => [row.tab, row.name]));
 
 // --- Görünüm önizlemesi: seçilen ya da denenen kilitli top, iz, raket ve tuğla, oyundaki ölçüsüyle ---
 const lookCanvas = el("canvas", {}), lookCtx = lookCanvas.getContext("2d"), lookNote = el("div", { className: "setnote" });
@@ -21016,6 +21590,7 @@ function drawLooks(dt) {        // her karede; panel kapalıyken ya da kutu gör
 
 // --- Tema stüdyosu: galeri, rastgele öneriler, renk düzenleyici, kaydet/sil, paylaşım kodu ---
 setupPanel(themePanel, tr("🖌️ Tema stüdyosu"));
+setupTabs(themePanel, [["🎨", tr("Temalar")], ["✏️", tr("Düzenle")]]);
 const themeGrid = $("themegrid"), suggestGrid = $("suggestgrid"), thColors = $("th-colors"), thName = $("th-name"), thCode = $("th-code"), thMsg = $("th-msg"), thDelete = $("th-delete");
 let suggestions = [];
 const rollSuggestions = () => { suggestions = Array.from({ length: 8 }, () => genTheme((Math.random() * 1e9) | 0)); };
@@ -21508,11 +22083,12 @@ function padMove(root, dir) {
   }
   const mid = q => [q.left + q.width / 2, q.top + q.height / 2];
   if (!here) {                      // liste yeniden çizildiyse eski yere en yakın düğmeden sürdür
-    if (!padSpot) return padFocus(items.find(e => !e.classList.contains("panel-x")) || items[0]);
+    if (!padSpot) return padFocus(items.find(e => !e.closest(".panel-head")) || items[0]);
     const [x, y] = mid(padSpot), far = e => { const [u, v] = mid(e.getBoundingClientRect()); return Math.hypot(u - x, v - y); };
     return padFocus(items.reduce((m, e) => (far(e) < far(m) ? e : m)));
   }
   const q = a.getBoundingClientRect(), vert = dir === "u" || dir === "d", sign = dir === "d" || dir === "r" ? 1 : -1;
+  const inHead = e => !!e.closest(".panel-head"), head = inHead(a);
   let best = null, score = Infinity;
   for (const e of items) {
     if (e === a) continue;
@@ -21521,12 +22097,15 @@ function padMove(root, dir) {
     // yana giderken yalnızca aynı satır; dikeyde satırlar arası yan uzaklık az sayılır
     if (along < 4 || (vert ? Math.min(q.bottom, t.bottom) - Math.max(q.top, t.top) > q.height / 2 : t.bottom < q.top + 2 || t.top > q.bottom - 2)) continue;
     const gap = vert ? Math.max(0, t.left - q.right, q.left - t.right) : 0;
-    const c = along + (vert ? gap * 0.6 + Math.abs(bx - ax) * 0.05 : 0);
+    const c = along + (vert ? gap * 0.6 + Math.abs(bx - ax) * 0.05 : 0) + (!head && inHead(e) ? 1e5 : 0);       // sabit başlığa en son: kayıp gizlenmiş satırlar atlanmasın
     if (c < score) { score = c; best = e; }
   }
+  if (!best && !vert) best = items[items.indexOf(a) + sign];         // satır bitti: sıradaki / önceki düğme
+  const isTab = e => !!e && e.getAttribute("role") === "tab";
+  if (isTab(best) && !isTab(a)) best = best.parentNode.querySelector(".active");      // içerikten yukarı: açık sekmeye
+  else if (isTab(best)) best.click();                                                  // sekmeler arasında yana giderken sekme değişir
   if (best) padFocus(best);
-  else if (!vert) padFocus(items[items.indexOf(a) + sign]);   // satır bitti: sıradaki / önceki düğme
-  else root.scrollBy({ top: sign * 120 });      // altta düğme yoksa yazıyı kaydır
+  else if (vert) (root.querySelectorAll(".tab:not([hidden])")[0] || root).scrollBy({ top: sign * 120 });      // altta düğme yoksa yazıyı kaydır
 }
 function padDirOf(g, on) {
   const x = g.axes[0] || 0, y = g.axes[1] || 0;
@@ -21578,7 +22157,9 @@ function pollGamepad() {
   if (!root) { padSpot = null; padDir = ""; }
   if (root) {
     padAxis = 0;
-    if (root === menuNav && hit(2)) newGame(); else padNavigate(g, root, hit, on);
+    if (root === menuNav && hit(2)) newGame();
+    else if (root.showTab && (hit(4) || hit(5))) { kbNav = true; root.showTab(root.tab + (hit(5) ? 1 : -1)); padFocus(padItems(root).find(e => !e.closest(".panel-head"))); }      // LB / RB: önceki / sonraki sekme
+    else padNavigate(g, root, hit, on);
   }
   else if (state.mode === "lastchance") { if (hit(0)) lastContinue(); else if (hit(1)) lastEnd(); }
   else {
@@ -21882,6 +22463,7 @@ const renderRankCards = () => { for (const slot of document.querySelectorAll(".r
 
 const careerPanel = $("careerpanel");
 setupPanel(careerPanel, tr("🏅 Kariyer"));
+setupTabs(careerPanel, [["📊", tr("İstatistikler")], ["🏆", tr("Başarımlar")], ["💾", tr("Yedek")]]);
 const careerBtn = el("button", { textContent: tr("🏅 Kariyer"), title: tr("Dereceli lig, istatistikler, maç geçmişi, başarımlar"), onclick: () => { resetBackupUi(); togglePanel(careerPanel, renderCareer); } });
 toolbar.insertBefore(careerBtn, settingsBtn);
 const NUM_FMT = new Intl.NumberFormat(LOCALE);      // her karede kullanılır: biçimleyici bir kez kurulur
@@ -22123,6 +22705,7 @@ const brickCodexKey = b => b.unbreakable ? "X" : b.explosive ? "E" : b.electric 
   : b.armored ? "A" : b.wasTwin ? "T" : b.ice ? "I" : b.virus ? "V" : b.healer ? "S" : String(b.baseHp);
 
 // --- Koleksiyon paneli ---
+const bare = s => s.replace(/^\S+\s/, "");       // adın başındaki simgeyi atar
 const codexPanel = $("codexpanel"), codexGrid = $("codex-grid"), codexProgress = $("codex-progress"), codexNote = $("codex-note");
 let codexTab = "curse";
 setupPanel(codexPanel, tr("📖 Koleksiyon"));
@@ -22141,9 +22724,11 @@ function renderCodex() {
       el("span", { className: "codex-count", textContent: seen ? tr("{n} kez · Sv.{lvl}", { n: st.count, lvl }) + (lvl === 3 ? " ★" : "") : tr("Keşfedilmedi") }),
       el("span", { className: "codex-desc", textContent: seen ? c.desc : c.hint }));
   }));
-  for (const b of codexPanel.querySelectorAll("[data-codex]")) setActive(b, b.dataset.codex === codexTab);
 }
-for (const b of codexPanel.querySelectorAll("[data-codex]")) b.addEventListener("click", () => { codexTab = b.dataset.codex; renderCodex(); });
+setupTabs(codexPanel, [tr("🔮 Lanetler"), tr("🧱 Tuğlalar"), tr("👹 Bosslar"), tr("💊 Kapsüller")].map(s => [s.split(" ")[0], bare(s)]), n => {
+  codexTab = ["curse", "brick", "boss", "power"][n];
+  if (!codexPanel.hidden) renderCodex();
+});
 calmAsks.push(askTwice("codex-reset", tr("Emin misin? Tüm kartlar silinir — tekrar tıkla"), () => {
   codex.cards = {};
   saveCodex();
@@ -22152,7 +22737,6 @@ calmAsks.push(askTwice("codex-reset", tr("Emin misin? Tüm kartlar silinir — t
 
 // --- Nasıl oynanır: menüdeki düğme ve Ayarlar'ın başındaki düğme açar ---
 const helpPanel = $("helppanel");
-const bare = s => s.replace(/^\S+\s/, "");       // sekme adının başındaki simgeyi atar
 $("help-grid").append(...[
   ["🏓", tr("Raket ve top"), tr("Raketi fare, parmak ya da ← → ile götür. Tıkla, dokun ya da boşluğa bas: top fırlar. Top aşağı düşerse can gider.")],
   ["🎯", tr("Nişan"), tr("Topa raketin ortasıyla vurursan dik, kenara yakın vurursan eğik gider. En uç SMASH yapar: top hızlanır.")],
@@ -22177,7 +22761,7 @@ function renderHelp() {
     return el("div", { className: "help-card help-brick" }, el("img", { alt: "", src: brickSprite(brickColor(b), brickKind(b)).toDataURL() }), el("div", {}, el("strong", { textContent: c.name }), el("p", { textContent: c.desc })));
   }));
 }
-settingsPanel.querySelector(".setrow").before(el("div", { className: "setrow" }, el("button", { id: "open-help", textContent: tr("❓ Nasıl oynanır"), onclick: () => togglePanel(helpPanel, renderHelp) })));
+$("langsel").closest(".setrow").before(el("div", { className: "setrow", id: "setmore" }, el("button", { id: "open-help", textContent: tr("❓ Nasıl oynanır"), onclick: () => togglePanel(helpPanel, renderHelp) })));
 
 // ======================================================================
 // js/ghost.js
@@ -22865,6 +23449,7 @@ function renderDailyBadge() {
 }
 
 setupPanel(challengePanel, tr("🎯 Meydan Okuma"));
+setupTabs(challengePanel, [["☀️", tr("Bugün")], ["🎮", tr("Modlar")], ["🧱", tr("Bölümler")], ["🎵", tr("Şarkı")], ["👻", tr("Hayalet")]]);
 const challengeBtn = el("button", {
   textContent: tr("🎯 Meydan"),
   title: tr("Bölüm seçimi, pratik ve günlük meydan okuma"),
@@ -23188,6 +23773,7 @@ function rushNext() {
   return true;
 }
 function renderRush() {
+  $("survival-best").textContent = leaderboard.kalma.length ? tr("Rekor: {n}", { n: fmtNum(leaderboard.kalma[0].score) }) : "";
   $("rush-best").textContent = rush.best ? tr("En uzun koşu: {n}/{m} boss", { n: rush.best, m: RUSH.length }) + (rush.time ? " · " + tr("En iyi süre: {t}", { t: fmtTenths(rush.time) }) : "") : "";
 }
 onClick("rush-start", startRush);
@@ -23857,6 +24443,7 @@ function renderOpponents() {
 const versusPanel = $("versuspanel"), vsName = $("vs-name"), netStatusEl = $("net-status"), lbTable = $("lb-table");
 let lbMode = "klasik";
 setupPanel(versusPanel, tr("⚔ Rekabet"));
+setupTabs(versusPanel, [["⚔️", tr("Kapışma")], ["🌐", tr("Arkadaşlar")], ["🏆", tr("Liderlik tablosu")]]);
 buildRows($("vs-rows"), VS_ROWS, vsCfg, saveVs);
 buildRows($("vs-netrows"), VS_NET_ROWS, vsCfg, saveVs);
 const versusBtn = el("button", { textContent: tr("⚔ Rekabet"), title: tr("Dereceli maç, botlarla ya da arkadaşlarla kapış, liderlik tablosu"), onclick: () => togglePanel(versusPanel, refreshVersusUI) });
@@ -23886,7 +24473,7 @@ vsName.addEventListener("input", () => { vsCfg.name = vsName.value.trim().slice(
 for (const b of versusPanel.querySelectorAll("[data-lb]")) b.addEventListener("click", () => { calmAll(); lbMode = b.dataset.lb; refreshVersusUI(); });
 onClick("vs-start", startBotBattle);
 onClick("rank-start", startRankedBattle);
-onClick("rank-career", () => togglePanel(careerPanel, renderCareer));
+onClick("rank-career", () => { careerPanel.showTab(0); togglePanel(careerPanel, renderCareer); });
 const setRole = (role, msg) => {
   netLeave();
   net.role = role;
@@ -23962,6 +24549,7 @@ liveLoad("bb_netans", () => {
   });
 });
 function showNet(msg) {
+  versusPanel.showTab(1);
   if (versusPanel.hidden) togglePanel(versusPanel, refreshVersusUI);
   if (msg) netStatus(msg);
   netStatusEl.scrollIntoView({ block: "center" });
@@ -24526,8 +25114,13 @@ function renderEditor() {
   const saved = edSaved();
   $("ed-saved").replaceChildren(...(saved.length ? saved.map(d => el("button", {
     type: "button", className: d.n === editor.name ? "active" : "", textContent: (d.b >= 0 ? "☠ " : "") + d.n,
-    onclick: () => { edPushUndo(true); edLoad(d); editor.own = d.n; renderEditor(); edMsg.textContent = tr("📂 {name} açıldı.", { name: d.n }); },
+    onclick: () => { edPushUndo(true); edLoad(d); editor.own = d.n; showDrawing(tr("📂 {name} açıldı.", { name: d.n })); },
   })) : [el("span", { className: "setnote", textContent: tr("Henüz kayıtlı bölüm yok.") })]));
+}
+function showDrawing(msg) {         // başka bir bölüm yüklendi: çizim görünsün
+  renderEditor();
+  edPanel.showTab(0);
+  edMsg.textContent = msg || "";
 }
 const openEditor = () => { if (edPanel.hidden) togglePanel(edPanel, renderEditor); };
 
@@ -24554,10 +25147,11 @@ function openSharedLevel() {
     return;
   }
   if (!(battle.active && battle.online)) openEditor();      // çevrim içi maç durmaz: bölüm editörde bekler
-  edMsg.textContent = tr("🔗 Paylaşılan bölüm yüklendi — ▶ Test et ile oyna.");
+  showDrawing(tr("🔗 Paylaşılan bölüm yüklendi — ▶ Test et ile oyna."));
 }
 function setupEditor() {
   setupPanel(edPanel, tr("✏️ Bölüm Editörü"));
+  setupTabs(edPanel, [["✏️", tr("Düzenle")], ["👹", tr("Boss")], ["📁", tr("Bölümler")]], () => { edMsg.textContent = ""; });
   $("ed-palette").replaceChildren(...ED_PALETTE.map(([ch, name]) => {
     const b = el("button", { type: "button", className: "ed-brush", dataset: { ch }, title: tr(name),
       onclick: () => { editor.brush = ch; renderEditor(); } });
@@ -24578,7 +25172,7 @@ function setupEditor() {
       const map = Array.isArray(def) ? def : def.map;
       const b = def.boss ? ED_BOSSES.findIndex(x => x.name === def.boss.name) : -1;
       edLoad({ n: tr("Bölüm {n}", { n: i + 1 }) + " +", b, m: map });
-      renderEditor();
+      showDrawing();
     },
   }))).filter(Boolean));
   buildEditorGrid();
@@ -24651,7 +25245,8 @@ function setupEditor() {
   onClick("ed-link", () => { if (!edPlayable()) { edMsg.textContent = tr("⚠️ En az bir kırılabilir tuğla koy."); return; } copy(editorLink(), tr("🔗 Bağlantı panoya kopyalandı.")); });
   onClick("ed-import", () => {
     edPushUndo(true);
-    edMsg.textContent = importEditorLevel(edCode.value) ? tr("📥 Bölüm yüklendi — test edebilirsin.") : tr("⚠️ Geçersiz bölüm kodu.");
+    if (importEditorLevel(edCode.value)) showDrawing(tr("📥 Bölüm yüklendi — test edebilirsin."));
+    else edMsg.textContent = tr("⚠️ Geçersiz bölüm kodu.");
   });
 
   toolbar.insertBefore(el("button", { textContent: tr("✏️ Editör"), title: tr("Kendi bölümünü çiz, test et ve paylaş"),
@@ -24977,13 +25572,11 @@ requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
 if (location.protocol.startsWith("http")) {
   document.head.append(el("link", { rel: "manifest", href: "manifest.webmanifest" }), el("link", { rel: "apple-touch-icon", href: "icon-192.png" }));
   try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}      // eski tarayıcıda yok, kısıtlı çerçevede okunması bile hata verir
-  // Tarayıcı kuruluma izin verince Ayarlar'ın sonunda düğme çıkar
+  // Tarayıcı kuruluma izin verince Ayarlar'ın başında düğme çıkar
   let install = null;
-  const btn = el("button", { textContent: tr("📲 Uygulama olarak yükle"), onclick: () => { if (install) install.prompt(); } });
-  const row = el("div", { className: "setrow", hidden: true }, btn);
-  settingsPanel.append(row);
-  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); install = e; row.hidden = false; });
-  window.addEventListener("appinstalled", () => { install = null; row.hidden = true; });
+  const btn = $("setmore").appendChild(el("button", { textContent: tr("📲 Uygulama olarak yükle"), hidden: true, onclick: () => { if (install) install.prompt(); } }));
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); install = e; btn.hidden = false; });
+  window.addEventListener("appinstalled", () => { install = null; btn.hidden = true; });
 }
 </script>
 <script>

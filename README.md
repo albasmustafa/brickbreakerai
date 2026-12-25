@@ -8,7 +8,7 @@ Tek dosya, sıfır bağımlılık — tarayıcıda aç, oyna. İstersen kendi vi
 xdg-open /run/media/albas/albas/brickbreakerai/index.html
 ```
 
-**Uygulama olarak yükleme:** oyun bir web adresinden (ör. GitHub Pages) açılınca ana ekrana yüklenebilir ve bir kez açıldıktan sonra internetsiz de çalışır. Tarayıcı izin verince ⚙️ Ayarlar'ın sonunda "📲 Uygulama olarak yükle" düğmesi çıkar; iPhone'da Paylaş → Ana Ekrana Ekle. İnternet varken hep en yeni sürüm açılır. Bunun için `sw.js`, `manifest.webmanifest` ve `icon-*.png` dosyaları `index.html` ile aynı klasörde durmalıdır; `index.html` tek başına diskten açılınca da eksiksiz oynanır.
+**Uygulama olarak yükleme:** oyun bir web adresinden (ör. GitHub Pages) açılınca ana ekrana yüklenebilir ve bir kez açıldıktan sonra internetsiz de çalışır. Tarayıcı izin verince ⚙️ Ayarlar'ın başında "📲 Uygulama olarak yükle" düğmesi çıkar; iPhone'da Paylaş → Ana Ekrana Ekle. İnternet varken hep en yeni sürüm açılır. Bunun için `sw.js`, `manifest.webmanifest` ve `icon-*.png` dosyaları `index.html` ile aynı klasörde durmalıdır; `index.html` tek başına diskten açılınca da eksiksiz oynanır.
 
 **Açılış ekranı:** dosya inerken (yavaş ağda birkaç saniye) oyunun adı ve seken bir top görünür; düğmeler oyun hazır olunca çıkar. Tarayıcı çok eskiyse ya da JavaScript kapalıysa boş ekran yerine ne yapılacağı yazar.
 
@@ -37,11 +37,12 @@ Bu dosya, modüllere ayrılmış proje sürümünden derlenir: `/run/media/albas
 - **T**: sıradaki tema · **R**: sonsuz rastgele tema · **F**: tam ekran (🖥️ düğmesi de). Oynarken tuval ekranı kaplar; pakt kartları, Son Top Bahsi, paneller ve rakip ekranları tam ekranda da görünür, durunca çubuklar gelir. **Esc** tam ekrandan çıkarken oyunu duraklatır. iPhone sayfaları tam ekran yapamaz: düğme “Ana Ekrana Ekle” yolunu gösterir
 - **Ekran açık kalır:** oynarken cihaz ekranı karartmaz (tarayıcı destekliyorsa, https ile açılınca). Menüde, duraklatınca, oyun sonunda ya da top 2 dakika fırlatılmadan beklerse ekran yine normal uyur.
 - **A / D** (👥 İki kişilik): soldaki raket, **W** yapışan topunu bırakır; sağdaki raket ← → ya da fareyle oynar, **↑** ya da tıklama topunu bırakır
-- **🎮 Oyun kolu:** sol çubuk / yön tuşları raket · **A** fırlat ve ilerle · **Start** duraklat · **B** açık paneli kapat, duraklatılmışken çık. Pakt kartlarında **X / Y / B** = 1. / 2. / 3. kart; Son Top Bahsi'nde **A** devam, **B** bitir. Menüde çubuk ya da yön tuşlarıyla yukarı-aşağı bütün kart ve düğmeler gezilir (**A** seç, **B** bırak, **X** yeni oyun, **Start** oyna). Menüde, duraklatınca ve oyun sonunda **Y** düğme çubuğuna geçer: yönle gez, **A** ile bas, **B** ile geri dön; ayarlar, kampanya ve bölüm seçimi böyle açılır (dil listesi, dosya, yazı ve renk alanları hariç). Oynarken kolun bağlantısı koparsa oyun duraklar. Birden çok kol bağlıysa en son basılan kol geçerlidir.
+- **🎮 Oyun kolu:** sol çubuk / yön tuşları raket · **A** fırlat ve ilerle · **Start** duraklat · **B** açık paneli kapat, duraklatılmışken çık. Pakt kartlarında **X / Y / B** = 1. / 2. / 3. kart; Son Top Bahsi'nde **A** devam, **B** bitir. Menüde çubuk ya da yön tuşlarıyla yukarı-aşağı bütün kart ve düğmeler gezilir (**A** seç, **B** bırak, **X** yeni oyun, **Start** oyna). Menüde, duraklatınca ve oyun sonunda **Y** düğme çubuğuna geçer: yönle gez, **A** ile bas, **B** ile geri dön; ayarlar, kampanya ve bölüm seçimi böyle açılır (dil listesi, dosya, yazı ve renk alanları hariç). Panelde **LB / RB** önceki ve sonraki sekmeye geçer. Oynarken kolun bağlantısı koparsa oyun duraklar. Birden çok kol bağlıysa en son basılan kol geçerlidir.
 - **Araç çubuğu** (geniş pencerede oyunun sağında, dar pencerede altında): 🔊 sesler · 🎨 tema · 🎲 rastgele tema · 🖌️ tema stüdyosu · 🎯 meydan · ⚔ rekabet · ✏️ editör · 🏅 kariyer · ⚙️ ayarlar · 🖥️ tam ekran. Paneller ekranın ortasında açılır, aynı anda tek panel açık kalır; ✕, Esc ya da dışarı tıklamak kapatır, panel açıkken oyun arkada duraklar.
+- **Sekmeler:** uzun paneller sekmelere bölünür; başlık ve sekmeler yerinde durur, yalnız açık sekme kayar, son baktığın sekme sayfa kapanana kadar hatırlanır. Oklarla sekmelerin üstünde **← →**, oyun kolunda her yerden **LB / RB** sekme değiştirir. ⚙️ Ayarlar: 🎮 Oyun · 🔊 Ses · 👁️ Ekran · 🎨 Görünüm. 🎯 Meydan: ☀️ Bugün · 🎮 Modlar · 🧱 Bölümler · 🎵 Şarkı · 👻 Hayalet. ⚔ Rekabet: ⚔️ Kapışma · 🌐 Arkadaşlar · 🏆 Liderlik tablosu. 🏅 Kariyer: 📊 İstatistikler · 🏆 Başarımlar · 💾 Yedek. 🖌️ Tema stüdyosu: 🎨 Temalar · ✏️ Düzenle. ✏️ Editör: ✏️ Düzenle · 👹 Boss · 📁 Bölümler. 📖 Koleksiyon: lanet, tuğla, boss ve kapsül kartları.
 - **❓ Nasıl oynanır:** nişan alma, falso, combo, duvar şeritleri, kapsüller, lanetler ve piksel duvarlar kısa kartlarda, 14 tuğla türü de sahadaki görünüşüyle anlatılır; bilgisayarda klavye ve oyun kolu tuşları da yazar. Yarım koşu yokken menüdeki düğmeyle, her zaman ⚙️ Ayarlar'ın başındaki düğmeyle açılır.
 - **🎥 / V**: oynayışını sesiyle (arka plan müziği ve videosu dahil) çeker; ⏹ ya da yine **V** ile bitirince video cihazına iner (960×720, uzun sahada dikey: telefonda 720×900; 30 kare/sn; tarayıcı destekliyorsa MP4, yoksa WebM). Hiçbir yere yüklenmez. Duraklatınca ve panel açıkken çekim de durur, en çok 10 dakika sürer. Çekim sırasında tuvalin çevresi kırmızıdır (videoda görünmez). Telefonda düğme menüde ve duraklatınca görünür. Telefonda bitirince video önce izlenir, sonra **📤 Paylaş** / **💾 İndir** / **🗑 Sil** ile karar verilir (panel başka yoldan kapanırsa kaybolmaz, iner). Desteklemeyen tarayıcıda düğme gizlenir.
-- **⚙️ Ayarlar**: efekt ses seviyesi, raket sesi, ekran sarsıntısı (Açık/Azaltılmış/Kapalı — `prefers-reduced-motion` açıksa varsayılan Azaltılmış), **mod** (Kolay / Orta / Zor; yalnızca yeni oyunda uygulanır — menü ekranındaki haplardan da seçilir, ayrıntısı *Bölümler* başlığında), lanet yoğunluğu, **Lanet Paktı**, **Dramaturg**, **Hayalet koşu**, HP noktacıkları (tuğlada kalan can noktası; WCAG göreli parlaklığına göre temaya kontrastlı renk). Tümü kalıcı.
+- **⚙️ Ayarlar** (dört sekme; her açıklama anlattığı ayarın hemen altında durur): efekt ses seviyesi, raket sesi, ekran sarsıntısı (Açık/Azaltılmış/Kapalı — `prefers-reduced-motion` açıksa varsayılan Azaltılmış), **mod** (Kolay / Orta / Zor; yalnızca yeni oyunda uygulanır — menü ekranındaki haplardan da seçilir, ayrıntısı *Bölümler* başlığında), lanet yoğunluğu, **Lanet Paktı**, **Dramaturg**, **Hayalet koşu**, HP noktacıkları (tuğlada kalan can noktası; WCAG göreli parlaklığına göre temaya kontrastlı renk). Tümü kalıcı.
 
 ## Mekanikler
 
@@ -108,7 +109,7 @@ Bu dosya, modüllere ayrılmış proje sürümünden derlenir: `/run/media/albas
 
 Oyun **25 dilde** oynanır: Türkçe, English, Deutsch, Français, Español, Italiano, Português (Brasil), Русский, Українська, Polski, Nederlands, Svenska, Ελληνικά, Čeština, Română, Magyar, Azərbaycanca, العربية, فارسی, हिन्दी, Bahasa Indonesia, Tiếng Việt, 简体中文, 日本語, 한국어.
 
-- **Dil seçimi:** ⚙️ Ayarlar panelinin en üstündeki **🌐 Dil · Language** listesinden. Seçince sayfa o dilde yeniden açılır (oyun kayıtların, ayarların, kariyerin aynen kalır).
+- **Dil seçimi:** ⚙️ Ayarlar → 🎮 Oyun sekmesinin başındaki **🌐 Dil · Language** listesinden. Seçince sayfa o dilde yeniden açılır (oyun kayıtların, ayarların, kariyerin aynen kalır).
 - **İlk açılış:** daha önce dil seçilmediyse tarayıcının dili kullanılır; listede yoksa İngilizce açılır.
 - **Her şey çevrilidir:** menüler, paneller, tuval yazıları (HUD, duyurular, oyun sonu, Tünel Fırtınası'nın kazanma kartı), kapsül ve lanet adları, başarımlar, koleksiyon kartları, ipuçları. Uzun çeviriler kartlara ve kapsüllere sığacak şekilde küçülür.
 - **Sağdan sola:** Arapça ve Farsçada arayüz sağdan sola akar; Farsçada sayılar Fars rakamlarıyla yazılır.
@@ -161,7 +162,7 @@ Oyun sırasında rastgele aralıklarla bir **lanet** gelir: ekranın ortasında 
 
 **Oyuncu adı** liderlik tablosunda ve maçlarda görünür.
 
-**Dereceli lig:** panelin en üstünde rütbe kartın durur: lig, puan (**LP**), sonraki lige kalan puan, en yüksek puanın (zirve) ve dereceli galibiyetlerin. **🏅 Dereceli maç** 3 bot ve 3 dakikalık bir kapışma başlatır. Botların puanı seninkine yakındır (biri ~110 LP zayıf, biri denk, biri ~110 LP güçlü), güçleri de puanlarından türetilir: 900 LP = Çaylak, 1250 = Usta, 1600 = Efsane, arası yumuşak geçiş; 2000'e kadar daha da güçlenir, 400'e kadar daha da zayıflar. Kazandıkça rakipler zorlaşır, kaybettikçe kolaylaşır.
+**Dereceli lig:** ⚔️ Kapışma sekmesinin en üstünde rütbe kartın durur: lig, puan (**LP**), sonraki lige kalan puan, en yüksek puanın (zirve) ve dereceli galibiyetlerin. **🏅 Dereceli maç** 3 bot ve 3 dakikalık bir kapışma başlatır. Botların puanı seninkine yakındır (biri ~110 LP zayıf, biri denk, biri ~110 LP güçlü), güçleri de puanlarından türetilir: 900 LP = Çaylak, 1250 = Usta, 1600 = Efsane, arası yumuşak geçiş; 2000'e kadar daha da güçlenir, 400'e kadar daha da zayıflar. Kazandıkça rakipler zorlaşır, kaybettikçe kolaylaşır.
 
 - **Puan:** çok oyunculu Elo. Her rakiple ikili karşılaştırma yapılır: önünde bitirdiğin rakip kazandırır, arkanda kaldığın kaybettirir; güçlü rakibi geçmek çok, zayıfı geçmek az kazandırır. Denk 4 kişilik maçta 1. ≈ +20, 4. ≈ −20 LP.
 - **Yerleştirme:** ilk 5 dereceli maçta puan iki kat hızlı oynar (K = 64, sonra 40). Herkes 1000 LP (Bronz) başlar.
@@ -191,9 +192,9 @@ En çok 4 insan (oda sahibi merkezdedir, botları da o çalıştırır). Skorlar
 
 ## Kariyer (🏅 Kariyer paneli)
 
-**İlerleme yedeği:** Kariyer panelinin altındaki **💾 Yedek dosyası indir** bütün `bb_*` kayıtlarını tek JSON dosyasına koyar; **📂 Yedekten yükle** (iki tıkla onaylı) başka tarayıcıda ya da cihazda geri getirir ve mevcut ilerlemenin yerine geçer. İlk oyundan sonra tarayıcıdan kayıtları kalıcı tutması istenir (`navigator.storage.persist`; Firefox izin penceresi açtığı için orada istenmez), verilirse panelde 🔒 yazar. Depo kapalı ya da doluysa oyun bir kez uyarır; ilerleme sekme kapanana kadar bellekte kalır ve yedek dosyasına girer.
+**İlerleme yedeği:** Kariyer panelinin 💾 Yedek sekmesindeki **💾 Yedek dosyası indir** bütün `bb_*` kayıtlarını tek JSON dosyasına koyar; **📂 Yedekten yükle** (iki tıkla onaylı) başka tarayıcıda ya da cihazda geri getirir ve mevcut ilerlemenin yerine geçer. İlk oyundan sonra tarayıcıdan kayıtları kalıcı tutması istenir (`navigator.storage.persist`; Firefox izin penceresi açtığı için orada istenmez), verilirse panelde 🔒 yazar. Depo kapalı ya da doluysa oyun bir kez uyarır; ilerleme sekme kapanana kadar bellekte kalır ve yedek dosyasına girer.
 
-Araç çubuğundaki **🏅 Kariyer** (ya da Rekabet panelindeki **📊 Kariyer ve başarımlar**) açar. Hepsi bu cihazda saklanır (`bb_career`); **Kariyeri sıfırla** (iki tıkla onaylı; onay 5 sn sonra ya da panel kapanınca düşer) puanı, sayaçları, geçmişi ve başarımları siler.
+Araç çubuğundaki **🏅 Kariyer** (ya da Rekabet panelindeki **📊 Kariyer ve başarımlar**) açar. Hepsi bu cihazda saklanır (`bb_career`); 💾 Yedek sekmesindeki **Kariyeri sıfırla** (iki tıkla onaylı; onay 5 sn sonra ya da panel kapanınca düşer) puanı, sayaçları, geçmişi ve başarımları siler.
 
 - **Rütbe kartı:** lig, LP, sonraki lige ilerleme çubuğu, yerleştirme durumu, zirve puan.
 - **21 sayaç:** klasik oyun, kırılan tuğla, en iyi combo, en uzak bölüm, yenilen boss, ÇILGIN MOD, atlatılan lanet, yakalanan kapsül, oynama süresi, kapışma, galibiyet (yüzdesiyle), podyum (ilk 3), en uzun galibiyet serisi (şu anki seriyle), dereceli maç ve galibiyet, çevrim içi maç, gönderilen saldırı, kalkanla engellenen saldırı, dramaturg görevi, yeni tür tuğla, yenilen piksel duvar. Sayaçlar oyun sırasında canlı artar; klasik oyunlar da kapışmalar da sayılır.
@@ -242,9 +243,9 @@ Araç çubuğundaki **🏅 Kariyer** (ya da Rekabet panelindeki **📊 Kariyer v
 
 ## Meydan okuma (🎯 paneli)
 
-Araç çubuğundaki **🎯 Meydan** düğmesi şunları bir arada açar:
+Araç çubuğundaki **🎯 Meydan** düğmesi şunları beş sekmede açar (☀️ Bugün: günlük ve haftalık koşu · 🎮 Modlar · 🧱 Bölümler · 🎵 Şarkı · 👻 Hayalet):
 
-- **🔥 Hayatta Kalma:** tek can (ilk 15 saniyede düşen top geri gelir), sonsuz koşu — top sürenle hızlanır (en çok ×1.8), puan ×1.5, pakt ve son top bahsi yok; skorlar kendi liderlik tablosuna yazılır.
+- **🔥 Hayatta Kalma:** tek can (ilk 15 saniyede düşen top geri gelir), sonsuz koşu — top sürenle hızlanır (en çok ×1.8), puan ×1.5, pakt ve son top bahsi yok; skorlar kendi liderlik tablosuna yazılır. Rekorun 🎮 Modlar sekmesinde kuralların yanında durur.
 - **👥 İki kişilik:** aynı ekranda iki raket, ortak skor ve can. Soldaki raket **A / D** (Fransızca klavyede Q / D), sağdaki **← →** ya da fare; telefonda her parmak yakınındaki raketi sürükler; ilk oyun kolu soldakini, ikincisi sağdakini yönetir (tek kol varsa sağdaki klavye ya da fareyle oynar). Raketler birbirinin içinden geçemez, servis sırayla değişir. GENİŞ, lazer, yapış ve lanetler iki rakete de işler; kapsülü ve küpü hangisi yakalarsa sayılır, boss ikisini de hedef alır. Yapışan topu herkes kendisi bırakır: solda **W**, sağda **↑** ya da tıklama, telefonda kendi tarafına dokunmak, kolda herkesin kendi **A** düğmesi (boşluk ikisini de bırakır). Altta herkesin kazandırdığı puan kendi raketinin renginde durur, önde olan 👑 taşır: puan topu son karşılayana, lazeri atana ya da kapsülü yakalayana yazılır; zincirleme patlamalar son kazanana gider, ikisinin toplamı skora eşittir. Oyun sonu kartında ve paylaşılan yazıda da görünür; kartta kimin kaç top karşıladığı da yazar. Kendi liderlik tablosu vardır; klasik ilerlemeyi ve bölüm kilitlerini değiştirmez, pakt ve son top bahsi yoktur
 - **🤖 Yapay zekâyla birlikte oyna:** aynı mod, soldaki raketi insan hızında oynayan yapay zekâ yönetir ve yalnız kendi tarafına düşen toplara gider. Pratik sayılır: rekor ve kariyer yazılmaz
 - **👹 Boss Koşusu:** oyundaki 11 boss (klasik 3, kampanya 8) can sırasıyla, %30 az canla art arda gelir. Her 3 boss'ta bir can kazanılır; pakt ve son top bahsi yok. Skorlar kendi liderlik tablosuna, en uzun koşu ve bitirme süresi `bb_rush` içine yazılır.
@@ -261,7 +262,7 @@ Araç çubuğundaki **🎯 Meydan** düğmesi şunları bir arada açar:
 
 Kendi bölümünü çiz, test et ve arkadaşınla paylaş.
 
-- 10 sütun × 12 sıralık ızgaraya paletten tuğla seçip tıkla ya da sürükle; sağ tık siler. Telefonda parmakla çizilir.
+- 10 sütun × 12 sıralık ızgaraya paletten tuğla seçip tıkla ya da sürükle; sağ tık siler. Telefonda parmakla çizilir: palet, ızgara ve **▶ Test et** tek ekrana sığar; telefonu yan tutunca palet solda, ızgara sağda durur. Boss seçimi 👹, ad, kayıtlar, şablonlar ve paylaşım 📁 sekmesindedir; oradan bir bölüm açınca çizim kendiliğinden görünür.
 - **↔** bir sırayı kayan sıra yapar · **🪞 Ayna** simetrik çizer · **↶ Geri al** (başka bölüm açmayı da geri alır; kaydedilmemiş çizim sayfa kapansa da kalır) · **🧹 Temizle** · **🎲 Rastgele** duvar.
 - Oyundaki 11 **boss'tan** birini seçebilir (düğmede canı yazar; saldırıları da gelir; ilk 5 sıra ona ayrılır; editörde yenmek koleksiyon kartını açmaz) ya da oyundaki bir bölümü **şablon** olarak açıp değiştirebilirsin.
 - **Klavye ve oyun kolu:** oklar kareler arasında gezer, Enter / boşluk (kolda A) seçili tuğlayı koyar; silmek için Silgi seçilir.
@@ -323,7 +324,7 @@ Arka plana müzik (ya da sesli video) koyunca ses gerçek zamanlı analiz edilir
 
 Her profile tohumdan bir ek efekt ve bir sıfat eklenir ("Antik Bas Fırtınası · 129 BPM" gibi), aynı karakterdeki şarkılar da birbirinden ayrışır. Profil kaydedilir (`bb_song_profiles`, en çok 60 şarkı); aynı şarkı tekrar açılınca anında gelir.
 
-**⚙️ Ayarlar → Müzik:** **Oyun müziği** Kapalı / Kısık / Normal (varsayılan kapalı): dosya gerektirmez, tarayıcıda sentezlenir; her bölümün kendi tonu, akorları ve ezgisi vardır, boss'ta hızlanır, duraklatınca ve kendi müziğin çalarken susar · Müzik efektleri **Kapalı / Hafif / Tam** (vuruş flaşı yalnızca Tam'da ve düşük yoğunlukta; ışığa duyarlıysan Hafif) · **Şarkıya özel tema** (açıkken her şarkı kendi tohumundan bir tema üretir; senin teman silinmez, müzik kapanınca geri gelir).
+**⚙️ Ayarlar → 🔊 Ses:** **Oyun müziği** Kapalı / Kısık / Normal (varsayılan kapalı): dosya gerektirmez, tarayıcıda sentezlenir; her bölümün kendi tonu, akorları ve ezgisi vardır, boss'ta hızlanır, duraklatınca ve kendi müziğin çalarken susar · Müzik efektleri **Kapalı / Hafif / Tam** (vuruş flaşı yalnızca Tam'da ve düşük yoğunlukta; ışığa duyarlıysan Hafif) · **Şarkıya özel tema** (açıkken her şarkı kendi tohumundan bir tema üretir; senin teman silinmez, müzik kapanınca geri gelir).
 
 ## Temalar ve efektler
 
@@ -331,7 +332,7 @@ Her tema 13 renkten oluşur (sayfa, tahta, 3 tuğla, kırılmaz, patlayan, raket
 
 - **28 hazır tema:** Gece, Gün Batımı, Orman, Neon, Gameboy, Buz, Şeker, Klasik, Lav, Okyanus, Synthwave, Matrix, Sakura, Çöl, Uzay, Kahve, Altın, Lavanta, Vampir, Kağıt (açık), Pastel (açık), Amber, Sonbahar, Aurora, Siberpunk, Turkuaz, Gül Bahçesi, Derin Deniz. **🎨** düğmesi veya **T** ile sırayla geçilir (kayıtlı temalar da sıraya girer).
 - **Sonsuz rastgele tema:** **🎲 Tema** düğmesi veya **R**. Her tema bir tohumdan üretilir (analog, üçlü, tamamlayıcı, bölünmüş, dörtlü veya tek renk şeması); yazı tahtaya karşı en az 7:1, tuğlalar en az 2.4:1 kontrastla okunaklı kalacak şekilde ayarlanır; %20'si açık zeminlidir. Her birine isim verilir ("Zümrüt Rüya #4242" gibi), aynı tohum hep aynı temayı üretir. Hazır ve rastgele her temada 1, 2, 3 vuruşluk ve kırılmaz tuğlalar birbirinden bakışta ayrılacak kadar farklı renktedir.
-- **🖌️ Tema stüdyosu:** tüm hazır ve kayıtlı temaların renk önizlemeli galerisi, yenilenebilir 8 rastgele öneri, 13 rengin her biri için renk seçici (canlı önizleme), tema adı, **💾 Kaydet** / **🗑 Sil** (en çok 60 kayıtlı tema, `bb_custom_themes`), **📤 Kodu al** / **📥 Yükle** ile `BB1:...` paylaşım kodu. Hazır ya da rastgele bir temayı düzenlemek onu bozmaz, kaydedince senin temana dönüşür.
+- **🖌️ Tema stüdyosu:** 🎨 Temalar sekmesinde tüm hazır ve kayıtlı temaların renk önizlemeli galerisi, yenilenebilir 8 rastgele öneri; ✏️ Düzenle sekmesinde 13 rengin her biri için renk seçici (canlı önizleme), tema adı, **💾 Kaydet** / **🗑 Sil** (en çok 60 kayıtlı tema, `bb_custom_themes`), **📤 Kodu al** / **📥 Yükle** ile `BB1:...` paylaşım kodu. Hazır ya da rastgele bir temayı düzenlemek onu bozmaz, kaydedince senin temana dönüşür.
 - **Otomatik tema** (Ayarlar → Görünüm): her bölümde yeni rastgele tema.
 
 ## Görünüm ayarları
