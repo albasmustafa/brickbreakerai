@@ -1807,6 +1807,9 @@ const I18N_KEYS = [
 "↩️ Cevap alındı: odayı kurduğun sekmeye dön, arkadaşın kendiliğinden bağlanır. Olmazsa bağlantıyı \"Bağla\"nın yanındaki kutuya yapıştır.", // 1019
 "⚠️ Hâlâ bağlanamadı: ikiniz de oyunu ekranda açık tutun. Olmazsa yeni davet gönder.", // 1020
 "kod eksik ya da bozuk, baştan sona kopyala", // 1021
+"🔄 Sayfa yeniden açıldı, odayla bağlantın koptu: arkadaşından yeni davet iste.", // 1022
+"🔄 Sayfa yeniden açıldı, önceki davet geçersiz: arkadaşına bu yeni daveti gönder.", // 1023
+"🔄 Sayfa yeniden açıldı, önceki cevap geçersiz: arkadaşına bu yeni cevabı gönder.", // 1024
 ];
 const I18N_DATA = {};
 
@@ -2328,6 +2331,9 @@ I18N_DATA.en = {
 1019: "↩️ Answer received: go back to the tab where you created the room, your friend will connect automatically. If not, paste the link into the box next to \"Connect\".",
 1020: "⚠️ Still not connected: both of you keep the game open on screen. If that doesn't help, send a new invite.",
 1021: "the code is incomplete or damaged, copy all of it",
+1022: "🔄 The page was reopened and you lost the room: ask your friend for a new invite.",
+1023: "🔄 The page was reopened, so the old invite no longer works: send your friend this new one.",
+1024: "🔄 The page was reopened, so the old answer no longer works: send your friend this new one.",
 };
 
 // ======================================================================
@@ -2848,6 +2854,9 @@ I18N_DATA.de = {
 1019: "↩️ Antwort erhalten: geh zurück zu dem Tab, in dem du den Raum erstellt hast, dein Freund verbindet sich von selbst. Falls nicht, füge den Link in das Feld neben \"Verbinden\" ein.",
 1020: "⚠️ Noch keine Verbindung: lasst beide das Spiel auf dem Bildschirm offen. Sonst sende eine neue Einladung.",
 1021: "der Code ist unvollständig oder beschädigt, kopiere ihn ganz",
+1022: "🔄 Die Seite wurde neu geladen, die Verbindung zum Raum ist weg: bitte deinen Freund um eine neue Einladung.",
+1023: "🔄 Die Seite wurde neu geladen, die alte Einladung gilt nicht mehr: schick deinem Freund diese neue.",
+1024: "🔄 Die Seite wurde neu geladen, die alte Antwort gilt nicht mehr: schick deinem Freund diese neue.",
 };
 
 // ======================================================================
@@ -3368,6 +3377,9 @@ I18N_DATA.fr = {
 1019: "↩️ Réponse reçue : retourne à l'onglet où tu as créé le salon, ton ami se connectera tout seul. Sinon, colle le lien dans la case à côté de \"Connecter\".",
 1020: "⚠️ Toujours pas connecté : gardez tous les deux le jeu ouvert à l'écran. Sinon, envoie une nouvelle invitation.",
 1021: "le code est incomplet ou abîmé, copie-le en entier",
+1022: "🔄 La page s'est rechargée et tu as quitté le salon : demande une nouvelle invitation à ton ami.",
+1023: "🔄 La page s'est rechargée, l'ancienne invitation n'est plus valable : envoie celle-ci à ton ami.",
+1024: "🔄 La page s'est rechargée, l'ancienne réponse n'est plus valable : envoie celle-ci à ton ami.",
 };
 
 // ======================================================================
@@ -3888,6 +3900,9 @@ I18N_DATA.es = {
 1019: "↩️ Respuesta recibida: vuelve a la pestaña donde creaste la sala, tu amigo se conectará solo. Si no, pega el enlace en la casilla junto a \"Conectar\".",
 1020: "⚠️ Aún sin conexión: mantened los dos el juego abierto en pantalla. Si no funciona, envía una invitación nueva.",
 1021: "el código está incompleto o dañado, cópialo entero",
+1022: "🔄 La página se recargó y perdiste la sala: pide a tu amigo una invitación nueva.",
+1023: "🔄 La página se recargó y la invitación anterior ya no vale: envía esta nueva a tu amigo.",
+1024: "🔄 La página se recargó y la respuesta anterior ya no vale: envía esta nueva a tu amigo.",
 };
 
 // ======================================================================
@@ -4408,6 +4423,9 @@ I18N_DATA.it = {
 1019: "↩️ Risposta ricevuta: torna alla scheda in cui hai creato la stanza, il tuo amico si collegherà da solo. Altrimenti incolla il link nella casella accanto a \"Collega\".",
 1020: "⚠️ Ancora nessuna connessione: tenete entrambi il gioco aperto sullo schermo. Altrimenti invia un nuovo invito.",
 1021: "il codice è incompleto o danneggiato, copialo per intero",
+1022: "🔄 La pagina si è ricaricata e hai perso la stanza: chiedi al tuo amico un nuovo invito.",
+1023: "🔄 La pagina si è ricaricata, il vecchio invito non vale più: invia al tuo amico questo nuovo.",
+1024: "🔄 La pagina si è ricaricata, la vecchia risposta non vale più: invia al tuo amico questa nuova.",
 };
 
 // ======================================================================
@@ -4928,6 +4946,9 @@ I18N_DATA.pt = {
 1019: "↩️ Resposta recebida: volte à aba onde você criou a sala, seu amigo se conecta sozinho. Se não, cole o link na caixa ao lado de \"Conectar\".",
 1020: "⚠️ Ainda sem conexão: os dois devem manter o jogo aberto na tela. Se não adiantar, envie um novo convite.",
 1021: "o código está incompleto ou danificado, copie-o inteiro",
+1022: "🔄 A página foi recarregada e você saiu da sala: peça um novo convite ao seu amigo.",
+1023: "🔄 A página foi recarregada e o convite anterior não vale mais: envie este novo ao seu amigo.",
+1024: "🔄 A página foi recarregada e a resposta anterior não vale mais: envie esta nova ao seu amigo.",
 };
 
 // ======================================================================
@@ -5448,6 +5469,9 @@ I18N_DATA.ru = {
 1019: "↩️ Ответ получен: вернись на вкладку, где создана комната, — друг подключится сам. Если нет, вставь ссылку в поле рядом с «Подключить».",
 1020: "⚠️ Всё ещё нет связи: держите игру открытой на экране у обоих. Если не поможет, отправь новое приглашение.",
 1021: "код неполный или повреждён, скопируй его целиком",
+1022: "🔄 Страница открылась заново, связь с комнатой потеряна: попроси у друга новое приглашение.",
+1023: "🔄 Страница открылась заново, старое приглашение не действует: отправь другу это новое.",
+1024: "🔄 Страница открылась заново, старый ответ не действует: отправь другу этот новый.",
 };
 
 // ======================================================================
@@ -5968,6 +5992,9 @@ I18N_DATA.uk = {
 1019: "↩️ Відповідь отримано: повернися на вкладку, де створено кімнату, — друг під'єднається сам. Якщо ні, встав посилання в поле поруч із «Під'єднати».",
 1020: "⚠️ Досі немає зв'язку: тримайте гру відкритою на екрані в обох. Якщо не допоможе, надішли нове запрошення.",
 1021: "код неповний або пошкоджений, скопіюй його повністю",
+1022: "🔄 Сторінка відкрилася знову, зв'язок із кімнатою втрачено: попроси в друга нове запрошення.",
+1023: "🔄 Сторінка відкрилася знову, старе запрошення не діє: надішли другові це нове.",
+1024: "🔄 Сторінка відкрилася знову, стара відповідь не діє: надішли другові цю нову.",
 };
 
 // ======================================================================
@@ -6488,6 +6515,9 @@ I18N_DATA.pl = {
 1019: "↩️ Odpowiedź odebrana: wróć do karty, w której utworzono pokój, znajomy połączy się sam. Jeśli nie, wklej link w pole obok „Połącz”.",
 1020: "⚠️ Nadal brak połączenia: obaj trzymajcie grę otwartą na ekranie. Jeśli to nie pomoże, wyślij nowe zaproszenie.",
 1021: "kod jest niepełny lub uszkodzony, skopiuj go w całości",
+1022: "🔄 Strona otworzyła się na nowo i połączenie z pokojem przepadło: poproś znajomego o nowe zaproszenie.",
+1023: "🔄 Strona otworzyła się na nowo, stare zaproszenie już nie działa: wyślij znajomemu to nowe.",
+1024: "🔄 Strona otworzyła się na nowo, stara odpowiedź już nie działa: wyślij znajomemu tę nową.",
 };
 
 // ======================================================================
@@ -7008,6 +7038,9 @@ I18N_DATA.nl = {
 1019: "↩️ Antwoord ontvangen: ga terug naar het tabblad waar je de kamer maakte, je vriend verbindt vanzelf. Zo niet, plak de link in het vak naast \"Verbinden\".",
 1020: "⚠️ Nog geen verbinding: houd allebei het spel open op het scherm. Stuur anders een nieuwe uitnodiging.",
 1021: "de code is onvolledig of beschadigd, kopieer hem helemaal",
+1022: "🔄 De pagina is opnieuw geopend en je bent de kamer kwijt: vraag je vriend om een nieuwe uitnodiging.",
+1023: "🔄 De pagina is opnieuw geopend, de oude uitnodiging werkt niet meer: stuur je vriend deze nieuwe.",
+1024: "🔄 De pagina is opnieuw geopend, het oude antwoord werkt niet meer: stuur je vriend dit nieuwe.",
 };
 
 // ======================================================================
@@ -7528,6 +7561,9 @@ I18N_DATA.sv = {
 1019: "↩️ Svar mottaget: gå tillbaka till fliken där du skapade rummet, din vän ansluter av sig själv. Annars klistrar du in länken i rutan bredvid \"Anslut\".",
 1020: "⚠️ Fortfarande ingen anslutning: ha båda spelet öppet på skärmen. Hjälper det inte, skicka en ny inbjudan.",
 1021: "koden är ofullständig eller skadad, kopiera hela",
+1022: "🔄 Sidan öppnades på nytt och du tappade rummet: be din vän om en ny inbjudan.",
+1023: "🔄 Sidan öppnades på nytt, den gamla inbjudan gäller inte längre: skicka den här nya till din vän.",
+1024: "🔄 Sidan öppnades på nytt, det gamla svaret gäller inte längre: skicka det här nya till din vän.",
 };
 
 // ======================================================================
@@ -8048,6 +8084,9 @@ I18N_DATA.el = {
 1019: "↩️ Η απάντηση ελήφθη: γύρνα στην καρτέλα όπου έφτιαξες το δωμάτιο, ο φίλος σου θα συνδεθεί μόνος του. Αλλιώς επικόλλησε τον σύνδεσμο στο πλαίσιο δίπλα στο \"Σύνδεση\".",
 1020: "⚠️ Ακόμα χωρίς σύνδεση: κρατήστε και οι δύο το παιχνίδι ανοιχτό στην οθόνη. Αλλιώς στείλε νέα πρόσκληση.",
 1021: "ο κωδικός είναι ελλιπής ή κατεστραμμένος, αντίγραψέ τον ολόκληρο",
+1022: "🔄 Η σελίδα άνοιξε ξανά και χάθηκε η σύνδεση με το δωμάτιο: ζήτα από τον φίλο σου νέα πρόσκληση.",
+1023: "🔄 Η σελίδα άνοιξε ξανά, η παλιά πρόσκληση δεν ισχύει: στείλε στον φίλο σου αυτή τη νέα.",
+1024: "🔄 Η σελίδα άνοιξε ξανά, η παλιά απάντηση δεν ισχύει: στείλε στον φίλο σου αυτή τη νέα.",
 };
 
 // ======================================================================
@@ -8568,6 +8607,9 @@ I18N_DATA.cs = {
 1019: "↩️ Odpověď přijata: vrať se na kartu, kde jsi vytvořil místnost, kamarád se připojí sám. Když ne, vlož odkaz do pole vedle „Připojit“.",
 1020: "⚠️ Pořád bez spojení: oba nechte hru otevřenou na obrazovce. Když to nepomůže, pošli novou pozvánku.",
 1021: "kód je neúplný nebo poškozený, zkopíruj ho celý",
+1022: "🔄 Stránka se otevřela znovu a spojení s místností je pryč: požádej kamaráda o novou pozvánku.",
+1023: "🔄 Stránka se otevřela znovu, stará pozvánka už neplatí: pošli kamarádovi tuhle novou.",
+1024: "🔄 Stránka se otevřela znovu, stará odpověď už neplatí: pošli kamarádovi tuhle novou.",
 };
 
 // ======================================================================
@@ -9088,6 +9130,9 @@ I18N_DATA.ro = {
 1019: "↩️ Răspuns primit: întoarce-te la fila în care ai creat camera, prietenul se conectează singur. Dacă nu, lipește linkul în caseta de lângă „Conectează”.",
 1020: "⚠️ Încă fără conexiune: țineți amândoi jocul deschis pe ecran. Dacă nu ajută, trimite o invitație nouă.",
 1021: "codul este incomplet sau deteriorat, copiază-l în întregime",
+1022: "🔄 Pagina s-a redeschis și ai pierdut camera: cere-i prietenului o invitație nouă.",
+1023: "🔄 Pagina s-a redeschis, invitația veche nu mai e valabilă: trimite-i prietenului aceasta nouă.",
+1024: "🔄 Pagina s-a redeschis, răspunsul vechi nu mai e valabil: trimite-i prietenului acesta nou.",
 };
 
 // ======================================================================
@@ -9608,6 +9653,9 @@ I18N_DATA.hu = {
 1019: "↩️ Válasz megérkezett: menj vissza arra a lapra, ahol a szobát létrehoztad, a barátod magától kapcsolódik. Ha nem, illeszd be a linket a „Kapcsolódás” melletti mezőbe.",
 1020: "⚠️ Még nincs kapcsolat: mindketten tartsátok nyitva a játékot a képernyőn. Ha nem segít, küldj új meghívót.",
 1021: "a kód hiányos vagy sérült, másold ki az egészet",
+1022: "🔄 Az oldal újra megnyílt, megszakadt a kapcsolat a szobával: kérj új meghívót a barátodtól.",
+1023: "🔄 Az oldal újra megnyílt, a régi meghívó már nem érvényes: küldd el a barátodnak ezt az újat.",
+1024: "🔄 Az oldal újra megnyílt, a régi válasz már nem érvényes: küldd el a barátodnak ezt az újat.",
 };
 
 // ======================================================================
@@ -10128,6 +10176,9 @@ I18N_DATA.az = {
 1019: "↩️ Cavab alındı: otağı qurduğun vərəqə qayıt, dostun özü qoşulacaq. Olmasa, keçidi \"Qoş\" düyməsinin yanındakı qutuya yapışdır.",
 1020: "⚠️ Hələ qoşulmayıb: ikiniz də oyunu ekranda açıq saxlayın. Kömək etməsə, yeni dəvət göndər.",
 1021: "kod natamam və ya zədəlidir, başdan sona kopyala",
+1022: "🔄 Səhifə yenidən açıldı, otaqla əlaqən kəsildi: dostundan yeni dəvət istə.",
+1023: "🔄 Səhifə yenidən açıldı, əvvəlki dəvət keçərsizdir: dostuna bu yeni dəvəti göndər.",
+1024: "🔄 Səhifə yenidən açıldı, əvvəlki cavab keçərsizdir: dostuna bu yeni cavabı göndər.",
 };
 
 // ======================================================================
@@ -10648,6 +10699,9 @@ I18N_DATA.ar = {
 1019: "↩️ وصل الرد: عد إلى علامة التبويب التي أنشأت فيها الغرفة، وسيتصل صديقك تلقائيًا. وإلا فالصق الرابط في الخانة بجانب \"اتصال\".",
 1020: "⚠️ لم يتم الاتصال بعد: أبقيا اللعبة مفتوحة على الشاشة عند كليكما. وإلا فأرسل دعوة جديدة.",
 1021: "الرمز ناقص أو تالف، انسخه كاملًا",
+1022: "🔄 أُعيد فتح الصفحة وانقطع اتصالك بالغرفة: اطلب من صديقك دعوة جديدة.",
+1023: "🔄 أُعيد فتح الصفحة ولم تعد الدعوة السابقة صالحة: أرسل إلى صديقك هذه الدعوة الجديدة.",
+1024: "🔄 أُعيد فتح الصفحة ولم يعد الرد السابق صالحًا: أرسل إلى صديقك هذا الرد الجديد.",
 };
 
 // ======================================================================
@@ -11168,6 +11222,9 @@ I18N_DATA.fa = {
 1019: "↩️ پاسخ رسید: به زبانه‌ای برگرد که اتاق را در آن ساختی، دوستت خودش وصل می‌شود. اگر نشد، پیوند را در کادر کنار «اتصال» بچسبان.",
 1020: "⚠️ هنوز وصل نشده: هر دو بازی را روی صفحه باز نگه دارید. اگر نشد، دعوت تازه بفرست.",
 1021: "کد ناقص یا خراب است، همه‌اش را کپی کن",
+1022: "🔄 صفحه دوباره باز شد و ارتباطت با اتاق قطع شد: از دوستت دعوت تازه بخواه.",
+1023: "🔄 صفحه دوباره باز شد و دعوت قبلی دیگر معتبر نیست: این دعوت تازه را برای دوستت بفرست.",
+1024: "🔄 صفحه دوباره باز شد و پاسخ قبلی دیگر معتبر نیست: این پاسخ تازه را برای دوستت بفرست.",
 };
 
 // ======================================================================
@@ -11688,6 +11745,9 @@ I18N_DATA.hi = {
 1019: "↩️ जवाब मिल गया: उस टैब पर लौटो जहाँ कमरा बनाया था, दोस्त अपने आप जुड़ जाएगा। न जुड़े तो लिंक को \"जोड़ो\" के पास वाले बॉक्स में पेस्ट करो।",
 1020: "⚠️ अभी तक नहीं जुड़ा: दोनों खेल को स्क्रीन पर खुला रखो। फिर भी न हो तो नया निमंत्रण भेजो।",
 1021: "कोड अधूरा या खराब है, पूरा कॉपी करो",
+1022: "🔄 पेज दोबारा खुला और कमरे से संपर्क टूट गया: दोस्त से नया निमंत्रण माँगो।",
+1023: "🔄 पेज दोबारा खुला, पुराना निमंत्रण अब नहीं चलेगा: दोस्त को यह नया भेजो।",
+1024: "🔄 पेज दोबारा खुला, पुराना जवाब अब नहीं चलेगा: दोस्त को यह नया भेजो।",
 };
 
 // ======================================================================
@@ -12208,6 +12268,9 @@ I18N_DATA.id = {
 1019: "↩️ Balasan diterima: kembali ke tab tempat kamu membuat ruang, temanmu akan tersambung sendiri. Jika tidak, tempel tautan di kotak sebelah \"Sambungkan\".",
 1020: "⚠️ Masih belum tersambung: kalian berdua biarkan gim terbuka di layar. Jika tidak berhasil, kirim undangan baru.",
 1021: "kode tidak lengkap atau rusak, salin seluruhnya",
+1022: "🔄 Halaman dibuka ulang dan kamu terputus dari ruang: minta undangan baru ke temanmu.",
+1023: "🔄 Halaman dibuka ulang, undangan lama tidak berlaku lagi: kirim undangan baru ini ke temanmu.",
+1024: "🔄 Halaman dibuka ulang, balasan lama tidak berlaku lagi: kirim balasan baru ini ke temanmu.",
 };
 
 // ======================================================================
@@ -12728,6 +12791,9 @@ I18N_DATA.vi = {
 1019: "↩️ Đã nhận trả lời: quay lại thẻ nơi bạn tạo phòng, bạn của bạn sẽ tự kết nối. Nếu không, dán liên kết vào ô cạnh \"Kết nối\".",
 1020: "⚠️ Vẫn chưa kết nối: cả hai hãy giữ trò chơi mở trên màn hình. Nếu không được, gửi lời mời mới.",
 1021: "mã bị thiếu hoặc hỏng, hãy sao chép toàn bộ",
+1022: "🔄 Trang đã mở lại và bạn mất kết nối với phòng: hãy xin bạn mình lời mời mới.",
+1023: "🔄 Trang đã mở lại, lời mời cũ không còn dùng được: gửi cho bạn mình lời mời mới này.",
+1024: "🔄 Trang đã mở lại, câu trả lời cũ không còn dùng được: gửi cho bạn mình câu trả lời mới này.",
 };
 
 // ======================================================================
@@ -13248,6 +13314,9 @@ I18N_DATA.zh = {
 1019: "↩️ 已收到回复：回到你创建房间的标签页，朋友会自动连接。如果没有，把链接粘贴到“连接”旁边的框里。",
 1020: "⚠️ 仍未连接：你们俩都让游戏保持在屏幕上打开。还不行就发新的邀请。",
 1021: "代码不完整或已损坏，请完整复制",
+1022: "🔄 页面重新打开，你已与房间断开：请朋友再发一个新邀请。",
+1023: "🔄 页面重新打开，之前的邀请已失效：把这个新邀请发给朋友。",
+1024: "🔄 页面重新打开，之前的回复已失效：把这个新回复发给朋友。",
 };
 
 // ======================================================================
@@ -13768,6 +13837,9 @@ I18N_DATA.ja = {
 1019: "↩️ 返信を受け取りました：ルームを作ったタブに戻ると、友だちが自動で接続します。だめなら「接続」の横の欄にリンクを貼り付けてください。",
 1020: "⚠️ まだ接続できません：二人ともゲームを画面に開いたままにしてください。だめなら新しい招待を送ってください。",
 1021: "コードが欠けているか壊れています。全部コピーしてください",
+1022: "🔄 ページが開き直され、ルームとの接続が切れました：友だちに新しい招待を頼んでください。",
+1023: "🔄 ページが開き直され、前の招待は無効になりました：この新しい招待を友だちに送ってください。",
+1024: "🔄 ページが開き直され、前の返信は無効になりました：この新しい返信を友だちに送ってください。",
 };
 
 // ======================================================================
@@ -14288,6 +14360,9 @@ I18N_DATA.ko = {
 1019: "↩️ 답장을 받았습니다: 방을 만든 탭으로 돌아가면 친구가 자동으로 연결됩니다. 안 되면 \"연결\" 옆 칸에 링크를 붙여 넣으세요.",
 1020: "⚠️ 아직 연결되지 않았습니다: 두 사람 모두 게임을 화면에 열어 두세요. 그래도 안 되면 새 초대를 보내세요.",
 1021: "코드가 빠졌거나 손상됐습니다. 전체를 복사하세요",
+1022: "🔄 페이지가 다시 열려 방과의 연결이 끊겼습니다: 친구에게 새 초대를 부탁하세요.",
+1023: "🔄 페이지가 다시 열려 이전 초대는 쓸 수 없습니다: 이 새 초대를 친구에게 보내세요.",
+1024: "🔄 페이지가 다시 열려 이전 답장은 쓸 수 없습니다: 이 새 답장을 친구에게 보내세요.",
 };
 
 // ======================================================================
@@ -14922,7 +14997,7 @@ const state = {
   // Süreli efektler: bitiş zamanı (oyun saatiyle)
   slowUntil: 0, fireUntil: 0, laserUntil: 0, magnetUntil: 0, bigUntil: 0, reverseUntil: 0, miniUntil: 0, hasteUntil: 0,
   stunUntil: 0, feverUntil: 0, shield: 0, laserCd: 0,
-  aidAt: 0, brokeAt: 0, blowMark: -1, resumeIn: 0, won: false, sealed: false, progressAt: 0,                // son ilerleme anı (tuğla hasarı/kırılması): SON DARBE yardımı buna bakar
+  aidAt: 0, dry: 0, blowMark: -1, resumeIn: 0, won: false, sealed: false, progressAt: 0,                // son ilerleme anı (tuğla hasarı/kırılması): SON DARBE yardımı buna bakar
   slowmo: 0, hitstop: 0,        // gerçek saniye: ağır çekim / an donması
   hurt: 0,                     // can kaybı vinyeti (cila)
   callout: null,                // ekran ortasında büyük yazı { text, color, life }
@@ -15122,7 +15197,7 @@ function buildLevel(n) {
   buildZones(n);
   state.shield = Math.max(state.shield, pactMods().shield);   // KALKAN USTASI: her bölüme kalkanla girilir
   state.buildFade = 0;          // tuğlalar satır satır belirsin
-  state.lvStart = null; state.lvCombo = state.brokeAt = 0;   // bölüm sonu kartı: süre ilk fırlatışta başlar
+  state.lvStart = null; state.lvCombo = state.dry = 0;   // bölüm sonu kartı: süre ilk fırlatışta başlar
 }
 const CAMPAIGN_BOSS_GROW = 0.2;   // kampanyada boss canı dünya başına +%20
 function makeBoss(spec, cycle) {
@@ -15886,7 +15961,8 @@ const COMBO_CALLS = { 5: tr("SÜPER!"), 8: tr("MUHTEŞEM!"), 15: tr("EFSANE!"), 
 function destroyBrick(b) {
   if (b.dead) return;
   b.dead = true;
-  state.progressAt = state.brokeAt = state.time;
+  state.progressAt = state.time;
+  state.dry = 0;
   state.combo++;
   run.bricks++;
   if (director.challenge && activeCurses().length) director.challenge.cursed++;
@@ -16183,14 +16259,15 @@ function updateAid() {
 // SEALED_AFTER sn hiçbir şeye değilmediyse kalanlar kapalı demektir (kırılmaz duvarın ardı): sayı kaç olursa olsun,
 // boss dahil, top yeniden bir şeye değene kadar yıldırım çalışır. Yoksa editör bölümleri kilitlenebilir.
 const SEALED_AFTER = 36, SEALED_BOSS_DMG = 4;
-// Editör bölümlerinde top değse de şifacı/yenilenen tuğla her vuruşu geri alabilir: STALLED_AFTER sn tek tuğla kırılmadıysa
-// yıldırım birini tek vuruşta kırar, tıkanıklık sürerse STALLED_REPEAT sn'de bir yineler.
-const STALLED_AFTER = 60, STALLED_REPEAT = 15;
-function updateLastBlow() {
+// Top değse de şifacı, virüs ve yenilenen tuğlalar her vuruşu geri alabilir (5-2'de 104 sn'de inen 44 canın 38'i geri geliyordu):
+// oynarken STALLED_AFTER sn tek tuğla kırılmadıysa yıldırım birini tek vuruşta kırar, sürerse STALLED_REPEAT sn'de bir yineler.
+const STALLED_AFTER = 30, STALLED_REPEAT = 12;
+function updateLastBlow(dt) {
   if (pxWall.active) return;
+  state.dry += dt;
   if (state.progressAt !== state.blowMark) state.sealed = false;      // araya gerçek bir vuruş girdi
   const idle = state.time - state.progressAt, bo = state.boss;
-  const stalled = run.custom && !bo && state.time - Math.max(state.brokeAt, state.lvStart || 0) >= STALLED_AFTER;
+  const stalled = !bo && state.dry >= STALLED_AFTER;
   if (idle < LAST_BLOW_AFTER && !stalled) return;
   const left = bricks.filter(b => !b.dead && !b.unbreakable);
   if (!stalled && !state.sealed && (bo || left.length > LAST_BLOW_BRICKS) && idle < SEALED_AFTER) return;
@@ -16204,7 +16281,7 @@ function updateLastBlow() {
   sfx("zap");
   addShake(3);
   if (!t) hitBoss(SEALED_BOSS_DMG, cx, cy); else damageBrick(t, healer || stalled ? t.hp : 1, 0, "laser");
-  if (stalled) state.brokeAt = state.time - STALLED_AFTER + STALLED_REPEAT;
+  if (stalled) state.dry = STALLED_AFTER - STALLED_REPEAT;
   state.progressAt = state.blowMark = state.time - LAST_BLOW_AFTER + LAST_BLOW_REPEAT;   // hâlâ kaldıysa sıradaki daha çabuk gelir
   state.sealed = sealed;
 }
@@ -17940,7 +18017,7 @@ function update(dt) {
 
   if (state.mode === "playing" && state.safeBall > 0) state.safeBall = Math.max(0, state.safeBall - dt);
   if (state.mode === "serve" || state.mode === "playing") { updateBoss(dt); updateBalls(dt); updateGhost(dt); }
-  if (state.mode === "playing") { updateLasers(dt); updateBullets(dt); updateHoles(dt); updateCurses(dt); updateDirector(dt); updateSpecialBricks(dt); updateLastBlow(); updateAid(); }
+  if (state.mode === "playing") { updateLasers(dt); updateBullets(dt); updateHoles(dt); updateCurses(dt); updateDirector(dt); updateSpecialBricks(dt); updateLastBlow(dt); updateAid(); }
   if (state.mode === "levelclear") { sweepField(); if (state.time >= state.clearAt) nextLevel(); }
   pxUpdate(dt);
   updateEffects(dt);
@@ -22805,7 +22882,8 @@ const NET_ANSWER = { box: "net-answercode", send: "net-reply", make: () => guest
 const netText = k => (netWeb ? k.msg + "\n" : "") + $(k.box).value;
 const netCopy = k => { if (navigator.clipboard) navigator.clipboard.writeText(netText(k)).then(() => netStatus(k.copied), () => {}); };
 // Kodu üret, kutuya yaz, panoya kopyalamayı dene (telefonda paylaşım menüsü "gönder" düğmesiyle açılır)
-async function makeCode(k) {
+// note: durum satırına bunu yaz ve panoya dokunma (kod oyuncu istemeden üretildi)
+async function makeCode(k, note) {
   const box = $(k.box), role = net.role;
   box.value = "";
   $(k.send).hidden = true;
@@ -22816,8 +22894,8 @@ async function makeCode(k) {
     box.value = netWeb ? netLink(code) : code;
     $(k.send).hidden = false;
     box.select();
-    netStatus(netWeb ? k.ready : k.manual);
-    if (!(netWeb && lastInputTouch)) netCopy(k);
+    netStatus(note || (netWeb ? k.ready : k.manual));
+    if (!note && !(netWeb && lastInputTouch)) netCopy(k);
   } catch (err) { netStatus("⚠️ " + k.err + ": " + err.message); }
 }
 function sendCode(k) {
@@ -22857,10 +22935,11 @@ function showNet(msg) {
   if (msg) netStatus(msg);
   netStatusEl.scrollIntoView({ block: "center" });
 }
+const dropHash = () => { try { history.replaceState({ bb: 0 }, "", location.href.split("#")[0]); } catch (e) {} };
 function openNetLink() {
   const link = location.hash, kind = (/^#(bbo|bba)=/.exec(link) || [])[1];
   if (!kind) return;
-  try { history.replaceState({ bb: 0 }, "", location.href.split("#")[0]); } catch (e) {}
+  dropHash();
   if (liveOnline()) return;                       // süren maç bozulmasın
   if (kind === "bbo") {
     setRole("guest", "");
@@ -22874,7 +22953,38 @@ function openNetLink() {
   }, err => showNet(tr("⚠️ Cevap kodu geçersiz: {err}", { err: err.message })));
 }
 window.addEventListener("hashchange", openNetLink);
-setTimeout(openNetLink);                          // bütün modüller yüklenince
+// Telefon arka planda kalan sekmeyi (daveti mesajla gönderirken) kapatıp dönünce sayfayı baştan açabilir. Eski bağlantı sürdürülemez:
+// rol hatırlanır, oda sahibine yeni oda ve davet, daha bağlanmamış misafire aynı davetten yeni cevap hazırlanır.
+const ROOM_KEEP = 3600e3;
+function keepRoom() {
+  const h = net.hostLink, inv = net.role === "guest" && !(h && h.dc) ? $("net-invcode").value : "";
+  try {
+    if (net.role) sessionStorage.setItem("bb_room", JSON.stringify({ role: net.role, inv, at: Date.now() }));
+    else sessionStorage.removeItem("bb_room");
+  } catch (e) {}
+}
+window.addEventListener("pagehide", keepRoom);
+document.addEventListener("visibilitychange", () => { if (document.hidden) keepRoom(); });
+function lostRoom() {
+  let room = null;
+  try { room = JSON.parse(sessionStorage.getItem("bb_room")); sessionStorage.removeItem("bb_room"); } catch (e) {}
+  return room && /^(host|guest)$/.test(room.role) && Date.now() - room.at < ROOM_KEEP ? room : null;
+}
+function reopenRoom({ role, inv }) {
+  setRole(role, tr("🔄 Sayfa yeniden açıldı, odayla bağlantın koptu: arkadaşından yeni davet iste."));
+  if (role === "host") makeCode(NET_INVITE, tr("🔄 Sayfa yeniden açıldı, önceki davet geçersiz: arkadaşına bu yeni daveti gönder."));
+  else if (inv) {
+    $("net-invcode").value = inv;
+    makeCode(NET_ANSWER, tr("🔄 Sayfa yeniden açıldı, önceki cevap geçersiz: arkadaşına bu yeni cevabı gönder."));
+  }
+  showNet();
+}
+setTimeout(() => {                                // bütün modüller yüklenince
+  const room = lostRoom();
+  if (!room || !/^(#bba=.*)?$/.test(location.hash)) return openNetLink();
+  if (location.hash) dropHash();                  // cevap, bu sekmede kapanan odanındı
+  reopenRoom(room);
+});
 onClick("net-start", startNetBattle);
 calmAsks.push(askTwice("lb-clear", tr("Emin misin? Tekrar tıkla"), () => {
   leaderboard[lbMode] = [];
