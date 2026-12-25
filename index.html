@@ -708,9 +708,9 @@ function fitFont(s, font, maxW) {
 // Tahtanın (ya da kartın) üstündeki yazı rengi: temada soluk kalıyorsa okunana dek yazı rengine doğru koyulaşır / açılır.
 // Beyaz ve koyu yazılar dolu düğme, küp ve kapsül üstündedir: dokunulmaz
 const INK_MIN = 4;
-let inkBoard = "", inkCache = {};
+const inkCaches = {};
 function ink(color, board = theme.board) {
-  if (board !== inkBoard) { inkBoard = board; inkCache = {}; }
+  const inkCache = inkCaches[board] || (inkCaches[board] = {});
   if (inkCache[color]) return inkCache[color];
   let c = color;
   const to = relLum(board) > 0.25 ? 0 : 255, from = rgbOf(color);
@@ -16771,6 +16771,10 @@ const PX_SKIN = {
   labirent: { pad: "#ff7a00", cap: "#ffd166", ball: "#ffffff", padH: 9 },
 };
 const pxSkin = () => PX_SKIN[pxWall.mode] || null;
+// Nesnelerin arkasındaki zemin: Ejder Arenası her temada koyu yeşildir. Açık zeminde beyaz top ve soluk mermi seçilmez, renkler buna göre koyulaşır
+const ARENA_GREEN = "#155026", onArena = () => pxWall.active && pxWall.mode === "ejder";
+const fieldBoard = () => (onArena() ? ARENA_GREEN : theme.board), lightField = () => relLum(fieldBoard()) > 0.25;
+const pxHollow = () => (lightField() ? hexToRgba(theme.text, 0.08) : "rgba(6,10,22,0.82)");      // duvarın boş hücreleri
 // Çelik hücrenin tonları: gri; Ejder Arenası'nda duvarlar beyaz
 const PX_STEEL_SKIN = {
   gri: { base: ["#8d99ae", "#97a3b6", "#8492a6"], hi: "#dfe7ef", lo: "#46505f", left: "#c3ccd8", right: "#56606f", rivet: "#5b6577" },
@@ -16894,17 +16898,19 @@ function pxDuel() {
     circle(mx, my, 6, "#fff7cc");
   }
 }
-let pxChecker = null;
-function pxEjderBack() {                     // yeşil kareli zemin (yıldızların üstünü örter) ve kırmızı üst çizgi
-  if (!pxChecker) {
-    const c = document.createElement("canvas"), g = c.getContext("2d");
-    c.width = c.height = 40;
-    g.fillStyle = "#0f3a1b"; g.fillRect(0, 0, 40, 40);
-    g.fillStyle = "#155026"; g.fillRect(0, 0, 20, 20); g.fillRect(20, 20, 20, 20);
-    pxChecker = ctx.createPattern(c, "repeat");
+let pxFloor = null;
+function pxEjderBack() {                     // yıldızların yerine yeşil kareli zemin ve kırmızı üst çizgi. Zemin bir kez boyanır: her karede desen döşemek yavaş cihazı yoruyordu
+  if (!pxFloor || pxFloor.width !== canvas.width) {
+    pxFloor = el("canvas", { width: canvas.width, height: canvas.height });
+    const g = pxFloor.getContext("2d");
+    g.scale(DPR, DPR);
+    g.fillStyle = "#0f3a1b"; g.fillRect(0, 0, W, H);
+    g.fillStyle = ARENA_GREEN;
+    for (let y = 0; y < H; y += 20) for (let x = y % 40; x < W; x += 40) g.fillRect(x, y, 20, 20);
   }
-  ctx.fillStyle = pxChecker;
-  ctx.fillRect(0, 0, W, H);
+  ctx.globalAlpha = stage.classList.contains("hasbg") ? 0.62 : 1;      // arka plan videosu öbür bölümlerdeki gibi seçilsin
+  ctx.drawImage(pxFloor, 0, 0, W, H);
+  ctx.globalAlpha = 1;
   ctx.fillStyle = "#e63946";
   ctx.fillRect(10, PX.y - 7, W - 20, 3);
 }
@@ -16918,7 +16924,7 @@ function pxGround() {                        // koyu, dalgalı zemin
   ctx.fill();
 }
 function pxKiBar() {                         // gökkuşağı enerji barısı: dolunca nabız atar
-  const x0 = 14, w = W - 28, y = H - 13, h = 7, k = pxWall.ki;
+  const x0 = 14, w = W - 28, y = H - 10, h = 5, k = pxWall.ki;      // alt yazıların (görev, pakt, iki kişilikte puan) altında kalır
   fillRR(x0 - 2, y - 2, w + 4, h + 4, 5, "rgba(0,0,0,0.6)");
   if (k > 0) {
     ctx.save();
@@ -17582,7 +17588,7 @@ function pxPaintCell(i) {
     if (!same(1, 0)) { g.fillStyle = sk.right; g.fillRect(x + s - 1.5, y, 1.5, s); }
     if ((c * 7 + r * 3) % 11 === 0) { g.fillStyle = sk.rivet; g.fillRect(x + 2, y + 2, 2, 2); }   // perçin
   } else if (t === PX_HOLLOW) {
-    g.fillStyle = "rgba(6,10,22,0.82)";
+    g.fillStyle = pxWall.hollow;
     g.fillRect(x, y, s, s);
   }
 }
@@ -17627,9 +17633,10 @@ function drawCube(x, y, q, rot, sc) {
 function drawPixelWall() {
   const P = pxWall;
   if (!P.active) return;
-  if (P.mode === "ejder") pxEjderBack();          // yeşil kareli zemin ve kırmızı üst çizgi
   const ww = P.cols * P.s, wh = P.rows * P.s;
   if (!P.canvas) P.canvas = document.createElement("canvas");
+  const hollow = pxHollow();
+  if (P.hollow !== hollow) { P.hollow = hollow; P.full = true; }      // tema değişti
   if (P.full) {                                       // bölüm başında bir kez tamamı, sonra yalnızca değişen hücreler
     P.canvas.width = ww * DPR;
     P.canvas.height = wh * DPR;
@@ -17952,10 +17959,11 @@ function drawUfo() {
   const u = state.ufo;
   if (!u) return;
   const cx = u.x + u.w / 2, by = u.y + u.h;
-  ctx.fillStyle = "rgba(128,255,219,0.18)";   // çekim ışını
+  const glass = ink("#80ffdb", fieldBoard());
+  ctx.fillStyle = hexToRgba(glass, 0.18);     // çekim ışını
   path([[cx - 10, by], [cx + 10, by], [cx + 30, by + 60], [cx - 30, by + 60]]);
   ctx.fill();
-  ctx.fillStyle = "#80ffdb";
+  ctx.fillStyle = glass;
   ctx.beginPath(); ctx.ellipse(cx, u.y + 10, 14, 11, 0, Math.PI, 0); ctx.fill();
   ctx.fillStyle = u.flash > 0 ? "#ffffff" : "#8d99ae";
   ctx.beginPath(); ctx.ellipse(cx, u.y + 16, u.w / 2, 9, 0, 0, TAU); ctx.fill();
@@ -17984,32 +17992,50 @@ function drawFog() {
   ctx.fillRect(0, y0, W, y1 - y0);
   for (let i = 0; i < 9; i++) circle(wrapX(i * 113, state.time * 30 * (i % 2 ? 1 : -1), W + 160) - 80, y0 + 50 + (i % 3) * 50, 60, hexToRgba(T().dim, 0.12));
 }
-// Ekran düzleminde (dönüşümsüz): KARANLIK'ta yalnızca top ve raket çevresi aydınlık
-const darkCanvas = document.createElement("canvas");
-darkCanvas.width = W;
-darkCanvas.height = H;
-const dctx = darkCanvas.getContext("2d");
+// Ekran düzleminde (dönüşümsüz): KARANLIK'ta yalnızca top ve raket çevresi aydınlık.
+// Yavaş cihazda oyunu takıyordu; bu yüzden ışık değmeyen kareler düz boyanır, yalnız ışık değenler yan katmandan gelir
+// ve ışık her karede hesaplanmaz, hazır resimdir. DARK_T: kare boyu, her DPR'de tam piksele oturur
+const DARK_T = 40, DARK_COLS = W / DARK_T, DARK_ROWS = H / DARK_T, DARK_INK = "rgba(0,0,0,0.96)";
+const darkCanvas = document.createElement("canvas"), dctx = darkCanvas.getContext("2d"), darkLit = new Uint8Array(DARK_COLS * DARK_ROWS);
+let darkBall = null, darkPad = null;
+function darkSpot(r) {                         // yarıçapı r olan ışık lekesi (tuval çözünürlüğünde)
+  const n = Math.round(r * DPR), c = el("canvas", { width: n * 2, height: n * 2 }), g = c.getContext("2d"), gr = g.createRadialGradient(n, n, 10 * DPR, n, n, n);
+  gr.addColorStop(0, "rgba(0,0,0,1)");
+  gr.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = gr;
+  g.fillRect(0, 0, n * 2, n * 2);
+  return c;
+}
 function drawDarkness(m) {
   if (!curseOn("karanlik")) return;
-  dctx.globalCompositeOperation = "source-over";
-  dctx.clearRect(0, 0, W, H);
-  dctx.fillStyle = "rgba(0,0,0,0.96)";
-  dctx.fillRect(0, 0, W, H);
-  dctx.globalCompositeOperation = "destination-out";
-  for (const [x, y, r] of balls.map(b => [b.x, b.y, 105]).concat([[paddle.x + paddle.w / 2, paddle.y, 85]], run.duo ? [[pad2.x + pad2.w / 2, paddle.y, 85]] : [])) {
-    const q = m.transformPoint(new DOMPoint(x, y)), px = q.x / DPR, py = q.y / DPR;   // dönüşüm DPR içerir
-    const g = dctx.createRadialGradient(px, py, 10, px, py, r);
-    g.addColorStop(0, "rgba(0,0,0,1)");
-    g.addColorStop(1, "rgba(0,0,0,0)");
-    dctx.fillStyle = g;
-    dctx.fillRect(px - r, py - r, r * 2, r * 2);
+  if (darkCanvas.width !== canvas.width) {
+    darkCanvas.width = canvas.width; darkCanvas.height = canvas.height;
+    darkBall = darkSpot(105); darkPad = darkSpot(85);
   }
-  ctx.drawImage(darkCanvas, 0, 0);
+  dctx.globalCompositeOperation = "copy";
+  dctx.fillStyle = DARK_INK;
+  dctx.fillRect(0, 0, darkCanvas.width, darkCanvas.height);
+  dctx.globalCompositeOperation = "destination-out";
+  darkLit.fill(0);
+  const T = DARK_T * DPR, light = (x, y, spot) => {          // m: kameranın dönüşümü (DPR içerir)
+    const r = spot.width / 2, px = Math.round(m.a * x + m.c * y + m.e - r), py = Math.round(m.b * x + m.d * y + m.f - r);
+    dctx.drawImage(spot, px, py);
+    const x1 = Math.min(DARK_COLS - 1, Math.floor((px + r * 2) / T)), y1 = Math.min(DARK_ROWS - 1, Math.floor((py + r * 2) / T));
+    for (let j = Math.max(0, Math.floor(py / T)); j <= y1; j++) for (let i = Math.max(0, Math.floor(px / T)); i <= x1; i++) darkLit[j * DARK_COLS + i] = 1;
+  };
+  for (const b of balls) light(b.x, b.y, darkBall);
+  light(paddle.x + paddle.w / 2, paddle.y, darkPad);
+  if (run.duo) light(pad2.x + pad2.w / 2, paddle.y, darkPad);
+  ctx.fillStyle = DARK_INK;
+  for (let j = 0; j < DARK_ROWS; j++) for (let i = 0, e; i < DARK_COLS; i = e) {     // satırda yan yana aynı türden kareler tek seferde
+    const on = darkLit[j * DARK_COLS + i], x = i * DARK_T, y = j * DARK_T;
+    for (e = i + 1; e < DARK_COLS && darkLit[j * DARK_COLS + e] === on; e++);
+    if (on) ctx.drawImage(darkCanvas, i * T, j * T, (e - i) * T, T, x, y, (e - i) * DARK_T, DARK_T); else ctx.fillRect(x, y, (e - i) * DARK_T, DARK_T);
+  }
 }
-function drawBlackout() {     // ELEKTRİK KESİNTİSİ: uzun karartı + kısa göz kırpma
-  const ph = state.time % 1.4;
-  if (curseOn("elektrik") && (ph < 0.45 || (ph > 0.55 && ph < 0.6))) { ctx.fillStyle = "rgba(0,0,0,0.97)"; ctx.fillRect(0, 0, W, H); }
-}
+// ELEKTRİK KESİNTİSİ: uzun karartı + kısa göz kırpma
+function blackedOut() { const ph = state.time % 1.4; return curseOn("elektrik") && (ph < 0.45 || (ph > 0.55 && ph < 0.6)); }
+function drawBlackout() { if (blackedOut()) { ctx.fillStyle = "rgba(0,0,0,0.97)"; ctx.fillRect(0, 0, W, H); } }
 
 // ======================================================================
 // js/update.js
@@ -18550,7 +18576,7 @@ function drawStars() {
 // Duvar bölgeleri: kenarda parlayan şeritler (tampon okları, falso kavisi, portal halkası)
 function drawZones() {
   for (const z of zones) {
-    const col = ZONE_STYLE[z.type], L = z.side === "L", inward = L ? 1 : -1;
+    const col = ink(ZONE_STYLE[z.type], fieldBoard()), L = z.side === "L", inward = L ? 1 : -1;
     const x = L ? state.inset : W - state.inset - 8, ex = L ? state.inset + 8 : W - state.inset - 8;
     ctx.globalAlpha = Math.min(1, 0.45 + 0.2 * Math.sin(state.time * 4 + z.y) + z.flash * 0.5);
     ctx.fillStyle = col;
@@ -18625,9 +18651,10 @@ function drawBossRay(bo) {
     return;
   }
   const f = 1 - (ray.t - RAY_WARN) / RAY_ON, hw = RAY_HALF * (0.5 + 0.5 * f);
-  ctx.fillStyle = lgrad(ray.x - hw * 2.4, 0, ray.x + hw * 2.4, 0, [[0, "rgba(255,93,143,0)"], [0.5, `rgba(255,93,143,${(0.7 * f).toFixed(3)})`], [1, "rgba(255,93,143,0)"]]);
+  const [glow, core] = lightField() ? ["217,4,41", "110,0,20"] : ["255,93,143", "255,255,255"];      // açık zeminde beyaz öz seçilmez
+  ctx.fillStyle = lgrad(ray.x - hw * 2.4, 0, ray.x + hw * 2.4, 0, [[0, `rgba(${glow},0)`], [0.5, `rgba(${glow},${(0.7 * f).toFixed(3)})`], [1, `rgba(${glow},0)`]]);
   ctx.fillRect(ray.x - hw * 2.4, y0, hw * 4.8, H - y0);
-  ctx.fillStyle = `rgba(255,255,255,${(0.9 * f).toFixed(3)})`;
+  ctx.fillStyle = `rgba(${core},${(0.9 * f).toFixed(3)})`;
   ctx.fillRect(ray.x - hw * 0.45, y0, hw * 0.9, H - y0);
 }
 // Tuğla kalkanı: boss'u saran balon ve onu besleyen tuğlalara uzanan bağlar
@@ -18836,7 +18863,7 @@ function drawAim() {
   ctx.globalAlpha = 1;
 }
 function drawBalls() {
-  const fire = isFire(), ballCol = fire ? "#ff6b35" : pxSkin() ? pxSkin().ball : T().ball, rainbow = settings.trail === "gokkusagi";
+  const fire = isFire(), ballCol = fire ? "#ff6b35" : pxSkin() && !lightField() ? pxSkin().ball : T().ball, rainbow = settings.trail === "gokkusagi";
   const crowd = balls.length > 40 || lowGfx();          // top fırtınası / düşük kalite: iz, hale ve gölge çizilmez
   for (const b of balls) {
     // HAYALET TOP: rakete yaklaşana kadar yalnızca ara ara görünür
@@ -18927,7 +18954,7 @@ function drawLasersAndBullets() {
       circle(u.x - 3, u.y - 2, 3, "#4a3b2c");
     } else {
       circle(u.x, u.y, u.r + 4, "rgba(255,77,109,0.35)");
-      circle(u.x, u.y, u.r, "#ffd166");
+      circle(u.x, u.y, u.r, lightField() ? "#d90429" : "#ffd166");
     }
   }
 }
@@ -18980,7 +19007,14 @@ function drawPill(x, y, w, h, color, frac) {
   ctx.stroke();
   if (frac != null) fillRR(x + 4, y + h - 3, (w - 8) * frac, 2, 1, color);
 }
+// Açık temanın koyu yazıları koyu zeminde (arena, KARANLIK, kesinti) okunmaz: skor alanı orada koyu tema renkleriyle çizilir
 function drawHUD() {
+  const own = theme, dark = relLum(own.board) > 0.25 && (curseOn("karanlik") || blackedOut() ? "#101216" : onArena() && ARENA_GREEN);
+  if (dark) theme = { ...own, bg: "#07100c", board: dark, text: "#eef5ef", dim: "#a9c4b0" };
+  drawHudParts();
+  theme = own;
+}
+function drawHudParts() {
   ctx.fillStyle = lgrad(0, 0, 0, 72, [hexToRgba(T().bg, 0.8), hexToRgba(T().bg, 0)]);   // üstte yumuşak koyulaşma
   ctx.fillRect(0, 0, W, 72);
   if (state.score < hudScore) hudScore = state.score;            // yeni oyunda sayaç anında sıfırlanır
@@ -19505,7 +19539,8 @@ function draw() {
   const feverHue = (state.time * (calmFx() ? 30 : 300)) % 360;   // parlama azaltılınca renkler yavaş döner
   if (isFever()) { ctx.fillStyle = `hsla(${feverHue},90%,55%,0.10)`; ctx.fillRect(0, 0, W, H); }   // ÇILGIN MOD tonu
 
-  drawStars(); drawZones(); drawMusicBack(); drawPixelWall(); drawTwinLinks(); drawBricks(); drawHoles(); drawBallLight(); drawShocks(); drawGlints(); drawBoss();
+  if (onArena()) pxEjderBack(); else drawStars();   // zemin şeritlerin altında kalmalı
+  drawZones(); drawMusicBack(); drawPixelWall(); drawTwinLinks(); drawBricks(); drawHoles(); drawBallLight(); drawShocks(); drawGlints(); drawBoss();
   drawPowerups(); drawObstacles(); drawUfo(); drawWallPanels();
   for (const p of particles) { ctx.globalAlpha = clamp(p.life * 2.5, 0, 1); ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.size, p.size); }
   for (const f of fragments) {  // dönen tuğla parçaları
