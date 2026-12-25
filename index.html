@@ -390,7 +390,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   <div class="setnote" id="net-status"></div>
   <div id="net-players"></div>
   <div class="sethead">Liderlik tablosu</div>
-  <div class="setrow"><button data-lb="klasik">Klasik</button><button data-lb="kalma">🔥 Hayatta Kalma</button><button data-lb="kampanya">🗺️ Kampanya</button><button data-lb="kapisma">Kapışma</button></div>
+  <div class="setrow"><button data-lb="klasik">Klasik</button><button data-lb="kalma">🔥 Hayatta Kalma</button><button data-lb="kampanya">🗺️ Kampanya</button><button data-lb="boss">👹 Boss Koşusu</button><button data-lb="kapisma">Kapışma</button></div>
   <table id="lb-table"></table>
   <div class="setrow"><button id="lb-clear">Bu tabloyu temizle</button></div>
 </section>
@@ -429,6 +429,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   <div class="sethead">🗺️ Kampanya</div>
   <div id="campaign-card"></div>
   <div class="setrow"><button id="campaign-next"></button><button id="campaign-open">🗺️ Kampanya'yı aç</button></div>
+  <div class="sethead">👹 Boss Koşusu</div>
+  <div id="rush-best" class="setnote"></div>
+  <div class="setrow"><button id="rush-start">👹 Boss Koşusu</button></div>
+  <div class="setnote">Oyundaki bütün boss'lar art arda gelir, kolaydan zora. Her 3 boss'ta bir can kazanırsın. Pakt ve Son Top Bahsi yoktur.</div>
   <div class="sethead">🗓 Haftalık Kaos Tohumu</div>
   <div id="weekly-card" class="setnote"></div>
   <div class="setrow"><button id="weekly-start">🗓 Bu haftanın tohumunu oyna</button><button id="weekly-code">📤 Sonuç kodu</button><button id="weekly-import">📥 Kodu yükle</button></div>
@@ -1596,6 +1600,11 @@ const I18N_KEYS = [
 "Rövanş", // 922
 "Rövanşı oda sahibi başlatır, bağlı kal.", // 923
 "🏆 Yarım kalan koşun tabloya yazıldı", // 924
+"👹 Boss Koşusu", // 925
+"Oyundaki bütün boss'lar art arda gelir, kolaydan zora. Her 3 boss'ta bir can kazanırsın. Pakt ve Son Top Bahsi yoktur.", // 926
+"En uzun koşu: {n}/{m} boss", // 927
+"Taht Deviren", // 928
+"Boss Koşusu'nu baştan sona bitir", // 929
 ];
 const I18N_DATA = {};
 
@@ -2020,6 +2029,11 @@ I18N_DATA.en = {
 922: "Rematch",
 923: "The host starts the rematch, stay connected.",
 924: "🏆 Your unfinished run is on the leaderboard",
+925: "👹 Boss Rush",
+926: "Every boss in the game, back to back, from easy to hard. You earn a life every 3 bosses. No pacts, no Last Ball Bet.",
+927: "Longest run: {n}/{m} bosses",
+928: "Throne Breaker",
+929: "Finish Boss Rush from start to end",
 };
 
 // ======================================================================
@@ -2443,6 +2457,11 @@ I18N_DATA.de = {
 922: "Revanche",
 923: "Der Gastgeber startet die Revanche, bleib verbunden.",
 924: "🏆 Dein unvollendeter Lauf steht in der Bestenliste",
+925: "👹 Boss-Rausch",
+926: "Alle Bosse des Spiels hintereinander, von leicht bis schwer. Alle 3 Bosse bekommst du ein Leben. Ohne Pakte und ohne Letzter-Ball-Wette.",
+927: "Längster Lauf: {n}/{m} Bosse",
+928: "Thronstürzer",
+929: "Beende den Boss-Rausch von Anfang bis Ende",
 };
 
 // ======================================================================
@@ -2866,6 +2885,11 @@ I18N_DATA.fr = {
 922: "Revanche",
 923: "L'hôte lance la revanche, reste connecté.",
 924: "🏆 Ta partie inachevée est inscrite au classement",
+925: "👹 Course aux boss",
+926: "Tous les boss du jeu à la suite, du plus facile au plus dur. Tu gagnes une vie tous les 3 boss. Sans pacte ni pari de la dernière balle.",
+927: "Meilleure course : {n}/{m} boss",
+928: "Briseur de trônes",
+929: "Termine la Course aux boss du début à la fin",
 };
 
 // ======================================================================
@@ -3289,6 +3313,11 @@ I18N_DATA.es = {
 922: "Revancha",
 923: "El anfitrión inicia la revancha, sigue conectado.",
 924: "🏆 Tu partida inacabada está en la clasificación",
+925: "👹 Carrera de jefes",
+926: "Todos los jefes del juego seguidos, de fácil a difícil. Ganas una vida cada 3 jefes. Sin pactos ni apuesta de la última bola.",
+927: "Carrera más larga: {n}/{m} jefes",
+928: "Derribatronos",
+929: "Completa la Carrera de jefes de principio a fin",
 };
 
 // ======================================================================
@@ -3712,6 +3741,11 @@ I18N_DATA.it = {
 922: "Rivincita",
 923: "L'host avvia la rivincita, resta connesso.",
 924: "🏆 La tua partita interrotta è in classifica",
+925: "👹 Corsa ai boss",
+926: "Tutti i boss del gioco uno dopo l'altro, dal facile al difficile. Guadagni una vita ogni 3 boss. Niente patti né scommessa dell'ultima palla.",
+927: "Corsa più lunga: {n}/{m} boss",
+928: "Rovesciatroni",
+929: "Completa la Corsa ai boss dall'inizio alla fine",
 };
 
 // ======================================================================
@@ -4135,6 +4169,11 @@ I18N_DATA.pt = {
 922: "Revanche",
 923: "O anfitrião inicia a revanche, fique conectado.",
 924: "🏆 Sua partida inacabada foi para o ranking",
+925: "👹 Corrida de chefes",
+926: "Todos os chefes do jogo em sequência, do fácil ao difícil. Você ganha uma vida a cada 3 chefes. Sem pactos nem aposta da última bola.",
+927: "Maior corrida: {n}/{m} chefes",
+928: "Derruba-tronos",
+929: "Termine a Corrida de chefes do começo ao fim",
 };
 
 // ======================================================================
@@ -4558,6 +4597,11 @@ I18N_DATA.ru = {
 922: "Реванш",
 923: "Реванш запускает хозяин комнаты, оставайся на связи.",
 924: "🏆 Незаконченный забег записан в таблицу",
+925: "👹 Битва с боссами",
+926: "Все боссы игры подряд, от лёгких к сложным. За каждых 3 боссов даётся жизнь. Без пактов и ставки на последний мяч.",
+927: "Лучший забег: {n}/{m} боссов",
+928: "Свергатель тронов",
+929: "Пройди «Битву с боссами» от начала до конца",
 };
 
 // ======================================================================
@@ -4981,6 +5025,11 @@ I18N_DATA.uk = {
 922: "Реванш",
 923: "Реванш запускає господар кімнати, залишайся на зв'язку.",
 924: "🏆 Незавершений забіг записано в таблицю",
+925: "👹 Битва з босами",
+926: "Усі боси гри поспіль, від легких до складних. За кожних 3 босів дається життя. Без пактів і ставки на останній м'яч.",
+927: "Найдовший забіг: {n}/{m} босів",
+928: "Скидач тронів",
+929: "Пройди «Битву з босами» від початку до кінця",
 };
 
 // ======================================================================
@@ -5404,6 +5453,11 @@ I18N_DATA.pl = {
 922: "Rewanż",
 923: "Rewanż uruchamia gospodarz, zostań połączony.",
 924: "🏆 Twoja niedokończona gra trafiła do tabeli",
+925: "👹 Szturm bossów",
+926: "Wszyscy bossowie z gry po kolei, od łatwych do trudnych. Co 3 bossów dostajesz życie. Bez paktów i zakładu o ostatnią piłkę.",
+927: "Najdłuższa gra: {n}/{m} bossów",
+928: "Pogromca tronów",
+929: "Ukończ Szturm bossów od początku do końca",
 };
 
 // ======================================================================
@@ -5827,6 +5881,11 @@ I18N_DATA.nl = {
 922: "Revanche",
 923: "De host start de revanche, blijf verbonden.",
 924: "🏆 Je onafgemaakte run staat op de ranglijst",
+925: "👹 Bazenrace",
+926: "Alle bazen uit het spel achter elkaar, van makkelijk naar moeilijk. Elke 3 bazen verdien je een leven. Geen pacten en geen laatste-balgok.",
+927: "Langste run: {n}/{m} bazen",
+928: "Troonstoter",
+929: "Voltooi de Bazenrace van begin tot eind",
 };
 
 // ======================================================================
@@ -6250,6 +6309,11 @@ I18N_DATA.sv = {
 922: "Revansch",
 923: "Värden startar revanschen, håll dig ansluten.",
 924: "🏆 Din oavslutade runda finns på topplistan",
+925: "👹 Bossrusning",
+926: "Spelets alla bossar i rad, från lätt till svår. Du får ett liv var tredje boss. Inga pakter och inget sista bollen-vad.",
+927: "Längsta runda: {n}/{m} bossar",
+928: "Tronstörtare",
+929: "Klara Bossrusning från början till slut",
 };
 
 // ======================================================================
@@ -6673,6 +6737,11 @@ I18N_DATA.el = {
 922: "Ρεβάνς",
 923: "Ο οικοδεσπότης ξεκινά τη ρεβάνς, μείνε συνδεδεμένος.",
 924: "🏆 Το ημιτελές παιχνίδι σου γράφτηκε στον πίνακα",
+925: "👹 Μαραθώνιος αφεντικών",
+926: "Όλα τα αφεντικά του παιχνιδιού στη σειρά, από τα εύκολα στα δύσκολα. Κερδίζεις μια ζωή κάθε 3 αφεντικά. Χωρίς συμφωνίες και στοίχημα τελευταίας μπάλας.",
+927: "Μεγαλύτερη πορεία: {n}/{m} αφεντικά",
+928: "Ανατροπέας θρόνων",
+929: "Ολοκλήρωσε τον Μαραθώνιο αφεντικών από την αρχή ως το τέλος",
 };
 
 // ======================================================================
@@ -7096,6 +7165,11 @@ I18N_DATA.cs = {
 922: "Odveta",
 923: "Odvetu spouští hostitel, zůstaň připojený.",
 924: "🏆 Tvá nedokončená hra je v žebříčku",
+925: "👹 Maraton bossů",
+926: "Všichni bossové ze hry za sebou, od lehkých po těžké. Za každé 3 bosse získáš život. Bez paktů a sázky na poslední míček.",
+927: "Nejdelší běh: {n}/{m} bossů",
+928: "Bořitel trůnů",
+929: "Dokonči Maraton bossů od začátku do konce",
 };
 
 // ======================================================================
@@ -7519,6 +7593,11 @@ I18N_DATA.ro = {
 922: "Revanșă",
 923: "Gazda pornește revanșa, rămâi conectat.",
 924: "🏆 Jocul tău neterminat a intrat în clasament",
+925: "👹 Cursa boșilor",
+926: "Toți boșii din joc unul după altul, de la ușor la greu. Primești o viață la fiecare 3 boși. Fără pacte și fără pariul ultimei mingi.",
+927: "Cea mai lungă cursă: {n}/{m} boși",
+928: "Răsturnător de tronuri",
+929: "Termină Cursa boșilor de la început până la sfârșit",
 };
 
 // ======================================================================
@@ -7942,6 +8021,11 @@ I18N_DATA.hu = {
 922: "Visszavágó",
 923: "A visszavágót a házigazda indítja, maradj kapcsolatban.",
 924: "🏆 A félbehagyott játékod felkerült a ranglistára",
+925: "👹 Főellenség-roham",
+926: "A játék összes főellensége egymás után, a könnyűtől a nehézig. Minden 3. után kapsz egy életet. Nincs paktum és utolsó labda fogadás.",
+927: "Leghosszabb kör: {n}/{m} főellenség",
+928: "Tróndöntő",
+929: "Vidd végig a Főellenség-rohamot az elejétől a végéig",
 };
 
 // ======================================================================
@@ -8365,6 +8449,11 @@ I18N_DATA.az = {
 922: "Revanş",
 923: "Revanşı otaq sahibi başladır, bağlı qal.",
 924: "🏆 Yarımçıq oyunun cədvələ yazıldı",
+925: "👹 Boss yürüşü",
+926: "Oyundakı bütün bosslar ardıcıl gəlir, asandan çətinə. Hər 3 bossda bir can qazanırsan. Pakt və Son Top Mərci yoxdur.",
+927: "Ən uzun yürüş: {n}/{m} boss",
+928: "Taxt Devirən",
+929: "Boss yürüşünü əvvəldən axıra bitir",
 };
 
 // ======================================================================
@@ -8788,6 +8877,11 @@ I18N_DATA.ar = {
 922: "إعادة المباراة",
 923: "المضيف يبدأ الإعادة، ابقَ متصلًا.",
 924: "🏆 سُجّلت جولتك غير المكتملة في لوحة الصدارة",
+925: "👹 سباق الزعماء",
+926: "كل زعماء اللعبة تباعًا من الأسهل إلى الأصعب. تكسب روحًا كل 3 زعماء. بلا مواثيق وبلا رهان الكرة الأخيرة.",
+927: "أطول جولة: {n}/{m} زعماء",
+928: "محطّم العروش",
+929: "أكمل سباق الزعماء من البداية إلى النهاية",
 };
 
 // ======================================================================
@@ -9211,6 +9305,11 @@ I18N_DATA.fa = {
 922: "بازی انتقامی",
 923: "میزبان بازی بعدی را شروع می‌کند، وصل بمان.",
 924: "🏆 بازی نیمه‌کاره‌ات در جدول ثبت شد",
+925: "👹 نبرد غول‌ها",
+926: "همهٔ غول‌های بازی پشت سر هم، از آسان به سخت. با هر ۳ غول یک جان می‌گیری. بدون پیمان و شرط توپ آخر.",
+927: "طولانی‌ترین دور: {n}/{m} غول",
+928: "سرنگون‌کنندهٔ تخت",
+929: "نبرد غول‌ها را از اول تا آخر تمام کن",
 };
 
 // ======================================================================
@@ -9634,6 +9733,11 @@ I18N_DATA.hi = {
 922: "रीमैच",
 923: "रीमैच होस्ट शुरू करता है, जुड़े रहो।",
 924: "🏆 तुम्हारा अधूरा खेल लीडरबोर्ड में दर्ज हो गया",
+925: "👹 बॉस रश",
+926: "खेल के सारे बॉस एक के बाद एक, आसान से कठिन तक। हर 3 बॉस पर एक जान मिलती है। न समझौता, न आख़िरी गेंद की बाज़ी।",
+927: "सबसे लंबी दौड़: {n}/{m} बॉस",
+928: "तख़्तापलट",
+929: "बॉस रश को शुरू से अंत तक पूरा करो",
 };
 
 // ======================================================================
@@ -10057,6 +10161,11 @@ I18N_DATA.id = {
 922: "Tanding ulang",
 923: "Tuan rumah memulai tanding ulang, tetap terhubung.",
 924: "🏆 Permainanmu yang belum selesai masuk papan peringkat",
+925: "👹 Serbuan bos",
+926: "Semua bos di game ini berturut-turut, dari mudah ke sulit. Kamu dapat satu nyawa tiap 3 bos. Tanpa pakta dan taruhan bola terakhir.",
+927: "Lari terpanjang: {n}/{m} bos",
+928: "Penggulung takhta",
+929: "Selesaikan Serbuan bos dari awal sampai akhir",
 };
 
 // ======================================================================
@@ -10480,6 +10589,11 @@ I18N_DATA.vi = {
 922: "Tái đấu",
 923: "Chủ phòng bắt đầu trận tái đấu, hãy giữ kết nối.",
 924: "🏆 Lượt chơi dang dở của bạn đã vào bảng xếp hạng",
+925: "👹 Đua trùm",
+926: "Tất cả trùm trong game nối tiếp nhau, từ dễ đến khó. Cứ 3 trùm bạn được một mạng. Không có khế ước và cược bóng cuối.",
+927: "Lượt dài nhất: {n}/{m} trùm",
+928: "Kẻ lật ngai",
+929: "Hoàn thành Đua trùm từ đầu đến cuối",
 };
 
 // ======================================================================
@@ -10903,6 +11017,11 @@ I18N_DATA.zh = {
 922: "再战一局",
 923: "由房主开始再战，请保持连接。",
 924: "🏆 你未完成的一局已计入排行榜",
+925: "👹 首领连战",
+926: "游戏里的所有首领由易到难接连登场。每击败 3 个首领获得一条命。没有契约和最后一球赌注。",
+927: "最长战绩：{n}/{m} 个首领",
+928: "王座颠覆者",
+929: "从头到尾完成首领连战",
 };
 
 // ======================================================================
@@ -11326,6 +11445,11 @@ I18N_DATA.ja = {
 922: "再戦",
 923: "再戦はホストが開始します。接続したままでいてください。",
 924: "🏆 途中のプレイをランキングに記録しました",
+925: "👹 ボスラッシュ",
+926: "ゲーム中の全ボスが易しい順に連続で登場。ボス3体ごとにライフを1つ獲得。契約とラストボールの賭けはありません。",
+927: "最長記録: {n}/{m} 体",
+928: "王座を崩す者",
+929: "ボスラッシュを最初から最後までクリアする",
 };
 
 // ======================================================================
@@ -11749,6 +11873,11 @@ I18N_DATA.ko = {
 922: "재대결",
 923: "재대결은 방장이 시작해요. 연결을 유지하세요.",
 924: "🏆 끝내지 못한 게임이 순위표에 기록됐어요",
+925: "👹 보스 러시",
+926: "게임의 모든 보스가 쉬운 순서부터 연달아 나와요. 보스 3마리마다 목숨 하나를 얻어요. 계약과 마지막 공 내기는 없어요.",
+927: "최장 기록: {n}/{m} 보스",
+928: "왕좌 파괴자",
+929: "보스 러시를 처음부터 끝까지 완료하기",
 };
 
 // ======================================================================
@@ -12503,7 +12632,7 @@ function buildLevel(n) {
   // KAMPANYA: dünyanın bölümü her şeyin önündedir
   const cdef = run.campaign && typeof campaignDef === "function" ? campaignDef() : null;
   // Şarkı bölümü ya da editörden test koşusu: hazır harita, döngü/tohum/piksel duvar yok
-  const song = !cdef && ((typeof songLevel !== "undefined" && songLevel.active && songLevel.run[n - 1]) ||
+  const song = !cdef && ((run.rush && RUSH[n - 1]) || (typeof songLevel !== "undefined" && songLevel.active && songLevel.run[n - 1]) ||
                (typeof editorPlayDef === "function" && editorPlayDef(n)));
   const def = cdef || song || LEVELS[(n - 1) % LEVELS.length], cycle = cdef ? run.world - 1 : song ? 0 : Math.floor((n - 1) / LEVELS.length);
   // Günlük/haftalık koşuda bölümler tohumdan üretilir: aynı tohum = aynı simetrik duvar
@@ -12535,7 +12664,7 @@ function buildLevel(n) {
 const CAMPAIGN_BOSS_GROW = 0.2;   // kampanyada boss canı dünya başına +%20
 function makeBoss(spec, cycle) {
   // Kampanyada canlar dünyadan dünyaya zaten artıyor: üstüne tam tur çarpanı binince boss'lar dakikalarca sürüyordu
-  const hp = Math.round(spec.hp * (1 + (run.campaign ? CAMPAIGN_BOSS_GROW : 0.5) * cycle) * pactBossHpMul());
+  const hp = Math.round(spec.hp * (1 + (run.campaign ? CAMPAIGN_BOSS_GROW : 0.5) * cycle) * pactBossHpMul() * (run.rush ? 0.7 : 1));   // Boss Koşusu tek oturuşta bitsin
   return { name: spec.name, hp, maxHp: hp, w: 200, h: 62, x: W / 2 - 100, y: 78, baseY: 78, vx: spec.speed * (1 + 0.15 * cycle),
            shootEvery: spec.shootEvery, shootAt: 2.5, minionAt: 6, t: 0, flash: 0, enraged: false, dead: false,
            spread: spec.volley || 3, minions: !!spec.minions, rain: !!spec.rain, rainAt: 0,
@@ -12574,9 +12703,10 @@ function clearEffects() {
   state.curses = {}; state.pendingCurse = null; state.ufo = null;
   paddle.iceV = 0; paddle.aimX = null;
 }
+// Koşunun liderlik tablosu
+const boardKey = () => (run.survival ? "kalma" : run.campaign ? "kampanya" : run.rush ? "boss" : "klasik");
 // Her modun rekoru ayrı: hayatta kalma ×1.5 puan, kampanya ve kapışma başka oyunlar; klasik rekorun üstüne yazmasınlar
-const recordKey = () => (battle.active ? "kapisma" : weekly.active ? "hafta" : run.survival ? "kalma" : run.campaign ? "kampanya" :
-                         run.practice || run.song ? null : "klasik");
+const recordKey = () => (battle.active ? "kapisma" : weekly.active ? "hafta" : run.practice || run.song ? null : boardKey());
 liveLoad("bb_highscore", () => { state.high = parseInt(store.get("bb_highscore", 0)) || 0; });
 const modeBest = k => (k === "hafta" ? weekly.best : k && k !== "klasik" ? (leaderboard[k][0] || { score: 0 }).score : state.high);
 const setRecordBase = () => { state.startHigh = modeBest(recordKey()); };          // mod bayrağı kurulduktan sonra çağrılır
@@ -12595,9 +12725,9 @@ function addScore(n) {
 }
 
 // Yarıda bırakılan hayatta kalma / kampanya koşusu da tabloya girer (panelden başka mod başlatıldı)
-const unbanked = () => (run.survival || run.campaign) && !run.ended && !run.practice && state.score > 0;
+const unbanked = () => (run.survival || run.campaign || run.rush) && !run.ended && !run.practice && state.score > 0;
 function bankRun() {
-  if (unbanked()) recordScore(run.survival ? "kalma" : "kampanya", { score: state.score, level: state.level });
+  if (unbanked()) recordScore(boardKey(), { score: state.score, level: state.level });
 }
 // Günlük ve haftalık skor her bölüm sonunda yazılır: sekme kapanırsa koşu boşa gitmesin
 function checkpointRun() {
@@ -12657,7 +12787,7 @@ function toMenu() {
   run.daily = false;
   run.dailyFinished = false;
   run.practice = false;
-  run.survival = false;
+  run.survival = run.rush = false;
   run.campaign = false;
   restoreTheme();
   hidePactOffer();
@@ -12756,12 +12886,13 @@ function gameOver() {
   sfx("gameover");
   if (battle.active) battleEliminated();   // kapışmada elendin
   else if (run.practice || wasWeekly || run.song) state.lbRank = 0;
-  else { state.lbRank = recordScore(run.survival ? "kalma" : run.campaign ? "kampanya" : "klasik", { score: state.score, level: state.level }); careerGameEnd(); }
+  else { state.lbRank = recordScore(boardKey(), { score: state.score, level: state.level }); careerGameEnd(); }
   if (run.daily && typeof finishDaily === "function") finishDaily();
 }
 function levelCleared() {
   if (state.mode !== "playing") return;    // aynı karede iki kez tetiklenmesin
   addScore(500);
+  if (run.rush) rushProgress();
   if (run.campaign) campaignStars();       // KAMPANYA: yıldızlar hesaplanır ve kaydedilir
   spawnConfetti(W / 2, H / 2 - 40, 46);    // cila: konfeti yağmuru
   for (const id of activeCurses()) survivedCurse(id);      // lanet altında bölüm bitirmek de atlatmaktır
@@ -12792,10 +12923,11 @@ function sweepField() {
 }
 function nextLevel() {
   if (run.campaign) return advanceCampaign();              // KAMPANYA: dünya içi ilerleme
+  if (run.rush && !rushNext()) return;                     // BOSS KOŞUSU: son boss da yenildi
   if (run.custom) { editorComplete(); return; }   // editör bölümü tek bölümdür
   if (typeof songLevel !== "undefined" && songLevel.active && state.level >= songLevel.run.length) { songComplete(); return; }
   state.level++;
-  if (!run.song) trackBest("bestLevel", state.level);
+  if (!run.song && !run.rush) trackBest("bestLevel", state.level);
   if (!run.practice) saveCareer();
   state.speed = levelSpeed(state.level);
   clearEffects();
@@ -12823,13 +12955,13 @@ function nextLevel() {
   else if (pxWall.mode === "labirent") callout(tr("🌀 LABİRENT"), "#ef4f5c");
   else if (pxWall.mode === "adalar") callout(tr("💠 ADALAR DUVARI"), "#06d6a0");
   else if (pxWall.active) callout(tr("🌀 TÜNEL FIRTINASI"), "#4cc9f0");
-  else if (!run.song && state.level > LEVELS.length && state.level % LEVELS.length === 1) callout(tr("🔁 TUR {n}", { n: Math.ceil(state.level / LEVELS.length) }), "#ffd60a");
+  else if (!run.song && !run.rush && state.level > LEVELS.length && state.level % LEVELS.length === 1) callout(tr("🔁 TUR {n}", { n: Math.ceil(state.level / LEVELS.length) }), "#ffd60a");
   else callout(tr("BÖLÜM {n}", { n: state.level }), T().accent);
 }
 
 // YARIM KALAN KOŞU: klasik koşu her bölüm başında kaydedilir, menüden o bölümün başından sürer.
 // Kaybedilen can kayda hemen işlenir (sayfayı yenilemek can kazandırmaz); skor bölüm başındaki skordur.
-const classicRun = () => !battle.active && !run.daily && !run.practice && !run.survival && !run.campaign && !run.song && !run.custom &&
+const classicRun = () => !battle.active && !run.daily && !run.practice && !run.survival && !run.campaign && !run.rush && !run.song && !run.custom &&
                          !weekly.active && !songLevel.active && !editor.playing;
 const RUN_FIELDS = ["lifeLost", "bricks", "goldBricks", "powers", "bosses", "bestCombo", "zapBricks", "twinBricks", "virusBricks", "specials", "beats", "walls", "pactOfferLevel"];
 const SAVED_STATE = ["score", "time", "startHigh", "diffSpeed", "diffPaddle", "diffDrop", "diffCurseGap", "diffScoreMul", "cursesSurvived"];
@@ -16042,7 +16174,7 @@ function drawHudCenter() {
   const bo = state.boss;        // orta: boss can çubuğu ya da bölüm rozeti
   if (bo && !bo.dead) {
     const bx = W / 2 + 40;
-    text("☠ " + tr(bo.name), bx, 20, "bold 13px monospace", "#ff4d6d", "center", 300);
+    text("☠ " + (run.rush ? state.level + "/" + RUSH.length + " " : "") + tr(bo.name), bx, 20, "bold 13px monospace", "#ff4d6d", "center", 300);
     fillRR(bx - 95, 27, 190, 10, 5, "rgba(0,0,0,0.5)");
     fillRR(bx - 95, 27, 190 * clamp(bo.hp / bo.maxHp, 0, 1), 10, 5, lgrad(bx - 95, 0, bx + 95, 0, bo.enraged ? ["#ff4d6d", "#c9184a"] : ["#ffd166", "#f48c06"]));
     ctx.strokeStyle = "rgba(255,255,255,0.35)";
@@ -16050,7 +16182,7 @@ function drawHudCenter() {
     rrPath(bx - 95, 27, 190, 10, 5);
     ctx.stroke();
   } else {
-    const txt = tr("BÖLÜM {n}", { n: state.level });
+    const txt = run.rush ? "👹 " + rushCount() : tr("BÖLÜM {n}", { n: state.level });
     ctx.font = fitFont(txt, "bold 14px monospace", 220);
     const tw = ctx.measureText(txt).width + 26;
     fillRR(W / 2 - tw / 2, 12, tw, 26, 13, hexToRgba(T().board, 0.85));
@@ -16333,7 +16465,7 @@ function drawScreens() {
   } else if (m === "levelclear") {
     cardIn();
     drawCard(W / 2, H / 2, 440, 170);
-    titleText(tr("BÖLÜM {n} TAMAM!", { n: state.level }), W / 2, H / 2 - 32, 32, T().b1, T().accent, 410);
+    titleText(run.rush ? "👹 " + rushCount() : tr("BÖLÜM {n} TAMAM!", { n: state.level }), W / 2, H / 2 - 32, 32, T().b1, T().accent, 410);
     text("+500", W / 2, H / 2 + 6, "bold 20px monospace", T().b2);
     const stats = ["⏱ " + fmtTime(Math.round(state.clearAt - 1.8 - (state.lvStart ?? state.time))), "🔥 ×" + state.lvCombo, "❤ " + state.lives];
     stats.forEach((t, i) => {     // süre, en iyi combo, kalan can: sırayla belirir
@@ -16370,7 +16502,7 @@ function drawScreens() {
     // Satırlar sırayla akar, kart boyu içeriğe uyar: [yazı, yazı tipi, renk, önceki satırdan uzaklık, nabız]
     const rows = [[tr("Skor: {n}", { n: fmtNum(Math.round(state.score * (0.5 + 0.5 * up))) }), "bold 26px monospace", T().text, 50]];
     rows.push(state.newRecord ? [tr("🏆 YENİ REKOR!"), "bold 22px monospace", T().b2, 34, true] : [tr("Rekor: {n}", { n: fmtNum(shownRecord()) }), "17px monospace", T().dim, 30]);
-    rows.push([tr("Bölüm {level} · Süre {time}", { level: state.level, time: fmtTime(Math.round(state.time)) }), "15px monospace", T().text, 40]);
+    rows.push([run.rush ? "👹 " + rushCount() + " · ⏱ " + fmtTime(Math.round(state.time)) : tr("Bölüm {level} · Süre {time}", { level: state.level, time: fmtTime(Math.round(state.time)) }), "15px monospace", T().text, 40]);
     rows.push([tr("Tuğla {bricks} · En iyi combo ×{combo}", { bricks: run.bricks, combo: run.bestCombo }), "15px monospace", T().text, 26]);
     rows.push([tr("Kapsül {powers} · Lanet {curses} · Boss {bosses}", { powers: run.powers, curses: state.cursesSurvived, bosses: run.bosses }), "14px monospace", CURSE_COLOR, 26]);
     if (run.pacts.length) rows.push(["📜 " + pactNames(), "bold 12px monospace", CURSE_COLOR, 26]);
@@ -17213,7 +17345,7 @@ function replayPlan() {
   if (run.custom) return playEditorLevel;
   if (run.campaign) { const w = run.world, s = run.cstage; return () => startCampaign(w, s); }
   if (run.practice) { const l = (state.level - 1) % LEVELS.length + 1; return () => startPractice(l, true); }
-  return run.survival ? startSurvival : startGame;
+  return run.survival ? startSurvival : run.rush ? startRush : startGame;
 }
 // Skoru paylaş: telefonda paylaşım menüsü açılır, bilgisayarda metin panoya kopyalanır
 function shareText() {
@@ -17223,6 +17355,7 @@ function shareText() {
     : run.song ? "🎵 " + songLevel.name
     : run.custom ? "✏️ " + (editor.name.trim() || tr("Benim bölümüm"))
     : run.campaign ? tr("Kampanya") + " " + run.world + "-" + run.cstage
+    : run.rush ? tr("👹 Boss Koşusu") + " · " + rushCount()
     : run.practice ? tr("Bölüm {n} pratiği", { n: (state.level - 1) % LEVELS.length + 1 })
     : (run.survival ? tr("🔥 HAYATTA KALMA") : tr("Klasik")) + " · " + lvl;
   const stats = tr("{n} puan", { n: fmtNum(state.score) }) + " · 🔥 ×" + run.bestCombo + " · ⏱ " + fmtTime(Math.round(state.time));
@@ -17559,6 +17692,7 @@ const ACHIEVEMENTS = [
   { id: "kampilk", icon: "🌍", name: tr("İlk Dünya"), desc: tr("Kampanyada bir dünyayı bitir"), test: () => campSave.unlocked >= 2 },
   { id: "kampyarim", icon: "🗺️", name: tr("Turun Yarısı"), desc: tr("Kampanyada 4 dünyayı bitir"), test: () => campSave.unlocked >= 5 },
   { id: "kamptam", icon: "👑", name: tr("Tur Şampiyonu"), desc: tr("Kampanyayı baştan sona bitir"), test: () => campSave.done },
+  { id: "taht", icon: "🪓", name: tr("Taht Deviren"), desc: tr("Boss Koşusu'nu baştan sona bitir"), test: () => rush.best >= RUSH.length },
   { id: "yildiz60", icon: "⭐", name: tr("Yıldız Avcısı"), desc: tr("Kampanyada {n} yıldız topla", { n: 60 }), test: () => campTotalStars() >= 60 },
   { id: "yildiz120", icon: "🌟", name: tr("Kusursuz Tur"), desc: tr("Kampanyada {n} yıldız topla", { n: CAMP_STARS }), test: () => campTotalStars() >= CAMP_STARS },
   { id: "kapisma", icon: "⚔", name: tr("İlk Kapışma"), desc: tr("Bir kapışmayı bitir"), test: s => s.matches >= 1 },
@@ -17616,10 +17750,10 @@ function nextToast() {
 }
 
 // --- Sayaçlar ve başarımlar: oyun içi olaylar sayaçları canlı artırır, başarım anında açılır ---
-const run = { lifeLost: 0, ended: false, practice: false, daily: false, dailyFinished: false, survival: false, campaign: false, world: 1, cstage: 1, bricks: 0, goldBricks: 0, powers: 0, bosses: 0, bestCombo: 0,
+const run = { lifeLost: 0, ended: false, practice: false, daily: false, dailyFinished: false, survival: false, campaign: false, rush: false, world: 1, cstage: 1, bricks: 0, goldBricks: 0, powers: 0, bosses: 0, bestCombo: 0,
               zapBricks: 0, twinBricks: 0, virusBricks: 0, specials: 0, beats: 0, walls: 0, survival: false,
               pacts: [], pactOfferLevel: 0, lastChanceUsed: false, song: false, custom: false };
-const resetRun = () => Object.assign(run, { lifeLost: 0, ended: false, practice: false, daily: false, dailyFinished: false, survival: false, campaign: false, world: 1, cstage: 1, bricks: 0, goldBricks: 0, powers: 0, bosses: 0, bestCombo: 0,
+const resetRun = () => Object.assign(run, { lifeLost: 0, ended: false, practice: false, daily: false, dailyFinished: false, survival: false, campaign: false, rush: false, world: 1, cstage: 1, bricks: 0, goldBricks: 0, powers: 0, bosses: 0, bestCombo: 0,
               zapBricks: 0, twinBricks: 0, virusBricks: 0, specials: 0, beats: 0, walls: 0, survival: false,
               pacts: [], pactOfferLevel: 0, lastChanceUsed: false, song: false, custom: false });
 function track(key, n = 1) {
@@ -17643,7 +17777,7 @@ function endRun() {
   run.ended = true;
   career.stats.time += Math.round(state.time);
   // Kampanya 1–40 sayar, şarkı da kendi bölümlerini; klasik ilerleme değildir: pratik bölümlerini ve "N. bölüme ulaş" başarımlarını açmasın
-  if (!run.campaign && !run.song) trackBest("bestLevel", state.level);
+  if (!run.campaign && !run.song && !run.rush) trackBest("bestLevel", state.level);
 }
 function careerGameEnd() {
   if (run.practice) return;
@@ -17766,7 +17900,7 @@ function renderCareer() {
 }
 // --- İlerleme yedeği: bütün bb_* kayıtları tek dosyada; başka tarayıcıya/cihaza taşınır ---
 // Değerler burada tek tek denetlenmez: açılışta her modül kendi kaydını zaten doğruluyor
-const BACKUP_KEYS = ["campaign", "career", "codex", "custom_themes", "daily", "eddraft", "edtimes", "ghost", "highscore", "rival", "lang", "leaderboard", "muted", "mylevels", "run",
+const BACKUP_KEYS = ["campaign", "career", "codex", "custom_themes", "daily", "eddraft", "edtimes", "ghost", "highscore", "rival", "lang", "leaderboard", "muted", "mylevels", "run", "rush",
                      "settings", "song_profiles", "times", "theme", "theme_cur", "versus", "weekly", "zone"].map(k => "bb_" + k);
 const makeBackup = () => {
   const data = {};
@@ -18071,7 +18205,7 @@ function renderGhost() {
   if (!ghostCard) return;
   const b = ghost.best;
   ghostCard.textContent = b.rec.length
-    ? tr("👻 En iyi hayalet: {score} puan · bölüm {level}", { score: b.score, level: b.level }) + (b.date ? " · " + new Date(b.date).toLocaleDateString(LOCALE) : "")
+    ? tr("👻 En iyi hayalet: {score} puan · bölüm {level}", { score: fmtNum(b.score), level: b.level }) + (b.date ? " · " + new Date(b.date).toLocaleDateString(LOCALE) : "")
     : tr("Henüz hayalet yok — bir klasik koşu tamamla; en iyi skorun burada saklanır.");
   if (ghost.rival) ghostCard.append(el("br"), tr("🆚 Arkadaşının hayaleti: {score} puan · bölüm {level} — klasik koşuda o yarışır", { score: fmtNum(ghost.rival.score), level: ghost.rival.level }));
   ghostMsg.textContent = "";
@@ -18628,7 +18762,7 @@ function renderChallenge() {
   if (typeof renderGhost === "function") renderGhost();
   if (typeof renderWeekly === "function") renderWeekly();
   if (typeof renderSong === "function") renderSong();
-  if (!challengePanel.hidden) renderCampaignCard();   // açılışta kampanya kaydı henüz okunmadı
+  if (!challengePanel.hidden) { renderCampaignCard(); renderRush(); }   // açılışta kampanya kaydı henüz okunmadı
   renderDailyBadge();
 }
 // Bugünün koşusu oynanmadıysa düğmede ☀️ durur; süren bir seri varsa gün sayısıyla. İlk oyununu bitirmemiş oyuncuya gösterilmez
@@ -18904,6 +19038,61 @@ function renderCampaignUI() {
 }
 onClick("campaign-next", () => { const n = campNext(); if (n) startCampaign(...n); });
 onClick("campaign-open", () => togglePanel(campaignPanel, renderCampaignUI));
+
+// ======================================================================
+// js/bossrush.js
+// ======================================================================
+// 28. BOSS KOŞUSU: klasik ve kampanya boss'ları canlarına göre sıralanır, art arda gelir.
+//     Her 3 boss'ta bir can; kendi liderlik tablosu, en uzun koşu ve bitirme süresi bb_rush içinde.
+// ======================================================================
+const RUSH = [...LEVELS, ...CAMPAIGN.flatMap(w => w.levels)].filter(l => l.boss).sort((a, b) => a.boss.hp - b.boss.hp);
+const rush = { best: 0, time: 0 };       // en çok yenilen boss · hepsini yenmenin en kısa süresi (sn)
+liveLoad("bb_rush", () => {
+  const v = store.get("bb_rush", null) || {};
+  rush.best = clamp(Math.floor(+v.best) || 0, 0, RUSH.length);
+  rush.time = rush.best === RUSH.length && +v.time > 0 && Number.isFinite(+v.time) ? +v.time : 0;
+});
+const rushCount = () => run.bosses + "/" + RUSH.length;
+function startRush() {
+  closePanels();
+  if (battle.active) closeBattle();
+  startGame();
+  run.rush = true;
+  setRecordBase();
+  stopGhost();
+  hidePactOffer();              // startGame paktı koşu bayrağından önce açmıştı
+  clearEffects();
+  buildLevel(1);
+  startDirectorChallenge(1);
+  serveBall();
+  callout(tr("👹 Boss Koşusu").toLocaleUpperCase(LOCALE), "#ff4d6d");
+  return true;
+}
+// Boss yenildi (levelCleared çağırır): ilerleme hemen yazılır, sekme kapansa da kalır
+function rushProgress() {
+  const all = run.bosses >= RUSH.length, t = Math.floor(state.time * 10) / 10;
+  if (run.bosses <= rush.best && !(all && (!rush.time || t < rush.time))) return;
+  rush.best = Math.max(rush.best, run.bosses);
+  if (all && (!rush.time || t < rush.time)) rush.time = t;
+  store.set("bb_rush", rush);
+  if (all) checkAchievements();
+}
+// Sıradaki boss'a geçilecekse true; son boss yenildiyse koşu biter
+function rushNext() {
+  if (state.level >= RUSH.length) {
+    state.won = true;
+    addScore(5000);
+    spawnConfetti(W / 2, H / 2 - 60, 80);
+    gameOver();
+    return false;
+  }
+  if (state.level % 3 === 0 && state.lives < MAX_LIVES) { state.lives++; toast("❤ " + tr("+1 CAN"), "", "#ff8fab"); }
+  return true;
+}
+function renderRush() {
+  $("rush-best").textContent = rush.best ? tr("En uzun koşu: {n}/{m} boss", { n: rush.best, m: RUSH.length }) + (rush.time ? " · " + tr("En iyi süre: {t}", { t: fmtTenths(rush.time) }) : "") : "";
+}
+onClick("rush-start", startRush);
 
 // ======================================================================
 // js/director.js
@@ -19267,7 +19456,7 @@ function updateBattle(dt) {
 }
 
 // --- Liderlik tablosu (bu cihazda) ---
-const leaderboard = { klasik: [], kapisma: [], kalma: [], kampanya: [] };
+const leaderboard = { klasik: [], kapisma: [], kalma: [], kampanya: [], boss: [] };
 liveLoad("bb_leaderboard", () => { const l = store.get("bb_leaderboard", null); if (l) for (const k in leaderboard) if (Array.isArray(l[k])) leaderboard[k] = l[k].filter(r => r && Number.isFinite(r.score)).slice(0, 10); });
 function recordScore(mode, entry) {
   if (!entry.score) return 0;
@@ -19284,7 +19473,7 @@ function recordScore(mode, entry) {
 // silinir; dönülmezse sonraki açılışta tabloya girer. Günlük ve haftalık skor doğrudan kendi kaydına yazılır.
 function stashRun() {
   checkpointRun();
-  if (unbanked()) store.set("bb_pending", { mode: run.survival ? "kalma" : "kampanya", score: state.score, level: state.level, date: Date.now() });
+  if (unbanked()) store.set("bb_pending", { mode: boardKey(), score: state.score, level: state.level, date: Date.now() });
 }
 
 // --- Çevrim içi: WebRTC veri kanalı; kodlar elle paylaşılır (oda sahibi merkezde, misafirler ona bağlanır) ---
@@ -19679,7 +19868,7 @@ const pactNoCurses = () => pactMods().noCurses;
 const pactNames = () => run.pacts.map(id => PACT_BY_ID[id] && (PACT_BY_ID[id].icon + " " + PACT_BY_ID[id].name)).filter(Boolean).join(" · ");
 
 // Paktlar yalnızca klasik koşuda, 1. ve her 5. bölümün başında sunulur.
-const pactEnabled = () => settings.pacts !== "kapali" && !battle.active && !run.daily && !run.practice && !run.survival && !weekly.active;
+const pactEnabled = () => settings.pacts !== "kapali" && !battle.active && !run.daily && !run.practice && !run.survival && !run.rush && !weekly.active;
 const pactOfferDue = level => level === 1 || level % 5 === 0;
 
 // Bedelsiz ya da işe yaramaz pakt sunulmaz: tek canda "can ver" bedava puandır, lanet yokken lanet paktları boştur
@@ -19749,7 +19938,7 @@ onClick("pact-skip", skipPact);
 //     Günlük, pratik ve kapışmada teklif edilmez.
 // ======================================================================
 const lastChanceEl = $("lastchance");
-const lastChanceAvailable = () => !run.daily && !run.practice && !run.survival && !battle.active && !run.lastChanceUsed && !weekly.active;
+const lastChanceAvailable = () => !run.daily && !run.practice && !run.survival && !run.rush && !battle.active && !run.lastChanceUsed && !weekly.active;
 
 function showLastChance() {
   if (!lastChanceAvailable()) return false;
@@ -20238,7 +20427,7 @@ initStars();
 {
   const v = store.get("bb_pending", null);
   if (v) store.set("bb_pending", null);
-  if (v && (v.mode === "kalma" || v.mode === "kampanya") && Number.isInteger(v.score) && v.score > 0 && Number.isInteger(v.level) && v.level > 0) {
+  if (v && ["kalma", "kampanya", "boss"].includes(v.mode) && Number.isInteger(v.score) && v.score > 0 && Number.isInteger(v.level) && v.level > 0) {
     recordScore(v.mode, { score: v.score, level: v.level, date: Number.isFinite(v.date) ? v.date : Date.now() });
     setTimeout(() => toast(tr("💾 Yarım kalan koşun kaydedildi"), tr("{n} puan", { n: fmtNum(v.score) }), "#06d6a0"), 0);
   }

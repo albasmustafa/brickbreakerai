@@ -98,7 +98,7 @@ Oyun **25 dilde** oynanır: Türkçe, English, Deutsch, Français, Español, Ita
 ## Tutundurma paketi (2026-10)
 
 - **İlk oyun sade başlar:** hiç oyun bitirmemiş ve 2. bölümü görmemiş oyuncunun klasik oyundaki 1. bölümünde pakt, lanet ve lanet görevi yoktur; ilk pakt 2. bölümde sorulur. Lanet yoğunluğunu Kâbus yapan bunu atlar.
-- **Lanet Paktı:** 1. ve her 5. bölümün başında 3 risk/ödül paktı; koşu boyunca sürer, istersen seçmezsin. Bedeli seçildiği bölümde hemen başlar (sert tuğla, virüs, boss canı); tek candayken can isteyen, lanetler kapalıyken lanetle ilgili paktlar sunulmaz. Klasik oyunda, kampanyada ve şarkı bölümlerinde vardır; günlük, haftalık, hayatta kalma, pratik, editör ve kapışmada yoktur.
+- **Lanet Paktı:** 1. ve her 5. bölümün başında 3 risk/ödül paktı; koşu boyunca sürer, istersen seçmezsin. Bedeli seçildiği bölümde hemen başlar (sert tuğla, virüs, boss canı); tek candayken can isteyen, lanetler kapalıyken lanetle ilgili paktlar sunulmaz. Klasik oyunda, kampanyada ve şarkı bölümlerinde vardır; günlük, haftalık, hayatta kalma, boss koşusu, pratik, editör ve kapışmada yoktur.
 - **Son Top Bahsi:** Son can gidince bir kez 1 canla devam + lanet bedeli.
 - **Dramaturg:** Her bölüme isteğe bağlı görev (tuğla kır, combo yap, boss'u 30 sn'de yen…); hedefler bölümde gerçekten bulunan tuğlalara göre konur, 30 sn görevi yalnız canı 80'i geçmeyen kalkansız boss'larda çıkar; hedefe bölümü bitiren son tuğlayla varmak da sayılır; zor anda nefes, uzun sessizlikte gösteri.
 - **Koleksiyon:** 22 lanet + 14 tuğla + 11 boss (3 klasik, 8 kampanya) + 16 kapsül kartı; kapsül kartları yakalanmadan da okunur, ilk yakalayışta ne yaptığı ekranda yazar; Kırılmaz kartı çarpınca açılır; 1/5/15 eşiklerinde seviye, lanet kartı süreyi kısaltır.
@@ -163,7 +163,7 @@ Oda sahibi **Dereceli: Açık** seçerse (varsayılan) maç herkes için derecel
 
 En çok 4 insan (oda sahibi merkezdedir, botları da o çalıştırır). Skorlar saniyede 4 kez eşitlenir; çevrim içi maçta duraklatma yoktur, ⏸ yerine **✕** çıkar: iki kez basınca (klavyede Esc ya da P, kolda Start) maçtan ayrılıp menüye dönersin; elenen oyuncu maç bitene kadar izler ya da **🚪 Maçtan ayrıl** ile çıkar; bağlantısı kopan oyuncu elenmiş sayılır. Ayrılan anında, sessizce kopan 12 sn içinde fark edilir; oda sahibi giderse maç biter ve puan değişmez. Maç aralarında oda açık kalırken herkes botlu maç ya da başka mod oynayabilir. Maç sürerken başka moda geçen misafir elenir; oda sahibi geçerse maç puansız biter, oda yine açık kalır. Bağlantı kurulurken adres öğrenmek için Google'ın genel STUN sunucusu (`stun.l.google.com`) kullanılır, oyun verisi oradan geçmez. Çok sıkı ağlarda (simetrik NAT) doğrudan bağlantı kurulamayabilir.
 
-**Liderlik tablosu:** bu cihazda, **Klasik**, **Hayatta Kalma**, **Kampanya** ve **Kapışma** için ayrı ilk 10 (ad, skor, bölüm, kapışma sırası, tarih; `bb_leaderboard`). Oyun sonu ekranında tablodaki yerin gösterilir. Rekor da moda göre ayrıdır: oyunda ve oyun sonunda o modun rekoru görünür, menüdeki rekoru yalnızca klasik ve günlük koşular yükseltir.
+**Liderlik tablosu:** bu cihazda, **Klasik**, **Hayatta Kalma**, **Kampanya**, **Boss Koşusu** ve **Kapışma** için ayrı ilk 10 (ad, skor, bölüm, kapışma sırası, tarih; `bb_leaderboard`). Oyun sonu ekranında tablodaki yerin gösterilir. Rekor da moda göre ayrıdır: oyunda ve oyun sonunda o modun rekoru görünür, menüdeki rekoru yalnızca klasik ve günlük koşular yükseltir.
 
 ## Kariyer (🏅 Kariyer paneli)
 
@@ -174,7 +174,7 @@ Araç çubuğundaki **🏅 Kariyer** (ya da Rekabet panelindeki **📊 Kariyer v
 - **Rütbe kartı:** lig, LP, sonraki lige ilerleme çubuğu, yerleştirme durumu, zirve puan.
 - **21 sayaç:** klasik oyun, kırılan tuğla, en iyi combo, en uzak bölüm, yenilen boss, ÇILGIN MOD, atlatılan lanet, yakalanan kapsül, oynama süresi, kapışma, galibiyet (yüzdesiyle), podyum (ilk 3), en uzun galibiyet serisi (şu anki seriyle), dereceli maç ve galibiyet, çevrim içi maç, gönderilen saldırı, kalkanla engellenen saldırı, dramaturg görevi, yeni tür tuğla, yenilen piksel duvar. Sayaçlar oyun sırasında canlı artar; klasik oyunlar da kapışmalar da sayılır.
 - **Son maçlar:** son 20 kapışma: tarih, mod (🏅 dereceli / 🤖 botlar / 🌐 çevrim içi), sıra (🏆 kazandın, 🏳 yarıda kaldı), skor, LP değişimi.
-- **Başarımlar:** 36 başarım. Açıldığı anda tuvalin üstünde bildirim çıkar (tam ekranda da), kısa bir melodi çalar; birden çok başarım açılırsa bildirimler sırayla gelir. Kilitli başarımlar panelde soluk görünür, açılanın üstüne gelince açıldığı tarih yazar.
+- **Başarımlar:** 37 başarım. Açıldığı anda tuvalin üstünde bildirim çıkar (tam ekranda da), kısa bir melodi çalar; birden çok başarım açılırsa bildirimler sırayla gelir. Kilitli başarımlar panelde soluk görünür, açılanın üstüne gelince açıldığı tarih yazar.
 
 | | Başarım | Nasıl açılır |
 |---|---|---|
@@ -197,6 +197,7 @@ Araç çubuğundaki **🏅 Kariyer** (ya da Rekabet panelindeki **📊 Kariyer v
 | 🌍 | İlk Dünya | Kampanyada bir dünyayı bitir |
 | 🗺️ | Turun Yarısı | Kampanyada 4 dünyayı bitir |
 | 👑 | Tur Şampiyonu | Kampanyayı baştan sona bitir |
+| 🪓 | Taht Deviren | Boss Koşusu'nu baştan sona bitir |
 | ⭐ | Yıldız Avcısı | Kampanyada 60 yıldız topla |
 | 🌟 | Kusursuz Tur | Kampanyada 120 yıldız topla |
 | ⚔ | İlk Kapışma | Bir kapışmayı bitir |
@@ -220,6 +221,7 @@ Araç çubuğundaki **🏅 Kariyer** (ya da Rekabet panelindeki **📊 Kariyer v
 Araç çubuğundaki **🎯 Meydan** düğmesi şunları bir arada açar:
 
 - **🔥 Hayatta Kalma:** tek can, sonsuz koşu — top sürenle hızlanır (en çok ×1.8), puan ×1.5, pakt ve son top bahsi yok; skorlar kendi liderlik tablosuna yazılır.
+- **👹 Boss Koşusu:** oyundaki 11 boss (klasik 3, kampanya 8) can sırasıyla, %30 az canla art arda gelir. Her 3 boss'ta bir can kazanılır; pakt ve son top bahsi yok. Skorlar kendi liderlik tablosuna, en uzun koşu ve bitirme süresi `bb_rush` içine yazılır.
 - **Günlük meydan okuma:** her gün **tek deneme**. Koşu **1 can**, **Kabus** lanet yoğunluğu ve **+%15 top hızı** ile başlar; zorluk (Kolay/Orta/Zor) ve Dramaturg ayarı etkilemez, herkes aynı kurallarla oynar. Deneme başladığı anda kullanılmış sayılır; sayfayı yenilemek yeni deneme açmaz. Skor her bölüm sonunda ve sekme kapanırken kaydedilir (haftalık, hayatta kalma ve kampanyada da). Deneme bitince kartta bugünkü skor ve yeni koşuya kalan süre yazar. Bugünkü skor, günlük en iyi ve üst üste oynanan gün serisi `bb_daily` içinde saklanır. Seri, dün de oynandıysa artar; bir gün atlanırsa 1'e döner.
 - **Bölüm seçimi (pratik):** klasik oyunda ulaştığın en ileri bölüme kadar (1 her zaman açık) bölüm seçebilirsin. Seçilen bölüm **pratik koşu** olarak başlar; rekor, liderlik tablosu, kariyer sayaçları ve başarımlar sayılmaz. **En iyi süre** (`bb_times`) sayılır: 30 bölümün her biri için klasik ve pratikteki en hızlı bitiriş saklanır, bölüm düğmesinde ve bölüm sonu kartında görünür.
 - **🗺️ Kampanya:** toplam yıldızın ve sıradaki bitirilmemiş bölüme götüren **▶** düğmesi.
@@ -343,4 +345,4 @@ npm run release                                                    # test + derl
 okunaklı tek dosyayı buraya kopyalar. GitHub Actions her `main` push'unda ve pull request'te
 testleri, derlemeyi ve tek dosya testini çalıştırır.
 
-Modüller (sırayla): `core` (sabitler, renk/çizim/DOM yardımcıları) · `lang/*` (25 dilin metinleri) · `i18n` (dil seçimi, çeviri) · `themes` · `settings` (ayar tablosu; ayarlar paneli bundan üretilir) · `audio` (ses motoru + ses tablosu) · `levels` · `state` · `flow` (oyun akışı) · `effects` · `physics` (kapsül tablosu, tuğlalar, duvarlar, top, lazer, kara delik, boss) · `tunnel` (piksel duvarlar, 12–26. bölümler) · `curses` (lanetler) · `update` · `render` (sprite'lar, HUD, ekranlar) · `music` (medya + müzik senkronu) · `ui` (araç çubuğu, paneller, tema stüdyosu, girdi) · `career` (dereceli lig, sayaçlar, maç geçmişi, başarımlar) · `codex` (koleksiyon) · `ghost` (hayalet koşu) · `weekly` (haftalık tohum) · `songlevel` (şarkıdan bölüm) · `challenge` (meydan okuma, bölüm seçimi) · `campaign` (kampanya) · `director` (dramaturg) · `versus` (botlar, dereceli maç, WebRTC, liderlik tablosu) · `pacts` (lanet paktı) · `lastchance` (son top bahsi) · `editor` (bölüm editörü) · `perf` (grafik kalitesi) · `main` (ana döngü).
+Modüller (sırayla): `core` (sabitler, renk/çizim/DOM yardımcıları) · `lang/*` (25 dilin metinleri) · `i18n` (dil seçimi, çeviri) · `themes` · `settings` (ayar tablosu; ayarlar paneli bundan üretilir) · `audio` (ses motoru + ses tablosu) · `levels` · `state` · `flow` (oyun akışı) · `effects` · `physics` (kapsül tablosu, tuğlalar, duvarlar, top, lazer, kara delik, boss) · `tunnel` (piksel duvarlar, 12–26. bölümler) · `curses` (lanetler) · `update` · `render` (sprite'lar, HUD, ekranlar) · `music` (medya + müzik senkronu) · `ui` (araç çubuğu, paneller, tema stüdyosu, girdi) · `career` (dereceli lig, sayaçlar, maç geçmişi, başarımlar) · `codex` (koleksiyon) · `ghost` (hayalet koşu) · `weekly` (haftalık tohum) · `songlevel` (şarkıdan bölüm) · `challenge` (meydan okuma, bölüm seçimi) · `campaign` (kampanya) · `bossrush` · `director` (dramaturg) · `versus` (botlar, dereceli maç, WebRTC, liderlik tablosu) · `pacts` (lanet paktı) · `lastchance` (son top bahsi) · `editor` (bölüm editörü) · `perf` (grafik kalitesi) · `main` (ana döngü).
