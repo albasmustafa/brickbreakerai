@@ -149,6 +149,7 @@ body.focus.zonehint #touchhint { display: block; }
 
 /* Tema stüdyosu */
 #themegrid, #suggestgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; flex: 1; }
+#suggestgrid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }   /* üretilen adlar uzun */
 .panel button.swatch { padding: 6px; display: flex; flex-direction: column; gap: 5px; text-align: left; border-width: 2px; }
 .panel button.swatch.active { box-shadow: 0 0 0 2px var(--accent); }
 .swname { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -18406,6 +18407,44 @@ function userAction(byKey) {
   action();
 }
 function endToMenu() { if (state.mode === "gameover" && endReady()) liveOnline() ? askLeaveMatch() : action(); }
+// Telefonun geri tuşu / kenardan kaydırma: menü dışındayken geçmişe bir adım eklenir, geri basınca sayfadan çıkmak yerine
+// açık panel kapanır ya da oyun duraklar. Menüye dönünce o adım geri alınır: menüde geri tuşu her zamanki gibi çıkar.
+const back = { on: window.top === window, armed: false, busy: false };
+function setupBack() {
+  if (!back.on) return;
+  try {
+    // Oyun ortasında yenilenen sayfa. Tam eklenirken yenilendiyse işaret kalır ama adım yoktur: uzunluk tutmazsa geri gidilmez
+    back.armed = !!history.state && history.state.bb === 1 && history.length >= history.state.n;
+    if (!back.armed) history.replaceState({ bb: 0 }, "");
+  } catch (e) { back.on = false; return; }
+  window.addEventListener("popstate", e => {
+    const ours = back.busy;
+    back.busy = false;
+    const at = e.state && e.state.bb;
+    if (at === undefined || at === null) {                      // adresteki # değişti (bölüm bağlantısı): yeni taban
+      back.armed = false;
+      try { history.replaceState({ bb: 0 }, ""); } catch (err) {}
+      return;
+    }
+    back.armed = at === 1;
+    if (!ours && at === 0) goBack();
+  });
+}
+function updateBack() {                                         // ana döngüden her karede
+  const want = panelOpen() || state.mode !== "menu";
+  if (!back.on || back.busy || want === back.armed) return;
+  try {
+    if (want) { history.pushState({ bb: 1 }, ""); history.replaceState({ bb: 1, n: history.length }, ""); back.armed = true; }
+    else { back.busy = true; history.back(); }
+  } catch (e) { back.on = false; }
+}
+function goBack() {
+  if (panelOpen()) return closePanels();
+  if (liveOnline()) return askLeaveMatch();
+  if (state.mode === "paused") { if (!battle.active && quitKeepsRun()) quitRun(); }   // yalnız kaybı olmayan çıkış; diğerleri düğmeyle
+  else if (state.mode === "gameover") endToMenu();
+  else pauseGame();
+}
 // Aynı modu yeniden başlatan işlev; yoksa null (günlük tek denemedir, çevrim içi rövanşı odada biri varken oda sahibi başlatır)
 const canRematch = () => battle.online && battle.over && net.role === "host" && net.peers.size > 0;
 function replayPlan() {
@@ -21401,7 +21440,7 @@ function edPaint(cell, erase) {
 function openSharedLevel() {
   if (!/^#bbl=/.test(location.hash)) return;
   const link = location.hash;
-  try { history.replaceState(null, "", location.href.split("#")[0]); } catch (e) {}
+  try { history.replaceState({ bb: 0 }, "", location.href.split("#")[0]); } catch (e) {}
   edPushUndo(true);
   if (!importEditorLevel(link)) {
     editor.undo.pop();
@@ -21611,9 +21650,11 @@ function frame(now) {
   updateAwake();
   updateFullscreen();
   updateCursor();
+  updateBack();
   requestAnimationFrame(frame);
 }
 nameRows();                      // bütün paneller kuruldu
+setupBack();
 requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
 // Uygulama olarak kurulabilir ve çevrim dışı çalışır (yalnızca http/https üzerinden; dosyadan açınca gerekmez).
 // Bağlantılar buradan eklenir: tek dosya diskten açılınca tarayıcı eksik dosya hatası vermesin
