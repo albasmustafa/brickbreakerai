@@ -14258,7 +14258,7 @@ const POWERS = {
   C: { label: tr("LANET"),  color: "#5a189a", w: 5, bad: true, sound: "bad", fx: () => curseFromCapsule() },
   B: { label: tr("BOMBA"),  color: "#ff9f1c", w: 6, sound: "power", fx: () => bombBlast() },
 };
-// BOMBA kapsülü: rastgele bir hedefin çevresini anında patlatır (piksel duvarda 7×7 alan + zincir)
+// BOMBA kapsülü: rastgele bir hedefin çevresini anında patlatır (piksel duvarda 52 px yarıçaplı daire)
 function bombBlast() {
   addShake(5);
   sfx("boom");
@@ -14266,11 +14266,10 @@ function bombBlast() {
     const solid = [];
     for (let i = 0; i < pxWall.grid.length; i++) if (pxWall.grid[i] === PX_BLUE) solid.push(i);
     if (!solid.length) return;
-    const t = solid[(gameRandom() * solid.length) | 0], c = t % pxWall.cols, r2 = (t / pxWall.cols) | 0;
-    for (let rr = r2 - 3; rr <= r2 + 3; rr++) for (let cc = c - 3; cc <= c + 3; cc++)
-      if (rr >= 0 && rr < pxWall.rows && cc >= 0 && cc < pxWall.cols) pxBreak(rr * pxWall.cols + cc);
-    pxIgnite(t, 8);
-    spawnParticles(PX.x + c * pxWall.s - 10, PX.y + r2 * pxWall.s - 10, "#ff9f1c", 16, 40, 40);
+    const t = solid[(gameRandom() * solid.length) | 0], x = PX.x + (t % pxWall.cols + 0.5) * pxWall.s, y = PX.y + (((t / pxWall.cols) | 0) + 0.5) * pxWall.s;
+    pxSwallow(x, y, 52);
+    addShock(x, y, "#ff9f1c");
+    spawnParticles(x - 30, y - 30, "#ff9f1c", 24, 60, 60);
     checkLevelDone();
     return;
   }
@@ -15612,8 +15611,10 @@ function pxBall(b, ox, oy, sdt) {
   if (!b.decoy) {
     const inside = b.tunnelUntil > state.time;        // tünelden yeni çıktı: içeriden oyuyor
     let broke = 0;
+    const most = fxOn("big") ? 12 : 4;                 // DEV top duvarda da iki üç kat kırar
+    if (most > 4) { pxHits.length = 0; pxOverlap(b.x, b.y, b.r + 6, false, pxHits); }
     for (const i of pxHits) {
-      if (broke >= 4 || pxWall.grid[i] === PX_STEEL || !pxBreak(i)) continue;
+      if (broke >= most || pxWall.grid[i] === PX_STEEL || !pxBreak(i)) continue;
       broke++;
       if (inside) {
         if (!pxWall.chained) { pxWall.chained = true; callout(tr("ZİNCİR REAKSİYON!"), "#4cc9f0"); sfx("boom"); addShake(6); pxIgnite(i, 14); addShock(b.x, b.y, "#4cc9f0"); if (pxWall.mode === "koridor" && typeof cr7Cheer === "function") cr7Cheer(1.4); }
