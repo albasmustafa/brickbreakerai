@@ -164,7 +164,7 @@ En çok 4 insan (oda sahibi merkezdedir, botları da o çalıştırır). Skorlar
 
 **İlerleme yedeği:** Kariyer panelinin altındaki **💾 Yedek dosyası indir** bütün `bb_*` kayıtlarını tek JSON dosyasına koyar; **📂 Yedekten yükle** (iki tıkla onaylı) başka tarayıcıda ya da cihazda geri getirir ve mevcut ilerlemenin yerine geçer.
 
-Araç çubuğundaki **🏅 Kariyer** (ya da Rekabet panelindeki **📊 Kariyer ve başarımlar**) açar. Hepsi bu cihazda saklanır (`bb_career`); **Kariyeri sıfırla** (iki tıkla onaylı) puanı, sayaçları, geçmişi ve başarımları siler.
+Araç çubuğundaki **🏅 Kariyer** (ya da Rekabet panelindeki **📊 Kariyer ve başarımlar**) açar. Hepsi bu cihazda saklanır (`bb_career`); **Kariyeri sıfırla** (iki tıkla onaylı; onay 5 sn sonra ya da panel kapanınca düşer) puanı, sayaçları, geçmişi ve başarımları siler.
 
 - **Rütbe kartı:** lig, LP, sonraki lige ilerleme çubuğu, yerleştirme durumu, zirve puan.
 - **21 sayaç:** klasik oyun, kırılan tuğla, en iyi combo, en uzak bölüm, yenilen boss, ÇILGIN MOD, atlatılan lanet, yakalanan kapsül, oynama süresi, kapışma, galibiyet (yüzdesiyle), podyum (ilk 3), en uzun galibiyet serisi (şu anki seriyle), dereceli maç ve galibiyet, çevrim içi maç, gönderilen saldırı, kalkanla engellenen saldırı, dramaturg görevi, yeni tür tuğla, yenilen piksel duvar. Sayaçlar oyun sırasında canlı artar; klasik oyunlar da kapışmalar da sayılır.

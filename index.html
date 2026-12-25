@@ -590,6 +590,20 @@ function el(tag, props, ...kids) {
   return e;
 }
 const onClick = (id, fn) => $(id).addEventListener("click", fn);
+// Silme düğmesi: ilk dokunuş sorar, ikincisi siler. 5 sn içinde ya da panel kapanınca onay düşer (eski onayla kazara silinmesin)
+const askTwice = (id, warn, fn) => {
+  const b = $(id);
+  let label = null, timer = 0, at = 0;
+  const calm = () => { clearTimeout(timer); if (label !== null) b.textContent = label; label = null; };
+  b.addEventListener("click", () => {
+    if (label === null) { label = b.textContent; b.textContent = warn; at = performance.now(); timer = setTimeout(calm, 5000); return; }
+    if (performance.now() - at < 400) return;      // çift tıklama onay sayılmaz
+    calm();
+    fn();
+  });
+  return calm;
+};
+const calmAsks = [];
 // Tıklanan düğme odakta kalmasın: boşluk tuşu onu yeniden tetiklemesin
 // (klavyeyle basılan düğmede odak kalır: e.detail 0 → klavye kullanıcısı yerini kaybetmesin)
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("button"); if (b && e.detail > 0) b.blur(); });
@@ -11927,7 +11941,7 @@ function nextLevel() {
   if (run.custom) { editorComplete(); return; }   // editör bölümü tek bölümdür
   if (typeof songLevel !== "undefined" && songLevel.active && state.level >= songLevel.run.length) { songComplete(); return; }
   state.level++;
-  trackBest("bestLevel", state.level);
+  if (!run.song) trackBest("bestLevel", state.level);
   if (!run.practice) saveCareer();
   state.speed = levelSpeed(state.level);
   clearEffects();
@@ -15994,6 +16008,7 @@ document.addEventListener("click", () => {
 });
 let panelOpener = null;          // paneli açan düğme: kapanınca odak oraya döner (klavye kullanıcısı)
 function closePanels() {
+  for (const calm of calmAsks) calm();
   const wasOpen = panels.some(p => !p.hidden);
   for (const p of panels) p.hidden = true;
   backdrop.hidden = true;
@@ -16555,8 +16570,8 @@ function endRun() {
   if (run.practice || run.ended) return;
   run.ended = true;
   career.stats.time += Math.round(state.time);
-  // Kampanya 1–40 sayar ama klasik ilerleme değildir: pratik bölümlerini ve "N. bölüme ulaş" başarımlarını açmasın
-  if (!run.campaign) trackBest("bestLevel", state.level);
+  // Kampanya 1–40 sayar, şarkı da kendi bölümlerini; klasik ilerleme değildir: pratik bölümlerini ve "N. bölüme ulaş" başarımlarını açmasın
+  if (!run.campaign && !run.song) trackBest("bestLevel", state.level);
 }
 function careerGameEnd() {
   if (run.practice) return;
@@ -16734,15 +16749,11 @@ $("bkfile").addEventListener("change", async e => {
   else bkMsg.textContent = tr("⚠️ Bu dosya bir yedek değil ya da bozuk.");
 });
 try { if (sessionStorage.getItem("bb_restored")) { sessionStorage.removeItem("bb_restored"); setTimeout(() => toast(tr("✅ Yedek yüklendi."), "", "#06d6a0"), 0); } } catch (e) {}
-onClick("cr-reset", e => {
-  const b = e.currentTarget;
-  if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = tr("Emin misin? Puan, istatistik ve başarımlar silinir — tekrar tıkla"); return; }
+calmAsks.push(askTwice("cr-reset", tr("Emin misin? Puan, istatistik ve başarımlar silinir — tekrar tıkla"), () => {
   resetCareer();
   saveCareer();
-  b.dataset.armed = "";
-  b.textContent = tr("Kariyeri sıfırla");
   renderCareer();
-});
+}));
 if (career.pending) careerAbandon();           // önceki oturumda yarım kalan dereceli maç
 
 // ======================================================================
@@ -16868,15 +16879,11 @@ function renderCodex() {
   for (const b of codexPanel.querySelectorAll("[data-codex]")) b.classList.toggle("active", b.dataset.codex === codexTab);
 }
 for (const b of codexPanel.querySelectorAll("[data-codex]")) b.addEventListener("click", () => { codexTab = b.dataset.codex; renderCodex(); });
-onClick("codex-reset", e => {
-  const b = e.currentTarget;
-  if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = tr("Emin misin? Tüm kartlar silinir — tekrar tıkla"); return; }
+calmAsks.push(askTwice("codex-reset", tr("Emin misin? Tüm kartlar silinir — tekrar tıkla"), () => {
   codex.cards = {};
   saveCodex();
-  b.dataset.armed = "";
-  b.textContent = tr("Koleksiyonu sıfırla");
   renderCodex();
-});
+}));
 
 // ======================================================================
 // js/ghost.js
@@ -18301,7 +18308,7 @@ function renderLeaderboard() {
   lbTable.replaceChildren(row("th", ["#", tr("Oyuncu"), tr("Skor"), tr("Bölüm"), kap ? tr("Sıra") : "", tr("Tarih")]), ...rows);
 }
 vsName.addEventListener("input", () => { vsCfg.name = vsName.value.trim().slice(0, 16) || tr("Oyuncu"); saveVs(); });
-for (const b of versusPanel.querySelectorAll("[data-lb]")) b.addEventListener("click", () => { lbMode = b.dataset.lb; refreshVersusUI(); });
+for (const b of versusPanel.querySelectorAll("[data-lb]")) b.addEventListener("click", () => { for (const calm of calmAsks) calm(); lbMode = b.dataset.lb; refreshVersusUI(); });
 onClick("vs-start", startBotBattle);
 onClick("rank-start", startRankedBattle);
 onClick("rank-career", () => togglePanel(careerPanel, renderCareer));
@@ -18332,15 +18339,11 @@ onClick("net-accept", async () => {
   } catch (err) { netStatus(tr("⚠️ Cevap kodu geçersiz: {err}", { err: err.message })); }
 });
 onClick("net-start", startNetBattle);
-onClick("lb-clear", e => {
-  const b = e.currentTarget;
-  if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = tr("Emin misin? Tekrar tıkla"); return; }
+calmAsks.push(askTwice("lb-clear", tr("Emin misin? Tekrar tıkla"), () => {
   leaderboard[lbMode] = [];
   store.set("bb_leaderboard", leaderboard);
-  b.dataset.armed = "";
-  b.textContent = tr("Bu tabloyu temizle");
   renderLeaderboard();
-});
+}));
 refreshVersusUI();
 
 // --- Tuval: kapışma HUD'u, geri sayım, sonuç / izleyici kartı ---
