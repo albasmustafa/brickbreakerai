@@ -108,6 +108,9 @@ body.focus.zonehint #touchhint { display: block; }
 #toolbar { width: max-content; max-width: calc(100vw - 32px); }   /* 9 düğme tek satıra sığsın */
 #toolbar .badge { margin-left: 6px; padding: 1px 6px; border-radius: 8px; font-size: 11px; font-weight: bold; background: #1a1a2e; color: #ffd166; box-shadow: 0 0 0 1px #ffd166; }
 #toolbar .badge[hidden] { display: none; }
+/* Oyun akarken düğmeler geri çekilir, üstüne gelince açılır */
+#toolbar, #mediabar { transition: opacity 0.25s; }
+body.nocursor :is(#toolbar, #mediabar):not(:hover):not(:focus-within) { opacity: 0.45; }
 #toolbar button { padding: 8px 14px; border-radius: 10px; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #mediabar { background: var(--panel-soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
 /* Lanet Paktı: bölüm başında, oyun bekleme ekranındayken sunulur */
@@ -159,14 +162,21 @@ body.focus.zonehint #touchhint { display: block; }
 @keyframes fadeIn { from { opacity: 0; } }
 @keyframes panelIn { from { opacity: 0; transform: translate(-50%, -50%) scale(0.96); } }
 @keyframes cardIn { from { opacity: 0; transform: scale(0.92); } }
-.panel-head { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; padding: 12px 0 8px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.panel-head { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 12px 0 8px; background: var(--panel); border-bottom: 1px solid var(--line); }
 .panel-head strong { font-size: 15px; letter-spacing: 0.04em; }
 .panel button { background: var(--panel2); font-size: 12px; padding: 5px 11px; }
 .panel button.active { background: var(--accent); color: var(--accent-ink); }
 .setrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .setrow .label { width: 150px; }
+.setrow .opts { flex: 1; display: flex; gap: 8px; flex-wrap: wrap; }   /* alta taşan seçenekler adın değil ilk seçeneğin altına iner */
 .sethead { color: var(--accent-text, var(--accent)); font-weight: bold; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 2px; }
 .setnote { font-size: 12px; color: var(--uidim); line-height: 1.5; }
+#looks { display: flex; flex-direction: column; gap: 10px; }
+#lookbox { position: sticky; top: 48px; z-index: 1; display: flex; flex-direction: column; gap: 6px; padding: 6px 0; background: var(--panel); }   /* önizleme, görünüm satırları boyunca başlığın altında kalır */
+#lookbox canvas { width: 100%; height: 122px; border: 1px solid var(--line); border-radius: 10px; }
+.panel button.locked { color: var(--uidim); border-style: dashed; }
+.panel button.trying { border-color: var(--accent); }
+@media (max-height: 520px) { #lookbox { position: static; } }
 #fxvol { flex: 1; }
 .rangeval { width: 34px; font-size: 13px; text-align: right; }
 
@@ -222,6 +232,7 @@ body.focus.zonehint #touchhint { display: block; }
 .ach > div { flex: 1; min-width: 0; }
 .ach div { display: flex; flex-direction: column; gap: 1px; font-size: 12px; }
 .ach div span { font-size: 11px; color: var(--uidim); }
+.ach div .ach-gift { color: var(--accent-text, var(--accent)); }
 
 /* Koleksiyon: lanet / tuğla / boss kartları */
 #codex-tabs button.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
@@ -334,10 +345,11 @@ input[type="range"] { accent-color: var(--accent); }
 @media (pointer: coarse) {
   .panel button:not(.ed-cell):not(#ed-grid button), .panel select, .panel input[type=text] { min-height: 40px; }
   .panel-head button { min-width: 44px; min-height: 44px; }
+  #lookbox { top: 60px; }
   .panel input[type=range] { height: 32px; }
 }
 /* Dar ekranda ayar adı kendi satırında: seçenekler hizalı akar */
-@media (max-width: 560px) { .setrow > .label:first-child { width: 100%; } }
+@media (max-width: 560px) { .setrow > .label:first-child { width: 100%; } .setrow .opts { flex-basis: 100%; } }
 /* Hareket azaltma tercihi: arayüz animasyonları kısalır, geçişler anına iner */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -1848,6 +1860,14 @@ const I18N_KEYS = [
 "🔄 Sayfa yeniden açıldı, odayla bağlantın koptu: arkadaşından yeni davet iste.", // 1022
 "🔄 Sayfa yeniden açıldı, önceki davet geçersiz: arkadaşına bu yeni daveti gönder.", // 1023
 "🔄 Sayfa yeniden açıldı, önceki cevap geçersiz: arkadaşına bu yeni cevabı gönder.", // 1024
+"Mavi alev", // 1025
+"Bomba", // 1026
+"Futbol topu", // 1027
+"Yıldız tozu", // 1028
+"Kaos", // 1029
+"Kral", // 1030
+"🎁 Yeni görünüm: {name}", // 1031
+"🎁 Kilitli görünümler başarımlarla açılır · {a}/{b}", // 1032
 ];
 const I18N_DATA = {};
 
@@ -2372,6 +2392,14 @@ I18N_DATA.en = {
 1022: "🔄 The page was reopened and you lost the room: ask your friend for a new invite.",
 1023: "🔄 The page was reopened, so the old invite no longer works: send your friend this new one.",
 1024: "🔄 The page was reopened, so the old answer no longer works: send your friend this new one.",
+1025: "Blue flame",
+1026: "Bomb",
+1027: "Soccer ball",
+1028: "Stardust",
+1029: "Chaos",
+1030: "King",
+1031: "🎁 New look: {name}",
+1032: "🎁 Locked looks are unlocked by achievements · {a}/{b}",
 };
 
 // ======================================================================
@@ -2895,6 +2923,14 @@ I18N_DATA.de = {
 1022: "🔄 Die Seite wurde neu geladen, die Verbindung zum Raum ist weg: bitte deinen Freund um eine neue Einladung.",
 1023: "🔄 Die Seite wurde neu geladen, die alte Einladung gilt nicht mehr: schick deinem Freund diese neue.",
 1024: "🔄 Die Seite wurde neu geladen, die alte Antwort gilt nicht mehr: schick deinem Freund diese neue.",
+1025: "Blaue Flamme",
+1026: "Bombe",
+1027: "Fußball",
+1028: "Sternenstaub",
+1029: "Chaos",
+1030: "König",
+1031: "🎁 Neuer Look: {name}",
+1032: "🎁 Gesperrte Looks schaltest du mit Erfolgen frei · {a}/{b}",
 };
 
 // ======================================================================
@@ -3418,6 +3454,14 @@ I18N_DATA.fr = {
 1022: "🔄 La page s'est rechargée et tu as quitté le salon : demande une nouvelle invitation à ton ami.",
 1023: "🔄 La page s'est rechargée, l'ancienne invitation n'est plus valable : envoie celle-ci à ton ami.",
 1024: "🔄 La page s'est rechargée, l'ancienne réponse n'est plus valable : envoie celle-ci à ton ami.",
+1025: "Flamme bleue",
+1026: "Bombe",
+1027: "Ballon de foot",
+1028: "Poussière d'étoiles",
+1029: "Chaos",
+1030: "Roi",
+1031: "🎁 Nouveau look : {name}",
+1032: "🎁 Les looks verrouillés se débloquent avec les succès · {a}/{b}",
 };
 
 // ======================================================================
@@ -3941,6 +3985,14 @@ I18N_DATA.es = {
 1022: "🔄 La página se recargó y perdiste la sala: pide a tu amigo una invitación nueva.",
 1023: "🔄 La página se recargó y la invitación anterior ya no vale: envía esta nueva a tu amigo.",
 1024: "🔄 La página se recargó y la respuesta anterior ya no vale: envía esta nueva a tu amigo.",
+1025: "Llama azul",
+1026: "Bomba",
+1027: "Balón de fútbol",
+1028: "Polvo de estrellas",
+1029: "Caos",
+1030: "Rey",
+1031: "🎁 Nuevo aspecto: {name}",
+1032: "🎁 Los aspectos bloqueados se desbloquean con logros · {a}/{b}",
 };
 
 // ======================================================================
@@ -4464,6 +4516,14 @@ I18N_DATA.it = {
 1022: "🔄 La pagina si è ricaricata e hai perso la stanza: chiedi al tuo amico un nuovo invito.",
 1023: "🔄 La pagina si è ricaricata, il vecchio invito non vale più: invia al tuo amico questo nuovo.",
 1024: "🔄 La pagina si è ricaricata, la vecchia risposta non vale più: invia al tuo amico questa nuova.",
+1025: "Fiamma blu",
+1026: "Bomba",
+1027: "Pallone da calcio",
+1028: "Polvere di stelle",
+1029: "Caos",
+1030: "Re",
+1031: "🎁 Nuovo aspetto: {name}",
+1032: "🎁 Gli aspetti bloccati si sbloccano con gli obiettivi · {a}/{b}",
 };
 
 // ======================================================================
@@ -4987,6 +5047,14 @@ I18N_DATA.pt = {
 1022: "🔄 A página foi recarregada e você saiu da sala: peça um novo convite ao seu amigo.",
 1023: "🔄 A página foi recarregada e o convite anterior não vale mais: envie este novo ao seu amigo.",
 1024: "🔄 A página foi recarregada e a resposta anterior não vale mais: envie esta nova ao seu amigo.",
+1025: "Chama azul",
+1026: "Bomba",
+1027: "Bola de futebol",
+1028: "Poeira estelar",
+1029: "Caos",
+1030: "Rei",
+1031: "🎁 Novo visual: {name}",
+1032: "🎁 Os visuais bloqueados são liberados por conquistas · {a}/{b}",
 };
 
 // ======================================================================
@@ -5510,6 +5578,14 @@ I18N_DATA.ru = {
 1022: "🔄 Страница открылась заново, связь с комнатой потеряна: попроси у друга новое приглашение.",
 1023: "🔄 Страница открылась заново, старое приглашение не действует: отправь другу это новое.",
 1024: "🔄 Страница открылась заново, старый ответ не действует: отправь другу этот новый.",
+1025: "Синее пламя",
+1026: "Бомба",
+1027: "Футбольный мяч",
+1028: "Звёздная пыль",
+1029: "Хаос",
+1030: "Король",
+1031: "🎁 Новый облик: {name}",
+1032: "🎁 Закрытые облики открываются за достижения · {a}/{b}",
 };
 
 // ======================================================================
@@ -6033,6 +6109,14 @@ I18N_DATA.uk = {
 1022: "🔄 Сторінка відкрилася знову, зв'язок із кімнатою втрачено: попроси в друга нове запрошення.",
 1023: "🔄 Сторінка відкрилася знову, старе запрошення не діє: надішли другові це нове.",
 1024: "🔄 Сторінка відкрилася знову, стара відповідь не діє: надішли другові цю нову.",
+1025: "Синє полум'я",
+1026: "Бомба",
+1027: "Футбольний м'яч",
+1028: "Зоряний пил",
+1029: "Хаос",
+1030: "Король",
+1031: "🎁 Нове оформлення: {name}",
+1032: "🎁 Закрите оформлення відкривається за досягнення · {a}/{b}",
 };
 
 // ======================================================================
@@ -6556,6 +6640,14 @@ I18N_DATA.pl = {
 1022: "🔄 Strona otworzyła się na nowo i połączenie z pokojem przepadło: poproś znajomego o nowe zaproszenie.",
 1023: "🔄 Strona otworzyła się na nowo, stare zaproszenie już nie działa: wyślij znajomemu to nowe.",
 1024: "🔄 Strona otworzyła się na nowo, stara odpowiedź już nie działa: wyślij znajomemu tę nową.",
+1025: "Niebieski płomień",
+1026: "Bomba",
+1027: "Piłka nożna",
+1028: "Gwiezdny pył",
+1029: "Chaos",
+1030: "Król",
+1031: "🎁 Nowy wygląd: {name}",
+1032: "🎁 Zablokowane wyglądy odblokujesz osiągnięciami · {a}/{b}",
 };
 
 // ======================================================================
@@ -7079,6 +7171,14 @@ I18N_DATA.nl = {
 1022: "🔄 De pagina is opnieuw geopend en je bent de kamer kwijt: vraag je vriend om een nieuwe uitnodiging.",
 1023: "🔄 De pagina is opnieuw geopend, de oude uitnodiging werkt niet meer: stuur je vriend deze nieuwe.",
 1024: "🔄 De pagina is opnieuw geopend, het oude antwoord werkt niet meer: stuur je vriend dit nieuwe.",
+1025: "Blauwe vlam",
+1026: "Bom",
+1027: "Voetbal",
+1028: "Sterrenstof",
+1029: "Chaos",
+1030: "Koning",
+1031: "🎁 Nieuwe look: {name}",
+1032: "🎁 Vergrendelde looks speel je vrij met prestaties · {a}/{b}",
 };
 
 // ======================================================================
@@ -7602,6 +7702,14 @@ I18N_DATA.sv = {
 1022: "🔄 Sidan öppnades på nytt och du tappade rummet: be din vän om en ny inbjudan.",
 1023: "🔄 Sidan öppnades på nytt, den gamla inbjudan gäller inte längre: skicka den här nya till din vän.",
 1024: "🔄 Sidan öppnades på nytt, det gamla svaret gäller inte längre: skicka det här nya till din vän.",
+1025: "Blå låga",
+1026: "Bomb",
+1027: "Fotboll",
+1028: "Stjärnstoft",
+1029: "Kaos",
+1030: "Kung",
+1031: "🎁 Nytt utseende: {name}",
+1032: "🎁 Låsta utseenden låses upp med prestationer · {a}/{b}",
 };
 
 // ======================================================================
@@ -8125,6 +8233,14 @@ I18N_DATA.el = {
 1022: "🔄 Η σελίδα άνοιξε ξανά και χάθηκε η σύνδεση με το δωμάτιο: ζήτα από τον φίλο σου νέα πρόσκληση.",
 1023: "🔄 Η σελίδα άνοιξε ξανά, η παλιά πρόσκληση δεν ισχύει: στείλε στον φίλο σου αυτή τη νέα.",
 1024: "🔄 Η σελίδα άνοιξε ξανά, η παλιά απάντηση δεν ισχύει: στείλε στον φίλο σου αυτή τη νέα.",
+1025: "Μπλε φλόγα",
+1026: "Βόμβα",
+1027: "Μπάλα ποδοσφαίρου",
+1028: "Αστερόσκονη",
+1029: "Χάος",
+1030: "Βασιλιάς",
+1031: "🎁 Νέα εμφάνιση: {name}",
+1032: "🎁 Οι κλειδωμένες εμφανίσεις ανοίγουν με επιτεύγματα · {a}/{b}",
 };
 
 // ======================================================================
@@ -8648,6 +8764,14 @@ I18N_DATA.cs = {
 1022: "🔄 Stránka se otevřela znovu a spojení s místností je pryč: požádej kamaráda o novou pozvánku.",
 1023: "🔄 Stránka se otevřela znovu, stará pozvánka už neplatí: pošli kamarádovi tuhle novou.",
 1024: "🔄 Stránka se otevřela znovu, stará odpověď už neplatí: pošli kamarádovi tuhle novou.",
+1025: "Modrý plamen",
+1026: "Bomba",
+1027: "Fotbalový míč",
+1028: "Hvězdný prach",
+1029: "Chaos",
+1030: "Král",
+1031: "🎁 Nový vzhled: {name}",
+1032: "🎁 Zamčené vzhledy odemkneš úspěchy · {a}/{b}",
 };
 
 // ======================================================================
@@ -9171,6 +9295,14 @@ I18N_DATA.ro = {
 1022: "🔄 Pagina s-a redeschis și ai pierdut camera: cere-i prietenului o invitație nouă.",
 1023: "🔄 Pagina s-a redeschis, invitația veche nu mai e valabilă: trimite-i prietenului aceasta nouă.",
 1024: "🔄 Pagina s-a redeschis, răspunsul vechi nu mai e valabil: trimite-i prietenului acesta nou.",
+1025: "Flacără albastră",
+1026: "Bombă",
+1027: "Minge de fotbal",
+1028: "Praf de stele",
+1029: "Haos",
+1030: "Rege",
+1031: "🎁 Aspect nou: {name}",
+1032: "🎁 Aspectele blocate se deblochează prin realizări · {a}/{b}",
 };
 
 // ======================================================================
@@ -9694,6 +9826,14 @@ I18N_DATA.hu = {
 1022: "🔄 Az oldal újra megnyílt, megszakadt a kapcsolat a szobával: kérj új meghívót a barátodtól.",
 1023: "🔄 Az oldal újra megnyílt, a régi meghívó már nem érvényes: küldd el a barátodnak ezt az újat.",
 1024: "🔄 Az oldal újra megnyílt, a régi válasz már nem érvényes: küldd el a barátodnak ezt az újat.",
+1025: "Kék láng",
+1026: "Bomba",
+1027: "Focilabda",
+1028: "Csillagpor",
+1029: "Káosz",
+1030: "Király",
+1031: "🎁 Új megjelenés: {name}",
+1032: "🎁 A zárolt megjelenések teljesítményekkel nyílnak meg · {a}/{b}",
 };
 
 // ======================================================================
@@ -10217,6 +10357,14 @@ I18N_DATA.az = {
 1022: "🔄 Səhifə yenidən açıldı, otaqla əlaqən kəsildi: dostundan yeni dəvət istə.",
 1023: "🔄 Səhifə yenidən açıldı, əvvəlki dəvət keçərsizdir: dostuna bu yeni dəvəti göndər.",
 1024: "🔄 Səhifə yenidən açıldı, əvvəlki cavab keçərsizdir: dostuna bu yeni cavabı göndər.",
+1025: "Mavi alov",
+1026: "Bomba",
+1027: "Futbol topu",
+1028: "Ulduz tozu",
+1029: "Xaos",
+1030: "Kral",
+1031: "🎁 Yeni görünüş: {name}",
+1032: "🎁 Kilidli görünüşlər nailiyyətlərlə açılır · {a}/{b}",
 };
 
 // ======================================================================
@@ -10740,6 +10888,14 @@ I18N_DATA.ar = {
 1022: "🔄 أُعيد فتح الصفحة وانقطع اتصالك بالغرفة: اطلب من صديقك دعوة جديدة.",
 1023: "🔄 أُعيد فتح الصفحة ولم تعد الدعوة السابقة صالحة: أرسل إلى صديقك هذه الدعوة الجديدة.",
 1024: "🔄 أُعيد فتح الصفحة ولم يعد الرد السابق صالحًا: أرسل إلى صديقك هذا الرد الجديد.",
+1025: "لهب أزرق",
+1026: "قنبلة",
+1027: "كرة قدم",
+1028: "غبار النجوم",
+1029: "فوضى",
+1030: "ملك",
+1031: "🎁 مظهر جديد: {name}",
+1032: "🎁 تُفتح المظاهر المقفلة بالإنجازات · {a}/{b}",
 };
 
 // ======================================================================
@@ -11263,6 +11419,14 @@ I18N_DATA.fa = {
 1022: "🔄 صفحه دوباره باز شد و ارتباطت با اتاق قطع شد: از دوستت دعوت تازه بخواه.",
 1023: "🔄 صفحه دوباره باز شد و دعوت قبلی دیگر معتبر نیست: این دعوت تازه را برای دوستت بفرست.",
 1024: "🔄 صفحه دوباره باز شد و پاسخ قبلی دیگر معتبر نیست: این پاسخ تازه را برای دوستت بفرست.",
+1025: "شعلهٔ آبی",
+1026: "بمب",
+1027: "توپ فوتبال",
+1028: "غبار ستاره",
+1029: "آشوب",
+1030: "پادشاه",
+1031: "🎁 ظاهر جدید: {name}",
+1032: "🎁 ظاهرهای قفل با دستاوردها باز می‌شوند · {a}/{b}",
 };
 
 // ======================================================================
@@ -11786,6 +11950,14 @@ I18N_DATA.hi = {
 1022: "🔄 पेज दोबारा खुला और कमरे से संपर्क टूट गया: दोस्त से नया निमंत्रण माँगो।",
 1023: "🔄 पेज दोबारा खुला, पुराना निमंत्रण अब नहीं चलेगा: दोस्त को यह नया भेजो।",
 1024: "🔄 पेज दोबारा खुला, पुराना जवाब अब नहीं चलेगा: दोस्त को यह नया भेजो।",
+1025: "नीली लौ",
+1026: "बम",
+1027: "फ़ुटबॉल",
+1028: "तारों की धूल",
+1029: "अराजकता",
+1030: "राजा",
+1031: "🎁 नया रूप: {name}",
+1032: "🎁 बंद रूप उपलब्धियों से खुलते हैं · {a}/{b}",
 };
 
 // ======================================================================
@@ -12309,6 +12481,14 @@ I18N_DATA.id = {
 1022: "🔄 Halaman dibuka ulang dan kamu terputus dari ruang: minta undangan baru ke temanmu.",
 1023: "🔄 Halaman dibuka ulang, undangan lama tidak berlaku lagi: kirim undangan baru ini ke temanmu.",
 1024: "🔄 Halaman dibuka ulang, balasan lama tidak berlaku lagi: kirim balasan baru ini ke temanmu.",
+1025: "Api biru",
+1026: "Bom",
+1027: "Bola sepak",
+1028: "Debu bintang",
+1029: "Kekacauan",
+1030: "Raja",
+1031: "🎁 Tampilan baru: {name}",
+1032: "🎁 Tampilan terkunci terbuka lewat pencapaian · {a}/{b}",
 };
 
 // ======================================================================
@@ -12832,6 +13012,14 @@ I18N_DATA.vi = {
 1022: "🔄 Trang đã mở lại và bạn mất kết nối với phòng: hãy xin bạn mình lời mời mới.",
 1023: "🔄 Trang đã mở lại, lời mời cũ không còn dùng được: gửi cho bạn mình lời mời mới này.",
 1024: "🔄 Trang đã mở lại, câu trả lời cũ không còn dùng được: gửi cho bạn mình câu trả lời mới này.",
+1025: "Lửa xanh lam",
+1026: "Bom",
+1027: "Bóng đá",
+1028: "Bụi sao",
+1029: "Hỗn mang",
+1030: "Vua",
+1031: "🎁 Giao diện mới: {name}",
+1032: "🎁 Giao diện bị khóa sẽ mở nhờ thành tựu · {a}/{b}",
 };
 
 // ======================================================================
@@ -13355,6 +13543,14 @@ I18N_DATA.zh = {
 1022: "🔄 页面重新打开，你已与房间断开：请朋友再发一个新邀请。",
 1023: "🔄 页面重新打开，之前的邀请已失效：把这个新邀请发给朋友。",
 1024: "🔄 页面重新打开，之前的回复已失效：把这个新回复发给朋友。",
+1025: "蓝色火焰",
+1026: "炸弹",
+1027: "足球",
+1028: "星尘",
+1029: "混沌",
+1030: "国王",
+1031: "🎁 新外观：{name}",
+1032: "🎁 未解锁的外观可通过成就解锁 · {a}/{b}",
 };
 
 // ======================================================================
@@ -13878,6 +14074,14 @@ I18N_DATA.ja = {
 1022: "🔄 ページが開き直され、ルームとの接続が切れました：友だちに新しい招待を頼んでください。",
 1023: "🔄 ページが開き直され、前の招待は無効になりました：この新しい招待を友だちに送ってください。",
 1024: "🔄 ページが開き直され、前の返信は無効になりました：この新しい返信を友だちに送ってください。",
+1025: "青い炎",
+1026: "爆弾",
+1027: "サッカーボール",
+1028: "星くず",
+1029: "カオス",
+1030: "王様",
+1031: "🎁 新しい見た目：{name}",
+1032: "🎁 ロック中の見た目は実績で解除 · {a}/{b}",
 };
 
 // ======================================================================
@@ -14401,6 +14605,14 @@ I18N_DATA.ko = {
 1022: "🔄 페이지가 다시 열려 방과의 연결이 끊겼습니다: 친구에게 새 초대를 부탁하세요.",
 1023: "🔄 페이지가 다시 열려 이전 초대는 쓸 수 없습니다: 이 새 초대를 친구에게 보내세요.",
 1024: "🔄 페이지가 다시 열려 이전 답장은 쓸 수 없습니다: 이 새 답장을 친구에게 보내세요.",
+1025: "푸른 불꽃",
+1026: "폭탄",
+1027: "축구공",
+1028: "별 가루",
+1029: "혼돈",
+1030: "왕",
+1031: "🎁 새 외형: {name}",
+1032: "🎁 잠긴 외형은 업적으로 열립니다 · {a}/{b}",
 };
 
 // ======================================================================
@@ -14669,7 +14881,7 @@ const SETTING_ROWS = [
   { note: tr("Renk körü dostu: tuğla dayanıklılık renkleri renk körlüğünde de ayırt edilen bir paletle (açık mavi, sarı, kızıl) çizilir ve her tuğlada kalan vuruş noktacıkları görünür. Parlama azaltılınca müzik flaşı kapanır, ÇILGIN MOD renkleri yavaş döner, hızlı yanıp sönmeler sabit renge döner.") },
   { note: tr("Otomatik grafik kalitesi oyun takılırsa kendiliğinden düşük kaliteye geçer (daha az parçacık, iz ve gölge yok). Dokunmatikte \"Kaydırarak\" seçilirse raket parmağın altına zıplamaz, parmağın kaydığı kadar gider: tuvalin her yerinden oynanır, parmak raketi örtmez.") },
   { note: tr("Zorluk yalnızca yeni oyunda uygulanır. Lanetler oyun sırasında rastgele gelen engellerdir (görünmez raket, karanlık, rüzgar…); aktifken kırılan tuğlalar ×1.5 puan verir. Efekt sesi arka plan müziğini etkilemez.") },
-  { head: tr("Görünüm") },
+  { head: tr("Görünüm"), box: "looks" },
   { key: "ballShape", look: true, label: tr("Top şekli"), def: "daire", opts: "daire:● Daire|kare:■ Kare|elmas:◆ Elmas|yildiz:★ Yıldız|halka:○ Halka" },
   { key: "trail", look: true, label: tr("Top izi"), def: "normal", opts: "normal:Normal|uzun:Uzun|gokkusagi:Gökkuşağı|kapali:Kapalı" },
   { key: "paddleStyle", look: true, label: tr("Raket"), def: "yuvarlak", opts: "yuvarlak:Parlak|koseli:Köşeli|neon:Neon|gokkusagi:Gökkuşağı" },
@@ -14691,6 +14903,21 @@ for (const row of SETTING_ROWS) if (row.key) {
   OPT[row.key] = row;
   settings[row.key] = row.def;
 }
+// Ödül görünümler: başarımı açılana dek kilitlidir. Seçeneğin üçüncü öğesi başarımın adıdır
+const REWARDS = [
+  { key: "trail", v: "alev", icon: "🔥", name: tr("Mavi alev"), ach: "cilgin" },
+  { key: "ballShape", v: "bomba", icon: "💣", name: tr("Bomba"), ach: "boss" },
+  { key: "paddleStyle", v: "lav", icon: "🌋", name: tr("Lav"), ach: "imparator" },
+  { key: "ballShape", v: "futbol", icon: "⚽", name: tr("Futbol topu"), ach: "duvar" },
+  { key: "ballShape", v: "gezegen", icon: "🪐", name: tr("Gezegen"), ach: "kampilk" },
+  { key: "paddleStyle", v: "buz", icon: "🧊", name: tr("Buz"), ach: "kampyarim" },
+  { key: "trail", v: "toz", icon: "✨", name: tr("Yıldız tozu"), ach: "yildiz60" },
+  { key: "paddleStyle", v: "altin", icon: "🥇", name: tr("Altın"), ach: "lig-altin" },
+  { key: "ballShape", v: "kaos", icon: "🌌", name: tr("Kaos"), ach: "kaos" },
+  { key: "paddleStyle", v: "kral", icon: "👑", name: tr("Kral"), ach: "taht" },
+];
+for (const w of REWARDS) OPT[w.key].opts.push([w.v, w.icon + " " + w.name, w.ach]);
+const openAch = new Set(), lockedOpt = o => !!o[2] && !openAch.has(o[2]);       // openAch: açılan başarımlar (syncRewards)
 liveLoad("bb_settings", () => { // Kayıtlı ayarları yükle, yalnızca geçerli değerleri al
   const saved = store.get("bb_settings", {}) || {};
   for (const k in OPT) {
@@ -14704,7 +14931,7 @@ const saveSettings = () => store.set("bb_settings", settings);
 // Görünüm seçenekleri (ilk değer varsayılan) — "Görünümü varsayılana döndür" bunları sıfırlar
 const LOOKS = {};
 for (const k in OPT) if (OPT[k].look) LOOKS[k] = [OPT[k].def, ...OPT[k].opts.map(o => o[0]).filter(v => v !== OPT[k].def)];
-const TRAIL_LEN = { normal: 10, uzun: 24, gokkusagi: 16, kapali: 0 };
+const TRAIL_LEN = { normal: 10, uzun: 24, gokkusagi: 16, kapali: 0, alev: 14, toz: 26 };
 // Erişilebilirlik: renk körü paleti (Okabe-Ito: açık mavi, sarı, kızıl; parlaklıkları da ayrık) ve sakin efektler
 const CVD_HP = { 1: "#56b4e9", 2: "#f0e442", 3: "#d55e00" };
 const PAD_SPEED = { yavas: 0.7, normal: 1, hizli: 1.35, cokhizli: 1.75 };
@@ -18242,7 +18469,7 @@ function brickSprite(col, kind) {
   return c;
 }
 // Sprite'ı (x, y) tuğla köşesine, istenirse ölçekli çiz
-const blitBrick = (c, x, y, sc = 1) => ctx.drawImage(c, x - SPRITE_PAD * sc, y - SPRITE_PAD * sc, (BRICK.w + SPRITE_PAD * 2) * sc, (BRICK.h + SPRITE_PAD * 2) * sc);
+const blitBrick = (c, x, y, sc = 1, g = ctx) => g.drawImage(c, x - SPRITE_PAD * sc, y - SPRITE_PAD * sc, (BRICK.w + SPRITE_PAD * 2) * sc, (BRICK.h + SPRITE_PAD * 2) * sc);
 
 // Tuğla gövdesi: Parlak / Düz / Yuvarlak / 3D / Cam / Neon (yerel koordinat 0,0)
 function paintBrickBody(g, col, style) {
@@ -18379,6 +18606,31 @@ function paintBrickIcon(g, kind, col) {
   }
 }
 
+// Şekil kodu ve HP noktacıkları: oyunda ve Ayarlar'daki önizlemede aynı çizim
+function paintBrickMarks(b, kind, col, x, y, g = ctx) {
+  if (settings.shapeCode === "acik") {                // kalite: şekil kodu — koyu kontur + dayanıklılık deseni (renk körü dostu)
+    g.strokeStyle = "rgba(0,0,0,0.55)";
+    g.lineWidth = 1.5;
+    rrPath(x + 0.75, y + 0.75, BRICK.w - 1.5, BRICK.h - 1.5, roundedStyle() ? 5 : 0, g);
+    g.stroke();
+    if (kind === "n" && b.maxHp >= 2) {
+      g.strokeStyle = "rgba(0,0,0,0.4)";
+      path([[x + 8, y + BRICK.h - 5], [x + BRICK.w - 8, y + 5]], false, g);
+      g.stroke();
+      if (b.maxHp >= 3) { path([[x + 8, y + 5], [x + BRICK.w - 8, y + BRICK.h - 5]], false, g); g.stroke(); }
+    }
+  }
+  // HP noktacıkları: kalan dayanıklılık kadar, sağ üstten sola (çatlakların üstüne)
+  if ((settings.hpDots || cvdOn()) && !b.unbreakable && !b.explosive) {
+    const dc = dotColorFor(col);
+    g.strokeStyle = dc === HP_DOT.dark ? HP_DOT.light : HP_DOT.dark;
+    g.lineWidth = 1;
+    for (let i = 0; i < b.hp; i++) {
+      circle(x + BRICK.w - HP_DOT.pad - HP_DOT.size / 2 - i * (HP_DOT.size + HP_DOT.gap), y + HP_DOT.pad + HP_DOT.size / 2, HP_DOT.size / 2, dc, g);
+      g.stroke();
+    }
+  }
+}
 function drawBricks() {
   const rounded = roundedStyle();
   for (const b of bricks) {
@@ -18459,28 +18711,7 @@ function drawBricks() {
         ctx.fillRect(px, py, 2.5, 2.5);
       }
     }
-    if (settings.shapeCode === "acik") {              // kalite: şekil kodu — koyu kontur + dayanıklılık deseni (renk körü dostu)
-      ctx.strokeStyle = "rgba(0,0,0,0.55)";
-      ctx.lineWidth = 1.5;
-      rrPath(x + 0.75, y + 0.75, BRICK.w - 1.5, BRICK.h - 1.5, rounded ? 5 : 0);
-      ctx.stroke();
-      if (kind === "n" && b.maxHp >= 2) {
-        ctx.strokeStyle = "rgba(0,0,0,0.4)";
-        path([[x + 8, y + BRICK.h - 5], [x + BRICK.w - 8, y + 5]]);
-        ctx.stroke();
-        if (b.maxHp >= 3) { path([[x + 8, y + 5], [x + BRICK.w - 8, y + BRICK.h - 5]]); ctx.stroke(); }
-      }
-    }
-    // HP noktacıkları: kalan dayanıklılık kadar, sağ üstten sola (çatlakların üstüne)
-    if ((settings.hpDots || cvdOn()) && !b.unbreakable && !b.explosive) {
-      const dc = dotColorFor(col);
-      ctx.strokeStyle = dc === HP_DOT.dark ? HP_DOT.light : HP_DOT.dark;
-      ctx.lineWidth = 1;
-      for (let i = 0; i < b.hp; i++) {
-        circle(x + BRICK.w - HP_DOT.pad - HP_DOT.size / 2 - i * (HP_DOT.size + HP_DOT.gap), y + HP_DOT.pad + HP_DOT.size / 2, HP_DOT.size / 2, dc);
-        ctx.stroke();
-      }
-    }
+    paintBrickMarks(b, kind, col, x, y);
     if (b.flash > 0) { ctx.globalAlpha = a * b.flash * 0.85; fillRR(x, y, BRICK.w, BRICK.h, rounded ? 6 : 0, "#ffffff"); }
     ctx.globalAlpha = 1;
     if (tf) ctx.restore();
@@ -18813,6 +19044,66 @@ function drawCr7() {
 }
 
 const pad2Color = () => (colorGap(T().accent, T().pad) > 25 ? T().accent : T().ex);
+// Raketin gövdesi: oyunda ve Ayarlar'daki önizlemede aynı çizim. cap: parlak raketin uçları; t: saniye (akan desenler)
+function paintPaddle(ps, x, y, w, h, pcol, cap, t, g = ctx) {
+  const rr = (dx, dy, rw, rh, r, c) => fillRR(x + dx, y + dy, rw, rh, r, c, g), v = stops => lgrad(0, y, 0, y + h, stops, g);
+  const line = (pts, lw, c) => { g.strokeStyle = c; g.lineWidth = lw; path(pts, false, g); g.stroke(); };
+  const ends = c => { rr(0, 0, 8, h, [7, 0, 0, 7], c); rr(w - 8, 0, 8, h, [0, 7, 7, 0], c); };
+  const edge = c => { g.strokeStyle = c; g.lineWidth = 1.2; rrPath(x + 0.6, y + 0.6, w - 1.2, h - 1.2, 6.5, g); g.stroke(); };
+  if (ps === "koseli") { g.fillStyle = pcol; g.fillRect(x, y, w, h); return; }
+  if (ps === "neon") {
+    rr(0, 0, w, h, 6, hexToRgba(pcol, 0.18));
+    for (const [lw, c] of [[6, hexToRgba(pcol, 0.35)], [2, pcol]]) { g.strokeStyle = c; g.lineWidth = lw; g.strokeRect(x + 1, y + 1, w - 2, h - 2); }
+    return;
+  }
+  if (ps === "gokkusagi") return rr(0, 0, w, h, 6, lgrad(x, 0, x + w, 0, [0, 1, 2, 3, 4].map(i => `hsl(${(t * 120 + i * 70) % 360},90%,62%)`), g));
+  rr(2, 4, w, h, 7, "rgba(0,0,0,0.3)");
+  if (ps === "lav") {           // kara kaya, içinde akan lav
+    rr(0, 0, w, h, 7, v(["#8a3315", "#47170b", "#250b05"]));
+    const pts = [];
+    for (let i = 0; i < w - 14; i += 3) pts.push([x + 8 + i, y + h / 2 + (Math.sin(i * 0.21 + t * 1.6) * 0.2 + Math.sin(i * 0.57) * 0.12) * h]);
+    line(pts, 5, "rgba(255,84,0,0.5)");
+    line(pts, 2, "#ffc53d");
+    ends("#ff7b00");
+    edge("#ff5400");
+  } else if (ps === "buz") {    // buz kütlesi, altında sarkıtlar
+    g.fillStyle = "#bdefff";
+    for (const [f, d] of [[0.14, 5], [0.3, 8], [0.47, 4], [0.66, 7], [0.85, 5]]) { path([[x + w * f - 3, y + h - 1], [x + w * f + 3, y + h - 1], [x + w * f, y + h + d]], true, g); g.fill(); }
+    rr(0, 0, w, h, 7, v(["#f4feff", "#a9ecff", "#4fbfe8"]));
+    for (const f of [0.2, 0.42, 0.63, 0.83]) line([[x + w * f - 5, y + 2], [x + w * f + 2, y + h * 0.55], [x + w * f - 1, y + h - 2]], 1.2, "rgba(255,255,255,0.9)");
+    edge("#2a8db8");
+  } else if (ps === "altin") {  // külçe, üstünden süzülen ışık, ortada yakut
+    rr(0, 0, w, h, 7, v(["#fff3b0", "#ffd23f", "#a86a05"]));
+    const sx = x + ((t * 0.45) % 1.7) * w, cx = x + w / 2, cy = y + h / 2;
+    g.save();
+    rrPath(x, y, w, h, 7, g);
+    g.clip();
+    g.fillStyle = "rgba(255,255,255,0.6)";
+    path([[sx, y], [sx + 10, y], [sx + 2, y + h], [sx - 8, y + h]], true, g);
+    g.fill();
+    g.restore();
+    g.fillStyle = "#e5383b";
+    path([[cx - 6, cy], [cx, cy - 4.5], [cx + 6, cy], [cx, cy + 4.5]], true, g);
+    g.fill();
+    line([[cx - 4, cy - 0.5], [cx, cy - 3.2]], 1, "rgba(255,255,255,0.8)");
+    edge("#7d4f00");
+  } else if (ps === "kral") {   // mor kadife, altın şerit ve taç
+    const cx = x + w / 2;
+    rr(0, 0, w, h, 7, v(["#a24be0", "#5a189a", "#34065f"]));
+    rr(6, 1.5, w - 12, 1.8, 1, "#ffd23f");
+    rr(6, h - 3.3, w - 12, 1.8, 1, "#ffd23f");
+    ends("#ffd23f");
+    g.fillStyle = "#ffe48a";
+    path([[cx - 8, y + h - 3], [cx - 10, y + 2.5], [cx - 4.5, y + 6], [cx, y + 0.5], [cx + 4.5, y + 6], [cx + 10, y + 2.5], [cx + 8, y + h - 3]], true, g);
+    g.fill();
+    circle(cx, y + h - 5, 1.4, "#e5383b", g);
+  } else {                      // parlak: dikey degrade + vurgu renginde uç kapakları + üst parlama
+    rr(0, 0, w, h, 7, v([shade(pcol, 0.45), pcol, shade(pcol, -0.35)]));
+    rr(0, 0, 9, h, [7, 0, 0, 7], cap);
+    rr(w - 9, 0, 9, h, [0, 7, 7, 0], cap);
+    rr(8, 2, w - 16, 3, 2, "rgba(255,255,255,0.45)");
+  }
+}
 function drawPaddle() {
   const { x, y, w, h } = paddle;
   // Cila: raket hızına göre hafif eğilir, top değince squash yapar (canlı hissi)
@@ -18829,20 +19120,9 @@ function drawPaddle() {
   if (curseOn("gorunmez")) ctx.globalAlpha = Math.max(paddle.flash * 0.9, (state.time % 1.6) < 0.1 ? 0.45 : 0.03);
   const kor = pxWall.mode === "koridor";   // CR7 koridoru: turuncu raket
   const blink = fxOn("stun") && (calmFx() || Math.floor(state.time * 12) % 2), pcol = onTwo && !blink ? pad2Color() : pxSkin() ? pxSkin().pad : kor ? "#ff9f1c" : blink ? "#ff4d6d" : T().pad, ps = settings.paddleStyle;   // 27–29: turuncu raket
-  if (ps === "koseli") { ctx.fillStyle = pcol; ctx.fillRect(x, y, w, h); }
-  else if (ps === "neon") {
-    fillRR(x, y, w, h, 6, hexToRgba(pcol, 0.18));
-    for (const [lw, c] of [[6, hexToRgba(pcol, 0.35)], [2, pcol]]) { ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.strokeRect(x + 1, y + 1, w - 2, h - 2); }
-  } else if (ps === "gokkusagi" && !kor && !onTwo) {   // koridorda gökkuşağı yerine turuncu parlak raket
-    const h0 = state.time * 120;
-    fillRR(x, y, w, h, 6, blink ? "#ff4d6d" : lgrad(x, 0, x + w, 0, [0, 1, 2, 3, 4].map(i => `hsl(${(h0 + i * 70) % 360},90%,62%)`)));
-  } else {                      // parlak: gölge + dikey degrade + vurgu renginde uç kapakları + üst parlama
-    fillRR(x + 2, y + 4, w, h, 7, "rgba(0,0,0,0.3)");
-    fillRR(x, y, w, h, 7, lgrad(0, y, 0, y + h, [shade(pcol, 0.45), pcol, shade(pcol, -0.35)]));
-    fillRR(x, y, 9, h, [7, 0, 0, 7], onTwo ? T().b2 : pxSkin() ? pxSkin().cap : T().accent);
-    fillRR(x + w - 9, y, 9, h, [0, 7, 7, 0]);
-    fillRR(x + 8, y + 2, w - 16, 3, 2, "rgba(255,255,255,0.45)");
-  }
+  // Desenli raketler rengi göstermez: sersem yanıp sönmesinde ve ikinci oyuncuda yerlerine parlak raket çizilir (koridorda gökkuşağının da)
+  const plain = !["yuvarlak", "koseli", "neon"].includes(ps) && (blink || onTwo || (kor && ps === "gokkusagi"));
+  paintPaddle(plain ? "yuvarlak" : ps, x, y, w, h, plain && blink ? "#ff4d6d" : pcol, onTwo ? T().b2 : pxSkin() ? pxSkin().cap : T().accent, state.time);
   if (fxOn("magnet")) fillRR(x + 6, y + 4, w - 12, 6, 3, "#b388eb");
   if (fxOn("laser")) { ctx.fillStyle = "#ff4d6d"; ctx.fillRect(x + 3, y - 7, 6, 9); ctx.fillRect(x + w - 9, y - 7, 6, 9); }
   if (paddle.flash > 0) { ctx.globalAlpha = paddle.flash * 0.7; fillRR(x, y, w, h, 6, "#ffffff"); ctx.globalAlpha = 1; }
@@ -18884,16 +19164,12 @@ function drawAim() {
   ctx.globalAlpha = 1;
 }
 function drawBalls() {
-  const fire = isFire(), ballCol = fire ? "#ff6b35" : pxSkin() && !lightField() ? pxSkin().ball : T().ball, rainbow = settings.trail === "gokkusagi";
+  const fire = isFire(), ballCol = fire ? "#ff6b35" : pxSkin() && !lightField() ? pxSkin().ball : T().ball;
   const crowd = balls.length > 40 || lowGfx();          // top fırtınası / düşük kalite: iz, hale ve gölge çizilmez
   for (const b of balls) {
     // HAYALET TOP: rakete yaklaşana kadar yalnızca ara ara görünür
     const ghostA = curseOn("hayalet") && b.y < paddle.y - 80 ? ((state.time * 2.2 + b.x * 0.004) % 1 < 0.1 ? 0.6 : 0.04) : 1;
-    if (!crowd) b.trail.forEach((t, i) => {
-      const f = i / b.trail.length;
-      ctx.globalAlpha = f * (fire || rainbow ? 0.5 : 0.25) * ghostA;
-      circle(t.x, t.y, b.r * (0.4 + 0.6 * f), fire ? (i % 2 ? "#ffd166" : "#ff6b35") : rainbow ? `hsl(${(i * 24 + state.time * 240) % 360},90%,62%)` : T().ball);
-    });
+    if (!crowd) paintTrail(fire ? "ates" : settings.trail, b.trail, b.r, T().ball, state.time, ghostA);
     if (b.boost > 1.1 && !crowd) { ctx.globalAlpha = clamp((b.boost - 1) * 0.8, 0, 0.6) * ghostA; circle(b.x, b.y, b.r + 6, "#ffffff"); }   // hız patlaması halesi
     if (!crowd && balls.length <= 20) {                 // cila: yumuşak top parıltısı (kalabalıkta kapalı)
       ctx.globalAlpha = 0.10 * ghostA;
@@ -18904,7 +19180,7 @@ function drawBalls() {
     ctx.globalAlpha = 0.28 * ghostA;
     if (!crowd) circle(b.x + 3, b.y + 4, b.r, "#000000");   // zemine düşen gölge
     ctx.globalAlpha = ghostA;
-    drawBallShape(b, ballCol);
+    paintBall(balls.length > 40 && BALL_SKINS.has(settings.ballShape) ? "daire" : settings.ballShape, b, ballCol, state.time);
     if (Math.abs(b.spin) > 0.15) {                      // falso göstergesi: dönen çizgi
       const c = Math.cos(b.rot) * b.r * 0.8, s = Math.sin(b.rot) * b.r * 0.8;
       ctx.strokeStyle = "rgba(0,0,0,0.45)";
@@ -18915,34 +19191,88 @@ function drawBalls() {
     ctx.globalAlpha = 1;
   }
 }
+// Topun izi: pts eskiden yeniye noktalar, a saydamlık. ATEŞ kapsülünün izi ("ates") her görünümde aynıdır: oyuncu gücün sürdüğünü görsün
+function paintTrail(style, pts, r, col, t, a, g = ctx) {
+  const n = pts.length, vivid = style === "ates" || style === "gokkusagi" || style === "alev", light = relLum(T().board) > 0.25;
+  pts.forEach((p, i) => {
+    const f = i / n;
+    if (style === "toz") {      // yıldız tozu: yerinde kalan, sönerken süzülen kıvılcımlar (dağılım noktanın yerinden çıkar: titremez)
+      const h = Math.abs(Math.sin(p.x * 12.99 + p.y * 78.23) * 43758.5) % 1;
+      if (h > 0.6) return;
+      const s = r * (0.35 + 0.55 * Math.abs(Math.sin(h * 40 + t * 7))) * (0.45 + 0.55 * f), sx = p.x + (h - 0.25) * r * 3, sy = p.y + ((h * 7) % 1 - 0.5) * r * 1.6 + (1 - f) * 9;
+      g.globalAlpha = (0.2 + 0.75 * f) * a;
+      g.fillStyle = h < 0.2 ? (light ? "#8a5a00" : "#ffffff") : light ? "#c77700" : "#ffd84d";
+      path([[sx, sy - s], [sx + s * 0.25, sy - s * 0.25], [sx + s, sy], [sx + s * 0.25, sy + s * 0.25], [sx, sy + s], [sx - s * 0.25, sy + s * 0.25], [sx - s, sy], [sx - s * 0.25, sy - s * 0.25]], true, g);
+      g.fill();
+      return;
+    }
+    g.globalAlpha = f * (vivid ? 0.5 : 0.25) * a;
+    const c = style === "ates" ? (i % 2 ? "#ffd166" : "#ff6b35") : style === "gokkusagi" ? `hsl(${(i * 24 + t * 240) % 360},90%,62%)`
+      : style === "alev" ? (f > 0.66 ? (light ? "#0096c7" : "#9bf6ff") : f > 0.33 ? "#4cc9f0" : "#4361ee") : col;
+    circle(p.x, p.y, r * (0.4 + 0.6 * f) * (style === "alev" ? 1 + 0.2 * Math.sin(i * 2.3 + t * 26) : 1), c, g);
+  });
+}
 // Top şekli (çarpışma her zaman daire; şekil yalnızca görünüş ve topla birlikte döner)
-function drawBallShape(b, col) {
-  const { x, y, r, rot } = b, ring = (n, rad) => path(Array.from({ length: n }, (_, i) => { const a = rot + i * TAU / n; return [x + Math.cos(a) * rad(i), y + Math.sin(a) * rad(i)]; }), true);
-  ctx.fillStyle = col;
-  switch (settings.ballShape) {
+const BALL_SKINS = new Set(["bomba", "futbol", "gezegen", "kaos"]);       // ayrıntılı toplar: top fırtınasında düz küre çizilir
+function paintBall(shape, b, col, t, g = ctx) {
+  const { x, y, r, rot } = b, ring = (n, rad) => path(Array.from({ length: n }, (_, i) => { const a = rot + i * TAU / n; return [x + Math.cos(a) * rad(i), y + Math.sin(a) * rad(i)]; }), true, g);
+  const ball = (rad, kind, turn = 0) => {        // önbellekteki küre
+    const s = ballSpriteSize(rad), c = ballSprite(col, rad, kind);
+    if (!turn) return g.drawImage(c, x - s / 2, y - s / 2, s, s);
+    g.save(); g.translate(x, y); g.rotate(turn); g.drawImage(c, -s / 2, -s / 2, s, s); g.restore();
+  };
+  g.fillStyle = col;
+  switch (shape) {
     case "kare":
-      ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillRect(-r * 0.85, -r * 0.85, r * 1.7, r * 1.7); ctx.restore();
+      g.save(); g.translate(x, y); g.rotate(rot); g.fillRect(-r * 0.85, -r * 0.85, r * 1.7, r * 1.7); g.restore();
       return;
     case "elmas": ring(4, () => r * 1.15); break;
     case "yildiz": ring(10, i => (i % 2 ? r * 0.5 : r * 1.25)); break;
     case "halka":
-      ctx.strokeStyle = col;
-      ctx.lineWidth = r * 0.5;
-      ctx.beginPath();
-      ctx.arc(x, y, r * 0.75, 0, TAU);
-      ctx.stroke();
+      g.strokeStyle = col;
+      g.lineWidth = r * 0.5;
+      g.beginPath();
+      g.arc(x, y, r * 0.75, 0, TAU);
+      g.stroke();
       return;
-    default: {                  // parlak küre: üst-solda ışık lekesi (önbellekteki sprite)
-      const s = ballSpriteSize(r);
-      ctx.drawImage(ballSprite(col, r), x - s / 2, y - s / 2, s, s);
+    case "bomba": {             // topun renginde çerçeveli gülle, ucunda yanan fitil
+      const a = rot - 0.8, at = k => [x + Math.cos(a) * r * k, y + Math.sin(a) * r * k], [sx, sy] = at(1.4), k = 0.8 + 0.2 * Math.sin(t * 40);
+      circle(x, y, r, col, g);
+      circle(x, y, r * 0.78, "#20232b", g);
+      circle(x - r * 0.26, y - r * 0.3, r * 0.2, "rgba(255,255,255,0.8)", g);
+      g.strokeStyle = "#c9a26b";
+      g.lineWidth = r * 0.22;
+      path([at(0.85), [sx, sy]], false, g);
+      g.stroke();
+      circle(sx, sy, r * 0.42 * k, "#ff7b00", g);
+      circle(sx, sy, r * 0.24, "#fff3b0", g);
       return;
     }
+    case "futbol": return ball(r, "futbol", rot);
+    case "gezegen": {           // halkanın arkası, gezegen, halkanın önü
+      const half = from => { g.beginPath(); g.ellipse(x, y, r * 1.75, r * 0.5, -0.4, from, from + Math.PI); g.stroke(); };
+      g.strokeStyle = ink("#ffb347");
+      g.lineWidth = r * 0.28;
+      half(Math.PI);
+      ball(r, "gezegen");
+      g.strokeStyle = ink("#ffb347");
+      half(0);
+      return;
+    }
+    case "kaos":                // çekirdek ve çevresinde dönen üç kıvılcım
+      ball(r * 0.78);
+      for (let i = 0; i < 3; i++) {
+        const a = t * 6 + i * TAU / 3;
+        circle(x + Math.cos(a) * r * 1.12, y + Math.sin(a) * r * 1.12, r * 0.34, `hsl(${(t * 90 + i * 120) % 360},95%,${relLum(T().board) > 0.25 ? 42 : 66}%)`, g);
+      }
+      return;
+    default: return ball(r);    // parlak küre: üst-solda ışık lekesi
   }
-  ctx.fill();                   // elmas / yıldız
+  g.fill();                     // elmas / yıldız
 }
 const ballSpriteSize = r => Math.ceil(r * 2 + 2);
-function ballSprite(col, r) {
-  const key = col + "|" + r;
+function ballSprite(col, r, kind = "") {
+  const key = col + "|" + r + "|" + kind;
   let c = ballSprites.get(key);
   if (c) return c;
   if (ballSprites.size > 64) ballSprites.clear();
@@ -18957,6 +19287,32 @@ function ballSprite(col, r) {
   g.beginPath();
   g.arc(x, y, r, 0, TAU);
   g.fill();
+  if (kind) {                   // desen küreye kırpılır; rengi topun parlaklığının tersidir
+    const dark = relLum(col) > 0.35;
+    g.clip();
+    if (kind === "futbol") {
+      g.fillStyle = g.strokeStyle = dark ? "#14161d" : "#ffffff";
+      g.lineWidth = r * 0.12;
+      const pent = (cx, cy, pr, a0) => { path(Array.from({ length: 5 }, (_, i) => [cx + Math.cos(a0 + i * TAU / 5) * pr, cy + Math.sin(a0 + i * TAU / 5) * pr]), true, g); g.fill(); };
+      pent(x, y, r * 0.42, -Math.PI / 2);
+      for (let i = 0; i < 5; i++) {
+        const a = -Math.PI / 2 + i * TAU / 5, cs = Math.cos(a), sn = Math.sin(a);
+        pent(x + cs * r, y + sn * r, r * 0.4, a + Math.PI);
+        path([[x + cs * r * 0.4, y + sn * r * 0.4], [x + cs * r * 0.7, y + sn * r * 0.7]], false, g);
+        g.stroke();
+      }
+      g.strokeStyle = col;      // kenar topun renginde: koyu desen koyu zemine karışmasın
+      g.lineWidth = r * 0.36;
+      g.beginPath();
+      g.arc(x, y, r, 0, TAU);
+      g.stroke();
+    } else {                    // gezegen: bulut kuşakları
+      g.fillStyle = dark ? "rgba(90,50,140,0.45)" : "rgba(255,255,255,0.35)";
+      g.translate(x, y);
+      g.rotate(-0.4);
+      for (const [o, hh] of [[-0.62, 0.22], [-0.12, 0.3], [0.48, 0.2]]) g.fillRect(-r, o * r, r * 2, hh * r);
+    }
+  }
   ballSprites.set(key, c);
   return c;
 }
@@ -20103,9 +20459,14 @@ backdrop.addEventListener("click", closePanels);
 
 // --- Seçenek satırları (ayarlar ve rekabet paneli): her seçenek bir düğme, etkin olan vurgulu ---
 function buildRows(container, rows, target, onChange) {
+  let box = container;           // box: başlığın satırları kendi kutusunda durur (önizleme o kutu boyunca üstte kalır)
   for (const row of rows) {
-    if (row.head) { container.append(el("div", { className: "sethead", textContent: row.head })); continue; }
-    if (row.note) { container.append(el("div", { className: "setnote", textContent: row.note })); continue; }
+    if (row.head) {
+      container.append(el("div", { className: "sethead", textContent: row.head }));
+      box = row.box ? container.appendChild(el("div", { id: row.box })) : container;
+      continue;
+    }
+    if (row.note) { box.append(el("div", { className: "setnote", textContent: row.note })); continue; }
     const line = el("div", { className: "setrow" }, el("span", { className: "label", textContent: row.label }));
     if (row.range) {
       const out = el("span", { className: "rangeval", textContent: target[row.key] });
@@ -20114,20 +20475,30 @@ function buildRows(container, rows, target, onChange) {
         onChange(row);
       } }), out);
     } else {
-      for (const [v, label] of row.opts) {
-        line.append(el("button", { textContent: label, dataset: { opt: row.key, val: String(v) }, onclick: () => {
+      const opts = line.appendChild(el("div", { className: "opts" }));
+      for (const o of row.opts) {
+        const [v, label, ach] = o;
+        opts.append(el("button", { textContent: label, dataset: { opt: row.key, val: String(v), ...(ach && { ach, label }) }, onclick: () => {
+          if (lockedOpt(o)) return tryLook(row.key, v);  // kilitli görünüm yalnızca önizlemede denenir
           target[row.key] = v;
           onChange(row);
           refreshRows(container, target);
         } }));
       }
     }
-    container.append(line);
+    box.append(line);
   }
   refreshRows(container, target);
 }
 const refreshRows = (container, target) => {
-  for (const b of container.querySelectorAll("[data-opt]")) setActive(b, String(target[b.dataset.opt]) === b.dataset.val);
+  for (const b of container.querySelectorAll("[data-opt]")) {
+    setActive(b, String(target[b.dataset.opt]) === b.dataset.val);
+    if (b.dataset.ach) {
+      const lock = !openAch.has(b.dataset.ach);
+      b.classList.toggle("locked", lock);
+      b.textContent = (lock ? "🔒 " : "") + b.dataset.label;
+    }
+  }
 };
 
 // --- Araç çubuğu ---
@@ -20158,6 +20529,7 @@ settingsPanel.append(el("div", { className: "setrow" },
   el("select", { id: "langsel", onchange: e => setLang(e.target.value) },
     ...LANGS.map(l => el("option", { value: l.code, textContent: l.name, selected: l.code === LANG, lang: l.code, dir: l.rtl ? "rtl" : "ltr" })))));
 buildRows(settingsPanel, SETTING_ROWS, settings, row => {
+  tryLook(null);
   saveSettings();
   if (row.key === "fxVol") applyFxVolume();
   if (row.key === "bgFx") initStars();
@@ -20171,6 +20543,60 @@ settingsPanel.append(el("div", { className: "setrow" }, el("button", { id: "rese
   refreshRows(settingsPanel, settings);
   initStars();
 } })));
+
+// --- Görünüm önizlemesi: seçilen ya da denenen kilitli top, iz, raket ve tuğla, oyundaki ölçüsüyle ---
+const lookCanvas = el("canvas", {}), lookCtx = lookCanvas.getContext("2d"), lookNote = el("div", { className: "setnote" });
+const LOOK_H = 122, lookPose = { t: 0, acc: 0, x: 40, y: 60, vx: 270, vy: 120, r: 8, rot: 0, px: 0, trail: [] };
+const LOOK_BRICKS = [{ hp: 3 }, { hp: 2 }, { hp: 1 }, { hp: 1, explosive: true }, { hp: 1, gold: true }, { hp: 1 }, { hp: 2 }, { hp: 3 }, { hp: 1, electric: true }, { hp: 1 }]
+  .map((b, col) => ({ row: 0, col, maxHp: b.hp, ...b }));
+let lookTry = null;             // denenen kilitli görünüm: { key, v }
+lookCanvas.setAttribute("aria-hidden", "true");
+lookNote.setAttribute("aria-live", "polite");
+$("looks").prepend(el("div", { id: "lookbox" }, lookCanvas, lookNote));
+function tryLook(key, v) {
+  const w = key && REWARDS.find(w => w.key === key && w.v === v), a = w && ACHIEVEMENTS.find(a => a.id === w.ach), [now, goal] = a && a.prog ? a.prog(career.stats) : [];
+  lookTry = w ? { key, v } : null;
+  for (const b of settingsPanel.querySelectorAll("[data-ach]")) b.classList.toggle("trying", !!w && b.dataset.opt === key && b.dataset.val === v);
+  lookNote.textContent = w ? "🔒 " + w.icon + " " + w.name + " — " + a.icon + " " + a.name + ": " + a.desc + (goal ? " (" + fmtNum(clamp(now, 0, goal)) + " / " + fmtNum(goal) + ")" : "")
+    : tr("🎁 Kilitli görünümler başarımlarla açılır · {a}/{b}", { a: REWARDS.filter(w => openAch.has(w.ach)).length, b: REWARDS.length });
+}
+settingsPanel.onClosed = () => tryLook(null);
+const lookStill = matchMedia("(prefers-reduced-motion: reduce)");
+function drawLooks(dt) {        // her karede; panel kapalıyken ya da kutu görünmüyorken iş yapmaz
+  if (settingsPanel.hidden) return;
+  const box = lookCanvas.getBoundingClientRect(), w = Math.round(box.width);
+  if (!w || box.bottom < 0 || box.top > innerHeight) return;
+  const p = lookPose, g = lookCtx, val = k => (lookTry && lookTry.key === k ? lookTry.v : settings[k]), len = TRAIL_LEN[val("trail")], padY = LOOK_H - 24;
+  const still = lookStill.matches && p.trail.length >= len;        // hareket azaltılmışsa iz tamamlanınca durur
+  if (!still) p.t += dt;
+  for (p.acc = still ? 0 : p.acc + dt; p.acc >= STEP; p.acc -= STEP) {
+    p.x += p.vx * STEP;
+    p.y += p.vy * STEP;
+    p.rot += 4 * STEP;
+    if (p.x < 14 || p.x > w - 14) { p.x = clamp(p.x, 14, w - 14); p.vx = Math.abs(p.vx) * (p.x < w / 2 ? 1 : -1); }
+    if (p.y < 44) p.vy = Math.abs(p.vy);
+    if (p.y > padY - p.r) p.vy = -Math.abs(p.vy);
+    p.px += (clamp(p.x - PADDLE_W / 2, 8, w - PADDLE_W - 8) - p.px) * 10 * STEP;
+    p.trail.push({ x: p.x, y: p.y });
+    while (p.trail.length > len) p.trail.shift();
+  }
+  if (lookCanvas.width !== Math.round(w * DPR) || lookCanvas.height !== LOOK_H * DPR) { lookCanvas.width = Math.round(w * DPR); lookCanvas.height = LOOK_H * DPR; }
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  g.globalAlpha = 1;
+  g.fillStyle = T().board;
+  g.fillRect(0, 0, w, LOOK_H);
+  const n = Math.min(LOOK_BRICKS.length, Math.floor((w - 8) / (BRICK.w + BRICK.gap))), x0 = (w - n * (BRICK.w + BRICK.gap) + BRICK.gap) / 2;
+  LOOK_BRICKS.slice(0, n).forEach((b, i) => {
+    const x = x0 + i * (BRICK.w + BRICK.gap), col = brickColor(b), kind = brickKind(b);
+    blitBrick(brickSprite(col, kind), x, 10, 1, g);
+    paintBrickMarks(b, kind, col, x, 10, g);
+  });
+  paintTrail(val("trail"), p.trail, p.r, T().ball, p.t, 1, g);
+  for (const [a, d] of [[0.10, 10], [0.16, 5]]) { g.globalAlpha = a; circle(p.x, p.y, p.r + d, T().ball, g); }
+  g.globalAlpha = 1;
+  paintBall(val("ballShape"), p, T().ball, p.t, g);
+  paintPaddle(val("paddleStyle"), p.px, padY, PADDLE_W, PADDLE_H, T().pad, T().accent, p.t, g);
+}
 
 // --- Tema stüdyosu: galeri, rastgele öneriler, renk düzenleyici, kaydet/sil, paylaşım kodu ---
 setupPanel(themePanel, tr("🖌️ Tema stüdyosu"));
@@ -20476,7 +20902,33 @@ function updateCursor() {
 }
 // Sağ tık oyunun ortasında tarayıcı menüsü açmasın (menü açıkken fare raketi yönetemez)
 document.addEventListener("contextmenu", e => { if (e.target === canvas || (liveMode() && !panelOpen())) e.preventDefault(); });
-canvas.addEventListener("click", e => { if (!tryMenuModeClick(e.clientX, e.clientY)) userAction(false, run.duo ? false : undefined); });   // fare sağdaki oyuncunun
+const mouseAction = e => { if (e.target !== canvas || !tryMenuModeClick(e.clientX, e.clientY)) userAction(false, run.duo ? false : undefined); };   // fare sağdaki oyuncunun
+canvas.addEventListener("click", mouseAction);
+// Oynarken fare basar basmaz (tuşun bırakılması beklenmeden) ve tuvalin dışında da topu fırlatır: raketi kenara süren fare dışarı taşınca
+// tık boşa gidiyor ya da yandaki düğmeye basıyordu. Fare o düğmenin üstünde durduysa bilerek gelinmiştir: düğme çalışır.
+const UI_PARTS = "button, input, select, textarea, a, .panel, #backdrop, #lastchance", UI_DWELL = 200;   // ms
+let mouseUi = null, mouseUiAt = 0, tookClick = false;
+document.addEventListener("pointerover", e => {
+  const ui = e.target.closest ? e.target.closest(UI_PARTS) : null;
+  if (ui !== mouseUi) { mouseUi = ui; mouseUiAt = performance.now(); }
+});
+document.addEventListener("pointerdown", e => {
+  tookClick = false;
+  const serve = state.mode === "serve", out = e.target !== canvas;
+  if (e.pointerType !== "mouse" || e.button !== 0 || panelOpen() || !(serve || state.mode === "playing")) return;
+  if (out) {
+    const root = document.documentElement;
+    if (e.clientX >= root.clientWidth || e.clientY >= root.clientHeight) return;            // sayfanın kaydırma çubuğu
+    if (run.auto || !pactBar.hidden || !(serve || balls.some(b => b.stuck))) return;
+    const meant = mouseUiAt > modeAt && performance.now() - mouseUiAt > UI_DWELL;
+    if (serve && e.target.closest(UI_PARTS) && meant) return;
+  }
+  tookClick = true;
+  mouseAction(e);
+  lastInputTouch = lastInputPad = false;
+}, true);
+document.addEventListener("mousedown", e => { if (tookClick && e.target !== canvas) e.preventDefault(); }, true);       // düğme odağı almasın: boşluk ona basardı
+document.addEventListener("click", e => { if (tookClick && e.detail) { tookClick = false; e.stopPropagation(); e.preventDefault(); } }, true);
 // Mobil: parmak raketi götürür (mutlak) ya da kaydırdığı kadar iter (göreli); dokunuş aynı zamanda eylemdir
 let touchX = null, lastInputTouch = matchMedia("(pointer: coarse)").matches;
 function touchNudge(clientX) {
@@ -20814,7 +21266,18 @@ liveLoad("bb_career", () => { // Kayıtlı kariyeri yükle, yalnızca geçerli d
   if (Array.isArray(saved.history)) career.history = saved.history.filter(h => h && typeof h === "object").slice(0, MAX_HISTORY);
   for (const a of ACHIEVEMENTS) if (saved.ach && saved.ach[a.id]) career.ach[a.id] = saved.ach[a.id];
   if (saved.pending && num(saved.pending.delta) !== null) career.pending = saved.pending;
+  syncRewards();
 });
+// Açılan başarımların görünümleri seçilebilir; kariyer silinince ya da yedek yüklenince kilitlenen görünüm varsayılana döner
+function syncRewards() {
+  openAch.clear();
+  for (const id in career.ach) openAch.add(id);
+  const lost = REWARDS.filter(w => settings[w.key] === w.v && !openAch.has(w.ach));
+  for (const w of lost) settings[w.key] = OPT[w.key].def;
+  if (lost.length) saveSettings();
+  refreshRows(settingsPanel, settings);
+  tryLook(null);
+}
 // Bölüm bitince, menüye dönünce, oyun ve maç sonunda, başarım açılınca ve sekmeden ayrılınca (autoPause) kaydedilir
 const saveCareer = () => store.set("bb_career", career);
 
@@ -20856,6 +21319,8 @@ function checkAchievements(m) {
   for (const a of ACHIEVEMENTS) if (!career.ach[a.id] && a.test(career.stats, m)) {
     career.ach[a.id] = Date.now();
     toast(smallUi ? "🏅 " + a.name : a.icon + " " + tr("Başarım: {name}", { name: a.name }), a.desc);   // telefonda "Başarım:" adı kestiriyordu
+    syncRewards();
+    for (const w of REWARDS) if (w.ach === a.id) toast(tr("🎁 Yeni görünüm: {name}", { name: w.icon + " " + w.name }), tr("⚙️ Ayarlar") + (LANG_RTL ? " ← " : " → ") + tr("Görünüm"), "#ffd166");
     sfx("achieve");
     saveCareer();
   }
@@ -20982,10 +21447,10 @@ function renderCareer() {
   const got = ACHIEVEMENTS.filter(a => career.ach[a.id]).length;
   $("cr-achhead").textContent = tr("Başarımlar · {a}/{b}", { a: got, b: ACHIEVEMENTS.length });
   $("cr-ach").replaceChildren(...ACHIEVEMENTS.map(a => {
-    const at = career.ach[a.id], [now, goal] = !at && a.prog ? a.prog(career.stats) : [];
+    const at = career.ach[a.id], [now, goal] = !at && a.prog ? a.prog(career.stats) : [], gift = REWARDS.filter(w => w.ach === a.id).map(w => "🎁 " + w.icon + " " + w.name).join(" ");
     return el("div", { className: "ach" + (at ? " got" : ""), title: at ? tr("Açıldı: {date}", { date: new Date(at).toLocaleDateString(LOCALE) }) : tr("Kilitli") },
       el("span", { className: "ach-icon", textContent: a.icon }), el("div", {}, el("strong", { textContent: a.name }), el("span", { textContent: a.desc }),
-        ...(goal ? [el("div", { className: "ach-bar" }, el("i", { style: { width: clamp(now / goal, 0, 1) * 100 + "%" } })), el("span", { textContent: fmtNum(clamp(now, 0, goal)) + " / " + fmtNum(goal) })] : [])));
+        ...(goal ? [el("div", { className: "ach-bar" }, el("i", { style: { width: clamp(now / goal, 0, 1) * 100 + "%" } })), el("span", { textContent: fmtNum(clamp(now, 0, goal)) + " / " + fmtNum(goal) })] : []), ...(gift ? [el("span", { className: "ach-gift", textContent: gift })] : [])));
   }));
 }
 // --- İlerleme yedeği: bütün bb_* kayıtları tek dosyada; başka tarayıcıya/cihaza taşınır ---
@@ -21059,6 +21524,7 @@ $("bkfile").addEventListener("change", async e => {
 try { if (sessionStorage.getItem("bb_restored")) { sessionStorage.removeItem("bb_restored"); setTimeout(() => toast(tr("✅ Yedek yüklendi."), "", "#06d6a0"), 0); } } catch (e) {}
 calmAsks.push(askTwice("cr-reset", tr("Emin misin? Puan, istatistik ve başarımlar silinir — tekrar tıkla"), () => {
   resetCareer();
+  syncRewards();
   saveCareer();
   renderCareer();
 }));
@@ -23987,6 +24453,7 @@ function frame(now) {
     for (let i = 0; i < 60; i++) ctx.restore();   // yarıda kalan çizimin save()'leri birikmesin
     if (drawError !== e.message) { drawError = e.message; setTimeout(() => { throw e; }); }   // konsola bir kez
   }
+  drawLooks(dt);
   recFrame(dt);
   updateAwake();
   updateFullscreen();

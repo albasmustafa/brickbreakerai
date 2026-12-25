@@ -22,8 +22,8 @@ Bu dosya, modüllere ayrılmış proje sürümünden derlenir: `/run/media/albas
 
 ## Kontroller
 
-- **Fare / dokunma** veya **← → / A D**: raket hareketi. Oynarken fare oku oyun alanında gizlenir; durunca, pakt kartları ya da panel açıkken geri gelir
-- **Boşluk / tıklama / dokunma**: topu fırlat (YAPIŞ kapsülünde yakalanan topu bırak); menü, duraklatma ve oyun sonu ekranlarında ilerlet
+- **Fare / dokunma** veya **← → / A D**: raket hareketi. Oynarken fare oku oyun alanında gizlenir; durunca, pakt kartları ya da panel açıkken geri gelir. Oyun akarken yandaki düğmeler solar, üstlerine gelince açılır
+- **Boşluk / tıklama / dokunma**: topu fırlat (YAPIŞ kapsülünde yakalanan topu bırak); menü, duraklatma ve oyun sonu ekranlarında ilerlet. Fare oyun alanının dışına kaçmış olsa da tıklama topu fırlatır, yanlışlıkla üstüne gelinen düğmeye basmaz; servis beklerken imleç bir düğmenin üstünde durursa düğme çalışır
 - **P / Esc**: duraklat (sekme değişince otomatik duraklar); top havadayken dönünce 1,5 sn'lik 3-2-1 sayılır, bu sırada raketi fare ya da parmakla yerine götürebilirsin; bir panel açıksa **Esc** paneli kapatır
 - **Oyun sonu:** “Tekrar oyna” (boşluk / kolda A) aynı modu yeniden başlatır: klasik, hayatta kalma, haftalık, şarkı, editör, pratik ve kampanyada kaldığın bölüm, botlu ve dereceli kapışma. “Ana menü” **M** / kolda B. Günlük meydan okumada “Tekrar oyna” yoktur; çevrim içi maçta oda sahibine **🔁 Rövanş** çıkar, misafirler bağlı kaldıkça yeni maça kendiliğinden katılır. **📤** (klavyede **S**) skorunu yazı ve **skor kartı resmi** olarak paylaşır (temanın renklerinde 1080×1080: mod, skor, rekor, en iyi combo, süre, tuğla): telefonda paylaşım menüsü açılır, bilgisayarda ikisi birden panoya kopyalanır; sohbete yapıştırınca resim, yazı alanında metin çıkar. Editör bölümünde bağlantı kaybolmasın diye yalnız yazı gider. Üst üste iki klasik oyun 1–2. bölümde biterse kart bir alt zorluğu önerir: **🌱 Zor mu geldi? Kolay modu dene**.
 - **⏸ düğmesi (dokunmatik):** üstte, kalplerin solunda. Bir parmak raketi sürüklerken öbür parmakla da basılır. Duraklatma kartından **M** / “Ana menü” ile çıkılır; kayıtlı klasik koşu menüde “Devam et” olarak bekler. Kaydı olmayan koşularda düğme “Oyunu bitir” olur: skor yazılır, özet gösterilir.
@@ -194,31 +194,31 @@ Araç çubuğundaki **🏅 Kariyer** (ya da Rekabet panelindeki **📊 Kariyer v
 - **Rütbe kartı:** lig, LP, sonraki lige ilerleme çubuğu, yerleştirme durumu, zirve puan.
 - **21 sayaç:** klasik oyun, kırılan tuğla, en iyi combo, en uzak bölüm, yenilen boss, ÇILGIN MOD, atlatılan lanet, yakalanan kapsül, oynama süresi, kapışma, galibiyet (yüzdesiyle), podyum (ilk 3), en uzun galibiyet serisi (şu anki seriyle), dereceli maç ve galibiyet, çevrim içi maç, gönderilen saldırı, kalkanla engellenen saldırı, dramaturg görevi, yeni tür tuğla, yenilen piksel duvar. Sayaçlar oyun sırasında canlı artar; klasik oyunlar da kapışmalar da sayılır.
 - **Son maçlar:** son 20 kapışma: tarih, mod (🏅 dereceli / 🤖 botlar / 🌐 çevrim içi), sıra (🏆 kazandın, 🏳 yarıda kaldı), skor, LP değişimi.
-- **Başarımlar:** 37 başarım. Kilitli olup sayılanlarda (1.000 tuğla, 60 yıldız gibi) ne kadar yaklaştığın çubukla görünür. Açıldığı anda tuvalin üstünde bildirim çıkar (tam ekranda da), kısa bir melodi çalar; birden çok başarım açılırsa bildirimler sırayla gelir. Kilitli başarımlar panelde soluk görünür, açılanın üstüne gelince açıldığı tarih yazar.
+- **Başarımlar:** 37 başarım. Kilitli olup sayılanlarda (1.000 tuğla, 60 yıldız gibi) ne kadar yaklaştığın çubukla görünür. Açıldığı anda tuvalin üstünde bildirim çıkar (tam ekranda da), kısa bir melodi çalar; birden çok başarım açılırsa bildirimler sırayla gelir. Kilitli başarımlar panelde soluk görünür, açılanın üstüne gelince açıldığı tarih yazar. 10 başarım yeni bir görünüm de açar (🎁): panelde altında yazar, açılınca ayrıca bildirilir, ⚙️ Ayarlar → Görünüm'den seçilir.
 
 | | Başarım | Nasıl açılır |
 |---|---|---|
 | 🧱 | İlk Tuğla | İlk tuğlanı kır |
 | 🏗️ | Yıkım Ekibi | Toplam 1.000 tuğla kır |
 | 🔗 | Zincirleme | 20 combo yap |
-| ★ | Çılgın | ÇILGIN MOD'a gir |
-| 👹 | Boss Avcısı | Bir boss yen |
-| ⚙️ | İmparator Düştü | Demir İmparator'u yenip 11. bölüme ulaş |
+| ★ | Çılgın | ÇILGIN MOD'a gir · 🎁 🔥 Mavi alev izi |
+| 👹 | Boss Avcısı | Bir boss yen · 🎁 💣 Bomba topu |
+| ⚙️ | İmparator Düştü | Demir İmparator'u yenip 11. bölüme ulaş · 🎁 🌋 Lav raketi |
 | 🌀 | Labirentin Sonu | 11. bölümü de bitir |
-| 🌌 | Kaosun Sonu | Kaos Çekirdeği'ni yenip 31. bölüme ulaş |
+| 🌌 | Kaosun Sonu | Kaos Çekirdeği'ni yenip 31. bölüme ulaş · 🎁 🌌 Kaos topu |
 | 💯 | 50.000 Kulübü | Tek oyunda 50.000 puan topla |
 | 🔮 | Lanet Avcısı | Toplam 50 lanet atlat |
 | 💊 | Kapsül Bağımlısı | Toplam 100 kapsül yakala |
 | 🧬 | Yeni Nesil | Yeni türden bir tuğla kır |
 | 🎨 | Çeşitlilik Ustası | Yeni türlerden toplam 100 tuğla kır |
-| 🧱 | İlk Duvar | Bir piksel duvar kazan |
+| 🧱 | İlk Duvar | Bir piksel duvar kazan · 🎁 ⚽ Futbol topu |
 | 👑 | Duvarlar Kralı | 10 piksel duvar kazan |
 | 📖 | Koleksiyoncu | Koleksiyondaki bütün kartları bul |
-| 🌍 | İlk Dünya | Kampanyada bir dünyayı bitir |
-| 🗺️ | Turun Yarısı | Kampanyada 4 dünyayı bitir |
+| 🌍 | İlk Dünya | Kampanyada bir dünyayı bitir · 🎁 🪐 Gezegen topu |
+| 🗺️ | Turun Yarısı | Kampanyada 4 dünyayı bitir · 🎁 🧊 Buz raketi |
 | 👑 | Tur Şampiyonu | Kampanyayı baştan sona bitir |
-| 🪓 | Taht Deviren | Boss Koşusu'nu baştan sona bitir |
-| ⭐ | Yıldız Avcısı | Kampanyada 60 yıldız topla |
+| 🪓 | Taht Deviren | Boss Koşusu'nu baştan sona bitir · 🎁 👑 Kral raketi |
+| ⭐ | Yıldız Avcısı | Kampanyada 60 yıldız topla · 🎁 ✨ Yıldız tozu izi |
 | 🌟 | Kusursuz Tur | Kampanyada 120 yıldız topla |
 | ⚔ | İlk Kapışma | Bir kapışmayı bitir |
 | 🏆 | İlk Zafer | Bir kapışmayı kazan |
@@ -232,7 +232,7 @@ Araç çubuğundaki **🏅 Kariyer** (ya da Rekabet panelindeki **📊 Kariyer v
 | 💣 | Sabotajcı | Toplam 50 saldırı gönder |
 | 🛡 | Kalkan Duvarı | 10 saldırıyı kalkanla engelle |
 | 🎖 | Yerleşti | 5 yerleştirme maçını tamamla |
-| 🥇 | Altın Lig | Altın lige yüksel |
+| 🥇 | Altın Lig | Altın lige yüksel · 🎁 🥇 Altın raket |
 | 💎 | Elmas Lig | Elmas lige yüksel |
 | 🔥 | Efsane Lig | Efsane lige yüksel |
 
@@ -334,9 +334,11 @@ Her tema 13 renkten oluşur (sayfa, tahta, 3 tuğla, kırılmaz, patlayan, raket
 
 **⚙️ Ayarlar → Görünüm** (hepsi kalıcı, "Görünümü varsayılana döndür" ile sıfırlanır):
 
-- **Top şekli:** Daire, Kare, Elmas, Yıldız, Halka (şekil topla birlikte döner; çarpışma her zaman daire)
-- **Top izi:** Normal, Uzun, Gökkuşağı, Kapalı
-- **Raket:** Parlak (degrade, gölge, vurgu renginde uç kapakları), Köşeli, Neon, Gökkuşağı (akan renkler)
+- **Canlı önizleme:** satırların üstünde top, iz, raket ve tuğlalar oyundaki boylarıyla oynar; seçim anında görünür. Hareket azaltma tercihi açıksa görüntü durur
+- **🎁 Ödül görünümler:** 10 görünüm başarımla açılır (aşağıda 🎁 ile işaretli). Kilitli olana tıklayınca önizlemede denenir ve hangi başarımın açtığı, ne kadar kaldığı yazar. Yalnızca görünüştür, oyunu kolaylaştırmaz. Kariyer sıfırlanırsa yeniden kilitlenir
+- **Top şekli:** Daire, Kare, Elmas, Yıldız, Halka · 🎁 Bomba (yanan fitil), Futbol topu, Gezegen (halkalı), Kaos (çevresinde dönen üç kıvılcım). Şekil topla birlikte döner; çarpışma her zaman daire. 40'tan çok top varken ödül toplar düz küre çizilir
+- **Top izi:** Normal, Uzun, Gökkuşağı, Kapalı · 🎁 Mavi alev, Yıldız tozu. ATEŞ kapsülünün izi her görünümde aynıdır
+- **Raket:** Parlak (degrade, gölge, vurgu renginde uç kapakları), Köşeli, Neon, Gökkuşağı (akan renkler) · 🎁 Lav (akan lav damarı), Buz (sarkıtlı), Altın (külçe), Kral (taçlı)
 - **Tuğla stili:** Parlak (varsayılan: degrade gövde, cam parlaması, gölge), Düz, Yuvarlak, 3D (ışık/gölge kenarlı), Cam (yarı saydam), Neon (parlayan çerçeve)
 - **Tuğla rengi:** Dayanıklılığa göre ya da Gökkuşağı (sıra sıra renk; dayanıklılık parlaklığa yansır)
 - **Arka plan:** Yıldızlar, Kar, Kabarcık, Matrix yağmuru, Synthwave ızgara, Kapalı
