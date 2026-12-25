@@ -15727,7 +15727,7 @@ function draw() {
 const stage = $("stage"), bgvid = $("bgvid"), mediavol = $("mediavol"), musicInfo = $("musicinfo"), beatDot = $("beatdot");
 const bgmusic = new Audio();
 bgmusic.loop = true;
-let vidURL = null, audURL = null;
+let vidURL = null, audURL = null, vidKey = "", audKey = "";
 const mediaStatus = msg => { $("mediastatus").textContent = msg || ""; };
 
 const MUSIC_K = { tam: 1, hafif: 0.55, kapali: 0 };
@@ -15857,6 +15857,8 @@ function onHat() {             // tiz vuruş (hi-hat): parıltı yağmuru
   if (!musicFx("sparkle") || music.sparks.length > 60) return;
   for (let i = 0; i < 3; i++) music.sparks.push({ x: rnd(20, W - 20), y: rnd(-10, 40), vy: rnd(50, 130), life: rnd(1.4, 2.4), s: rnd(2.5, 5), hue: music.profile.hue + rnd(-30, 30) });
 }
+// Kullanıcının müziği ya da videosu duyulur biçimde çalıyor mu (müzik efektleri kapalı olsa da)
+const mediaPlaying = () => [bgmusic, bgvid].some(el => el.currentSrc && !el.paused && !el.ended && !el.muted);
 // Her karede (gerçek saatle): frekans bantları, vuruş ve tiz vuruş algılama, profil istatistiği, efekt ömürleri
 function updateMusic(dt) {
   const playing = music.analyser && musicK() > 0 && [bgmusic, bgvid].some(el => music.sources.has(el) && !el.paused && !el.ended && !el.muted);
@@ -16019,7 +16021,7 @@ function loadVideoFile(f) {
   bgvid.style.display = "block";
   stage.classList.add("hasbg");
   mediaStatus("");
-  attachMusic(bgvid, f.name + "|" + f.size);
+  attachMusic(bgvid, vidKey = f.name + "|" + f.size);
   bgvid.play().catch(() => {   // sesli otomatik oynatma engellendiyse sessiz başlat ve haber ver
     bgvid.muted = true;
     bgvid.play().then(() => mediaStatus(tr("🔇 Video sessiz başlatıldı")), () => mediaStatus(tr("⚠️ Video başlatılamadı — sayfaya bir kez tıkla")));
@@ -16029,11 +16031,27 @@ function loadMusicFile(f) {
   if (audURL) URL.revokeObjectURL(audURL);
   bgmusic.src = audURL = URL.createObjectURL(f);
   mediaStatus("");
-  attachMusic(bgmusic, f.name + "|" + f.size);
+  attachMusic(bgmusic, audKey = f.name + "|" + f.size);
   bgmusic.play().catch(() => mediaStatus(tr("⚠️ Müzik başlatılamadı — sayfaya bir kez tıkla")));
 }
-$("vidfile").addEventListener("change", e => e.target.files[0] && loadVideoFile(e.target.files[0]));
-$("audfile").addEventListener("change", e => e.target.files[0] && loadMusicFile(e.target.files[0]));
+// Şarkı bölümü bitti: müzik öğesi önceki arka plan müziğine döner
+function restoreMusic() {
+  if (audURL) {
+    if (bgmusic.src === audURL) return;                 // koşu sürerken yeni müzik seçilmiş
+    bgmusic.src = audURL;
+    attachMusic(bgmusic, audKey);
+    bgmusic.play().catch(() => {});
+    return;
+  }
+  bgmusic.pause();
+  bgmusic.removeAttribute("src");
+  bgmusic.load();
+  if (vidURL) startProfile(vidKey); else detachMusic();
+}
+// Kutu her seçimde boşaltılır: "Kapat"tan sonra aynı dosya yeniden seçilebilsin
+const onFile = (id, load) => $(id).addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (f) load(f); });
+onFile("vidfile", loadVideoFile);
+onFile("audfile", loadMusicFile);
 onClick("clearmedia", () => {
   pauseGame();
   for (const m of [bgvid, bgmusic]) { m.pause(); m.removeAttribute("src"); m.load(); }
@@ -16089,7 +16107,7 @@ function tuneStep(S, i, t, boss) {
 }
 function updateTune() {
   const vol = TUNE_VOL[settings.tune] || 0, m = state.mode;
-  const live = vol > 0 && !music.on && !muted && !(state.resumeIn > 0) && (m === "playing" || m === "serve" || m === "levelclear");
+  const live = vol > 0 && !mediaPlaying() && !muted && !(state.resumeIn > 0) && (m === "playing" || m === "serve" || m === "levelclear");
   if (!actx || actx.state !== "running" || (!live && !tune.gain)) return;
   const now = actx.currentTime;
   if (!tune.gain) {
@@ -16325,6 +16343,8 @@ document.addEventListener("keydown", e => {
   if ((e.ctrlKey || e.metaKey || e.altKey) && k.length === 1 && k !== " ") return;   // Ctrl+R, Ctrl+F... tarayıcınındır (yenilemek temayı değiştirmesin)
   // Odaktaki düğmede boşluk/Enter düğmenin kendisidir (klavyeyle menü gezme); oyun eylemi tetiklenmez
   if (e.target.matches && e.target.matches("button, select, a[href], input[type=range]") && (k === " " || k === "Enter")) return;
+  // Klavyeyle gezilen sürgü ve liste oklarla değişir (fareyle bırakılan sürgü oyunda raketi engellemez)
+  if (/^Arrow/.test(k) && (kbNav || panelOpen()) && e.target.matches && e.target.matches("select, input[type=range]")) return;
   // Açık panelde Tab panelin içinde döner (odak arkadaki oyuna kaçmaz)
   if (k === "Tab" && panelOpen()) {
     const open = panels.find(p => !p.hidden), f = focusables(open);
@@ -17444,7 +17464,7 @@ function startSongLevel() {
 }
 function stopSongLevel() {
   songLevel.active = false; songLevel.starting = false;
-  if (songLevel.playing) { songLevel.playing = false; try { bgmusic.pause(); } catch (e) {} }
+  if (songLevel.playing) { songLevel.playing = false; restoreMusic(); }
 }
 function songComplete() {
   state.won = true;

@@ -253,7 +253,7 @@ Web Audio ile sentezlenir; her yüzeyin kendi sesi vardır: yan duvar (tok), tav
 Oyunun altındaki **Arka plan** çubuğundan kendi dosyanı seç:
 
 - **🎬 Video**: video oyunun arkasında oynar (tuval yarı saydam olur), sesi duyulur.
-- **🎵 Müzik**: seçtiğin müzik döngüde çalar.
+- **🎵 Müzik**: seçtiğin müzik döngüde çalar. Şarkıdan bölüm oynarken susar, koşu bitince baştan çalar.
 - **Ses sürgüsü** arka plan medyasının sesini ayarlar; **✕ Kapat** ikisini de kaldırır.
 
 Tarayıcı sesi ancak ilk tıklama/tuştan sonra çalmaya izin verir; sayfaya bir kez tıklamak yeterli.
