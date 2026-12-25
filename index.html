@@ -17539,7 +17539,7 @@ function renderCareer() {
 }
 // --- İlerleme yedeği: bütün bb_* kayıtları tek dosyada; başka tarayıcıya/cihaza taşınır ---
 // Değerler burada tek tek denetlenmez: açılışta her modül kendi kaydını zaten doğruluyor
-const BACKUP_KEYS = ["campaign", "career", "codex", "custom_themes", "daily", "eddraft", "ghost", "highscore", "rival", "lang", "leaderboard", "muted", "mylevels", "run",
+const BACKUP_KEYS = ["campaign", "career", "codex", "custom_themes", "daily", "eddraft", "edtimes", "ghost", "highscore", "rival", "lang", "leaderboard", "muted", "mylevels", "run",
                      "settings", "song_profiles", "times", "theme", "theme_cur", "versus", "weekly", "zone"].map(k => "bb_" + k);
 const makeBackup = () => {
   const data = {};
