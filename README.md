@@ -128,7 +128,7 @@ Oyun sırasında rastgele aralıklarla bir **lanet** gelir: ekranın ortasında 
 | Ağır yerçekimi | 8 sn | Yukarı giden top yavaşlar, düşen hızlanır, yön aşağı bükülür |
 | Nabız | 8 sn | Top hızı dalga dalga artıp azalır |
 | Buzlu raket | 9 sn | Raket kayar: hedefi geçer, geç durur |
-| Yarık raket | 8 sn | Raketin ortasında boşluk; top oradan düşer |
+| Yarık raket | 8 sn | Raketin ortasında top genişliğinde bir boşluk; top oradan düşer. Raket bu sürede %25 uzar |
 | Sahte toplar | 8 sn | Gerçeğinden ayırt edilemeyen 3 top: raketten geçer, tuğla kırmaz |
 | Meteor yağmuru | 8 sn | Yukarıdan meteorlar düşer; rakete değerse sersemletir (lazer vurur) |
 | Daralan duvarlar | 10 sn | Yan duvarlar 110 px içeri kapanır |

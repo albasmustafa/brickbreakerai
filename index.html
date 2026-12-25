@@ -14714,7 +14714,7 @@ function moveBall(b, dt) {
       sfx("ceiling");
     }
     // Sahte toplar raketten geçer; YARIK RAKET'in ortasından gerçek top da geçer
-    if (!b.decoy && b.dy > 0 && !(curseOn("yarik") && Math.abs(b.x - (paddle.x + paddle.w / 2)) < paddle.w * 0.125) &&
+    if (!b.decoy && b.dy > 0 && !(curseOn("yarik") && Math.abs(b.x - (paddle.x + paddle.w / 2)) < SPLIT_GAP / 2) &&
         b.y + b.r >= paddle.y && b.y - b.r <= paddle.y + paddle.h && b.x >= paddle.x - b.r && b.x <= paddle.x + paddle.w + b.r) {
       paddleHit(b);
       if (b.stuck) return;
@@ -16024,6 +16024,8 @@ const HAZARD = {   // yoğunluk: ortalama aralık (sn), aynı anda en çok, böl
 };
 const CURSE_WARN = 1.2;
 // group: aynı gruptan aynı anda tek lanet (Kâbus hariç) — oyun oynanmaz hale gelmesin
+// YARIK RAKET: boşluk top kadar (px), raket de %25 uzar. Eskiden raketin dörtte biri boştu: gecikmeli botta öbür lanetlerin 3-15 katı can yiyordu
+const SPLIT_GAP = 16;
 const CURSES = {
   gorunmez: { label: tr("GÖRÜNMEZ RAKET"),     short: tr("GÖRÜNMEZ"), dur: 8,  group: "gorus" },
   hayalet:  { label: tr("HAYALET TOP"),        short: tr("HAYALET"),  dur: 7,  group: "gorus" },
@@ -16335,7 +16337,7 @@ function update(dt) {
   } else paddle.x = clamp(paddle.x + dir * paddle.speed * padSpeedMul() * dt, wl, wr - paddle.w);
   // Genişlik animasyonu: GENİŞ büyütür, MİNİ ve sersemleme küçültür
   paddle.targetW = PADDLE_W * (state.time < paddle.wideUntil ? PADDLE_WIDE / PADDLE_W : 1) * (fxOn("mini") || fxOn("stun") ? 0.6 : 1)
-                       * (pxWall.mode === "koridor" ? 0.82 : 1) * (state.diffPaddle ?? 1);   // koridor dar raket + mod genişliği
+                       * (pxWall.mode === "koridor" ? 0.82 : 1) * (curseOn("yarik") ? 1.25 : 1) * (state.diffPaddle ?? 1);   // koridor dar raket + mod genişliği
   const newW = paddle.w + (paddle.targetW - paddle.w) * Math.min(1, dt * 8);
   paddle.x = clamp(paddle.x - (newW - paddle.w) / 2, wl, Math.max(wl, wr - newW));
   paddle.w = newW;
@@ -16991,7 +16993,7 @@ function drawPaddle() {
   if (fxOn("laser")) { ctx.fillStyle = "#ff4d6d"; ctx.fillRect(x + 3, y - 7, 6, 9); ctx.fillRect(x + w - 9, y - 7, 6, 9); }
   if (paddle.flash > 0) { ctx.globalAlpha = paddle.flash * 0.7; fillRR(x, y, w, h, 6, "#ffffff"); ctx.globalAlpha = 1; }
   if (curseOn("yarik")) {       // YARIK RAKET: ortadaki boşluk (top buradan düşer)
-    const gx = x + w * 0.375, gw = w * 0.25;
+    const gw = SPLIT_GAP, gx = x + (w - gw) / 2;
     ctx.clearRect(gx, y - 2, gw, h + 4);
     ctx.fillStyle = "#ff4d6d";
     ctx.fillRect(gx - 2, y - 3, 2, h + 6);
