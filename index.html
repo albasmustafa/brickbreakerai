@@ -100,6 +100,7 @@ body.focus.zonehint #touchhint { display: block; }
   background: var(--panel2); border: 1px solid var(--c); border-left: 4px solid var(--c); border-radius: 9px; }
 .pact-card strong { color: var(--c); color: color-mix(in srgb, var(--c), var(--uitext) var(--inkmix, 0%)); font-size: 12px; }
 .pact-card span { font-size: 11px; color: var(--uidim); line-height: 1.35; }
+@media (max-width: 560px) { #pact-cards { flex-direction: column; width: 100%; } .pact-card { max-width: none; width: 100%; box-sizing: border-box; } }
 #audiohint { flex: 1 0 100%; text-align: center; }   /* kendi satırında: düğmeler tek sırada kalsın */
 #audiohint, #mediastatus { font-size: 12px; color: var(--uidim); }
 #mediavol { width: 100px; }
@@ -230,7 +231,7 @@ body.focus.zonehint #touchhint { display: block; }
 #toasts.play .toast strong, #toasts.play .toast span { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; line-height: 1.3; }
 /* Küçük tuval (telefon): bölüm rozetinin üstünde; skor, ⏸, kalpler ve kapışma saati açık kalır. Boss'ta orta can çubuğunun: sağda durur */
 #toasts.play.sm { left: 30%; right: auto; width: 40%; align-items: center; }
-#toasts.play.sm.boss { left: auto; right: 1%; width: 38%; }
+#toasts.play.sm.boss { left: 1%; right: auto; width: 36%; }   /* skorun üstünde: kalpler, ⏸ ve boss'un canı açıkta kalsın */
 #toasts.play.sm .toast { padding: 2px 6px; }
 #toasts.play.sm .toast span { display: none; }
 #toasts.play.sm .toast strong { font-size: 10px; letter-spacing: -0.2px; }
@@ -20886,14 +20887,14 @@ refreshVersusUI();
 function drawBattleHUD() {
   if (!battle.active) return;
   const me = meP(), left = Math.max(0, battle.duration - battle.clock);
-  text((smallUi ? "" : "⚔ ") + fmtTime(left) + "   #" + (me ? ranking().indexOf(me) + 1 : 0) + "/" + battle.players.length, W - 20, smallUi ? 57 : 50,
+  text((smallUi ? "" : "⚔ ") + fmtTime(left) + (smallUi ? " #" : "   #") + (me ? ranking().indexOf(me) + 1 : 0) + "/" + battle.players.length, W - 20, smallUi ? 60 : 50,
        smallUi ? "bold 19px monospace" : "bold 12px monospace", left < 20 && !battle.over ? "#ff4d6d" : T().text, "right");
   if (leaveAsked() && !battle.over && state.mode !== "gameover") {
     ctx.textAlign = "center";
     outlinedText("🚪 " + tr("Ayrılmak için yeniden bas"), W / 2, H / 2 + 60, smallUi ? "bold 28px monospace" : "bold 20px monospace", "#ff4d6d");
     if (leaveNote()) outlinedText(leaveNote(), W / 2, H / 2 + 92, smallUi ? "bold 20px monospace" : "bold 14px monospace", T().text);
   }
-  const bw = smallUi ? 160 : 120, by = smallUi ? 61 : 56;
+  const bw = smallUi ? 160 : 120, by = smallUi ? 64 : 56;
   fillRR(W - 20 - bw, by, bw, 6, 3, "rgba(0,0,0,0.4)");      // saldırı enerjisi
   fillRR(W - 20 - bw, by, bw * clamp(battle.charge / ATTACK_COST, 0, 1), 6, 3, "#ff4d6d");
 }
