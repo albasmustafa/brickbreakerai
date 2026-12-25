@@ -16660,6 +16660,27 @@ function autoPause() {
 document.addEventListener("visibilitychange", () => { if (document.hidden) autoPause(); });
 window.addEventListener("blur", autoPause);
 
+// EKRAN AÇIK KALSIN: oyun kolu ve klavyede cihaz dokunuş görmez, oyunun ortasında ekranı karartabilir.
+// Yalnız oynarken istenir; top AWAKE_IDLE sn fırlatılmadan beklerse bırakılır (unutulan oyun pili bitirmesin)
+const AWAKE_IDLE = 120;
+let awakeLock = null, awakeWant = false;
+function askAwake() {
+  if (!awakeWant || awakeLock || document.hidden || !navigator.wakeLock) return;
+  navigator.wakeLock.request("screen").then(l => {
+    if (!awakeWant || awakeLock) return void l.release().catch(() => {});
+    awakeLock = l;
+    l.addEventListener("release", () => { if (awakeLock === l) awakeLock = null; });
+  }, () => {});                                  // pil azken tarayıcı reddedebilir; oyun etkilenmez
+}
+function updateAwake() {
+  const m = state.mode, want = m === "playing" || m === "levelclear" || (m === "serve" && performance.now() - modeAt < AWAKE_IDLE * 1000);
+  if (want === awakeWant) return;
+  awakeWant = want;
+  if (want) askAwake();
+  else if (awakeLock) { awakeLock.release().catch(() => {}); awakeLock = null; }
+}
+document.addEventListener("visibilitychange", askAwake);   // sekme gizlenince tarayıcı kilidi kendisi bırakır
+
 // ======================================================================
 // js/career.js
 // ======================================================================
@@ -17500,6 +17521,7 @@ function startSongLevel() {
 }
 function stopSongLevel() {
   songLevel.active = false; songLevel.starting = false;
+  renderSong();                  // açık paneldeki düğme "sürüyor"da kalmasın
   if (songLevel.playing) { songLevel.playing = false; restoreMusic(); }
 }
 function songComplete() {
@@ -17525,6 +17547,7 @@ function importSongLevel(code) {
       const map = Array.isArray(def) ? def : def.map;
       if (!Array.isArray(map) || !map.length) throw new Error("harita");
       const rows = map.map(line => String(line).slice(0, 10).padEnd(10, ".").replace(/[^123XEZ$+.]/g, "."));
+      if (!def.boss && !/[123EZ$+]/.test(rows.join(""))) throw new Error("boş");   // kırılacak tuğla yoksa bölüm hiç bitmez
       return Array.isArray(def) ? rows : { map: rows, boss: def.boss && { name: String(def.boss.name || N_("RİTİM CANAVARI")).slice(0, 30), hp: clamp(Math.round(+def.boss.hp) || 40, 10, 300), speed: clamp(+def.boss.speed || 120, 40, 300), shootEvery: clamp(+def.boss.shootEvery || 2, 0.8, 5) } };
     });
     songLevel.name = String(d.n || tr("Paylaşılan şarkı")).slice(0, 40); songLevel.bpm = clamp(Math.round(+d.b || 0), 0, 240); songLevel.duration = Math.max(0, +d.d || 0);
@@ -19220,6 +19243,7 @@ function frame(now) {
   updateTune();
   if (!(state.resumeIn > 0)) updateBattle(dt);
   draw();
+  updateAwake();
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
