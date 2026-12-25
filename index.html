@@ -15378,6 +15378,7 @@ function buildPixelWall(on, tour = 0) {
   if (on === "mikro") pxWall.zones = [[0, cols - 1, 0, run.campaign ? rows : 54]];   // ilk kaburgayı geçen top zinciri tutuşturur (çelik yayılmayı böler)
   if (on === "mikro") {   // kaburgalar: her 11. sıra çelik — yalnız üç boşluktan geçilir; topun duvara girmesi zordur
     const gaps = [[21, 41], [92, 112], [148, 168]];
+    if (run.campaign) grid.fill(PX_HOLLOW, 44 * cols);   // kampanyada (3-3) duvar daha kısa: komşu bölümlerin iki katı can yiyordu
     for (const rr of run.campaign ? [22] : [11, 22, 33, 44, 55]) for (let c = 0; c < cols; c++) {
       if (gaps.some(([a, b]) => c >= a && c < b)) continue;
       const i = rr * cols + c;
@@ -20052,7 +20053,7 @@ const CAMPAIGN = [
     ["XV33333VXX", "22V1111V22", "3VVE22EVV3", "2222222222", "1V1$11$1V1"],
     ["VV333333VV", "22VE22EV22", "3V333333V3", "11V1HH1V11", "2V22$$22V2"],
     ["3333333333", "VVA3333AVV", "22V1EE1V22", "3VV3333VV3", "1111111111"],
-    { boss: { name: N_("KAN KONTU"), hp: 75, speed: 110, shootEvery: 1.8, minions: true }, map: [...CAMPAIGN_BOSS_ROOM, "V.3$$$$3.V", "..E.VV.E.."] },
+    { star: 150, boss: { name: N_("KAN KONTU"), hp: 75, speed: 110, shootEvery: 1.8, minions: true }, map: [...CAMPAIGN_BOSS_ROOM, "V.3$$$$3.V", "..E.VV.E.."] },
   ]},
   { name: N_("Aurora"), theme: 23, levels: [                                 // 6. DÜNYA — ikizler dansı; mozaik ziyareti
     ["TT11111TT1", "22T2222T22", "1T111111T1", "2T2T$$T2T2", "TT111111TT"],
@@ -20123,7 +20124,7 @@ function startCampaign(world, stage = 1) {
 // Bölüm temizlendi: yıldızları hesapla, kaydet ve duyur (levelCleared çağırır)
 // 3. yıldız: tuğla bölümünde 8 combo; boss ve piksel duvarda (combo neredeyse yapılamaz) süre sınırı, sn. 0 = combo
 // Süreler gecikmeli botla ölçüldü: yaklaşık üç denemede bir tutsun. Kalkanı ya da kaçışı uzun süren boss'lar kendi süresini taşır
-const STAR_WALL = { mikro: 150, adalar: 75, koridor: 65 };
+const STAR_WALL = { adalar: 100, koridor: 85 };
 const starTime = () => (state.boss ? bossPar() : pxWall.mode ? STAR_WALL[pxWall.mode] || 60 : 0);
 const stageTime = () => (state.lvStart == null ? 0 : state.time - state.lvStart);
 const starGoal = () => { const n = starTime(); return n ? tr("3. yıldız: {n} sn içinde bitir", { n }) : tr("3. yıldız: 8 combo yap"); };
@@ -20321,7 +20322,7 @@ function makeDirectorChallenge(level) {
     pool.push({ id: "noLose", text: tr("Bu bölümü can kaybetmeden bitir"), target: 0, reward: 800 });
     // Piksel tuğlalar combo yazmaz: duvarda combo görevi imkânsızdı, yerine küp görevi çıkar
     if (pxWall.active) {
-      const k = CUBE_GOAL[pxWall.mode] || 12;
+      const k = run.campaign && pxWall.mode === "mikro" ? 8 : CUBE_GOAL[pxWall.mode] || 12;      // kampanyadaki mikro duvar kısa
       if (pxWall.cubes.length) pool.push({ id: "cubes", text: tr("{n} küpü raketle yakala", { n: k }), target: k, reward: 700 });
     } else if (level >= 2) pool.push({ id: "combo", text: tr("Bir kez 8 combo yap"), target: 8, reward: 500 });
     if (count(b => b.gold) >= 2) pool.push({ id: "gold", text: tr("2 altın tuğla kır"), target: 2, reward: 600 });
