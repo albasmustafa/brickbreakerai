@@ -175,7 +175,7 @@ Araç çubuğundaki **🏅 Kariyer** (ya da Rekabet panelindeki **📊 Kariyer v
 - **Rütbe kartı:** lig, LP, sonraki lige ilerleme çubuğu, yerleştirme durumu, zirve puan.
 - **21 sayaç:** klasik oyun, kırılan tuğla, en iyi combo, en uzak bölüm, yenilen boss, ÇILGIN MOD, atlatılan lanet, yakalanan kapsül, oynama süresi, kapışma, galibiyet (yüzdesiyle), podyum (ilk 3), en uzun galibiyet serisi (şu anki seriyle), dereceli maç ve galibiyet, çevrim içi maç, gönderilen saldırı, kalkanla engellenen saldırı, dramaturg görevi, yeni tür tuğla, yenilen piksel duvar. Sayaçlar oyun sırasında canlı artar; klasik oyunlar da kapışmalar da sayılır.
 - **Son maçlar:** son 20 kapışma: tarih, mod (🏅 dereceli / 🤖 botlar / 🌐 çevrim içi), sıra (🏆 kazandın, 🏳 yarıda kaldı), skor, LP değişimi.
-- **Başarımlar:** 37 başarım. Açıldığı anda tuvalin üstünde bildirim çıkar (tam ekranda da), kısa bir melodi çalar; birden çok başarım açılırsa bildirimler sırayla gelir. Kilitli başarımlar panelde soluk görünür, açılanın üstüne gelince açıldığı tarih yazar.
+- **Başarımlar:** 37 başarım. Kilitli olup sayılanlarda (1.000 tuğla, 60 yıldız gibi) ne kadar yaklaştığın çubukla görünür. Açıldığı anda tuvalin üstünde bildirim çıkar (tam ekranda da), kısa bir melodi çalar; birden çok başarım açılırsa bildirimler sırayla gelir. Kilitli başarımlar panelde soluk görünür, açılanın üstüne gelince açıldığı tarih yazar.
 
 | | Başarım | Nasıl açılır |
 |---|---|---|
