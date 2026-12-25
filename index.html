@@ -50,6 +50,18 @@ canvas {
   background: var(--board); border-radius: 14px; touch-action: none;
 }
 #stage.hasbg canvas { background: var(--boardvid); }
+/* Açılış ekranı: dosya inerken (yavaş ağda birkaç sn) boş tuval ve çalışmayan düğmeler yerine; oyun hazır olunca body.ready kapatır */
+#boot { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; }
+#boot strong { font-size: clamp(22px, 7vw, 46px); background: linear-gradient(90deg, #ff9f43, #4cc9f0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#boot i { position: relative; margin-top: 38px; width: 74px; height: 9px; border-radius: 5px; background: #f1f5f9; }
+#boot i::before { content: ""; position: absolute; left: 30px; top: -14px; width: 14px; height: 14px; border-radius: 50%; background: #ffffff; animation: boot 0.55s cubic-bezier(0.2, 0.6, 0.4, 1) infinite alternate; }
+@keyframes boot { to { transform: translateY(-46px); } }
+#bootmsg { max-width: 80%; font-size: 14px; line-height: 1.5; }
+#bootmsg:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { #boot i::before { animation: none; } }
+body.failed #boot i { display: none; }
+body.ready #boot { display: none; }
+body:not(.ready) #toolbar, body:not(.ready) #mediabar { visibility: hidden; }
 #stage.rec::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 2px solid #e94560; border-radius: inherit; pointer-events: none; }   /* 🎥 çekim sürüyor (videoda görünmez) */
 /* Tam ekran: bütün sayfa büyür (paneller, pakt kartları ve bildirimler görünür kalsın). Oynarken (fsplay) tuval ekranı kaplar, durunca çubuklar gelir */
 body.fs canvas { width: min(calc(100vw - 32px), calc((100vh - 160px) * 4 / 3)); }
@@ -349,6 +361,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
     <video id="bgvid" loop playsinline></video>
     <canvas id="game" width="800" height="600" aria-label="Brick Breaker oyun alanı"></canvas>
     <div id="touchhint" aria-hidden="true"></div>
+    <div id="boot"><strong>BRICK BREAKER AI</strong><i></i><span id="bootmsg" role="alert"><noscript>Oyun için JavaScript gerekli. · This game needs JavaScript.</noscript></span></div>
   </div>
   <aside id="opponents" hidden></aside>
 </div>
@@ -22834,6 +22847,7 @@ function frame(now) {
 }
 nameRows();                      // bütün paneller kuruldu
 setupBack();
+document.body.classList.add("ready");   // açılış ekranı kapanır
 requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
 // Uygulama olarak kurulabilir ve çevrim dışı çalışır (yalnızca http/https üzerinden; dosyadan açınca gerekmez).
 // Bağlantılar buradan eklenir: tek dosya diskten açılınca tarayıcı eksik dosya hatası vermesin
@@ -22847,6 +22861,15 @@ if (location.protocol.startsWith("http")) {
   settingsPanel.append(row);
   window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); install = e; row.hidden = false; });
   window.addEventListener("appinstalled", () => { install = null; row.hidden = true; });
+}
+</script>
+<script>
+/* Oyun kodu çalışamadıysa (eski tarayıcı ya da yarım inen dosya) sonsuza dek beklenmesin; bu yüzden eski sözdizimiyle yazıldı */
+if (!document.body.classList.contains("ready")) {
+  document.body.classList.add("failed");
+  document.getElementById("bootmsg").textContent = /^tr/i.test(navigator.language || "")
+    ? "Oyun açılamadı. Sayfayı yenile; yine olmazsa tarayıcını güncelle."
+    : "The game could not start. Reload the page; if that doesn't help, update your browser.";
 }
 </script>
 </body>
