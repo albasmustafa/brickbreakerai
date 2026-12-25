@@ -74,6 +74,8 @@ body.focus.zonehint #touchhint { display: block; }
 /* Araç çubuğu ve medya çubuğu */
 #toolbar, #mediabar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; width: 800px; max-width: calc(100vw - 32px); }
 #toolbar { width: max-content; max-width: calc(100vw - 32px); }   /* 9 düğme tek satıra sığsın */
+#toolbar .badge { margin-left: 6px; padding: 1px 6px; border-radius: 8px; font-size: 11px; font-weight: bold; background: #1a1a2e; color: #ffd166; box-shadow: 0 0 0 1px #ffd166; }
+#toolbar .badge[hidden] { display: none; }
 #toolbar button { padding: 8px 14px; border-radius: 10px; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #mediabar { background: var(--panel-soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
 /* Lanet Paktı: bölüm başında, oyun bekleme ekranındayken sunulur */
@@ -424,6 +426,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   <div id="daily-card"></div>
   <div class="setrow"><button id="daily-start">☀️ Bugünün koşusunu başlat</button><button id="survival-start">🔥 Hayatta Kalma</button></div>
   <div class="setnote">Günde tek deneme · 1 can · Kabus lanetleri · +%15 hız. Deneme başladığı an kullanılmış sayılır.</div>
+  <div class="sethead">🗺️ Kampanya</div>
+  <div id="campaign-card"></div>
+  <div class="setrow"><button id="campaign-next"></button><button id="campaign-open">🗺️ Kampanya'yı aç</button></div>
   <div class="sethead">🗓 Haftalık Kaos Tohumu</div>
   <div id="weekly-card" class="setnote"></div>
   <div class="setrow"><button id="weekly-start">🗓 Bu haftanın tohumunu oyna</button><button id="weekly-code">📤 Sonuç kodu</button><button id="weekly-import">📥 Kodu yükle</button></div>
@@ -437,8 +442,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   <textarea id="song-codebox" placeholder="BBS1:... bölüm kodunu buraya yapıştır"></textarea>
   <div class="setnote" id="song-msg"></div>
   <div class="setnote">Şarkının BPM'i, bas ve tiz enerjisi 3 bölüme dönüşür; güçlü bir final varsa son bölüme boss eklenir. Aynı şarkı her zaman aynı bölümü üretir. Bölüm kodu arkadaşlarınla paylaşılabilir.</div>
-  <div class="sethead">🌀 Tünel Fırtınası</div>
-  <div class="setrow"><button id="campaign-open">🗺️ Kampanya'yı aç</button></div>
+  <div class="sethead">🌀 Özel duvarlar</div>
   <div class="setrow"><button id="core-start">🟠 Core/Break'i oyna</button><button id="tunnel-start">🌀 Tünel Fırtınası'nı oyna</button><button id="koridor-start">⚽ CR7 Koridoru'nu oyna</button><button id="mikro-start">🔹 Mikro Duvar'ı oyna</button><button id="mozaik-start">🧩 Mozaik Duvar'ı oyna</button><button id="adalar-start">💠 Adalar Duvarı'nı oyna</button></div>
   <div class="setrow"><button id="halka-start">⭕ Halka'yı oyna</button><button id="yildiz-start">⭐ Yıldız'ı oyna</button><button id="damla-start">💧 Damla'yı oyna</button></div>
   <div class="setrow"><button id="ucgen-start">🔺 Üçgen'i oyna</button><button id="dikdortgen-start">⬛ Dikdörtgen'i oyna</button><button id="zikzak-start">⚡ Zikzak'ı oyna</button></div>
@@ -1315,7 +1319,7 @@ const I18N_KEYS = [
 "📤 Bölüm kodu", // 645
 "📥 Kodu yükle", // 646
 "Şarkının BPM'i, bas ve tiz enerjisi 3 bölüme dönüşür; güçlü bir final varsa son bölüme boss eklenir. Aynı şarkı her zaman aynı bölümü üretir. Bölüm kodu arkadaşlarınla paylaşılabilir.", // 647
-"🌀 Tünel Fırtınası", // 648
+"🌀 Özel duvarlar", // 648
 "🌀 Tünel Fırtınası'nı oyna", // 649
 "Binlerce mavi piksel tuğla ve içinden geçen kırılmaz çelik L ve sarmal tüneller. Topu tünele sok: çıkışa taşınır, duvarı içeriden oyar, zincir reaksiyon başlar. Çıkışlardaki sarı +3 ve turuncu x3 küpleri raketle yakala, 300 topa kadar fırtına. Klasik oyunda 12. bölüm; buradan her zaman pratik olarak açık.", // 650
 "Bölüm seçimi (pratik)", // 651
@@ -1744,7 +1748,7 @@ I18N_DATA.en = {
 642: "Same seed all week: levels, capsules and curses come in the same order. Pacts, the director, the ghost and the last ball bet are off; everyone plays the same run.",
 643: "🎵 Level from a Song", 644: "🎵 Pick a song", 645: "📤 Level code", 646: "📥 Load code",
 647: "The song's BPM, bass and treble energy become 3 levels; if it has a strong finale, a boss is added to the last level. The same song always produces the same level. You can share the level code with friends.",
-648: "🌀 Tunnel Storm", 649: "🌀 Play Tunnel Storm",
+648: "🌀 Special walls", 649: "🌀 Play Tunnel Storm",
 650: "Thousands of blue pixel bricks with unbreakable steel L and spiral tunnels running through them. Get the ball into a tunnel: it is carried to the exit, carves the wall from the inside and sets off a chain reaction. Catch the yellow +3 and orange x3 cubes at the exits with your paddle for a storm of up to 300 balls. Level 12 in the classic game; always open here as practice.",
 651: "Level select (practice)",
 652: "Practice runs don't count toward records, the leaderboard, career or achievements. Levels unlock up to the furthest level you reached in a classic game.",
@@ -2167,7 +2171,7 @@ I18N_DATA.de = {
 642: "Die ganze Woche derselbe Seed: Level, Kapseln und Flüche kommen in derselben Reihenfolge. Pakt, Regie, Geist und Letzter-Ball-Wette sind aus; alle spielen denselben Run.",
 643: "🎵 Level aus einem Song", 644: "🎵 Song wählen", 645: "📤 Levelcode", 646: "📥 Code laden",
 647: "BPM, Bass- und Höhenenergie des Songs werden zu 3 Leveln; hat er ein starkes Finale, kommt im letzten Level ein Boss dazu. Derselbe Song erzeugt immer dasselbe Level. Den Levelcode kannst du mit Freunden teilen.",
-648: "🌀 Tunnelsturm", 649: "🌀 Tunnelsturm spielen",
+648: "🌀 Besondere Mauern", 649: "🌀 Tunnelsturm spielen",
 650: "Tausende blaue Pixelsteine, durchzogen von unzerstörbaren Stahltunneln in L- und Spiralform. Bring den Ball in einen Tunnel: Er wird zum Ausgang getragen, höhlt die Wand von innen aus und löst eine Kettenreaktion aus. Fang die gelben +3- und orangen x3-Würfel an den Ausgängen mit dem Schläger für einen Sturm aus bis zu 300 Bällen. Level 12 im klassischen Spiel; hier jederzeit als Training spielbar.",
 651: "Levelauswahl (Training)",
 652: "Trainings-Runs zählen nicht für Rekorde, Rangliste, Karriere oder Erfolge. Level werden bis zum höchsten Level freigeschaltet, das du im klassischen Spiel erreicht hast.",
@@ -2590,7 +2594,7 @@ I18N_DATA.fr = {
 642: "Même graine toute la semaine : niveaux, capsules et malédictions arrivent dans le même ordre. Pacte, metteur en scène, fantôme et pari de la dernière balle sont désactivés ; tout le monde joue la même partie.",
 643: "🎵 Niveau tiré d'une chanson", 644: "🎵 Choisir une chanson", 645: "📤 Code du niveau", 646: "📥 Charger un code",
 647: "Le BPM, l'énergie des basses et des aigus de la chanson deviennent 3 niveaux ; si le final est puissant, un boss s'ajoute au dernier niveau. La même chanson donne toujours le même niveau. Tu peux partager le code du niveau avec tes amis.",
-648: "🌀 Tempête de tunnels", 649: "🌀 Jouer à Tempête de tunnels",
+648: "🌀 Murs spéciaux", 649: "🌀 Jouer à Tempête de tunnels",
 650: "Des milliers de briques pixel bleues traversées par des tunnels d'acier incassables en L et en spirale. Envoie la balle dans un tunnel : elle est portée jusqu'à la sortie, creuse le mur de l'intérieur et déclenche une réaction en chaîne. Attrape les cubes jaunes +3 et orange x3 aux sorties avec ta raquette pour une tempête allant jusqu'à 300 balles. Niveau 12 en partie classique ; toujours ouvert ici en entraînement.",
 651: "Choix du niveau (entraînement)",
 652: "Les parties d'entraînement ne comptent ni pour les records, ni pour le classement, la carrière ou les succès. Les niveaux se débloquent jusqu'au niveau max atteint en partie classique.",
@@ -3013,7 +3017,7 @@ I18N_DATA.es = {
 642: "La misma semilla toda la semana: niveles, cápsulas y maldiciones llegan en el mismo orden. El pacto, el director, el fantasma y la apuesta de la última bola están desactivados; todos juegan la misma partida.",
 643: "🎵 Nivel a partir de una canción", 644: "🎵 Elegir canción", 645: "📤 Código del nivel", 646: "📥 Cargar código",
 647: "El BPM y la energía de graves y agudos de la canción se convierten en 3 niveles; si tiene un final potente, se añade un jefe al último nivel. La misma canción siempre genera el mismo nivel. Puedes compartir el código del nivel con tus amigos.",
-648: "🌀 Tormenta de túneles", 649: "🌀 Jugar Tormenta de túneles",
+648: "🌀 Muros especiales", 649: "🌀 Jugar Tormenta de túneles",
 650: "Miles de ladrillos de píxeles azules atravesados por túneles de acero irrompibles en forma de L y de espiral. Mete la bola en un túnel: la lleva hasta la salida, excava el muro desde dentro y desata una reacción en cadena. Atrapa con la pala los cubos amarillos +3 y naranjas x3 de las salidas para una tormenta de hasta 300 bolas. Nivel 12 en la partida clásica; aquí siempre disponible como práctica.",
 651: "Selección de nivel (práctica)",
 652: "Las partidas de práctica no cuentan para récords, clasificación, carrera ni logros. Los niveles se desbloquean hasta el más avanzado que hayas alcanzado en una partida clásica.",
@@ -3436,7 +3440,7 @@ I18N_DATA.it = {
 642: "Lo stesso seme per tutta la settimana: livelli, capsule e maledizioni arrivano nello stesso ordine. Patto, regista, fantasma e scommessa dell'ultima palla sono disattivati; tutti giocano la stessa partita.",
 643: "🎵 Livello da un brano", 644: "🎵 Scegli un brano", 645: "📤 Codice del livello", 646: "📥 Carica codice",
 647: "BPM, energia dei bassi e degli alti del brano diventano 3 livelli; se c'è un finale potente, all'ultimo livello si aggiunge un boss. Lo stesso brano genera sempre lo stesso livello. Puoi condividere il codice del livello con gli amici.",
-648: "🌀 Tempesta di tunnel", 649: "🌀 Gioca a Tempesta di tunnel",
+648: "🌀 Muri speciali", 649: "🌀 Gioca a Tempesta di tunnel",
 650: "Migliaia di mattoni pixel blu attraversati da tunnel d'acciaio indistruttibili a L e a spirale. Manda la palla in un tunnel: viene portata all'uscita, scava il muro dall'interno e scatena una reazione a catena. Prendi con la racchetta i cubi gialli +3 e arancioni x3 alle uscite per una tempesta fino a 300 palle. Livello 12 nella partita classica; qui sempre disponibile come allenamento.",
 651: "Scelta del livello (allenamento)",
 652: "Le partite di allenamento non contano per record, classifica, carriera o obiettivi. I livelli si sbloccano fino al più avanzato raggiunto in una partita classica.",
@@ -3859,7 +3863,7 @@ I18N_DATA.pt = {
 642: "A mesma semente a semana toda: fases, cápsulas e maldições vêm na mesma ordem. Pacto, diretor, fantasma e aposta da última bola ficam desligados; todos jogam a mesma partida.",
 643: "🎵 Fase a partir de uma música", 644: "🎵 Escolher música", 645: "📤 Código da fase", 646: "📥 Carregar código",
 647: "O BPM e a energia de graves e agudos da música viram 3 fases; se ela tiver um final forte, um chefe entra na última fase. A mesma música sempre gera a mesma fase. Você pode compartilhar o código da fase com amigos.",
-648: "🌀 Tempestade de túneis", 649: "🌀 Jogar Tempestade de túneis",
+648: "🌀 Muros especiais", 649: "🌀 Jogar Tempestade de túneis",
 650: "Milhares de tijolos de pixel azuis atravessados por túneis de aço inquebráveis em L e em espiral. Leve a bola para um túnel: ela é levada até a saída, escava a parede por dentro e dispara uma reação em cadeia. Pegue com a raquete os cubos amarelos +3 e laranja x3 nas saídas para uma tempestade de até 300 bolas. Fase 12 no jogo clássico; aqui sempre disponível como treino.",
 651: "Escolha de fase (treino)",
 652: "Partidas de treino não contam para recordes, ranking, carreira nem conquistas. As fases são liberadas até a mais distante que você alcançou no jogo clássico.",
@@ -4282,7 +4286,7 @@ I18N_DATA.ru = {
 642: "Всю неделю один сид: уровни, капсулы и проклятия идут в одном порядке. Пакт, режиссёр, призрак и ставка на последний мяч отключены; все играют один и тот же забег.",
 643: "🎵 Уровень из песни", 644: "🎵 Выбрать песню", 645: "📤 Код уровня", 646: "📥 Загрузить код",
 647: "BPM, энергия баса и верхов песни превращаются в 3 уровня; если у песни мощный финал, на последнем уровне появляется босс. Одна и та же песня всегда даёт один и тот же уровень. Кодом уровня можно поделиться с друзьями.",
-648: "🌀 Туннельный шторм", 649: "🌀 Играть в «Туннельный шторм»",
+648: "🌀 Особые стены", 649: "🌀 Играть в «Туннельный шторм»",
 650: "Тысячи синих пиксельных кирпичей, сквозь которые проходят нерушимые стальные туннели в форме L и спирали. Загони мяч в туннель: туннель вынесет его к выходу, а мяч выдолбит стену изнутри и запустит цепную реакцию. Лови ракеткой жёлтые кубы +3 и оранжевые x3 у выходов — шторм до 300 мячей. В классической игре это 12-й уровень; здесь он всегда открыт для тренировки.",
 651: "Выбор уровня (тренировка)",
 652: "Тренировочные забеги не идут в рекорды, таблицу лидеров, карьеру и достижения. Уровни открываются до самого дальнего, которого ты достиг в классической игре.",
@@ -4705,7 +4709,7 @@ I18N_DATA.uk = {
 642: "Увесь тиждень один сід: рівні, капсули й прокльони йдуть в одному порядку. Пакт, режисер, привид і ставка на останній м'яч вимкнені; усі грають той самий забіг.",
 643: "🎵 Рівень із пісні", 644: "🎵 Обрати пісню", 645: "📤 Код рівня", 646: "📥 Завантажити код",
 647: "BPM, енергія басу й верхів пісні перетворюються на 3 рівні; якщо в пісні потужний фінал, на останньому рівні з'являється бос. Та сама пісня завжди дає той самий рівень. Кодом рівня можна поділитися з друзями.",
-648: "🌀 Тунельний шторм", 649: "🌀 Грати в «Тунельний шторм»",
+648: "🌀 Особливі стіни", 649: "🌀 Грати в «Тунельний шторм»",
 650: "Тисячі синіх піксельних цеглин, крізь які проходять незламні сталеві тунелі у формі L і спіралі. Заведи м'яч у тунель: тунель винесе його до виходу, а м'яч видовбає стіну зсередини й запустить ланцюгову реакцію. Лови ракеткою жовті куби +3 й помаранчеві x3 біля виходів — шторм до 300 м'ячів. У класичній грі це 12-й рівень; тут він завжди відкритий для тренування.",
 651: "Вибір рівня (тренування)",
 652: "Тренувальні забіги не йдуть у рекорди, таблицю лідерів, кар'єру й досягнення. Рівні відкриваються до найдальшого, якого ти досяг у класичній грі.",
@@ -5128,7 +5132,7 @@ I18N_DATA.pl = {
 642: "Przez cały tydzień to samo ziarno: poziomy, kapsułki i klątwy przychodzą w tej samej kolejności. Pakt, reżyser, duch i zakład o ostatnią piłkę są wyłączone; wszyscy grają tę samą rozgrywkę.",
 643: "🎵 Poziom z piosenki", 644: "🎵 Wybierz piosenkę", 645: "📤 Kod poziomu", 646: "📥 Wczytaj kod",
 647: "BPM oraz energia basu i wysokich tonów piosenki zamieniają się w 3 poziomy; jeśli ma mocny finał, na ostatnim poziomie pojawia się boss. Ta sama piosenka zawsze daje ten sam poziom. Kodem poziomu możesz podzielić się ze znajomymi.",
-648: "🌀 Burza tuneli", 649: "🌀 Zagraj w Burzę tuneli",
+648: "🌀 Specjalne mury", 649: "🌀 Zagraj w Burzę tuneli",
 650: "Tysiące niebieskich pikselowych cegieł przecinają niezniszczalne stalowe tunele w kształcie L i spirali. Wprowadź piłkę do tunelu: tunel zaniesie ją do wyjścia, a piłka wydrąży ścianę od środka i wywoła reakcję łańcuchową. Łap paletką żółte kostki +3 i pomarańczowe x3 przy wyjściach — burza do 300 piłek. W grze klasycznej to poziom 12; tutaj zawsze dostępny jako trening.",
 651: "Wybór poziomu (trening)",
 652: "Rozgrywki treningowe nie liczą się do rekordów, rankingu, kariery ani osiągnięć. Poziomy odblokowują się do najdalszego, jaki osiągnąłeś w grze klasycznej.",
@@ -5551,7 +5555,7 @@ I18N_DATA.nl = {
 642: "De hele week dezelfde seed: levels, capsules en vloeken komen in dezelfde volgorde. Pact, regie, spook en laatste-bal-gok staan uit; iedereen speelt dezelfde run.",
 643: "🎵 Level uit een nummer", 644: "🎵 Nummer kiezen", 645: "📤 Levelcode", 646: "📥 Code laden",
 647: "Het BPM en de bas- en hoge-tonenenergie van het nummer worden 3 levels; heeft het een krachtige finale, dan komt er in het laatste level een baas bij. Hetzelfde nummer geeft altijd hetzelfde level. Je kunt de levelcode met vrienden delen.",
-648: "🌀 Tunnelstorm", 649: "🌀 Tunnelstorm spelen",
+648: "🌀 Speciale muren", 649: "🌀 Tunnelstorm spelen",
 650: "Duizenden blauwe pixelstenen met onbreekbare stalen tunnels in L- en spiraalvorm erdoorheen. Breng de bal in een tunnel: hij wordt naar de uitgang gedragen, holt de muur van binnenuit uit en ontketent een kettingreactie. Vang de gele +3- en oranje x3-blokjes bij de uitgangen met je batje voor een storm van tot 300 ballen. Level 12 in het klassieke spel; hier altijd open als oefening.",
 651: "Levelkeuze (oefenen)",
 652: "Oefenruns tellen niet mee voor records, ranglijst, carrière of prestaties. Levels gaan open tot het verste level dat je in een klassiek spel hebt gehaald.",
@@ -5974,7 +5978,7 @@ I18N_DATA.sv = {
 642: "Samma seed hela veckan: nivåer, kapslar och förbannelser kommer i samma ordning. Pakt, regi, spöke och sista bollens vad är av; alla spelar samma runda.",
 643: "🎵 Nivå från en låt", 644: "🎵 Välj låt", 645: "📤 Nivåkod", 646: "📥 Ladda kod",
 647: "Låtens BPM samt bas- och diskantenergi blir 3 nivåer; har den ett kraftigt slut läggs en boss till på sista nivån. Samma låt ger alltid samma nivå. Du kan dela nivåkoden med vänner.",
-648: "🌀 Tunnelstorm", 649: "🌀 Spela Tunnelstorm",
+648: "🌀 Specialmurar", 649: "🌀 Spela Tunnelstorm",
 650: "Tusentals blå pixelblock genomkorsade av okrossbara ståltunnlar formade som L och spiral. Få in bollen i en tunnel: den bärs till utgången, gröper ur väggen inifrån och startar en kedjereaktion. Fånga de gula +3- och orange x3-kuberna vid utgångarna med racket för en storm på upp till 300 bollar. Nivå 12 i det klassiska spelet; här alltid öppen som träning.",
 651: "Nivåval (träning)",
 652: "Träningsrundor räknas inte i rekord, topplista, karriär eller prestationer. Nivåerna låses upp till den högsta nivå du nått i ett klassiskt spel.",
@@ -6397,7 +6401,7 @@ I18N_DATA.el = {
 642: "Ίδιος σπόρος όλη την εβδομάδα: επίπεδα, κάψουλες και κατάρες έρχονται με την ίδια σειρά. Σύμφωνο, σκηνοθέτης, φάντασμα και στοίχημα τελευταίας μπάλας είναι κλειστά· όλοι παίζουν την ίδια διαδρομή.",
 643: "🎵 Επίπεδο από τραγούδι", 644: "🎵 Επιλογή τραγουδιού", 645: "📤 Κωδικός επιπέδου", 646: "📥 Φόρτωση κωδικού",
 647: "Τα BPM και η ενέργεια μπάσων και πρίμων του τραγουδιού γίνονται 3 επίπεδα· αν έχει δυνατό φινάλε, στο τελευταίο επίπεδο μπαίνει αρχηγός. Το ίδιο τραγούδι δίνει πάντα το ίδιο επίπεδο. Μπορείς να μοιραστείς τον κωδικό επιπέδου με φίλους.",
-648: "🌀 Καταιγίδα τούνελ", 649: "🌀 Παίξε Καταιγίδα τούνελ",
+648: "🌀 Ειδικοί τοίχοι", 649: "🌀 Παίξε Καταιγίδα τούνελ",
 650: "Χιλιάδες μπλε τούβλα-πίξελ που τα διασχίζουν άθραυστα ατσάλινα τούνελ σε σχήμα L και σπείρας. Βάλε τη μπάλα σε τούνελ: μεταφέρεται στην έξοδο, σκάβει τον τοίχο από μέσα και ξεκινά αλυσιδωτή αντίδραση. Πιάσε με τη ρακέτα τους κίτρινους κύβους +3 και τους πορτοκαλί x3 στις εξόδους για καταιγίδα έως 300 μπάλες. Επίπεδο 12 στο κλασικό παιχνίδι· εδώ πάντα διαθέσιμο για εξάσκηση.",
 651: "Επιλογή επιπέδου (εξάσκηση)",
 652: "Οι διαδρομές εξάσκησης δεν μετράνε σε ρεκόρ, κατάταξη, καριέρα ή επιτεύγματα. Τα επίπεδα ξεκλειδώνουν μέχρι το υψηλότερο που έφτασες σε κλασικό παιχνίδι.",
@@ -6820,7 +6824,7 @@ I18N_DATA.cs = {
 642: "Celý týden stejné semínko: úrovně, kapsle a kletby přicházejí ve stejném pořadí. Pakt, režisér, duch i sázka na poslední míček jsou vypnuté; všichni hrají stejný běh.",
 643: "🎵 Úroveň ze skladby", 644: "🎵 Vybrat skladbu", 645: "📤 Kód úrovně", 646: "📥 Načíst kód",
 647: "BPM a energie basů a výšek skladby se promění ve 3 úrovně; má-li silné finále, přibude v poslední úrovni boss. Stejná skladba dá vždy stejnou úroveň. Kódem úrovně se můžeš podělit s přáteli.",
-648: "🌀 Tunelová bouře", 649: "🌀 Hrát Tunelovou bouři",
+648: "🌀 Speciální zdi", 649: "🌀 Hrát Tunelovou bouři",
 650: "Tisíce modrých pixelových cihel, kterými procházejí nezničitelné ocelové tunely ve tvaru L a spirály. Dostaň míček do tunelu: donese ho k východu, míček vyhloubí zeď zevnitř a spustí řetězovou reakci. Chytej pálkou žluté kostky +3 a oranžové x3 u východů pro bouři až 300 míčků. V klasické hře je to úroveň 12; zde vždy otevřená pro trénink.",
 651: "Výběr úrovně (trénink)",
 652: "Tréninkové běhy se nepočítají do rekordů, žebříčku, kariéry ani úspěchů. Úrovně se odemykají až po nejvyšší, na kterou ses dostal v klasické hře.",
@@ -7243,7 +7247,7 @@ I18N_DATA.ro = {
 642: "Aceeași sămânță toată săptămâna: nivelurile, capsulele și blestemele vin în aceeași ordine. Pactul, regizorul, fantoma și pariul ultimei mingi sunt oprite; toată lumea joacă aceeași cursă.",
 643: "🎵 Nivel dintr-o melodie", 644: "🎵 Alege o melodie", 645: "📤 Codul nivelului", 646: "📥 Încarcă un cod",
 647: "BPM-ul și energia basului și a sunetelor înalte devin 3 niveluri; dacă are un final puternic, pe ultimul nivel apare un șef. Aceeași melodie dă mereu același nivel. Poți împărți codul nivelului cu prietenii.",
-648: "🌀 Furtună de tuneluri", 649: "🌀 Joacă Furtună de tuneluri",
+648: "🌀 Ziduri speciale", 649: "🌀 Joacă Furtună de tuneluri",
 650: "Mii de cărămizi pixel albastre străbătute de tuneluri de oțel indestructibile în formă de L și de spirală. Bagă mingea într-un tunel: e purtată până la ieșire, sapă zidul din interior și declanșează o reacție în lanț. Prinde cu paleta cuburile galbene +3 și portocalii x3 de la ieșiri pentru o furtună de până la 300 de mingi. Nivelul 12 în jocul clasic; aici mereu deschis ca antrenament.",
 651: "Alegerea nivelului (antrenament)",
 652: "Cursele de antrenament nu contează pentru recorduri, clasament, carieră sau realizări. Nivelurile se deblochează până la cel mai îndepărtat atins în jocul clasic.",
@@ -7666,7 +7670,7 @@ I18N_DATA.hu = {
 642: "Egész héten ugyanaz a mag: a pályák, kapszulák és átkok ugyanabban a sorrendben jönnek. A paktum, a rendező, a szellem és az utolsó labda fogadás ki van kapcsolva; mindenki ugyanazt a futamot játssza.",
 643: "🎵 Pálya egy dalból", 644: "🎵 Dal kiválasztása", 645: "📤 Pályakód", 646: "📥 Kód betöltése",
 647: "A dal BPM-je, basszus- és magasenergiája 3 pályává válik; ha erős a fináléja, az utolsó pályára főellenség kerül. Ugyanaz a dal mindig ugyanazt a pályát adja. A pályakódot megoszthatod a barátaiddal.",
-648: "🌀 Alagútvihar", 649: "🌀 Alagútvihar indítása",
+648: "🌀 Különleges falak", 649: "🌀 Alagútvihar indítása",
 650: "Több ezer kék pixeltégla, amelyeken törhetetlen L és spirál alakú acélalagutak futnak át. Juttasd a labdát egy alagútba: elviszi a kijáratig, a labda belülről kivájja a falat, és láncreakciót indít. Kapd el az ütővel a kijáratoknál lévő sárga +3 és narancs x3 kockákat, és akár 300 labdás vihart kapsz. A klasszikus játékban ez a 12. pálya; itt mindig nyitva áll gyakorlásra.",
 651: "Pályaválasztás (gyakorlás)",
 652: "A gyakorló futamok nem számítanak bele a csúcsokba, a ranglistába, a karrierbe és a teljesítményekbe. A pályák addig nyílnak meg, ameddig klasszikus játékban eljutottál.",
@@ -8089,7 +8093,7 @@ I18N_DATA.az = {
 642: "Hər həftə eyni toxum: mərhələlər, kapsullar və lənətlər eyni sırayla gəlir. Pakt, rejissor, xəyalət və son top mərci bağlıdır; hamı eyni qaçışı oynayır.",
 643: "🎵 Mahnıdan mərhələ", 644: "🎵 Mahnı seç", 645: "📤 Mərhələ kodu", 646: "📥 Kodu yüklə",
 647: "Mahnının BPM-i, bas və zil enerjisi 3 mərhələyə çevrilir; güclü final varsa, son mərhələyə boss əlavə olunur. Eyni mahnı həmişə eyni mərhələni yaradır. Mərhələ kodunu dostlarınla paylaşa bilərsən.",
-648: "🌀 Tunel fırtınası", 649: "🌀 Tunel fırtınasını oyna",
+648: "🌀 Xüsusi divarlar", 649: "🌀 Tunel fırtınasını oyna",
 650: "Minlərlə mavi piksel kərpic və içindən keçən sınmaz polad L və spiral tunellər. Topu tunelə sal: çıxışa daşınır, divarı içəridən oyur, zəncirvari reaksiya başlayır. Çıxışlardakı sarı +3 və narıncı x3 kubları raketlə tut — 300 topa qədər fırtına. Klassik oyunda 12-ci mərhələ; buradan həmişə məşq kimi açıqdır.",
 651: "Mərhələ seçimi (məşq)",
 652: "Məşq qaçışlarında rekord, liderlər cədvəli, karyera və nailiyyətlər sayılmır. Mərhələlər klassik oyunda çatdığın ən uzaq mərhələyə qədər açılır.",
@@ -8512,7 +8516,7 @@ I18N_DATA.ar = {
 642: "البذرة نفسها طوال الأسبوع: تأتي المراحل والكبسولات واللعنات بالترتيب نفسه. الميثاق والمخرج والشبح ورهان الكرة الأخيرة متوقفة؛ والجميع يلعب الجولة نفسها.",
 643: "🎵 مرحلة من أغنية", 644: "🎵 اختر أغنية", 645: "📤 رمز المرحلة", 646: "📥 حمّل رمزًا",
 647: "يتحول الـBPM وطاقة الباس والحدّة في الأغنية إلى 3 مراحل؛ وإن كانت خاتمتها قوية يُضاف زعيم إلى المرحلة الأخيرة. الأغنية نفسها تنتج دائمًا المرحلة نفسها. يمكنك مشاركة رمز المرحلة مع أصدقائك.",
-648: "🌀 عاصفة الأنفاق", 649: "🌀 العب عاصفة الأنفاق",
+648: "🌀 جدران خاصة", 649: "🌀 العب عاصفة الأنفاق",
 650: "آلاف الطوبات الزرقاء البكسلية تخترقها أنفاق فولاذية لا تنكسر على شكل L وحلزون. أدخل الكرة في نفق: تُحمل إلى المخرج وتحفر الجدار من الداخل وتطلق تفاعلًا متسلسلًا. التقط بالمضرب المكعبات الصفراء +3 والبرتقالية x3 عند المخارج لعاصفة تصل إلى 300 كرة. هي المرحلة 12 في اللعبة الكلاسيكية؛ ومتاحة هنا دائمًا للتدريب.",
 651: "اختيار المرحلة (تدريب)",
 652: "جولات التدريب لا تُحتسب في الأرقام القياسية ولا لوحة المتصدرين ولا المسيرة ولا الإنجازات. تُفتح المراحل حتى أبعد مرحلة بلغتها في اللعبة الكلاسيكية.",
@@ -8935,7 +8939,7 @@ I18N_DATA.fa = {
 642: "تمام هفته همان بذر: مرحله‌ها، کپسول‌ها و نفرین‌ها به همان ترتیب می‌آیند. پیمان، کارگردان، شبح و شرط آخرین توپ خاموش‌اند؛ همه همان دور را بازی می‌کنند.",
 643: "🎵 مرحله از آهنگ", 644: "🎵 انتخاب آهنگ", 645: "📤 کد مرحله", 646: "📥 بارگذاری کد",
 647: "BPM و انرژی بیس و زیر آهنگ به ۳ مرحله تبدیل می‌شود؛ اگر پایان قدرتمندی داشته باشد غولی به مرحلهٔ آخر اضافه می‌شود. یک آهنگ همیشه همان مرحله را می‌سازد. می‌توانی کد مرحله را با دوستانت هم‌رسانی کنی.",
-648: "🌀 طوفان تونل", 649: "🌀 بازی طوفان تونل",
+648: "🌀 دیوارهای ویژه", 649: "🌀 بازی طوفان تونل",
 650: "هزاران آجر پیکسلی آبی که تونل‌های فولادی نشکن L شکل و مارپیچ از میانشان می‌گذرند. توپ را وارد تونل کن: تا خروجی برده می‌شود، دیوار را از درون می‌کَند و واکنش زنجیره‌ای راه می‌اندازد. مکعب‌های زرد +۳ و نارنجی x۳ کنار خروجی‌ها را با راکت بگیر تا طوفانی تا ۳۰۰ توپ بسازی. در بازی کلاسیک مرحلهٔ ۱۲ است؛ اینجا همیشه برای تمرین باز است.",
 651: "انتخاب مرحله (تمرین)",
 652: "دورهای تمرینی در رکورد، جدول برترین‌ها، کارنامه و دستاوردها حساب نمی‌شوند. مرحله‌ها تا دورترین مرحله‌ای که در بازی کلاسیک رسیده‌ای باز می‌شوند.",
@@ -9358,7 +9362,7 @@ I18N_DATA.hi = {
 642: "पूरे हफ़्ते वही बीज: लेवल, कैप्सूल और श्राप उसी क्रम में आते हैं। समझौता, निर्देशक, भूत और आख़िरी गेंद की शर्त बंद हैं; सब एक ही दौड़ खेलते हैं।",
 643: "🎵 गाने से लेवल", 644: "🎵 गाना चुनो", 645: "📤 लेवल कोड", 646: "📥 कोड लोड करो",
 647: "गाने का BPM, बेस और तीखे स्वरों की ऊर्जा 3 लेवल बन जाती है; दमदार अंत हो तो आख़िरी लेवल में बॉस जुड़ता है। एक ही गाना हमेशा वही लेवल बनाता है। लेवल कोड दोस्तों के साथ साझा कर सकते हो।",
-648: "🌀 सुरंग तूफ़ान", 649: "🌀 सुरंग तूफ़ान खेलो",
+648: "🌀 ख़ास दीवारें", 649: "🌀 सुरंग तूफ़ान खेलो",
 650: "हज़ारों नीली पिक्सेल ईंटें, जिनके बीच से अटूट स्टील की L और सर्पिल सुरंगें गुज़रती हैं। गेंद को सुरंग में डालो: वह निकास तक पहुँचती है, दीवार को अंदर से खोदती है और चेन रिएक्शन शुरू करती है। निकासों पर पीले +3 और नारंगी x3 घन पैडल से पकड़ो और 300 गेंदों तक का तूफ़ान उठाओ। क्लासिक खेल में यह लेवल 12 है; यहाँ अभ्यास के लिए हमेशा खुला है।",
 651: "लेवल चुनो (अभ्यास)",
 652: "अभ्यास दौड़ें रिकॉर्ड, लीडरबोर्ड, करियर और उपलब्धियों में नहीं गिनी जातीं। लेवल उतने खुलते हैं जितनी दूर तुम क्लासिक खेल में पहुँचे हो।",
@@ -9781,7 +9785,7 @@ I18N_DATA.id = {
 642: "Benih yang sama sepanjang minggu: level, kapsul, dan kutukan datang dalam urutan yang sama. Pakta, sutradara, hantu, dan taruhan bola terakhir dimatikan; semua memainkan sesi yang sama.",
 643: "🎵 Level dari lagu", 644: "🎵 Pilih lagu", 645: "📤 Kode level", 646: "📥 Muat kode",
 647: "BPM serta energi bass dan nada tinggi lagu menjadi 3 level; jika penutupnya kuat, bos ditambahkan di level terakhir. Lagu yang sama selalu menghasilkan level yang sama. Kode level bisa kamu bagikan ke teman.",
-648: "🌀 Badai terowongan", 649: "🌀 Mainkan Badai terowongan",
+648: "🌀 Tembok spesial", 649: "🌀 Mainkan Badai terowongan",
 650: "Ribuan bata piksel biru dengan terowongan baja tak bisa hancur berbentuk L dan spiral di dalamnya. Masukkan bola ke terowongan: bola dibawa ke pintu keluar, mengeruk dinding dari dalam, dan memicu reaksi berantai. Tangkap kubus kuning +3 dan oranye x3 di pintu keluar dengan pemukul untuk badai hingga 300 bola. Level 12 di permainan klasik; di sini selalu terbuka untuk latihan.",
 651: "Pilih level (latihan)",
 652: "Sesi latihan tidak dihitung untuk rekor, papan peringkat, karier, maupun pencapaian. Level terbuka sampai level terjauh yang pernah kamu capai di permainan klasik.",
@@ -10204,7 +10208,7 @@ I18N_DATA.vi = {
 642: "Cả tuần cùng một hạt giống: màn chơi, viên nang và lời nguyền đến theo cùng thứ tự. Hiệp ước, đạo diễn, bóng ma và cược quả bóng cuối đều tắt; mọi người chơi cùng một lượt.",
 643: "🎵 Màn chơi từ bài hát", 644: "🎵 Chọn bài hát", 645: "📤 Mã màn", 646: "📥 Tải mã",
 647: "BPM cùng năng lượng bass và âm cao của bài hát trở thành 3 màn; nếu đoạn kết mạnh, màn cuối sẽ có trùm. Cùng một bài hát luôn tạo ra cùng một màn. Bạn có thể chia sẻ mã màn với bạn bè.",
-648: "🌀 Bão đường hầm", 649: "🌀 Chơi Bão đường hầm",
+648: "🌀 Tường đặc biệt", 649: "🌀 Chơi Bão đường hầm",
 650: "Hàng nghìn viên gạch pixel xanh với các đường hầm thép không thể phá hình chữ L và xoắn ốc xuyên qua. Đưa bóng vào đường hầm: bóng được đưa tới lối ra, khoét bức tường từ bên trong và kích hoạt phản ứng dây chuyền. Dùng vợt bắt các khối vàng +3 và cam x3 ở lối ra để tạo cơn bão tới 300 quả bóng. Là màn 12 trong ván cổ điển; ở đây luôn mở để luyện tập.",
 651: "Chọn màn (luyện tập)",
 652: "Lượt luyện tập không tính vào kỷ lục, bảng xếp hạng, sự nghiệp hay thành tựu. Các màn mở tới màn xa nhất bạn đã đạt trong ván cổ điển.",
@@ -10627,7 +10631,7 @@ I18N_DATA.zh = {
 642: "一整周都是同一个种子：关卡、胶囊和诅咒按相同顺序出现。契约、导演、幽灵和最后一球赌注都会关闭；所有人玩的是同一局。",
 643: "🎵 用歌曲生成关卡", 644: "🎵 选择歌曲", 645: "📤 关卡代码", 646: "📥 载入代码",
 647: "歌曲的 BPM 以及低音和高音的能量会变成 3 个关卡；如果结尾足够有力，最后一关会加入首领。同一首歌总会生成同样的关卡。可以把关卡代码分享给好友。",
-648: "🌀 隧道风暴", 649: "🌀 玩隧道风暴",
+648: "🌀 特殊砖墙", 649: "🌀 玩隧道风暴",
 650: "成千上万块蓝色像素砖，中间穿过坚不可摧的 L 形和螺旋形钢铁隧道。把球送进隧道：它会被带到出口，从内部掏空墙体并引发连锁反应。用球拍接住出口处的黄色 +3 和橙色 x3 方块，掀起多达 300 个球的风暴。在经典模式中是第 12 关；这里随时可以练习。",
 651: "选关（练习）",
 652: "练习不计入纪录、排行榜、生涯和成就。关卡最多解锁到你在经典模式中到达的最远一关。",
@@ -11050,7 +11054,7 @@ I18N_DATA.ja = {
 642: "1週間ずっと同じシード：ステージ、カプセル、呪いが同じ順番で来ます。契約、ディレクター、ゴースト、ラストボールの賭けはオフ。全員が同じランを遊びます。",
 643: "🎵 曲からステージ", 644: "🎵 曲を選ぶ", 645: "📤 ステージコード", 646: "📥 コードを読み込む",
 647: "曲のBPMと低音・高音のエネルギーが3つのステージになります。力強いラストがあれば最後のステージにボスが登場。同じ曲からは必ず同じステージができます。ステージコードはフレンドと共有できます。",
-648: "🌀 トンネルストーム", 649: "🌀 トンネルストームで遊ぶ",
+648: "🌀 スペシャルウォール", 649: "🌀 トンネルストームで遊ぶ",
 650: "何千もの青いピクセルブロックの中を、壊れない鋼鉄のL字とらせんのトンネルが通っています。ボールをトンネルに入れると出口まで運ばれ、壁を内側からくり抜いて連鎖反応を起こします。出口の黄色+3とオレンジx3キューブをパドルで取れば、最大300個のボールストーム。クラシックではステージ12。ここからはいつでも練習できます。",
 651: "ステージ選択（練習）",
 652: "練習ランは記録、ランキング、キャリア、実績に数えられません。ステージはクラシックで到達した最も先のステージまで解放されます。",
@@ -11473,7 +11477,7 @@ I18N_DATA.ko = {
 642: "일주일 내내 같은 시드: 스테이지, 캡슐, 저주가 같은 순서로 나옵니다. 계약, 감독, 유령, 마지막 공 내기는 꺼지며, 모두 같은 런을 플레이합니다.",
 643: "🎵 곡으로 만드는 스테이지", 644: "🎵 곡 고르기", 645: "📤 스테이지 코드", 646: "📥 코드 불러오기",
 647: "곡의 BPM과 베이스·고음 에너지가 스테이지 3개가 됩니다. 마무리가 강렬하면 마지막 스테이지에 보스가 나옵니다. 같은 곡은 항상 같은 스테이지를 만듭니다. 스테이지 코드는 친구와 공유할 수 있습니다.",
-648: "🌀 터널 폭풍", 649: "🌀 터널 폭풍 플레이",
+648: "🌀 특별한 벽", 649: "🌀 터널 폭풍 플레이",
 650: "수천 개의 파란 픽셀 벽돌 사이로 부서지지 않는 강철 L자·나선형 터널이 지나갑니다. 공을 터널에 넣으면 출구까지 실려 가서 벽을 안쪽부터 파내며 연쇄 반응을 일으킵니다. 출구의 노란 +3과 주황 x3 큐브를 패들로 받아 최대 300개의 공 폭풍을 일으키세요. 클래식에서는 12스테이지이며, 여기서는 언제든 연습할 수 있습니다.",
 651: "스테이지 선택 (연습)",
 652: "연습 런은 기록, 순위표, 커리어, 업적에 반영되지 않습니다. 스테이지는 클래식에서 도달한 가장 먼 스테이지까지 열립니다.",
@@ -18144,8 +18148,10 @@ function loadWeekly() {
 const saveWeekly = () => store.set("bb_weekly", { key: weekly.key, best: weekly.best, bestLevel: weekly.bestLevel, rival: weekly.rival, last: weekly.last, attempts: weekly.attempts });
 liveLoad("bb_weekly", loadWeekly);
 
+const weeklyLive = () => weekly.active && !weekly.finished;
 function startWeekly() {
-  if (weekly.active) return false;
+  if (weeklyLive()) return false;
+  if (weekly.active) stopWeekly();                // oyun sonu kartı açıkken panelden yeniden başlatıldı
   const wk = weekSeed();
   if (weekly.key !== wk.key) loadWeekly();        // sayfa açıkken hafta değişti: rekor ve deneme sayısı yeni haftanındır
   weekly.active = true; weekly.finished = false; weekly.starting = true; weekly.last = null;
@@ -18219,7 +18225,7 @@ function renderWeekly() {
     weekly.rival ? el("span", { textContent: weeklyRivalText() }) : "",
   );
   const btn = $("weekly-start");
-  if (btn) { btn.disabled = weekly.active; btn.textContent = weekly.active ? tr("🗓 Koşu sürüyor...") : tr("🗓 Bu haftanın tohumunu oyna"); }
+  if (btn) { btn.disabled = weeklyLive(); btn.textContent = weeklyLive() ? tr("🗓 Koşu sürüyor...") : tr("🗓 Bu haftanın tohumunu oyna"); }
 }
 onClick("weekly-start", startWeekly);
 onClick("weekly-import", () => {
@@ -18508,7 +18514,7 @@ liveLoad("bb_daily", () => {
   daily.best = num(v.best);
   daily.streak = num(v.streak);
 });
-const saveDaily = () => store.set("bb_daily", daily);
+const saveDaily = () => { store.set("bb_daily", daily); renderDailyBadge(); };
 const dailyUsed = () => daily.date === localDate() && daily.used;
 // İLK OYUN: hiç oyun bitirmemiş, 2. bölümü görmemiş oyuncunun 1. bölümü sade geçer: lanet, lanet görevi ve pakt yok (pakt 2. bölümde sorulur)
 const rookie = () => state.level === 1 && !career.stats.games && career.stats.bestLevel < 2 && settings.hazards !== "kabus" && classicRun();
@@ -18622,6 +18628,17 @@ function renderChallenge() {
   if (typeof renderGhost === "function") renderGhost();
   if (typeof renderWeekly === "function") renderWeekly();
   if (typeof renderSong === "function") renderSong();
+  if (!challengePanel.hidden) renderCampaignCard();   // açılışta kampanya kaydı henüz okunmadı
+  renderDailyBadge();
+}
+// Bugünün koşusu oynanmadıysa düğmede ☀️ durur; süren bir seri varsa gün sayısıyla. İlk oyununu bitirmemiş oyuncuya gösterilmez
+function renderDailyBadge() {
+  const on = !dailyUsed() && career.stats.games > 0, n = currentStreak();
+  const label = on ? "☀️" + (n ? " " + n : "") : "";
+  if (dailyBadge.textContent === label) return;
+  dailyBadge.textContent = label;
+  dailyBadge.hidden = !on;
+  challengeBtn.title = on ? tr("Bugünün koşusu hazır") + " · " + tr("En iyi {best} · Seri {n} gün", { best: fmtNum(daily.best), n }) : tr("Bölüm seçimi, pratik ve günlük meydan okuma");
 }
 
 setupPanel(challengePanel, tr("🎯 Meydan Okuma"));
@@ -18630,6 +18647,9 @@ const challengeBtn = el("button", {
   title: tr("Bölüm seçimi, pratik ve günlük meydan okuma"),
   onclick: () => togglePanel(challengePanel, renderChallenge),
 });
+const dailyBadge = el("span", { className: "badge", hidden: true });
+challengeBtn.append(dailyBadge);
+setInterval(renderDailyBadge, 5000);     // gece yarısı ve ilk biten oyun
 toolbar.insertBefore(challengeBtn, careerBtn);
 onClick("daily-start", startDaily);
 onClick("survival-start", startSurvival);
@@ -18852,11 +18872,22 @@ if (!(codexSaved && codexSaved.camp)) CAMPAIGN.forEach((w, i) => {      // yaln�
 // --- Kampanya paneli: 8 dünya kartı, bölüm düğmeleri yıldız gösterir ---
 const campaignPanel = $("campaignpanel"), campaignWorlds = $("campaign-worlds");
 setupPanel(campaignPanel, tr("🗺️ Kampanya"));
+// Sıradaki bölüm: açık dünyalarda henüz bitirilmemiş ilk bölüm; hepsi bittiyse null
+function campNext() {
+  for (let w = 1; w <= campSave.unlocked; w++) for (let s = 1; s <= 5; s++) if (!campStars(w, s)) return [w, s];
+  return null;
+}
+const campTotalBar = () => el("div", { className: "camp-total" }, el("strong", { textContent: "★ " + campTotalStars() + "/" + CAMP_STARS }),
+  el("div", { className: "rank-bar" }, el("span", { style: { width: 100 * campTotalStars() / CAMP_STARS + "%" } })));
+function renderCampaignCard() {              // 🎯 Meydan panelindeki özet
+  const next = campNext(), btn = $("campaign-next");
+  $("campaign-card").replaceChildren(campTotalBar());
+  btn.hidden = !next;
+  if (next) btn.textContent = "▶ " + tr(CAMPAIGN[next[0] - 1].name) + " " + next.join("-");
+}
 function renderCampaignUI() {
   if (!campaignWorlds || campaignPanel.hidden) return;
-  const total = campTotalStars();
-  campaignWorlds.replaceChildren(el("div", { className: "camp-total" }, el("strong", { textContent: "★ " + total + "/" + CAMP_STARS }),
-    el("div", { className: "rank-bar" }, el("span", { style: { width: 100 * total / CAMP_STARS + "%" } }))), ...CAMPAIGN.map((w, wi) => {
+  campaignWorlds.replaceChildren(campTotalBar(), ...CAMPAIGN.map((w, wi) => {
     const n = wi + 1, locked = n > campSave.unlocked;
     return el("div", { className: "camp-world" + (locked ? " locked" : ""), style: { "--c": THEMES[w.theme].accent } },
       el("strong", { textContent: (locked ? "🔒 " : "") + tr(w.name) + (locked ? "" : " · ★ " + campWorldStars(n) + "/15") }),
@@ -18871,6 +18902,7 @@ function renderCampaignUI() {
       })));
   }));
 }
+onClick("campaign-next", () => { const n = campNext(); if (n) startCampaign(...n); });
 onClick("campaign-open", () => togglePanel(campaignPanel, renderCampaignUI));
 
 // ======================================================================
