@@ -409,7 +409,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   <div class="setnote">Günde tek deneme · 1 can · Kabus lanetleri · +%15 hız. Deneme başladığı an kullanılmış sayılır.</div>
   <div class="sethead">🗓 Haftalık Kaos Tohumu</div>
   <div id="weekly-card" class="setnote"></div>
-  <div class="setrow"><button id="weekly-start">🗓 Bu haftanın tohumunu oyna</button><button id="weekly-code">📤 Sonuç kodu</button></div>
+  <div class="setrow"><button id="weekly-start">🗓 Bu haftanın tohumunu oyna</button><button id="weekly-code">📤 Sonuç kodu</button><button id="weekly-import">📥 Kodu yükle</button></div>
   <textarea id="weekly-codebox" placeholder="BBW1:... sonuç kodunu buraya yapıştır"></textarea>
   <div class="setnote" id="weekly-msg"></div>
   <div class="setnote">Her hafta aynı tohum: bölümler, kapsüller ve lanetler aynı sırayla gelir. Pakt, dramaturg, hayalet ve son top bahsi kapalıdır; herkes aynı koşuyu oynar.</div>
@@ -1556,6 +1556,12 @@ const I18N_KEYS = [
 "Koleksiyoncu", // 903
 "Koleksiyondaki bütün kartları bul", // 904
 "⏳ Yeni koşuya {t} kaldı", // 905
+"🆚 Arkadaşın: {score} puan (bölüm {level})", // 906
+"{n} puan öndesin", // 907
+"{n} puan geridesin", // 908
+"⚠️ Geçersiz sonuç kodu.", // 909
+"⚠️ Bu kod başka bir haftaya ait: {key}", // 910
+"🏁 Arkadaşının skorunu geçtin!", // 911
 ];
 const I18N_DATA = {};
 
@@ -1961,6 +1967,12 @@ I18N_DATA.en = {
 903: "Collector",
 904: "Find every card in the Collection",
 905: "⏳ Next run in {t}",
+906: "🆚 Your friend: {score} points (level {level})",
+907: "you're {n} points ahead",
+908: "you're {n} points behind",
+909: "⚠️ Invalid result code.",
+910: "⚠️ This code is from another week: {key}",
+911: "🏁 You beat your friend's score!",
 };
 
 // ======================================================================
@@ -2365,6 +2377,12 @@ I18N_DATA.de = {
 903: "Sammler",
 904: "Finde alle Karten der Sammlung",
 905: "⏳ Nächster Lauf in {t}",
+906: "🆚 Dein Freund: {score} Punkte (Level {level})",
+907: "du liegst {n} Punkte vorn",
+908: "du liegst {n} Punkte zurück",
+909: "⚠️ Ungültiger Ergebniscode.",
+910: "⚠️ Dieser Code stammt aus einer anderen Woche: {key}",
+911: "🏁 Du hast den Punktestand deines Freundes übertroffen!",
 };
 
 // ======================================================================
@@ -2769,6 +2787,12 @@ I18N_DATA.fr = {
 903: "Collectionneur",
 904: "Trouve toutes les cartes de la collection",
 905: "⏳ Prochaine partie dans {t}",
+906: "🆚 Ton ami : {score} points (niveau {level})",
+907: "tu as {n} points d'avance",
+908: "tu as {n} points de retard",
+909: "⚠️ Code de résultat invalide.",
+910: "⚠️ Ce code vient d'une autre semaine : {key}",
+911: "🏁 Tu as battu le score de ton ami !",
 };
 
 // ======================================================================
@@ -3173,6 +3197,12 @@ I18N_DATA.es = {
 903: "Coleccionista",
 904: "Encuentra todas las cartas de la colección",
 905: "⏳ Próxima partida en {t}",
+906: "🆚 Tu amigo: {score} puntos (nivel {level})",
+907: "le ganas por {n} puntos",
+908: "te gana por {n} puntos",
+909: "⚠️ Código de resultado no válido.",
+910: "⚠️ Este código es de otra semana: {key}",
+911: "🏁 ¡Superaste la puntuación de tu amigo!",
 };
 
 // ======================================================================
@@ -3577,6 +3607,12 @@ I18N_DATA.it = {
 903: "Collezionista",
 904: "Trova tutte le carte della collezione",
 905: "⏳ Prossima partita tra {t}",
+906: "🆚 Il tuo amico: {score} punti (livello {level})",
+907: "sei avanti di {n} punti",
+908: "sei indietro di {n} punti",
+909: "⚠️ Codice risultato non valido.",
+910: "⚠️ Questo codice è di un'altra settimana: {key}",
+911: "🏁 Hai superato il punteggio del tuo amico!",
 };
 
 // ======================================================================
@@ -3981,6 +4017,12 @@ I18N_DATA.pt = {
 903: "Colecionador",
 904: "Encontre todas as cartas da coleção",
 905: "⏳ Próxima partida em {t}",
+906: "🆚 Seu amigo: {score} pontos (fase {level})",
+907: "você está {n} pontos à frente",
+908: "você está {n} pontos atrás",
+909: "⚠️ Código de resultado inválido.",
+910: "⚠️ Este código é de outra semana: {key}",
+911: "🏁 Você superou a pontuação do seu amigo!",
 };
 
 // ======================================================================
@@ -4385,6 +4427,12 @@ I18N_DATA.ru = {
 903: "Коллекционер",
 904: "Найди все карточки коллекции",
 905: "⏳ Новый забег через {t}",
+906: "🆚 Твой друг: {score} очков (уровень {level})",
+907: "ты впереди на {n} очков",
+908: "ты позади на {n} очков",
+909: "⚠️ Неверный код результата.",
+910: "⚠️ Этот код с другой недели: {key}",
+911: "🏁 Ты побил результат друга!",
 };
 
 // ======================================================================
@@ -4789,6 +4837,12 @@ I18N_DATA.uk = {
 903: "Колекціонер",
 904: "Знайди всі картки колекції",
 905: "⏳ Новий забіг через {t}",
+906: "🆚 Твій друг: {score} очок (рівень {level})",
+907: "ти попереду на {n} очок",
+908: "ти позаду на {n} очок",
+909: "⚠️ Неправильний код результату.",
+910: "⚠️ Цей код з іншого тижня: {key}",
+911: "🏁 Ти побив результат друга!",
 };
 
 // ======================================================================
@@ -5193,6 +5247,12 @@ I18N_DATA.pl = {
 903: "Kolekcjoner",
 904: "Znajdź wszystkie karty z kolekcji",
 905: "⏳ Następna próba za {t}",
+906: "🆚 Twój znajomy: {score} pkt (poziom {level})",
+907: "prowadzisz o {n} pkt",
+908: "tracisz {n} pkt",
+909: "⚠️ Nieprawidłowy kod wyniku.",
+910: "⚠️ Ten kod jest z innego tygodnia: {key}",
+911: "🏁 Pobiłeś wynik znajomego!",
 };
 
 // ======================================================================
@@ -5597,6 +5657,12 @@ I18N_DATA.nl = {
 903: "Verzamelaar",
 904: "Vind alle kaarten van de verzameling",
 905: "⏳ Volgende run over {t}",
+906: "🆚 Je vriend: {score} punten (level {level})",
+907: "je staat {n} punten voor",
+908: "je staat {n} punten achter",
+909: "⚠️ Ongeldige resultaatcode.",
+910: "⚠️ Deze code is van een andere week: {key}",
+911: "🏁 Je hebt de score van je vriend verslagen!",
 };
 
 // ======================================================================
@@ -6001,6 +6067,12 @@ I18N_DATA.sv = {
 903: "Samlare",
 904: "Hitta alla kort i samlingen",
 905: "⏳ Nästa runda om {t}",
+906: "🆚 Din vän: {score} poäng (nivå {level})",
+907: "du leder med {n} poäng",
+908: "du ligger {n} poäng efter",
+909: "⚠️ Ogiltig resultatkod.",
+910: "⚠️ Koden är från en annan vecka: {key}",
+911: "🏁 Du slog din väns poäng!",
 };
 
 // ======================================================================
@@ -6405,6 +6477,12 @@ I18N_DATA.el = {
 903: "Συλλέκτης",
 904: "Βρες όλες τις κάρτες της συλλογής",
 905: "⏳ Επόμενη προσπάθεια σε {t}",
+906: "🆚 Ο φίλος σου: {score} πόντοι (επίπεδο {level})",
+907: "προηγείσαι κατά {n} πόντους",
+908: "υπολείπεσαι κατά {n} πόντους",
+909: "⚠️ Μη έγκυρος κωδικός αποτελέσματος.",
+910: "⚠️ Ο κωδικός είναι από άλλη εβδομάδα: {key}",
+911: "🏁 Ξεπέρασες το σκορ του φίλου σου!",
 };
 
 // ======================================================================
@@ -6809,6 +6887,12 @@ I18N_DATA.cs = {
 903: "Sběratel",
 904: "Najdi všechny karty ve sbírce",
 905: "⏳ Další pokus za {t}",
+906: "🆚 Tvůj kamarád: {score} bodů (úroveň {level})",
+907: "vedeš o {n} bodů",
+908: "ztrácíš {n} bodů",
+909: "⚠️ Neplatný kód výsledku.",
+910: "⚠️ Tento kód je z jiného týdne: {key}",
+911: "🏁 Překonal jsi skóre kamaráda!",
 };
 
 // ======================================================================
@@ -7213,6 +7297,12 @@ I18N_DATA.ro = {
 903: "Colecționar",
 904: "Găsește toate cărțile din colecție",
 905: "⏳ Următoarea rundă în {t}",
+906: "🆚 Prietenul tău: {score} puncte (nivelul {level})",
+907: "ai un avans de {n} puncte",
+908: "ești în urmă cu {n} puncte",
+909: "⚠️ Cod de rezultat nevalid.",
+910: "⚠️ Acest cod este din altă săptămână: {key}",
+911: "🏁 Ai depășit scorul prietenului tău!",
 };
 
 // ======================================================================
@@ -7617,6 +7707,12 @@ I18N_DATA.hu = {
 903: "Gyűjtő",
 904: "Találd meg a gyűjtemény összes kártyáját",
 905: "⏳ Következő futam: {t} múlva",
+906: "🆚 A barátod: {score} pont ({level}. pálya)",
+907: "{n} ponttal vezetsz",
+908: "{n} ponttal le vagy maradva",
+909: "⚠️ Érvénytelen eredménykód.",
+910: "⚠️ Ez a kód egy másik hétről való: {key}",
+911: "🏁 Túlszárnyaltad a barátod pontszámát!",
 };
 
 // ======================================================================
@@ -8021,6 +8117,12 @@ I18N_DATA.az = {
 903: "Kolleksiyaçı",
 904: "Kolleksiyadakı bütün kartları tap",
 905: "⏳ Yeni oyuna {t} qalıb",
+906: "🆚 Dostun: {score} xal (mərhələ {level})",
+907: "{n} xal öndəsən",
+908: "{n} xal geridəsən",
+909: "⚠️ Yanlış nəticə kodu.",
+910: "⚠️ Bu kod başqa həftəyə aiddir: {key}",
+911: "🏁 Dostunun xalını keçdin!",
 };
 
 // ======================================================================
@@ -8425,6 +8527,12 @@ I18N_DATA.ar = {
 903: "جامع البطاقات",
 904: "اعثر على كل بطاقات المجموعة",
 905: "⏳ الجولة التالية بعد {t}",
+906: "🆚 صديقك: {score} نقطة (المرحلة {level})",
+907: "أنت متقدم بفارق {n} نقطة",
+908: "أنت متأخر بفارق {n} نقطة",
+909: "⚠️ رمز نتيجة غير صالح.",
+910: "⚠️ هذا الرمز من أسبوع آخر: {key}",
+911: "🏁 تجاوزت نتيجة صديقك!",
 };
 
 // ======================================================================
@@ -8829,6 +8937,12 @@ I18N_DATA.fa = {
 903: "کلکسیونر",
 904: "همه کارت‌های مجموعه را پیدا کن",
 905: "⏳ دور بعدی تا {t} دیگر",
+906: "🆚 دوستت: {score} امتیاز (مرحله {level})",
+907: "{n} امتیاز جلوتری",
+908: "{n} امتیاز عقب‌تری",
+909: "⚠️ کد نتیجه نامعتبر است.",
+910: "⚠️ این کد مال هفتهٔ دیگری است: {key}",
+911: "🏁 از امتیاز دوستت گذشتی!",
 };
 
 // ======================================================================
@@ -9233,6 +9347,12 @@ I18N_DATA.hi = {
 903: "संग्राहक",
 904: "संग्रह के सभी कार्ड खोजो",
 905: "⏳ अगली दौड़ {t} में",
+906: "🆚 तुम्हारा दोस्त: {score} अंक (लेवल {level})",
+907: "तुम {n} अंक आगे हो",
+908: "तुम {n} अंक पीछे हो",
+909: "⚠️ नतीजा कोड अमान्य है।",
+910: "⚠️ यह कोड किसी और हफ़्ते का है: {key}",
+911: "🏁 तुमने दोस्त का स्कोर पार कर लिया!",
 };
 
 // ======================================================================
@@ -9637,6 +9757,12 @@ I18N_DATA.id = {
 903: "Kolektor",
 904: "Temukan semua kartu dalam koleksi",
 905: "⏳ Permainan berikutnya dalam {t}",
+906: "🆚 Temanmu: {score} poin (level {level})",
+907: "kamu unggul {n} poin",
+908: "kamu tertinggal {n} poin",
+909: "⚠️ Kode hasil tidak valid.",
+910: "⚠️ Kode ini dari minggu lain: {key}",
+911: "🏁 Kamu melewati skor temanmu!",
 };
 
 // ======================================================================
@@ -10041,6 +10167,12 @@ I18N_DATA.vi = {
 903: "Nhà Sưu Tập",
 904: "Tìm mọi thẻ trong bộ sưu tập",
 905: "⏳ Lượt tiếp theo sau {t}",
+906: "🆚 Bạn của bạn: {score} điểm (màn {level})",
+907: "bạn đang dẫn {n} điểm",
+908: "bạn đang kém {n} điểm",
+909: "⚠️ Mã kết quả không hợp lệ.",
+910: "⚠️ Mã này thuộc tuần khác: {key}",
+911: "🏁 Bạn đã vượt điểm của bạn mình!",
 };
 
 // ======================================================================
@@ -10445,6 +10577,12 @@ I18N_DATA.zh = {
 903: "收藏家",
 904: "找到收藏中的所有卡片",
 905: "⏳ 距离下一局还有 {t}",
+906: "🆚 你的朋友：{score} 分（第 {level} 关）",
+907: "你领先 {n} 分",
+908: "你落后 {n} 分",
+909: "⚠️ 结果代码无效。",
+910: "⚠️ 这个代码来自另一周：{key}",
+911: "🏁 你超过了朋友的分数！",
 };
 
 // ======================================================================
@@ -10849,6 +10987,12 @@ I18N_DATA.ja = {
 903: "コレクター",
 904: "コレクションのカードをすべて見つける",
 905: "⏳ 次の挑戦まで {t}",
+906: "🆚 友だち：{score} 点（ステージ {level}）",
+907: "{n} 点リード中",
+908: "{n} 点差で負けています",
+909: "⚠️ 結果コードが無効です。",
+910: "⚠️ このコードは別の週のものです：{key}",
+911: "🏁 友だちのスコアを超えました！",
 };
 
 // ======================================================================
@@ -11253,6 +11397,12 @@ I18N_DATA.ko = {
 903: "수집가",
 904: "컬렉션의 모든 카드를 찾기",
 905: "⏳ 다음 도전까지 {t}",
+906: "🆚 친구: {score}점 (스테이지 {level})",
+907: "{n}점 앞서 있습니다",
+908: "{n}점 뒤져 있습니다",
+909: "⚠️ 잘못된 결과 코드입니다.",
+910: "⚠️ 이 코드는 다른 주의 것입니다: {key}",
+911: "🏁 친구의 점수를 넘었습니다!",
 };
 
 // ======================================================================
@@ -12085,6 +12235,7 @@ function addScore(n) {
   state.score += Math.round(n * pactScoreMul() * (state.diffScoreMul ?? 1));   // mod puan çarpanı
   const rk = recordKey();
   if (rk === "klasik" && state.score > state.high) store.set("bb_highscore", (state.high = state.score));
+  weeklyPass();
   // Rekoru ilk geçtiğin an duyurulur (callout değil: combo/bölüm yazılarını ezmesin)
   if (rk && !state.recordShown && state.startHigh > 0 && state.score > state.startHigh) {
     state.recordShown = true;
@@ -17557,7 +17708,8 @@ renderGhost();
 // 26. HAFTALIK KAOS TOHUMU: her hafta aynı tohumla klasik koşu.
 //     Oyun içi rastgelelik tohumlanır; skorlar aynı koşullarda karşılaştırılır.
 // ======================================================================
-const weekly = { active: false, starting: false, finished: false, key: "", seed: 0, best: 0, last: null, attempts: 0, level: 1, seq: {} };
+const weekly = { active: false, starting: false, finished: false, key: "", seed: 0, best: 0, bestLevel: 1, last: null, attempts: 0, level: 1, seq: {},
+                 rival: null, passed: false };      // rival: arkadaşın bu haftaki sonucu { score, level }
 const weekPad = n => String(n).padStart(2, "0");
 function weekKey(d = new Date()) {
   const x = new Date(d);
@@ -17591,9 +17743,11 @@ function loadWeekly() {
     weekly.best = Math.max(0, Math.round(+v.best) || 0);
     weekly.attempts = Math.max(0, Math.round(+v.attempts) || 0);
     weekly.last = v.last && Number.isFinite(+v.last.score) ? v.last : null;
-  } else { weekly.best = 0; weekly.attempts = 0; weekly.last = null; }
+    weekly.bestLevel = Math.max(1, Math.round(+v.bestLevel) || (weekly.last && Math.round(+weekly.last.level)) || 1);
+    weekly.rival = v.rival && Number.isInteger(v.rival.score) && Number.isInteger(v.rival.level) ? v.rival : null;
+  } else { weekly.best = 0; weekly.bestLevel = 1; weekly.attempts = 0; weekly.last = weekly.rival = null; }
 }
-const saveWeekly = () => store.set("bb_weekly", { key: weekly.key, best: weekly.best, last: weekly.last, attempts: weekly.attempts });
+const saveWeekly = () => store.set("bb_weekly", { key: weekly.key, best: weekly.best, bestLevel: weekly.bestLevel, rival: weekly.rival, last: weekly.last, attempts: weekly.attempts });
 liveLoad("bb_weekly", loadWeekly);
 
 function startWeekly() {
@@ -17602,6 +17756,7 @@ function startWeekly() {
   if (weekly.key !== wk.key) loadWeekly();        // sayfa açıkken hafta değişti: rekor ve deneme sayısı yeni haftanındır
   weekly.active = true; weekly.finished = false; weekly.starting = true; weekly.last = null;
   weekly.attempts++;
+  weekly.passed = !weekly.rival || weekly.best > weekly.rival.score;     // zaten geçilmişse yeniden duyurulmaz
   saveWeekly();
   gameRandom = seeded(wk.seed);       // oyun içi rastgelelik: aynı tohum = aynı koşu
   closePanels();
@@ -17615,7 +17770,7 @@ function startWeekly() {
 }
 function weeklyScore() {
   weekly.last = { score: state.score, level: state.level, date: Date.now() };
-  weekly.best = Math.max(weekly.best, state.score);
+  if (state.score > weekly.best) { weekly.best = state.score; weekly.bestLevel = state.level; }
   saveWeekly();
 }
 function finishWeekly() {
@@ -17630,24 +17785,55 @@ function stopWeekly() {
   weekly.active = false; weekly.finished = false; weekly.starting = false;
   gameRandom = Math.random;
 }
-const weeklyCode = () => "BBW1:" + weekly.key + ":" + (weekly.last ? weekly.last.score : 0) + ":" + (weekly.last ? weekly.last.level : 0);
+// Haftanın en iyi sonucu paylaşılır (son deneme kötü geçmiş olabilir)
+const weeklyCode = () => "BBW1:" + weekly.key + ":" + weekly.best + ":" + weekly.bestLevel;
+// Arkadaşın sonuç kodu: bu haftanınsa saklanır, kartta ve koşuda onunla yarışılır. Hata varsa mesajı döner
+function importWeekly(code) {
+  const m = /^BBW1:(\d{4}-\d{2}-\d{2}):(\d{1,12}):(\d{1,5})$/.exec(String(code || "").trim());
+  if (!m || !(+m[2] > 0 && +m[3] > 0)) return tr("⚠️ Geçersiz sonuç kodu.");
+  if (!weekly.active && weekly.key !== weekKey()) loadWeekly();
+  if (m[1] !== weekly.key) return tr("⚠️ Bu kod başka bir haftaya ait: {key}", { key: m[1] });
+  weekly.rival = { score: +m[2], level: +m[3] };
+  weekly.passed = Math.max(weekly.best, weekly.active ? state.score : 0) > weekly.rival.score;
+  saveWeekly();
+  renderWeekly();
+  return "";
+}
+function weeklyRivalText() {
+  const v = weekly.rival, d = v && weekly.best ? weekly.best - v.score : 0;      // henüz oynanmadıysa fark yazılmaz
+  if (!v) return "";
+  return tr("🆚 Arkadaşın: {score} puan (bölüm {level})", { score: fmtNum(v.score), level: v.level }) +
+         (d ? " · " + (d > 0 ? tr("{n} puan öndesin", { n: fmtNum(d) }) : tr("{n} puan geridesin", { n: fmtNum(-d) })) : "");
+}
+// Koşu sırasında arkadaşın skoru geçilince bir kez duyurulur (addScore çağırır)
+function weeklyPass() {
+  if (!weekly.active || weekly.finished || weekly.passed || !weekly.rival || state.score <= weekly.rival.score) return;
+  weekly.passed = true;
+  toast(tr("🏁 Arkadaşının skorunu geçtin!"), fmtNum(state.score) + " > " + fmtNum(weekly.rival.score), "#06d6a0");
+  sfx("achieve");
+}
 
 const weeklyCard = $("weekly-card"), weeklyCodeBox = $("weekly-codebox");
 function renderWeekly() {
   if (!weeklyCard) return;
   const wk = weekSeed();
   if (!weekly.active && weekly.key !== wk.key) loadWeekly();
-  const last = weekly.last ? " · " + tr("son {score} puan (bölüm {level})", { score: weekly.last.score, level: weekly.last.level }) : "";
+  const last = weekly.last ? " · " + tr("son {score} puan (bölüm {level})", { score: fmtNum(weekly.last.score), level: weekly.last.level }) : "";
   weeklyCard.replaceChildren(
     el("strong", { textContent: tr("Tohum: {key}", { key: wk.key }) }),
-    el("span", { textContent: tr("Aynı bölümler, aynı kapsül sırası · en iyi {best} · deneme {n}", { best: weekly.best, n: weekly.attempts }) + last }),
+    el("span", { textContent: tr("Aynı bölümler, aynı kapsül sırası · en iyi {best} · deneme {n}", { best: fmtNum(weekly.best), n: weekly.attempts }) + last }),
+    weekly.rival ? el("span", { textContent: weeklyRivalText() }) : "",
   );
   const btn = $("weekly-start");
   if (btn) { btn.disabled = weekly.active; btn.textContent = weekly.active ? tr("🗓 Koşu sürüyor...") : tr("🗓 Bu haftanın tohumunu oyna"); }
 }
 onClick("weekly-start", startWeekly);
+onClick("weekly-import", () => {
+  const err = $("weekly-msg").textContent = importWeekly(weeklyCodeBox.value);
+  if (!err) { weeklyCodeBox.value = ""; announce(weeklyRivalText()); }      // sonuç hemen üstteki kartta
+});
 onClick("weekly-code", () => {
-  if (!weekly.last) { $("weekly-msg").textContent = tr("⚠️ Önce haftalık bir koşu tamamla."); return; }
+  if (!weekly.best) { $("weekly-msg").textContent = tr("⚠️ Önce haftalık bir koşu tamamla."); return; }
   const code = weeklyCode();
   weeklyCodeBox.value = code;
   weeklyCodeBox.select();
