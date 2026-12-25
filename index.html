@@ -12418,6 +12418,8 @@ function levelCleared() {
   addScore(500);
   if (run.campaign) campaignStars();       // KAMPANYA: yıldızlar hesaplanır ve kaydedilir
   spawnConfetti(W / 2, H / 2 - 40, 46);    // cila: konfeti yağmuru
+  for (const id of activeCurses()) survivedCurse(id);      // lanet altında bölüm bitirmek de atlatmaktır
+  state.curses = {};
   directorLevelEnd();
   state.mode = "levelclear";
   state.clearAt = state.time + 1.8;
@@ -18459,7 +18461,7 @@ onClick("campaign-open", () => togglePanel(campaignPanel, renderCampaignUI));
 //     Ayrıca oyuncu zorlanınca "nefes" ve ara ara "gösteri" anları yaratır.
 // ======================================================================
 const director = { challenge: null, story: [], tick: 0, lastMercy: -99, lastSpectacle: -99, completed: 0 };
-const directorEnabled = () => (battle.active && battle.online) || (settings.director !== "kapali" && !weekly.active);   // çevrim içi maçta görev puanı herkese açık
+const directorEnabled = () => (battle.active && battle.online) || run.daily || (settings.director !== "kapali" && !weekly.active);   // çevrim içi maçta ve günlük koşuda görev puanı herkese açık
 function resetDirectorRun() {
   Object.assign(director, { challenge: null, story: [], tick: 0, lastMercy: -99, lastSpectacle: -99, completed: 0 });
 }
@@ -18510,14 +18512,14 @@ function directorProgress(c) {
   if (c.id === "boss") return [c.done ? c.target : Math.floor(Math.min(c.target, state.time - c.startTime)), c.target];
   return [0, 0];
 }
-function completeDirectorChallenge() {
+function completeDirectorChallenge(atEnd) {      // atEnd: bölüm bitti, kapsül düşse de yakalanamaz
   const c = director.challenge;
   if (!c || c.done) return false;
   c.done = true;
   director.completed++;
   director.story.push(tr("{x} — TAMAM", { x: c.text }));
   addScore(c.reward);
-  if (c.id !== "noLose") dropPowerupAt(paddle.x + paddle.w / 2, paddle.y - 150, true);
+  if (!atEnd) dropPowerupAt(paddle.x + paddle.w / 2, paddle.y - 150, true);
   callout(tr("🎬 {x} TAMAM! +{n}", { x: c.text, n: c.reward }), "#ffd166");
   sfx("level");
   track("director");
@@ -18531,9 +18533,12 @@ function failDirectorChallenge() {
 function directorLevelEnd() {
   const c = director.challenge;
   if (!c || c.done) return;
-  if (c.id === "noLose" && run.lifeLost === c.startLifeLost) { completeDirectorChallenge(); return; }
-  if (c.id === "boss" && state.boss && state.boss.dead && state.time - c.startTime <= c.target) { completeDirectorChallenge(); return; }
-  failDirectorChallenge();
+  c.maxCombo = Math.max(c.maxCombo, state.combo);
+  const [v, target] = directorProgress(c);        // hedefe tam son tuğlayla varılmış olabilir: updateDirector bunu göremez
+  const ok = c.id === "noLose" ? run.lifeLost === c.startLifeLost
+    : c.id === "boss" ? !!state.boss && state.boss.dead && state.time - c.startTime <= c.target
+    : target > 0 && v >= target;
+  if (ok) completeDirectorChallenge(true); else failDirectorChallenge();
 }
 function updateDirector(dt) {
   if (!directorEnabled()) return;
