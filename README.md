@@ -260,6 +260,7 @@ Kendi bölümünü çiz, test et ve arkadaşınla paylaş.
 - **⚙️ Ayarlar → Renk körü dostu:** tuğla renkleri renk körlüğünde de ayırt edilen bir palete geçer ve her tuğlada kalan vuruş noktacıkları çıkar.
 - **⚙️ Ayarlar → Parlama ve yanıp sönme: Azaltılmış:** müzik flaşı kapanır, hızlı yanıp sönmeler durur (ışığa duyarlıysan bunu seç).
 - **⚙️ Ayarlar → Grafik kalitesi:** Otomatik (oyun takılırsa kendiliğinden düşük kaliteye geçer), Yüksek ya da Düşük (yavaş cihaz). 300 topluk fırtına artık eskisinin yaklaşık iki katı hızlı çiziliyor.
+- **⚙️ Ayarlar → Oyun hızı:** Normal / Biraz yavaş (×0,85) / Yavaş (×0,7) / Çok yavaş (×0,55). Top, boss, kapsül ve lanetler yavaşlar, raket yavaşlamaz; oyunun ortasında da değişir. Puan aynı oranda azalır (üstte 🐢 etiketi), o bölümün en iyi süresi ve Boss Koşusu süresi yazılmaz. Günlük, haftalık ve kapışmada herkes aynı hızda oynar.
 - **⚙️ Ayarlar → Raket hızı:** Yavaş (×0,7) / Normal / Hızlı (×1,35) / Çok hızlı (×1,75). Klavye, oyun kolu ve dokunmatik "Kaydırarak" için geçerlidir; fare ve "Parmağı izler" raketi zaten doğrudan konuma götürür.
 - **⚙️ Ayarlar → Dokunmatik: Kaydırarak:** telefonda raket parmağın altına zıplamaz, parmağın kaydığı kadar gider; ekranın her yerinden oynarsın, parmak raketi örtmez.
 - **⚙️ Ayarlar → Titreşim:** patlama, can kaybı ve boss anlarında telefon (tarayıcı destekliyorsa) ya da oyun kolu titrer; sistemde "hareketi azalt" açıksa varsayılan kapalıdır.
