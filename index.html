@@ -19241,6 +19241,20 @@ function edPaint(cell, erase) {
   edSet(r, c, ch);
   renderEditor();
 }
+// Bağlantıyla gelen bölüm: #bbl=... → editöre yükle ve paneli aç (yarıda kalan çizim "Geri al" ile döner)
+function openSharedLevel() {
+  if (!/^#bbl=/.test(location.hash)) return;
+  const link = location.hash;
+  try { history.replaceState(null, "", location.href.split("#")[0]); } catch (e) {}
+  edPushUndo(true);
+  if (!importEditorLevel(link)) {
+    editor.undo.pop();
+    toast(tr("⚠️ Geçersiz bölüm kodu."), "", "#ff4d6d");
+    return;
+  }
+  if (!(battle.active && battle.online)) openEditor();      // çevrim içi maç durmaz: bölüm editörde bekler
+  edMsg.textContent = tr("🔗 Paylaşılan bölüm yüklendi — ▶ Test et ile oyna.");
+}
 function setupEditor() {
   setupPanel(edPanel, tr("✏️ Bölüm Editörü"));
   $("ed-palette").replaceChildren(...ED_PALETTE.map(([ch, name]) => {
@@ -19344,14 +19358,8 @@ function setupEditor() {
   if (d) { edLoad(d); editor.own = String(draft.o || ""); }   // kaydedilmemiş çizim sayfa kapansa da kalır
   renderEditor();
 
-  // Bağlantıyla gelen bölüm: #bbl=... → editöre yükle ve paneli aç
-  edPushUndo(true);
-  if (!(/#bbl=/.test(location.hash) && importEditorLevel(location.hash))) editor.undo.pop();
-  else {
-    try { history.replaceState(null, "", location.href.split("#")[0]); } catch (e) {}
-    openEditor();
-    edMsg.textContent = tr("🔗 Paylaşılan bölüm yüklendi — ▶ Test et ile oyna.");
-  }
+  openSharedLevel();
+  window.addEventListener("hashchange", openSharedLevel);   // oyun zaten açıkken aynı sekmede açılan bağlantı sayfayı yenilemez
 }
 setupEditor();
 
