@@ -16277,7 +16277,7 @@ function updateLastBlow(dt) {
   const healer = left.find(b => b.healer), t = healer || (bo ? null : left.reduce((a, b) => (b.y > a.y ? b : a)));
   const cx = !t ? bo.x + bo.w / 2 : t.x + BRICK.w / 2, cy = !t ? bo.y + bo.h / 2 : t.y + BRICK.h / 2;
   addBolt(cx, 0, cx, cy);
-  callout(tr("SON DARBE!"), "#c77dff");
+  if (!sealed) callout(tr("SON DARBE!"), "#c77dff");       // duvarın çoğu dururken "son" demesin: yıldırım yeter
   sfx("zap");
   addShake(3);
   if (!t) hitBoss(SEALED_BOSS_DMG, cx, cy); else damageBrick(t, healer || stalled ? t.hp : 1, 0, "laser");
@@ -16933,7 +16933,7 @@ function pxBeam() {                          // Kamehameha: Goku'nun ellerinden 
 
 function buildPixelWall(on, tour = 0) {
   pxWall.tour = on ? tour : 0;
-  Object.assign(pxWall, { sfxAt: -1, enterSfxAt: -1, clankAt: -1, giftWait: 0, active: !!on, mode: on || null, burns: [], cubes: [], dirty: [], pend: 0, pend2: [0, 0], flushAt: 0, statAcc: 0, entered: false, chained: false,
+  Object.assign(pxWall, { sfxAt: -1, enterSfxAt: -1, clankAt: -1, giftWait: 0, dry: 0, dryLeft: -1, active: !!on, mode: on || null, burns: [], cubes: [], dirty: [], pend: 0, pend2: [0, 0], flushAt: 0, statAcc: 0, entered: false, chained: false,
                           finale: false, storm: false, maxed: false, won: false, peak: 1,
                           zones: null, juice: !!PX_SKIN[on], foes: [], foeSpawns: 0, foeTimer: 0, ki: 0, beam: null });
   paddle.h = (PX_SKIN[on] || {}).padH || PADDLE_H;     // Labirent'te ince raket
@@ -17437,11 +17437,31 @@ function pxGift(dt) {
   addFloater(q.hx, q.hy - 14, cubeLabel(q), cubeColor(q));
 }
 
+// Toplar boşalmış çelik tünellerde sekip hiçbir şey kırmıyorsa (Labirent'te 9 topla 47-82 sn sürebiliyordu)
+// yıldırım kalan en alttaki parçayı patlatır; tuğla bölümlerindeki STALLED_AFTER kuralının karşılığı
+const PX_DRY_AFTER = 12, PX_DRY_REPEAT = 6, PX_DRY_R = 40;
+function pxDry(dt) {
+  const P = pxWall;
+  if (P.left !== P.dryLeft) { P.dryLeft = P.left; P.dry = 0; return; }
+  if (state.mode !== "playing" || P.left <= 0 || P.burns.length || (P.dry += dt) < PX_DRY_AFTER) return;
+  const i = P.grid.lastIndexOf(PX_BLUE);
+  if (i < 0) return;
+  const x = PX.x + (i % P.cols + 0.5) * P.s, y = PX.y + (((i / P.cols) | 0) + 0.5) * P.s;
+  addBolt(x, 0, x, y);
+  pxSwallow(x, y, PX_DRY_R);
+  addShock(x, y, "#c77dff");
+  sfx("zap");
+  addShake(3);
+  P.dryLeft = P.left;
+  P.dry = PX_DRY_AFTER - PX_DRY_REPEAT;
+}
+
 function pxUpdate(dt) {
   const P = pxWall;
   if (!P.active) return;
   if (pxHasFoes()) pxFoes(dt);
   pxGift(dt);
+  pxDry(dt);
   if (P.mode === "ejder") pxKi();
   if (P.burns.length) {                               // zincir cephesi ilerler
     const due = [];
