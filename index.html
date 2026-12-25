@@ -16478,9 +16478,11 @@ function touchDown(e) {
   e.preventDefault();
   lastInputTouch = true;
   lastInputPad = false;
-  touchX = e.touches[0].clientX;
-  if (tryMenuModeClick(touchX, e.touches[0].clientY)) return;   // menü hapları dokunmatikte de seçilebilsin
-  if (settings.touch !== "goreli") pointerAim(touchX);
+  // Raketi ilk parmak yönetir; düğmeye yeni değen parmak basar (raketi sürüklerken öbür elle ⏸)
+  const tap = e.changedTouches[0], first = e.touches.length === 1;
+  if (first) touchX = tap.clientX;
+  if (tryMenuModeClick(tap.clientX, tap.clientY)) return;   // menü hapları dokunmatikte de seçilebilsin
+  if (first && settings.touch !== "goreli") pointerAim(touchX);
   userAction();
 }
 function touchDrag(e) {
@@ -16497,7 +16499,7 @@ document.addEventListener("touchstart", e => {
   if (document.body.classList.contains("zonehint")) { store.set("bb_zone", 1); document.body.classList.remove("zonehint"); }   // öğrendi
 }, { passive: false });
 document.addEventListener("touchmove", e => { if (inTouchZone(e)) touchDrag(e); }, { passive: false });
-document.addEventListener("touchend", e => { if (!e.touches.length) touchX = null; });
+document.addEventListener("touchend", e => { touchX = e.touches.length ? e.touches[0].clientX : null; });   // kalan parmak sürdürür, raket sıçramaz
 let touchFocus = false, touchBig = false;
 $("touchhint").textContent = "👆 " + tr("Raketi buradan da sürükleyebilirsin");
 function updateTouchFocus() {   // her karede; sınıf yalnızca durum değişince yazılır
