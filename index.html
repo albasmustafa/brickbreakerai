@@ -14013,13 +14013,38 @@ function serveBall() {
   showPactOffer();                            // bölüm başında risk/ödül seçenekleri
 }
 // Yapışık topu fırlat: raketteki konumuna göre açı (servis topu ortada: rastgele ±25°)
+const stuckAngle = b => clamp(b.stuckOff / (paddle.w / 2), -1, 1) * (Math.PI / 3);
 function releaseBall(b) {
   b.stuck = false;
   b.usefulAt = state.time;
-  const ang = b.stuckOff ? clamp(b.stuckOff / (paddle.w / 2), -1, 1) * (Math.PI / 3) : grnd(-0.45, 0.45);
+  const ang = b.stuckOff ? stuckAngle(b) : grnd(-0.45, 0.45);
   b.dx = mag() * Math.sin(ang);
   b.dy = -mag() * Math.cos(ang);
   b.stuckOff = 0;
+}
+// Yapışan topun fırlayınca izleyeceği yol: yan duvardan seker, ilk engelde biter. Yönü bükülen topun yalnız başı bellidir
+function aimPath(b) {
+  const ang = stuckAngle(b), r = b.r, wl = state.inset + r, wr = W - state.inset - r, bo = state.boss, pts = [];
+  const bends = holes.length || curseOn("ruzgar") || curseOn("agir") || curseOn("zikzik");
+  const inBox = (o, w, h) => x > o.x - r && x < o.x + w + r && y > o.y - r && y < o.y + h + r;
+  const pxAt = (px, py) => {
+    const c = Math.floor((px - PX.x) / pxWall.s), q = Math.floor((py - PX.y) / pxWall.s);
+    return c >= 0 && c < pxWall.cols && q >= 0 && pxSolid(pxWall.grid[q * pxWall.cols + c]);
+  };
+  let x = b.x, y = b.y, vx = Math.sin(ang) * 6;
+  const vy = -Math.cos(ang) * 6;
+  for (let i = 1; i <= (bends ? 30 : 260) && y > r; i++) {
+    x += vx; y += vy;
+    if (i % 4 === 0) pts.push([x, y]);
+    if (x < wl || x > wr) {
+      if (zoneAt(x < wl ? "L" : "R", y)) break;       // tampon ya da portal: sonrası kestirilmez
+      vx = -vx; x = clamp(x, wl, wr);
+    }
+    const brick = bricks.find(o => !o.dead && inBox(o, BRICK.w, BRICK.h));
+    if (brick || (bo && !bo.dead && inBox(bo, bo.w, bo.h)) || obstacles.some(o => inBox(o, o.w, o.h)) ||
+        (pxWall.active && (pxAt(x, y - r) || pxAt(x - r, y) || pxAt(x + r, y)))) return { pts, end: [x, y], brick };
+  }
+  return { pts, end: null };
 }
 // Yapışıkken yakalanan ÇOKLU kapsülü boşa gitmez: fırlatınca çoğalır
 function releasePendingMulti() {
@@ -14452,30 +14477,41 @@ const POWERS = {
   C: { label: tr("LANET"),  color: "#5a189a", w: 5, bad: true, sound: "bad", fx: () => curseFromCapsule() },
   B: { label: tr("BOMBA"),  color: "#ff9f1c", w: 6, sound: "power", fx: () => bombBlast() },
 };
+// Kırılabilir rastgele bir hedefin ortası: tuğla ya da piksel duvarın bir hücresi (BOMBA, DELİK)
+function randomTarget() {
+  if (pxWall.active) {
+    const solid = [];
+    for (let i = 0; i < pxWall.grid.length; i++) if (pxWall.grid[i] === PX_BLUE) solid.push(i);
+    if (!solid.length) return null;
+    const t = solid[(gameRandom() * solid.length) | 0];
+    return { x: PX.x + (t % pxWall.cols + 0.5) * pxWall.s, y: PX.y + (((t / pxWall.cols) | 0) + 0.5) * pxWall.s };
+  }
+  const alive = bricks.filter(b => !b.dead && !b.unbreakable);
+  if (!alive.length) return null;
+  const b = alive[(gameRandom() * alive.length) | 0];
+  return { x: b.x + BRICK.w / 2, y: b.y + BRICK.h / 2, brick: b };
+}
 // BOMBA kapsülü: rastgele bir hedefin çevresini anında patlatır (piksel duvarda 52 px yarıçaplı daire)
 function bombBlast() {
   addShake(5);
   sfx("boom");
+  const t = randomTarget();
   if (pxWall.active) {
-    const solid = [];
-    for (let i = 0; i < pxWall.grid.length; i++) if (pxWall.grid[i] === PX_BLUE) solid.push(i);
-    if (!solid.length) return;
-    const t = solid[(gameRandom() * solid.length) | 0], x = PX.x + (t % pxWall.cols + 0.5) * pxWall.s, y = PX.y + (((t / pxWall.cols) | 0) + 0.5) * pxWall.s;
+    if (!t) return;
+    const { x, y } = t;
     pxSwallow(x, y, 52);
     addShock(x, y, "#ff9f1c");
     spawnParticles(x - 30, y - 30, "#ff9f1c", 24, 60, 60);
     checkLevelDone();
     return;
   }
-  const alive = bricks.filter(b => !b.dead && !b.unbreakable);
-  if (!alive.length) {          // tuğla kalmadıysa bomba boss'ta patlar
+  if (!t) {                     // tuğla kalmadıysa bomba boss'ta patlar
     const bo = state.boss;
     if (bo && !bo.dead) hitBoss(4, bo.x + bo.w / 2, bo.y + bo.h);
     return;
   }
-  const t = alive[(gameRandom() * alive.length) | 0];
-  destroyBrick(t);
-  explode(t);
+  destroyBrick(t.brick);
+  explode(t.brick);
   checkLevelDone();             // bomba son tuğlayı kırdıysa bölüm biter (yoksa oyun kilitlenirdi)
 }
 // Can doluyken +CAN, lanetler (ayardan ya da SESSİZ GECE paktıyla) kapalıyken LANET düşmez
@@ -14784,7 +14820,7 @@ function paddleHit(b) {
   spawnParticles(b.x, paddle.y, T().pad, 6, 24, 8);
   if (fxOn("magnet")) {
     // Mıknatıs: top rakete yapışır, tık/boşlukla (ya da 2.5 sn sonra) kalkar
-    Object.assign(b, { stuck: true, stuckOff: b.x - (paddle.x + paddle.w / 2), caughtAt: state.time, spin: 0, boost: 1, y: paddle.y - b.r - 1 });
+    Object.assign(b, { stuck: true, stuckOff: b.x - (paddle.x + paddle.w / 2) || 0.01, caughtAt: state.time, spin: 0, boost: 1, y: paddle.y - b.r - 1 });
     return;
   }
   const ang = t * (Math.PI / 3), m = mag();
@@ -15016,12 +15052,16 @@ function updateLasers(dt) {
 }
 
 // --- Kara delik: 7 sn topları büker, sonunda çöküp çevresini yutar ---
+// Rastgele bir hedefin hemen altında açılır: sönerken çevresini yutar, boşlukta açılırsa hiçbir işe yaramaz
 function spawnHole() {
   if (holes.length >= 2) holes.shift();
-  holes.push({ x: grnd(140, W - 140), y: grnd(230, 380), life: 7, rot: 0 });
+  const t = randomTarget(), bo = state.boss;
+  const [x, y] = t ? [t.x, t.y + HOLE_BELOW] : bo && !bo.dead ? [bo.x + bo.w / 2, bo.y + bo.h + 50] : [grnd(140, W - 140), grnd(230, 380)];
+  holes.push({ x: clamp(x, 60, W - 60), y: clamp(y, 110, 380), life: 7, rot: 0 });
   sfx("hole");
   addShake(4);
 }
+const HOLE_BELOW = 45;
 function updateHoles(dt) {
   for (const h of holes) { h.rot += dt * 3; if ((h.life -= dt) <= 0) collapseHole(h); }
   holes = holes.filter(h => h.life > 0);
@@ -17211,6 +17251,26 @@ function drawPaddle() {
     ctx.globalAlpha = 1;
   }
 }
+// YAPIŞ: noktalı çizgi topun nereye gideceğini gösterir, oyuncu raketi kaydırıp nişan alır
+function drawAim() {
+  if (state.mode !== "playing" && state.mode !== "paused") return;
+  const held = balls.filter(b => b.stuck && b.caughtAt).slice(0, 4);
+  if (!held.length) return;
+  const col = ink(POWERS.Y.color);
+  for (const b of held) {
+    const { pts, end } = aimPath(b);
+    pts.forEach(([x, y], i) => { ctx.globalAlpha = 1 - 0.45 * i / pts.length; circle(x, y, smallUi ? 4.2 : 2.9, col); });
+    ctx.globalAlpha = 0.9;
+    if (end) {
+      ctx.strokeStyle = col;
+      ctx.lineWidth = smallUi ? 4 : 2.5;
+      ctx.beginPath();
+      ctx.arc(end[0], end[1], b.r + 3, 0, TAU);
+      ctx.stroke();
+    }
+  }
+  ctx.globalAlpha = 1;
+}
 function drawBalls() {
   const fire = isFire(), ballCol = fire ? "#ff6b35" : pxSkin() ? pxSkin().ball : T().ball, rainbow = settings.trail === "gokkusagi";
   const crowd = balls.length > 40 || lowGfx();          // top fırtınası / düşük kalite: iz, hale ve gölge çizilmez
@@ -17846,7 +17906,7 @@ function draw() {
   const feverHue = (state.time * (calmFx() ? 30 : 300)) % 360;   // parlama azaltılınca renkler yavaş döner
   if (isFever()) { ctx.fillStyle = `hsla(${feverHue},90%,55%,0.10)`; ctx.fillRect(0, 0, W, H); }   // ÇILGIN MOD tonu
 
-  drawStars(); drawZones(); drawHoles(); drawMusicBack(); drawPixelWall(); drawTwinLinks(); drawBricks(); drawBallLight(); drawShocks(); drawGlints(); drawBoss();
+  drawStars(); drawZones(); drawMusicBack(); drawPixelWall(); drawTwinLinks(); drawBricks(); drawHoles(); drawBallLight(); drawShocks(); drawGlints(); drawBoss();
   drawPowerups(); drawObstacles(); drawUfo(); drawWallPanels();
   for (const p of particles) { ctx.globalAlpha = clamp(p.life * 2.5, 0, 1); ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.size, p.size); }
   for (const f of fragments) {  // dönen tuğla parçaları
@@ -17859,7 +17919,7 @@ function draw() {
     ctx.restore();
   }
   ctx.globalAlpha = 1;
-  drawBolts(); drawMusicMid(); drawLasersAndBullets(); drawGhost(); drawCr7(); drawPaddle(); drawBalls();
+  drawBolts(); drawMusicMid(); drawLasersAndBullets(); drawGhost(); drawCr7(); drawPaddle(); drawAim(); drawBalls();
   ctx.font = "bold 14px monospace";   // skor yazıları: kenarlıklı, büyüyerek belirir
   ctx.textAlign = "center";
   ctx.lineWidth = 3;
