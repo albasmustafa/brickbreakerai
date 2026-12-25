@@ -233,6 +233,7 @@ body.focus.zonehint #touchhint { display: block; }
 #toasts.play.sm.boss { left: auto; right: 1%; width: 38%; }
 #toasts.play.sm .toast { padding: 2px 6px; }
 #toasts.play.sm .toast span { display: none; }
+#toasts.play.sm .toast strong { font-size: 10px; letter-spacing: -0.2px; }
 .toast {
   display: flex; flex-direction: column; gap: 2px; padding: 8px 16px; text-align: center; font-size: 13px;
   background: var(--panel); border: 1px solid var(--c); border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 18px -6px var(--c); animation: toast 2.6s forwards;
@@ -15984,7 +15985,7 @@ function drawPixelWall() {
     ctx.fillStyle = `rgba(76,201,240,${0.05 + 0.03 * Math.sin(state.time * 5)})`;
     ctx.fillRect(0, 0, W, H);
   }
-  if (balls.length > 1) text("● " + tr("{n} TOP", { n: balls.length }), 20, pactNames() ? H - 30 : H - 12, "bold 12px monospace", balls.length >= STORM_AT ? "#4cc9f0" : T().dim, "left");
+  if (balls.length > 1) text("● " + tr("{n} TOP", { n: balls.length }), 20, pactNames() ? H - (smallUi ? 42 : 30) : H - 12, smallUi ? "bold 18px monospace" : "bold 12px monospace", balls.length >= STORM_AT ? "#4cc9f0" : T().dim, "left");
 }
 function drawPixelWin() {
   const t = (performance.now() - pxWall.wonAt) / 1000;
@@ -18836,7 +18837,7 @@ function checkAchievements(m) {
   if (run.practice) return;
   for (const a of ACHIEVEMENTS) if (!career.ach[a.id] && a.test(career.stats, m)) {
     career.ach[a.id] = Date.now();
-    toast(a.icon + " " + tr("Başarım: {name}", { name: a.name }), a.desc);
+    toast(smallUi ? "🏅 " + a.name : a.icon + " " + tr("Başarım: {name}", { name: a.name }), a.desc);   // telefonda "Başarım:" adı kestiriyordu
     sfx("achieve");
     saveCareer();
   }
@@ -19153,7 +19154,7 @@ function codexBump(id) {
   if (after > before || rec.count === 1) {
     saveCodex();
     if (card.type === "power" && rec.count === 1) powerHint = { text: card.icon + " " + card.name + ": " + card.desc, bad: !!POWERS[card.key].bad, until: state.time + 4 };
-    else if (after > before) toast("📖 " + tr("{name} · SEVİYE {n}", { name: card.name, n: after }), "", "#c77dff");
+    else if (after > before) toast(smallUi ? "📖 ★" + after + " " + card.name : "📖 " + tr("{name} · SEVİYE {n}", { name: card.name, n: after }), "", "#c77dff");
     else addFloater(W / 2, 132, "📖 " + tr("YENİ KART: {name}", { name: card.name }), "#c77dff");
   }
 }

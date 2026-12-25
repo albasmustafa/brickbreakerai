@@ -326,7 +326,7 @@ Efektler: yıldız alanı, tuğlaların bölüm başında satır satır belirmes
 - **HUD:** skor/rekor (skor sayacı gerçeğe doğru tık tık işleyerek artar), combo hapı (combo arttığı an zıplar), kalan süresini çubukla gösteren efekt hapları, bölüm rozeti (boss bölümünde degrade can çubuğu), çizilmiş kalpler (tek can kalınca nabız atar). Oyun sırasında rekorunu ilk geçtiğin an 🏆 duyurusu düşer ve ses çalar.
 - **Top ve raket** zemine gölge düşürür; daire top parlak küre gibi çizilir. Kapsüller parlak hap görünümünde, hafifçe süzülür.
 - **Ekranlar:** menü, duraklatma, bölüm sonu ve oyun sonu degrade başlıklı kartlarda; her ekran değişiminde kart büyüyerek belirir. Menüdeki gösterge gerçek tuğla görselleriyle çizilir. Skor yazıları kenarlıklı ve büyüyerek belirir; her bölüm "BÖLÜM N" duyurusuyla başlar.
-- **Bildirimler** oyun sürerken bölüm rozetiyle kalpler arasında küçük durur, tuğlaları örtmez. Bölüm sonu kartı süreyi, bölümün en iyi combosunu ve kalan canı gösterir.
+- **Bildirimler** oyun sürerken bölüm rozetiyle kalpler arasında küçük durur, tuğlaları örtmez; telefonda kısalır ("🏅 İlk Tuğla", "📖 ★3 Karanlık") ki ad kesilmesin. Bölüm sonu kartı süreyi, bölümün en iyi combosunu ve kalan canı gösterir.
 - **Telefon görünümü:** tuval 520 px'ten darsa menü sadeleşip büyür (büyük mod ve "Yeni oyun" hapları); skor, kalpler, ipuçları ve kartlar da okunur boyda çizilir.
 - **HiDPI:** tuval ekranın piksel yoğunluğunda (en çok 2×) çizilir, yüksek çözünürlüklü ekranlarda bulanıklaşmaz.
 - **Okunur yazılar:** temanın soluk, vurgu ya da rozet rengi zeminde kaybolacaksa (açık temalar, Gameboy) skor, menü, kart ve panel yazıları okunana dek kendiliğinden koyulaşır ya da açılır (en az 4:1); temanın renkleri değişmez.
