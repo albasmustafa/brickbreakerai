@@ -11546,7 +11546,8 @@ const validTheme = t => !!t && typeof t.name === "string" && THEME_KEYS.every(k 
 // Kimlikler: hazır "p…", kayıtlı "c…", rastgele "r<tohum>", kaydedilmemiş düzenleme "e"
 let customThemes = [];
 liveLoad("bb_custom_themes", () => { const c = store.get("bb_custom_themes", []); customThemes = Array.isArray(c) ? c.filter(validTheme).slice(0, MAX_CUSTOM_THEMES) : []; });
-let homeTheme = null;           // kampanya misafir tema gösterirken oyuncunun kendi teması
+let homeTheme = null;           // misafir tema (kampanya dünyası, çalan şarkı) görünürken oyuncunun kendi teması
+let campTheme = null, songSkin = null;
 let theme = (() => {
   const t = store.get("bb_theme_cur", null);
   return validTheme(t) ? t : { ...THEMES[(parseInt(store.get("bb_theme", 0)) || 0) % THEMES.length] }; // eski sürüm: hazır tema sırası
@@ -11569,7 +11570,7 @@ function applyTheme() {
   if (!homeTheme) store.set("bb_theme_cur", t);
 }
 function setTheme(t) {
-  homeTheme = null;             // oyuncu seçti: artık onun teması
+  homeTheme = campTheme = songSkin = null;             // oyuncu seçti: artık onun teması
   showTheme(t);
 }
 function showTheme(t) {
@@ -11578,12 +11579,15 @@ function showTheme(t) {
   refreshThemeButton();
   refreshThemeUI();
 }
-// Kampanya dünyalarının teması misafirdir: kaydedilmez, kampanya bitince oyuncunun kendi teması geri gelir
-function guestTheme(t) {
-  if (!homeTheme) homeTheme = theme;
-  showTheme(t);
+// Kampanya dünyasının ve çalan şarkının teması misafirdir: kaydedilmez, bitince altındaki tema geri gelir (şarkı en üstte)
+function refreshGuests() {
+  const t = songSkin || campTheme;
+  if (t) { if (!homeTheme) homeTheme = theme; showTheme(t); }
+  else if (homeTheme) setTheme(homeTheme);
 }
-const restoreTheme = () => { if (homeTheme) setTheme(homeTheme); };
+function guestTheme(t) { campTheme = t; refreshGuests(); }
+const restoreTheme = () => guestTheme(null);
+function songGuest(t) { songSkin = t; refreshGuests(); }
 // Hazır + kayıtlı temalar arasında sıradakine geç (T tuşu / tema düğmesi)
 function cycleTheme() {
   const all = THEMES.concat(customThemes);
@@ -16173,12 +16177,17 @@ function attachMusic(el, key) {
   setMediaVolume();
   startProfile(key);
 }
+// Ayar açıkken çalan şarkının teması; ayar kapanınca oyuncununki döner. Şarkı daha dinleniyorsa görünen tema kalır
+function applySongTheme() {
+  if (settings.songTheme !== "acik") songGuest(null);
+  else if (music.profile && !music.profile.pending) songGuest(genTheme(music.profile.seed));
+}
 function startProfile(key) {
   Object.assign(music, { key, intervals: [], bpm: 0, beatCount: 0, listen: 0, stats: { bass: 0, mid: 0, high: 0, level: 0, n: 0 } });
   const saved = songProfiles[key];
   if (saved && Array.isArray(saved.fx)) {
     music.profile = { ...saved, pending: false };
-    if (settings.songTheme === "acik") setTheme(genTheme(saved.seed));
+    applySongTheme();
   } else {
     // Karakter belli olana kadar: tohumdan renk + genel efektler + tohuma özel bir imza efekti
     const seed = strHash(key), r = seeded(seed), hue = r() * 360;
@@ -16208,12 +16217,13 @@ function finalizeProfile() {
   const keys = Object.keys(songProfiles);
   if (keys.length > 60) delete songProfiles[keys[0]];
   store.set("bb_song_profiles", songProfiles);
-  if (settings.songTheme === "acik") setTheme(genTheme(p.seed));
+  applySongTheme();
   callout("♪ " + profileName(music.profile).toLocaleUpperCase(LOCALE), hslHex(p.hue, 85, 65));
   updateMusicInfo(true);
 }
 function detachMusic() {
   Object.assign(music, { on: false, profile: null, key: null, rings: [], beams: [], sparks: [] });
+  songGuest(null);
   updateMusicInfo(true);
 }
 // BPM: vuruş aralıklarının ortancası, 70–180 aralığına katlanır
@@ -16637,6 +16647,7 @@ buildRows(settingsPanel, SETTING_ROWS, settings, row => {
   saveSettings();
   if (row.key === "fxVol") applyFxVolume();
   if (row.key === "bgFx") initStars();
+  if (row.key === "songTheme") applySongTheme();
   if (row.key === "gfx" && typeof applyGfx === "function") applyGfx();
   if (row.preview) playPaddleSound();   // raket sesi önizlemesi
 });
@@ -16663,7 +16674,7 @@ for (const k of THEME_KEYS) {
   thColors.append(el("label", {}, el("input", { type: "color", dataset: { key: k }, oninput: e => {
     if (!theme.id || theme.id[0] !== "c") theme.id = "e";   // hazır/rastgele tema bozulmaz: kaydedilmemiş kopya olur
     theme[k] = e.target.value;
-    homeTheme = null;           // kampanyada bile olsa oyuncunun kendi rengi
+    homeTheme = campTheme = songSkin = null;           // misafir tema görünürken bile oyuncunun kendi rengi
     applyTheme();
     refreshThemeUI();
   } }), THEME_LABELS[k]));
