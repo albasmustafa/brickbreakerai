@@ -19928,14 +19928,14 @@ const CAMPAIGN = [
     ["X2.2222.2X", "22Z1111Z22", "3.333333.3", "2222$$2222", "1333333331"],
     { pixel: "mikro", map: [] },
     ["Z3333Z3333", "X22..T..22", "333X33X333", "2ZA2222AZ2", "3333333333"],
-    { boss: { name: N_("TÜNEL USTASI"), hp: 55, speed: 100, shootEvery: 2.0, minions: true }, map: [...CAMPAIGN_BOSS_ROOM, "X.3Z33Z3.X", "..2.+.2..."] },
+    { star: 100, boss: { name: N_("TÜNEL USTASI"), hp: 55, speed: 100, shootEvery: 2.0, minions: true }, map: [...CAMPAIGN_BOSS_ROOM, "X.3Z33Z3.X", "..2.+.2..."] },
   ]},
   { name: N_("Buz"), theme: 5, levels: [                                     // 4. DÜNYA — buz dondurur, ateş eritir
     ["II111111II", "2I222222I2", "111IIII111", "2222222222", "3I333333I3"],
     ["IIII22IIII", "22II$$II22", "1II1111II1", "2H222222H2", "IIII33IIII"],
     ["3333333333", "III.33.III", "22EIIIIE22", "3II3HH3II3", "3333333333"],
     ["XII3333IIX", "3IIIIIIII3", "II3$$$$3II", "22IIIIII22", "3II3333II3"],
-    { boss: { name: N_("BUZ KRALİÇESİ"), hp: 65, speed: 130, shootEvery: 1.9, volley: 5, guard: true }, map: [...CAMPAIGN_BOSS_ROOM, "3.IIIIII.3", "..+.$$.+.."] },
+    { star: 120, boss: { name: N_("BUZ KRALİÇESİ"), hp: 65, speed: 130, shootEvery: 1.9, volley: 5, guard: true }, map: [...CAMPAIGN_BOSS_ROOM, "3.IIIIII.3", "..+.$$.+.."] },
   ]},
   { name: N_("Vampir"), theme: 18, levels: [                                 // 5. DÜNYA — virüsler ve patlamalar
     ["V22222222V", "22E1111E22", "3V333333V3", "2222$$2222", "111V11V111"],
@@ -20012,7 +20012,9 @@ function startCampaign(world, stage = 1) {
 
 // Bölüm temizlendi: yıldızları hesapla, kaydet ve duyur (levelCleared çağırır)
 // 3. yıldız: tuğla bölümünde 8 combo; boss ve piksel duvarda (combo neredeyse yapılamaz) süre sınırı, sn. 0 = combo
-const starTime = () => (state.boss ? 30 + Math.round(state.boss.maxHp * 0.07) * 10 : pxWall.mode ? 60 : 0);
+// Süreler gecikmeli botla ölçüldü: yaklaşık üç denemede bir tutsun. Kalkanı ya da kaçışı uzun süren boss'lar kendi süresini taşır
+const STAR_WALL = { mikro: 150, adalar: 75, koridor: 65 };
+const starTime = () => (state.boss ? campaignDef().star || 30 + Math.round(state.boss.maxHp * 0.07) * 10 : pxWall.mode ? STAR_WALL[pxWall.mode] || 60 : 0);
 const stageTime = () => (state.lvStart == null ? 0 : state.time - state.lvStart);
 const starGoal = () => { const n = starTime(); return n ? tr("3. yıldız: {n} sn içinde bitir", { n }) : tr("3. yıldız: 8 combo yap"); };
 function campaignStars() {
