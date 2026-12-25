@@ -21611,10 +21611,11 @@ const perf = { auto: false, ema: 1 / 60, slowFor: 0, fps: 60 };
 const PERF_SLOW_DT = 1 / 45, PERF_SLOW_TIME = 2.5;
 const lowGfx = () => settings.gfx === "dusuk" || (settings.gfx === "oto" && perf.auto);
 // Kaliteyi uygula: piksel yoğunluğu değişince sprite önbellekleri ve piksel duvar yeniden çizilir
-// Büyük ekranda ve tam ekranda tuval büyür: bulanık görünmesin diye ekrandaki boyuna göre (çeyrek adımlarla, en çok 2×) daha sık çizilir
-const fsScale = () => Math.max(1, (fsElement() ? Math.min(innerWidth, innerHeight * W / H) : canvas.clientWidth) / W);
+// Tuval ekranda kapladığı kadar pikselle çizilir (çeyrek adımlarla, 1× – 2×): büyük ekranda bulanıklaşmaz,
+// telefonda ekranın gösteremeyeceği pikseller boşuna çizilip pil harcamaz
+const fsScale = () => (fsElement() ? Math.min(innerWidth, innerHeight * W / H) : canvas.clientWidth || W) / W;
 function applyGfx() {
-  const want = lowGfx() ? 1 : Math.min(2, Math.ceil(NATIVE_DPR * fsScale() * 4) / 4);
+  const want = lowGfx() ? 1 : clamp(Math.ceil((window.devicePixelRatio || 1) * fsScale() * 4 - 0.02) / 4, 1, 2);
   if (want === DPR) return false;
   setRenderScale(want);
   brickSprites.clear();
@@ -21622,7 +21623,7 @@ function applyGfx() {
   pxWall.full = true;
   return true;
 }
-if (window.ResizeObserver) new ResizeObserver(() => applyGfx()).observe(canvas);   // pencere büyüyünce tuval de keskinleşir
+if (window.ResizeObserver) new ResizeObserver(() => { if (applyGfx()) draw(); }).observe(canvas);   // boyu değişen tuval silinir: boş kare görünmesin
 // Her karede çağrılır (main.js): yalnızca oyun akarken ve sekme görünürken ölçer
 function perfSample(dt) {
   if (document.hidden || !(state.mode === "playing" || state.mode === "serve")) { perf.slowFor = 0; return; }
