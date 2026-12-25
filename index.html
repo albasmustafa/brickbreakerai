@@ -13524,8 +13524,8 @@ const newBall = stuck => ({ x: W / 2, y: H - 60, r: 8, dx: 0, dy: 0, stuck: !!st
 // Bölüm hızı: zorluk çarpanı yeni oyunda kilitlenir (oyun ortasında ayar değişse de oyun bozulmaz)
 const levelSpeed = l => Math.min(BASE_SPEED * state.diffSpeed * 1.07 ** (l - 1) * pactSpeedMul(), MAX_SPEED);
 // Hedef hız: bölüm hızı + vuruş başı hızlanma, yavaşlatma/hızlandırma çarpanlarıyla
-// Çeliği bol iki duvarda top içeri zor girer, kısa boşlukta sürekli geri döner: biraz yavaş uçar ki yetişilebilsin
-const PX_PACE = { mikro: 0.8, labirent: 0.8 };
+// Bu duvarlarda top içeri zor girer (çelik, dar koridor), kısa boşlukta sürekli geri döner: biraz yavaş uçar ki yetişilebilsin
+const PX_PACE = { mikro: 0.8, labirent: 0.8, koridor: 0.88 };
 const mag = () => state.speed * (pxWall.active && PX_PACE[pxWall.mode] || 1) * (fxOn("slow") ? SLOW_FACTOR : 1) * (fxOn("haste") ? 1.3 : 1)
              * (run.survival ? Math.min(1.8, 1 + state.time * 0.012) : 1);   // HAYATTA KALMA: süreyle hızlanır
 function setSpeed(b, m) {
@@ -15323,10 +15323,10 @@ function buildPixelWall(on, tour = 0) {
     }
     return { pts, segs };
   });
-  if (on === "mikro") pxWall.zones = [[0, cols - 1, 0, 54]];   // ilk kaburgayı geçen top zinciri tutuşturur (çelik yayılmayı böler)
+  if (on === "mikro") pxWall.zones = [[0, cols - 1, 0, run.campaign ? rows : 54]];   // ilk kaburgayı geçen top zinciri tutuşturur (çelik yayılmayı böler)
   if (on === "mikro") {   // kaburgalar: her 11. sıra çelik — yalnız üç boşluktan geçilir; topun duvara girmesi zordur
     const gaps = [[21, 41], [92, 112], [148, 168]];
-    for (const rr of [11, 22, 33, 44, 55]) for (let c = 0; c < cols; c++) {
+    for (const rr of run.campaign ? [22] : [11, 22, 33, 44, 55]) for (let c = 0; c < cols; c++) {
       if (gaps.some(([a, b]) => c >= a && c < b)) continue;
       const i = rr * cols + c;
       if (grid[i] === PX_BLUE) grid[i] = PX_STEEL;
@@ -15749,7 +15749,7 @@ function pxCatch(q) {
 // tek topla binlerce pikseli kemirmek gerekmez (MİKRO DUVAR 15 dakikayı aşıyordu)
 // Can gidince (toplar da gider) ilk küp yeni toptan hemen sonra düşer: duvar bölümleri komşularından 5 kat çok can yiyordu
 const CUBE_GIFT_AFTER = 18, CUBE_GIFT_LOST = 3;
-const cubeGiftAfter = () => (PX_PACE[pxWall.mode] ? 9 : CUBE_GIFT_AFTER);      // çeliği bol duvarlarda daha sık
+const cubeGiftAfter = () => (PX_PACE[pxWall.mode] ? 9 : CUBE_GIFT_AFTER);      // zor girilen duvarlarda daha sık
 // Final zincirinin başladığı kalan oran (yoksa %3): bu duvarlarda dağınık kırıntılar sürenin yarısını yiyordu
 const PX_FINALE = { core: 0.12, ejder: 0.12, labirent: 0.12 };
 function pxGift(dt) {
@@ -16308,7 +16308,7 @@ function update(dt) {
   } else paddle.x = clamp(paddle.x + dir * paddle.speed * padSpeedMul() * dt, wl, wr - paddle.w);
   // Genişlik animasyonu: GENİŞ büyütür, MİNİ ve sersemleme küçültür
   paddle.targetW = PADDLE_W * (state.time < paddle.wideUntil ? PADDLE_WIDE / PADDLE_W : 1) * (fxOn("mini") || fxOn("stun") ? 0.6 : 1)
-                       * (pxWall.mode === "koridor" ? 0.72 : 1) * (state.diffPaddle ?? 1);   // koridor dar raket + mod genişliği
+                       * (pxWall.mode === "koridor" ? 0.82 : 1) * (state.diffPaddle ?? 1);   // koridor dar raket + mod genişliği
   const newW = paddle.w + (paddle.targetW - paddle.w) * Math.min(1, dt * 8);
   paddle.x = clamp(paddle.x - (newW - paddle.w) / 2, wl, Math.max(wl, wr - newW));
   paddle.w = newW;
