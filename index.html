@@ -20422,12 +20422,13 @@ function updateDirector(dt) {
 //     Kapışmada tuğla kırdıkça saldırı enerjisi dolar; dolunca rakibe lanet gider.
 // ======================================================================
 const BOT_SKILL = {   // rate: saniyede kırılan tuğla · loss: saniyede can kaybı ihtimali · reset: combo sıfırlanma sıklığı (raket vuruşu gibi) · elo: dereceli puanı
+  // Gecikmeli, nişanı şaşan botla ölçüldü: ortalama oyuncu 3 rakibe karşı Çaylak'ı hep, Usta'yı iki maçta bir, Efsane'yi üç maçta bir yener
   caylak: { label: tr("Çaylak"), rate: 0.5, loss: 0.02, reset: 0.6, elo: 900 },
-  usta:   { label: "Usta", rate: 0.75, loss: 0.011, reset: 0.5, elo: 1250 },
-  efsane: { label: tr("Efsane"), rate: 1.05, loss: 0.0055, reset: 0.4, elo: 1600 },
+  usta:   { label: "Usta", rate: 1.1, loss: 0.008, reset: 0.43, elo: 1250 },
+  efsane: { label: tr("Efsane"), rate: 1.4, loss: 0.0045, reset: 0.36, elo: 1600 },
 };
 // Dereceli botların gücü puanlarından türetilir: seviyeler arası doğrusal, uçlarda sabit
-const BOT_CURVE = [[700, 0.4, 0.026, 0.65], ...Object.values(BOT_SKILL).map(s => [s.elo, s.rate, s.loss, s.reset]), [2000, 1.3, 0.0035, 0.33]];
+const BOT_CURVE = [[400, 0.3, 0.05, 0.75], [700, 0.4, 0.03, 0.65], ...Object.values(BOT_SKILL).map(s => [s.elo, s.rate, s.loss, s.reset]), [2000, 1.7, 0.003, 0.3]];
 function botStats(lp) {
   let i = BOT_CURVE.findIndex(a => a[0] > lp);
   i = Math.max(1, i < 0 ? BOT_CURVE.length - 1 : i);
