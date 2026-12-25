@@ -13993,6 +13993,7 @@ const SAVED_STATE = ["score", "time", "startHigh", "diffSpeed", "diffPaddle", "d
 const readRun = () => {         // bozuk ya da elle değiştirilmiş kayıt oyunu bozmasın
   const v = store.get("bb_run", null);
   const num = (o, ks) => o && ks.every(k => Number.isFinite(o[k]) && o[k] >= 0);
+  if (v && v.run && typeof v.run === "object") v.run = { cubes: 0, ...v.run };      // sonradan eklenen sayaç: eski kayıt da açılsın
   if (!v || !Number.isInteger(v.level) || v.level < 2 || v.level > 9999 || !Number.isInteger(v.lives) || v.lives < 1) return null;
   if (!num(v.state, SAVED_STATE) || !num(v.run, RUN_FIELDS) || !Array.isArray(v.pacts) || !Array.isArray(v.ghost)) return null;
   if (!["diffSpeed", "diffPaddle", "diffScoreMul"].every(k => v.state[k] > 0.1 && v.state[k] < 10)) return null;
