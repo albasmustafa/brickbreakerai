@@ -17573,6 +17573,7 @@ function startDaily() {
   saveDaily();
   startGame();
   run.daily = true;
+  hidePactOffer();                  // startGame paktı günlük bayrağından önce açmıştı: "1 cana düş" burada bedelsiz puan olurdu
   stopGhost();
   state.lives = 1;
   state.diffSpeed = 1.15;
