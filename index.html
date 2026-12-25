@@ -12865,19 +12865,19 @@ function splitBalls() {
   }
 }
 function updatePowerups(dt) {
-  powerups = powerups.filter(p => {
+  for (const p of powerups) {
     p.y += p.vy * dt;
-    if (p.y > H + 30) return false;
-    if (p.y + p.h >= paddle.y && p.y <= paddle.y + paddle.h && p.x + p.w >= paddle.x && p.x <= paddle.x + paddle.w) {
+    if (p.y > H + 30) p.gone = true;
+    else if (p.y + p.h >= paddle.y && p.y <= paddle.y + paddle.h && p.x + p.w >= paddle.x && p.x <= paddle.x + paddle.w) {
+      p.gone = true;
       addShake(1.5);
       run.powers++;
       track("powers");
       codexBump("power:" + p.type);
       applyPower(p.type);
-      return false;
     }
-    return true;
-  });
+  }
+  powerups = powerups.filter(p => !p.gone);    // döngüden sonra: BOMBA'nın kırdığı tuğlalardan düşen kapsüller kaybolmasın
 }
 
 // --- Lazer: raketin iki ucundan otomatik ateş; boss'u, UFO'yu ve mermileri vurur, bariyerde durur ---
@@ -17260,7 +17260,7 @@ loadWeekly();
 function startWeekly() {
   if (weekly.active) return false;
   const wk = weekSeed();
-  weekly.key = wk.key; weekly.seed = wk.seed;
+  if (weekly.key !== wk.key) loadWeekly();        // sayfa açıkken hafta değişti: rekor ve deneme sayısı yeni haftanındır
   weekly.active = true; weekly.finished = false; weekly.starting = true; weekly.last = null;
   weekly.attempts++;
   saveWeekly();
