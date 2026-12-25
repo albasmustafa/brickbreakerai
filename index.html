@@ -18040,6 +18040,21 @@ function restoreMusic() {
   bgmusic.load();
   if (vidURL) startProfile(vidKey); else detachMusic();
 }
+// Sekme gizlenince (telefon kilitlenince, başka uygulamaya geçince) oyunla birlikte müzik ve video da durur, dönünce kaldığı yerden sürer.
+// Çevrim içi maç arka planda da oynandığı için onun sesine dokunulmaz.
+const held = { media: [], ctx: false };
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    if (liveOnline()) return;
+    for (const m of [bgvid, bgmusic]) if (m.currentSrc && !m.paused && !m.ended) { held.media.push(m); m.pause(); }
+    if (actx && actx.state === "running") { held.ctx = true; actx.suspend().catch(() => {}); }
+    return;
+  }
+  if (held.ctx) actx.resume().catch(() => {});                 // izin verilmezse ilk dokunuş açar (unlockAudio)
+  for (const m of held.media) if (m.getAttribute("src") && m.paused) m.play().catch(() => {});
+  held.media = [];
+  held.ctx = false;
+});
 // Kutu her seçimde boşaltılır: "Kapat"tan sonra aynı dosya yeniden seçilebilsin
 const onFile = (id, load) => $(id).addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (f) load(f); });
 onFile("vidfile", loadVideoFile);
@@ -19745,7 +19760,7 @@ function importSongLevel(code) {
     if (!d || !Array.isArray(d.l) || !d.l.length || d.l.length > 6) return false;
     const levels = d.l.map(def => {
       const map = Array.isArray(def) ? def : def.map;
-      if (!Array.isArray(map) || !map.length) throw new Error("harita");
+      if (!Array.isArray(map) || !map.length || map.length > ED_ROWS) throw new Error("harita");   // fazlası raketin altına taşar
       const rows = map.map(line => String(line).slice(0, 10).padEnd(10, ".").replace(/[^123XEZ$+.]/g, "."));
       if (!def.boss && !/[123EZ$+]/.test(rows.join(""))) throw new Error("boş");   // kırılacak tuğla yoksa bölüm hiç bitmez
       return Array.isArray(def) ? rows : { map: rows, boss: def.boss && { name: String(def.boss.name || N_("RİTİM CANAVARI")).slice(0, 30), hp: clamp(Math.round(+def.boss.hp) || 40, 10, 300), speed: clamp(+def.boss.speed || 120, 40, 300), shootEvery: clamp(+def.boss.shootEvery || 2, 0.8, 5) } };

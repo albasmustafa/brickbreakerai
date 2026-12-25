@@ -273,6 +273,7 @@ Oyunun altındaki **Arka plan** çubuğundan kendi dosyanı seç:
 
 - **🎬 Video**: video oyunun arkasında oynar (tuval yarı saydam olur), sesi duyulur.
 - **🎵 Müzik**: seçtiğin müzik döngüde çalar. Şarkıdan bölüm oynarken susar, koşu bitince baştan çalar.
+- Sekme gizlenince ya da telefonda başka uygulamaya geçince oyunla birlikte müzik ve video da durur; dönünce kaldığı yerden sürer (çevrim içi maç dışında).
 - **Ses sürgüsü** arka plan medyasının sesini ayarlar; **✕ Kapat** ikisini de kaldırır.
 
 Tarayıcı sesi ancak ilk tıklama/tuştan sonra çalmaya izin verir; sayfaya bir kez tıklamak yeterli.
