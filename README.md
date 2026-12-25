@@ -12,6 +12,10 @@ xdg-open /run/media/albas/albas/brickbreakerai/index.html
 
 **Açılış ekranı:** dosya inerken (yavaş ağda birkaç saniye) oyunun adı ve seken bir top görünür; düğmeler oyun hazır olunca çıkar. Tarayıcı çok eskiyse ya da JavaScript kapalıysa boş ekran yerine ne yapılacağı yazar.
 
+**Tarayıcılar:** Chrome, Firefox (162) ve WebKit (2.52, Safari'nin motor ailesi) ile denendi: 30 bölüm, bütün modlar ve paneller üçünde de çalışır; Chrome ile Firefox çevrim içi maçta birbirine bağlanır. WebKit masaüstü derlemesiyle denendi, gerçek iPhone/Safari ile denenmedi.
+
+**Kod kopyalama:** tema, bölüm, hayalet, haftalık sonuç ve davet kodları tek yoldan (`toClipboard`) kopyalanır: pano izni yoksa eski yöntem denenir, o da olmazsa kodun kutudan kopyalanması söylenir.
+
 Bu dosya, modüllere ayrılmış proje sürümünden derlenir: `/run/media/albas/albas/brickbreaker-web` (kaynak kod, testler, uygulama olarak kurulabilen sürüm). Ayrıntılar en altta.
 
 ## Kontroller

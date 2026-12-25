@@ -324,7 +324,11 @@ input[type="range"] { accent-color: var(--accent); }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 /* Dil seçici */
-select { font: inherit; font-size: 13px; color: var(--uitext); background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; cursor: pointer; }
+/* appearance: none — WebKit (Safari ailesi) yoksa kutuyu sistemin açık rengiyle çizer, açık renkli yazı okunmaz; ok işareti bu yüzden bizden */
+select { -webkit-appearance: none; appearance: none; font: inherit; font-size: 13px; color: var(--uitext); border: 1px solid var(--line); border-radius: 8px; padding: 5px 26px 5px 10px; cursor: pointer;
+  background: linear-gradient(45deg, transparent 50%, var(--uitext) 50%) calc(100% - 14px) 50% / 5px 5px no-repeat, linear-gradient(-45deg, transparent 50%, var(--uitext) 50%) calc(100% - 9px) 50% / 5px 5px no-repeat, var(--panel2); }
+[dir=rtl] select { padding: 5px 10px 5px 26px; background-position: 9px 50%, 14px 50%, 0 0; }
+select option { color: var(--uitext); background: var(--panel2); }
 select:hover { border-color: var(--accent); }
 
 /* Bölüm editörü: 10 sütun + kaydırma düğmesi; tuğla oranı oyundakiyle aynı (70×22) */
@@ -739,6 +743,21 @@ function nameRows() {
     for (const b of boxes) if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", name);
     if (!boxes.length && row.querySelector("button")) { row.setAttribute("role", "group"); row.setAttribute("aria-label", name); }
   }
+}
+// Panoya kopyala. Pano izni yoksa (güvenli olmayan adres, tarayıcı kısıtı) eski yöntem denenir; o da olmazsa no()
+function toClipboard(text, ok, no) {
+  const old = () => {
+    const a = el("textarea", { value: text, readOnly: true }), was = document.activeElement;
+    a.style.cssText = "position:fixed;top:0;opacity:0";
+    document.body.append(a);
+    a.select();
+    let done = false;
+    try { done = document.execCommand("copy"); } catch (e) {}
+    a.remove();
+    if (was && was.focus) { was.focus({ preventScroll: true }); if (was.matches("input, textarea")) was.select(); }   // kod kutusu seçili kalsın
+    (done ? ok : no)();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, old); else old();
 }
 function el(tag, props, ...kids) {
   const e = document.createElement(tag);
@@ -20153,8 +20172,7 @@ onClick("th-export", () => {
   for (const k of THEME_KEYS) data[k] = theme[k];
   thCode.value = "BB1:" + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
   thCode.select();
-  if (navigator.clipboard) navigator.clipboard.writeText(thCode.value).then(() => themeMsg(tr("📋 Kod panoya kopyalandı.")), () => themeMsg(tr("Kodu kutudan kopyala.")));
-  else themeMsg(tr("Kodu kutudan kopyala."));
+  toClipboard(thCode.value, () => themeMsg(tr("📋 Kod panoya kopyalandı.")), () => themeMsg(tr("Kodu kutudan kopyala.")));
 });
 onClick("th-import", () => {
   try {
@@ -20344,16 +20362,7 @@ for (const ev of ["touchend", "touchcancel"]) document.addEventListener(ev, () =
 function shareScore() {
   if (touching) { document.addEventListener("touchend", shareScore, { once: true }); return; }
   const t = shareText(), copied = (ok, sub = "") => toast(ok ? tr("📋 Skorun panoya kopyalandı") : tr("⚠️ Skor kopyalanamadı"), sub, ok ? "#06d6a0" : "#ff4d6d");
-  const copyOld = () => {                        // pano izni yoksa eski yöntem
-    const a = el("textarea", { value: t });
-    document.body.append(a);
-    a.select();
-    let ok = false;
-    try { ok = document.execCommand("copy"); } catch (e) {}
-    a.remove();
-    copied(ok);
-  };
-  const copyText = () => (navigator.clipboard ? navigator.clipboard.writeText(t).then(() => copied(true), copyOld) : copyOld());
+  const copyText = () => toClipboard(t, () => copied(true), () => copied(false));
   let card = null;                               // editör bölümünde yalnız yazı: bazı uygulamalar resim gelince bağlantıyı atar
   try { if (!shareParts().level) card = shareCardFile(); } catch (e) {}
   const copy = () => {
@@ -21291,8 +21300,7 @@ onClick("ghost-export", () => {
   if (!code) { ghostMsg.textContent = tr("⚠️ Önce bir klasik koşu tamamla."); return; }
   ghostCode.value = code;
   ghostCode.select();
-  if (navigator.clipboard) navigator.clipboard.writeText(code).then(() => (ghostMsg.textContent = tr("📋 Hayalet kodu panoya kopyalandı.")), () => (ghostMsg.textContent = tr("Kodu kutudan kopyala.")));
-  else ghostMsg.textContent = tr("Kodu kutudan kopyala.");
+  toClipboard(code, () => (ghostMsg.textContent = tr("📋 Hayalet kodu panoya kopyalandı.")), () => (ghostMsg.textContent = tr("Kodu kutudan kopyala.")));
 });
 onClick("ghost-import", () => {
   if (importGhost(ghostCode.value)) ghostMsg.textContent = tr("📥 Hayalet yüklendi — bir sonraki klasik koşuda yarışır.");
@@ -21447,8 +21455,7 @@ onClick("weekly-code", () => {
   const code = weeklyCode();
   weeklyCodeBox.value = code;
   weeklyCodeBox.select();
-  if (navigator.clipboard) navigator.clipboard.writeText(code).then(() => ($("weekly-msg").textContent = tr("📋 Sonuç kodu panoya kopyalandı.")), () => ($("weekly-msg").textContent = tr("Kodu kutudan kopyala.")));
-  else $("weekly-msg").textContent = tr("Kodu kutudan kopyala.");
+  toClipboard(code, () => ($("weekly-msg").textContent = tr("📋 Sonuç kodu panoya kopyalandı.")), () => ($("weekly-msg").textContent = tr("Kodu kutudan kopyala.")));
 });
 renderWeekly();
 
@@ -21680,8 +21687,7 @@ onClick("song-code", () => {
   const code = encodeSongLevel();
   if (!code) { songMsg.textContent = tr("⚠️ Önce bir şarkı seç."); return; }
   songCodeBox.value = code; songCodeBox.select();
-  if (navigator.clipboard) navigator.clipboard.writeText(code).then(() => (songMsg.textContent = tr("📋 Bölüm kodu panoya kopyalandı.")), () => (songMsg.textContent = tr("Kodu kutudan kopyala.")));
-  else songMsg.textContent = tr("Kodu kutudan kopyala.");
+  toClipboard(code, () => (songMsg.textContent = tr("📋 Bölüm kodu panoya kopyalandı.")), () => (songMsg.textContent = tr("Kodu kutudan kopyala.")));
 });
 onClick("song-import", () => {
   songMsg.textContent = importSongLevel(songCodeBox.value) ? tr("📥 Bölüm yüklendi — başlatabilirsin.") : tr("⚠️ Geçersiz bölüm kodu.");
@@ -22900,7 +22906,7 @@ const NET_ANSWER = { box: "net-answercode", send: "net-reply", make: () => guest
   copied: tr("📋 Cevap kodu panoya kopyalandı — oda sahibine gönder."),
   manual: tr("Cevap kodunu kopyalayıp oda sahibine gönder.") };
 const netText = k => (netWeb ? k.msg + "\n" : "") + $(k.box).value;
-const netCopy = k => { if (navigator.clipboard) navigator.clipboard.writeText(netText(k)).then(() => netStatus(k.copied), () => {}); };
+const netCopy = (k, no = () => netStatus(tr("Kodu kutudan kopyala."))) => toClipboard(netText(k), () => netStatus(k.copied), no);
 // Kodu üret, kutuya yaz, panoya kopyalamayı dene (telefonda paylaşım menüsü "gönder" düğmesiyle açılır)
 // note: durum satırına bunu yaz ve panoya dokunma (kod oyuncu istemeden üretildi)
 async function makeCode(k, note) {
@@ -22915,7 +22921,7 @@ async function makeCode(k, note) {
     $(k.send).hidden = false;
     box.select();
     netStatus(note || (netWeb ? k.ready : k.manual));
-    if (!note && !(netWeb && lastInputTouch)) netCopy(k);
+    if (!note && !(netWeb && lastInputTouch)) netCopy(k, () => {});   // olmazsa üstteki söz kalır: "gönder"e basınca kopyalanır
   } catch (err) { netStatus("⚠️ " + k.err + ": " + err.message); }
 }
 function sendCode(k) {
@@ -23626,8 +23632,7 @@ function setupEditor() {
   const copy = (text, okMsg) => {
     edCode.value = text; edCode.select();
     if (edBest() && !edRival()) okMsg += " " + tr("⏱ {t} süren de içinde: arkadaşın geçmeye çalışsın.", { t: fmtTenths(edBest()) });
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => (edMsg.textContent = okMsg), () => (edMsg.textContent = tr("Kodu kutudan kopyala.")));
-    else edMsg.textContent = tr("Kodu kutudan kopyala.");
+    toClipboard(text, () => (edMsg.textContent = okMsg), () => (edMsg.textContent = tr("Kodu kutudan kopyala.")));
   };
   onClick("ed-export", () => { if (!edPlayable()) { edMsg.textContent = tr("⚠️ En az bir kırılabilir tuğla koy."); return; } copy(encodeEditorLevel(), tr("📋 Bölüm kodu panoya kopyalandı.")); });
   onClick("ed-link", () => { if (!edPlayable()) { edMsg.textContent = tr("⚠️ En az bir kırılabilir tuğla koy."); return; } copy(editorLink(), tr("🔗 Bağlantı panoya kopyalandı.")); });
