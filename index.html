@@ -70,7 +70,7 @@ body.fsplay.nocursor { cursor: none; }
 body.fsplay #toolbar, body.fsplay #mediabar { display: none; }
 body.fsplay #stage, body.fsplay canvas, body.fsplay #bgvid { border-radius: 0; }
 body.fsplay canvas { width: min(100vw, 133.33vh); }
-@media (min-aspect-ratio: 4/3) { body.fsplay.fsvs canvas { width: min(calc(100vw - 230px), 133.33vh); } body.fsplay.fsvs #opponents { max-height: 100vh; } }
+@media (min-aspect-ratio: 4/3) and (min-width: 561px) { body.fsplay.fsvs canvas { width: min(calc(100vw - 230px), 133.33vh); } body.fsplay.fsvs #opponents { max-height: 100vh; } }
 body.fsplay #pactbar { position: fixed; z-index: 15; left: 50%; top: 56%; transform: translate(-50%, -50%); background: var(--panel); }
 
 /* Dokunmatikte oynarken (body.focus): çubuklar gizlenir, boşalan yer raketi sürükleme alanı olur. Dik tutuşta yer korunur ki tuval zıplamasın */
@@ -82,16 +82,26 @@ body.focus.zonehint #touchhint { display: block; }
   body.big { padding: 4px; }
   body.focus #toolbar, body.focus #mediabar, body.focus.zonehint #touchhint { display: none; }
   body.big canvas { width: min(calc(100vw - 8px), calc((100vh - 8px) * 4 / 3)); width: min(calc(100vw - 8px), calc((100dvh - 8px) * 4 / 3)); }
+  body.big #arena { gap: 8px; }
+  body.big #opponents { flex: 1 1 128px; min-width: 0; max-width: 210px; }       /* küçük telefonda da yana sığsın: alta düşünce hiç görünmüyordu */
 }
 
-/* Yan tutulan telefonda menü, oyun sonu ve pakt seçimi: tuval tüm yükseklikte solda, düğmeler sağda (altta dursalar tuval 130 piksele iniyordu) */
-@media (orientation: landscape) and (max-height: 540px) and (pointer: coarse) {
-  body:not(.big):not(.fsplay) { display: grid; grid-template-columns: auto minmax(0, 340px); grid-auto-rows: min-content; align-content: center; justify-content: center; gap: 8px 12px; padding: 4px; }
-  body:not(.big):not(.fsplay) #arena { grid-column: 1; grid-row: 1 / span 9; align-self: start; position: sticky; top: 4px; }
-  body:not(.big):not(.fsplay) :is(#arena, canvas) { width: min(calc(100vw - 196px), calc((100vh - 8px) * 4 / 3)); width: min(calc(100vw - 196px), calc((100dvh - 8px) * 4 / 3)); }
-  body:not(.big):not(.fsplay) :is(#toolbar, #mediabar, #pactbar) { grid-column: 2; width: auto; max-width: none; }
+/* Geniş pencere: tuval tüm yükseklikte solda; pakt kartları, rakipler ve düğmeler sağ sütunda. Altta dursalar tuval telefonda 130,
+   1366x768 dizüstünde 620 piksele iniyordu. Telefonda yalnız oyun dururken (oynarken body.big), farede hep: tuval zıplamasın.
+   1012px ve 4/3: sağ sütunlu tuvalin alttaki düzenden küçük kalmadığı sınır */
+@media (orientation: landscape) and (max-height: 540px) and (pointer: coarse), (min-aspect-ratio: 4/3) and (pointer: fine), (min-width: 1012px) and (pointer: fine) {
+  body { --pad: 4px; --side: 196px; --vh: 100vh; --cw: min(1200px, 100vw - var(--side), (var(--vh) - 2 * var(--pad)) * 4 / 3); }
+  body:not(.big):not(.fsplay) { display: grid; grid-template-columns: auto minmax(0, 340px); grid-template-rows: repeat(3, min-content) 1fr; align-items: start; justify-content: center; gap: 8px 12px;
+    padding: max(var(--pad), (var(--vh) - var(--cw) * 3 / 4) / 2) var(--pad) var(--pad); }       /* tuval dikeyde ortalı */
+  body:not(.big):not(.fsplay) #arena { display: contents; }
+  body:not(.big):not(.fsplay) #stage { grid-column: 1; grid-row: 1 / span 4; position: sticky; top: var(--pad); }
+  body:not(.big):not(.fsplay) canvas { width: var(--cw); }
+  body:not(.big):not(.fsplay) :is(#opponents, #toolbar, #mediabar, #pactbar) { grid-column: 2; width: auto; max-width: none; }
   body:not(.big) #pactbar .pact-label { white-space: normal; }
+  body.focus.zonehint #touchhint { display: none; }
 }
+@media (min-aspect-ratio: 4/3) and (pointer: fine), (min-width: 1012px) and (pointer: fine) { body { --pad: 12px; --side: 212px; } }
+@supports (height: 1dvh) { body { --vh: 100dvh; } }
 
 /* Araç çubuğu ve medya çubuğu */
 #toolbar, #mediabar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; width: 800px; max-width: calc(100vw - 32px); }
@@ -243,6 +253,8 @@ body.focus.zonehint #touchhint { display: block; }
 /* Oyun sürerken bildirim tuğlaları örtmez: bölüm rozetiyle kalpler arasındaki boşlukta küçük durur */
 #toasts.play { top: 1.2%; left: auto; right: 14%; transform: none; width: 28%; align-items: flex-end; }
 #toasts.play.boss { width: 17%; }
+#toasts.play.tap { right: 23.5%; width: 19%; }       /* dokunmatikte: ⏸ açık kalsın */
+#toasts.play.tap.boss { left: 1%; right: auto; width: 29%; align-items: flex-start; }
 #toasts.play .toast { padding: 4px 10px; max-width: 100%; box-sizing: border-box; }
 #toasts.play .toast strong, #toasts.play .toast span { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; line-height: 1.3; }
 /* Küçük tuval (telefon): bölüm rozetinin üstünde; skor, ⏸, kalpler ve kapışma saati açık kalır. Boss'ta orta can çubuğunun: sağda durur */
@@ -251,18 +263,18 @@ body.focus.zonehint #touchhint { display: block; }
 #toasts.play.sm .toast { padding: 2px 6px; }
 #toasts.play.sm .toast span { display: none; }
 #toasts.play.sm .toast strong { font-size: 10px; letter-spacing: -0.2px; }
-/* Telefonda oynarken bildirim tuvalin dışındaki boşlukta durur (dik: altta, yan: solda): hiçbir şeyi örtmez, okunur boyda ve açıklamalıdır.
-   Kapışmada orada rakip kartları var (.vs): eski yerinde kalır */
-@media (max-aspect-ratio: 1/1) {
-  body.focus #toasts.play.sm:not(.vs) { top: 100%; left: 0; right: 0; width: auto; max-width: none; margin-top: 10px; }
+/* Telefon ve tablette oynarken bildirim tuvalin dışındaki boşlukta durur (dik telefon ve tablet: altta, yan telefon: solda): hiçbir şeyi
+   örtmez, okunur boyda ve açıklamalıdır. Kapışmada orada rakip kartları var (.vs): eski yerinde kalır */
+@media (max-aspect-ratio: 1/1), (min-height: 541px) and (pointer: coarse) {
+  body.focus #toasts.play:is(.sm, .tap):not(.vs) { top: 100%; left: 0; right: 0; width: auto; max-width: none; margin-top: 10px; align-items: center; }
 }
-@media (min-aspect-ratio: 16/9) {
+@media (min-aspect-ratio: 16/9) and (max-height: 540px) {
   body.focus #toasts.play.sm:not(.vs) { top: 8px; left: auto; right: calc(100% + 6px); width: calc((100vw - 100%) / 2 - 12px); max-width: none; }
 }
-@media (max-aspect-ratio: 1/1), (min-aspect-ratio: 16/9) {
-  body.focus #toasts.play.sm:not(.vs) .toast { padding: 6px 10px; }
-  body.focus #toasts.play.sm:not(.vs) .toast strong { font-size: 13px; letter-spacing: 0; white-space: normal; }
-  body.focus #toasts.play.sm:not(.vs) .toast span { display: block; font-size: 11px; white-space: normal; }
+@media (max-aspect-ratio: 1/1), (min-height: 541px) and (pointer: coarse), (min-aspect-ratio: 16/9) and (max-height: 540px) {
+  body.focus #toasts.play:is(.sm, .tap):not(.vs) .toast { padding: 6px 10px; }
+  body.focus #toasts.play:is(.sm, .tap):not(.vs) .toast strong { font-size: 13px; letter-spacing: 0; white-space: normal; }
+  body.focus #toasts.play:is(.sm, .tap):not(.vs) .toast span { display: block; font-size: 11px; white-space: normal; }
 }
 .toast {
   display: flex; flex-direction: column; gap: 2px; padding: 8px 16px; text-align: center; font-size: 13px;
@@ -300,6 +312,13 @@ input[type="range"] { accent-color: var(--accent); }
 @media (max-width: 560px) {
   #opponents { width: calc(100vw - 32px); max-height: none; display: grid; grid-template-columns: 1fr 1fr; }
   .opp-head, .opp-feed { grid-column: 1 / -1; }
+}
+/* Rakiplerin tuvalin yanına sığmadığı dar pencere ve dik tablet: altta yan yana dört ince kart (tek sütunken ekranın dışında kalıyordu) */
+@media (min-width: 561px) and (max-width: 1053px) and (max-aspect-ratio: 7/5) {
+  body:not(.fsvs) #opponents { width: min(800px, 100vw - 32px); max-height: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  body:not(.fsvs) :is(.opp-head, .opp-feed) { grid-column: 1 / -1; }
+  body:not(.fsvs) :is(.opp-head, .opp) { padding: 5px 9px; }
+  body:not(.fsvs) .opp { gap: 2px; }
 }
 .opp-feed { font-size: 11px; color: var(--uidim); background: var(--panel-soft); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; }
 
@@ -14706,9 +14725,11 @@ let muted = store.get("bb_muted", 0) == 1;
 // Sessize alma + efekt seviyesi ana kazancı belirler; arka plan medyası kendi sürgüsünü kullanır
 const applyFxVolume = () => { if (master) master.gain.value = muted ? 0 : FX_GAIN_MAX * settings.fxVol / 100; };
 
+let audioDead = false;             // ses arayüzü kapalı tarayıcı (Tor, iPhone'un Kilitleme Modu): oyun sessiz sürer
 function getAudio() {
+  if (audioDead) return null;
   if (!actx) {
-    actx = new (window.AudioContext || window.webkitAudioContext)();
+    try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audioDead = true; return null; }
     const comp = actx.createDynamicsCompressor();
     comp.threshold.value = -18;
     comp.ratio.value = 4;
@@ -14731,7 +14752,7 @@ function getAudio() {
 // Tarayıcı sesi ancak ilk tıklama/tuştan sonra açar; açılınca ipucu kaybolur
 function unlockAudio() {
   const c = getAudio(), hide = () => { $("audiohint").style.visibility = "hidden"; };   // yeri kalsın: kaybolursa düğmeler kayar ve ilk tık boşa gider
-  if (c.state === "running") hide(); else c.resume().then(hide).catch(() => {});
+  if (!c || c.state === "running") hide(); else c.resume().then(hide).catch(() => {});
 }
 document.addEventListener("pointerdown", unlockAudio);
 document.addEventListener("keydown", unlockAudio);
@@ -14747,7 +14768,7 @@ function envelope(c, t, vol, dur) {
 // Osilatör sesi; to verilirse frekans kayar
 function tone(type, from, to, dur, vol, delay = 0) {
   const c = getAudio();
-  if (c.state !== "running") return;
+  if (!c || c.state !== "running") return;
   const t = c.currentTime + delay, osc = c.createOscillator();
   osc.type = type;
   osc.frequency.setValueAtTime(from, t);
@@ -14759,7 +14780,7 @@ function tone(type, from, to, dur, vol, delay = 0) {
 // Filtrelenmiş gürültü patlaması
 function noise(freq, dur, vol, filter = "bandpass", delay = 0) {
   const c = getAudio();
-  if (c.state !== "running") return;
+  if (!c || c.state !== "running") return;
   if (!noiseBuf) {
     noiseBuf = c.createBuffer(1, c.sampleRate, c.sampleRate);
     const d = noiseBuf.getChannelData(0);
@@ -19636,6 +19657,7 @@ let songProfiles = store.get("bb_song_profiles", {}) || {};
 // Öğeyi Web Audio'ya bağla: kaynak → analizci → ses kazancı → hoparlör (analiz ses seviyesinden bağımsız)
 function attachMusic(el, key) {
   const c = getAudio();
+  if (!c) return mediaStatus(tr("⚠️ Ses analiz edilemedi, efektler kapalı"));      // müzik yine çalar
   if (!music.analyser) {
     music.analyser = Object.assign(c.createAnalyser(), { fftSize: 2048, smoothingTimeConstant: 0.55 });
     music.freq = new Uint8Array(music.analyser.frequencyBinCount);
@@ -20234,8 +20256,9 @@ function pointerAim(clientX) {
 }
 // Tam ekran: tuval değil bütün sayfa büyür; yoksa paneller, pakt kartları ve Son Top Bahsi görünmez, oyun donmuş gibi durur
 const fsElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;   // webkit: eski Safari
-const fsRoot = document.documentElement, fsEnter = fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen;
+const fsRoot = document.documentElement, fsEnter = document.fullscreenEnabled !== false && (fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen);   // gömülü sayfada izin olmayabilir
 const isIOS = /iPhone|iPod/.test(navigator.userAgent), isInstalled = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+const framed = window.parent !== window;       // başka bir sayfanın içinde (oyun siteleri): çerçeve küçüktür, oynarken tuval onu tam ekrandaki gibi kaplar
 let fsLeaving = false, fsPlay = false;
 if (!fsEnter && !(isIOS && !isInstalled)) fsBtn.hidden = true;     // işe yaramayan düğme durmasın
 function toggleFullscreen() {
@@ -20253,7 +20276,7 @@ for (const ev of ["fullscreenchange", "webkitfullscreenchange"]) document.addEve
 });
 // Her karede; sınıf yalnız değişince yazılır. Dokunmatikte duraklatınca tuval küçülmez (düğmeler parmağın altından kaymasın)
 function updateFullscreen() {
-  const m = state.mode, on = !!fsElement() && (["serve", "playing", "levelclear", "lastchance"].includes(m) || (m === "paused" && lastInputTouch));
+  const m = state.mode, on = (framed || !!fsElement()) && (["serve", "playing", "levelclear", "lastchance"].includes(m) || (m === "paused" && lastInputTouch));
   if (on) document.body.classList.toggle("fsvs", !$("opponents").hidden);
   if (on !== fsPlay) document.body.classList.toggle("fsplay", fsPlay = on);
 }
@@ -20263,6 +20286,9 @@ const keyName = e => {
   if (code && (key === "Process" || (key.length === 1 && key > "\u024f"))) return code[1].toLowerCase();
   return key.length === 1 ? key.toLowerCase() : key;
 };
+// Oyun sürerken tuş ve tekerlek sayfayı kaydırmaz (başka bir sayfanın içine gömülünce o sayfayı da kaydırıyordu)
+const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"]);
+canvas.addEventListener("wheel", e => { if (liveMode() && !e.ctrlKey) e.preventDefault(); }, { passive: false });      // ctrl+tekerlek: yakınlaştırma
 document.addEventListener("keydown", e => {
   if (e.target.matches && e.target.matches("input[type=text], textarea")) return;   // yazı yazarken oyun tuşları çalışmasın
   const k = keyName(e);
@@ -20288,7 +20314,7 @@ document.addEventListener("keydown", e => {
     if (num === "0") skipPact(); else { const c = pactCards.children[num - 1]; if (c) c.click(); }
     return;
   }
-  if (["ArrowLeft", "ArrowRight", " "].includes(e.key) || (run.duo && liveMode() && e.key === "ArrowUp")) e.preventDefault();
+  if (["ArrowLeft", "ArrowRight", " "].includes(e.key) || (liveMode() && !panelOpen() && SCROLL_KEYS.has(e.key))) e.preventDefault();
   keys[k] = true;
   if (e.repeat) return;
   if (k === "Escape" && panelOpen()) return closePanels();
@@ -20323,7 +20349,7 @@ function userAction(byKey, two) {
 function endToMenu() { if (state.mode === "gameover" && endReady()) liveOnline() ? askLeaveMatch() : action(); }
 // Telefonun geri tuşu / kenardan kaydırma: menü dışındayken geçmişe bir adım eklenir, geri basınca sayfadan çıkmak yerine
 // açık panel kapanır ya da oyun duraklar. Menüye dönünce o adım geri alınır: menüde geri tuşu her zamanki gibi çıkar.
-const back = { on: window.top === window, armed: false, busy: false };
+const back = { on: !framed, armed: false, busy: false };
 function setupBack() {
   if (!back.on) return;
   try {
@@ -20516,10 +20542,11 @@ document.addEventListener("touchstart", e => {
 document.addEventListener("touchmove", e => { if (inTouchZone(e)) touchDrag(e); }, { passive: false });
 document.addEventListener("touchend", e => { touchX = e.touches.length ? e.touches[0].clientX : null; });   // kalan parmak sürdürür, raket sıçramaz
 let touchFocus = false, touchBig = false;
+const sideways = matchMedia("(orientation: landscape) and (max-height: 540px)");       // yan tutulan telefon (css'teki body.big kuralıyla aynı)
 $("touchhint").textContent = "👆 " + tr("Raketi buradan da sürükleyebilirsin");
 function updateTouchFocus() {   // her karede; sınıf yalnızca durum değişince yazılır
   const base = lastInputTouch && pactBar.hidden, live = state.mode === "playing" || state.mode === "serve" || state.mode === "levelclear";
-  const big = base && (live || state.mode === "paused");      // duraklatınca tuval küçülüp düğmeler parmağın altından kaymasın
+  const big = base && sideways.matches && (live || state.mode === "paused");      // duraklatınca tuval küçülüp düğmeler parmağın altından kaymasın
   if (big !== touchBig) document.body.classList.toggle("big", touchBig = big);
   const on = base && live && !panelOpen();
   if (on === touchFocus) return;
@@ -20534,7 +20561,8 @@ document.addEventListener("keydown", () => { lastInputTouch = lastInputPad = fal
 // Menüde, duraklatınca ve oyun sonunda Y: düğme çubuğunda gezinme. Çubukta ve panellerde yön = gez, A = bas, B = geri
 const PAD_DEAD = 0.18;
 let padAxis = 0, padAxis2 = 0, padPrev = [], lastInputPad = false;
-const padList = () => (navigator.getGamepads ? [...navigator.getGamepads()].filter(g => g && g.connected) : []);
+// Site oyun kolu erişimini kapattıysa (Permissions-Policy) çağrı hata verir; her karede çağrıldığı için oyun donuyordu
+const padList = () => { try { return navigator.getGamepads ? [...navigator.getGamepads()].filter(g => g && g.connected) : []; } catch (e) { return []; } };
 let padIndex = -1, padSeen = {};                 // kullanılan kolun sırası, her kolun son basılı/itili hâli
 const activePad = () => { const l = padList(); return l.find(g => g.index === padIndex) || l[0] || null; };
 // Birden çok aygıt bağlıysa (ikinci kol, sanal kol) en son basılan ya da çubuğu itilen kol geçerlidir.
@@ -20803,7 +20831,7 @@ function nextToast() {
   const t = toastQueue.shift();
   if (!t) return;
   const playing = state.mode === "playing" || state.mode === "serve" || (smallUi && state.mode !== "menu");   // küçük tuvalde sonuç kartını da örtmesin
-  toasts.className = playing ? "play" + (smallUi ? " sm" : "") + (battle.active ? " vs" : "") + (state.boss && !state.boss.dead ? " boss" : "") : "";
+  toasts.className = playing ? "play" + (smallUi ? " sm" : "") + (pauseBtnOn() ? " tap" : "") + (battle.active ? " vs" : "") + (state.boss && !state.boss.dead ? " boss" : "") : "";
   toasts.replaceChildren(t);
   setTimeout(() => { t.remove(); nextToast(); }, t.ms);
 }
@@ -23806,16 +23834,15 @@ function toggleRec() {
   if (rec) return recStop(true);
   try {
     const cv = el("canvas", { width: REC_W, height: REC_H }), g = cv.getContext("2d", { alpha: false });
-    const stream = cv.captureStream(REC_FPS), c = getAudio(), out = c.createMediaStreamDestination();
-    audioTail.connect(out);
-    out.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+    const stream = cv.captureStream(REC_FPS), c = getAudio(), out = c && c.createMediaStreamDestination();
+    if (out) { audioTail.connect(out); out.stream.getAudioTracks().forEach(t => stream.addTrack(t)); }
     const mimeType = REC_TYPES.find(t => MediaRecorder.isTypeSupported(t)), chunks = [];
     const r = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: REC_BPS });
     const now = { r, g, chunks, t: 0, due: 1, hold: false };
     r.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
     r.onerror = () => recStop();
     r.onstop = () => {
-      audioTail.disconnect(out);
+      if (out) audioTail.disconnect(out);
       stream.getTracks().forEach(t => t.stop());
       if (rec === now) { rec = null; recUi(); }          // kaydedici kendiliğinden durduysa
       recSave(new Blob(chunks, { type: (r.mimeType || mimeType || "video/webm").split(";")[0] }), now.t, now.byUser);
@@ -23974,7 +24001,7 @@ requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
 // Bağlantılar buradan eklenir: tek dosya diskten açılınca tarayıcı eksik dosya hatası vermesin
 if (location.protocol.startsWith("http")) {
   document.head.append(el("link", { rel: "manifest", href: "manifest.webmanifest" }), el("link", { rel: "apple-touch-icon", href: "icon-192.png" }));
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}      // eski tarayıcıda yok, kısıtlı çerçevede okunması bile hata verir
   // Tarayıcı kuruluma izin verince Ayarlar'ın sonunda düğme çıkar
   let install = null;
   const btn = el("button", { textContent: tr("📲 Uygulama olarak yükle"), onclick: () => { if (install) install.prompt(); } });
