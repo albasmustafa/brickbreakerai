@@ -12199,6 +12199,19 @@ function levelCleared() {
   checkpointRun();
   if (!run.practice) saveCareer();             // sekme oyun ortasında kapanırsa sayaçlar kaybolmasın
 }
+// Bölüm bitti: tehlikeler ve lanetler dağılır, yoksa kutlama boyunca havada donup kalır, sis ve karanlık kartı örter.
+// Her adımda bakılır: son tuğlayı lazer ya da kara delik kırdıysa listeler ancak kendi güncellemeleri bitince boşalabilir
+function sweepField() {
+  for (const l of lasers) spawnParticles(l.x - 2, l.y, "#ff4d6d", 2, 4, 8);
+  for (const u of bullets) spawnParticles(u.x - u.r, u.y - u.r, "#ffd166", 5, u.r * 2, u.r * 2);
+  for (const h of holes) spawnParticles(h.x - 20, h.y - 20, "#c77dff", 16, 40, 40);
+  for (const o of obstacles) spawnParticles(o.x, o.y, "#ffd166", 10, o.w, o.h);
+  if (state.ufo) spawnParticles(state.ufo.x, state.ufo.y, "#80ffdb", 16, state.ufo.w, state.ufo.h);
+  if (balls.some(b => b.decoy)) popDecoys();
+  lasers = []; bullets = []; holes = []; obstacles = [];
+  state.ufo = state.pendingCurse = null;
+  state.curses = {};
+}
 function nextLevel() {
   if (run.campaign) return advanceCampaign();              // KAMPANYA: dünya içi ilerleme
   if (run.custom) { editorComplete(); return; }   // editör bölümü tek bölümdür
@@ -14571,7 +14584,7 @@ function update(dt) {
 
   if (state.mode === "serve" || state.mode === "playing") { updateBoss(dt); updateBalls(dt); updateGhost(dt); }
   if (state.mode === "playing") { updateLasers(dt); updateBullets(dt); updateHoles(dt); updateCurses(dt); updateDirector(dt); updateSpecialBricks(dt); updateLastBlow(); updateAid(); }
-  if (state.mode === "levelclear" && state.time >= state.clearAt) nextLevel();
+  if (state.mode === "levelclear") { sweepField(); if (state.time >= state.clearAt) nextLevel(); }
   pxUpdate(dt);
   updateEffects(dt);
   updatePowerups(dt);
