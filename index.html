@@ -15832,7 +15832,7 @@ function pxUpdate(dt) {
     } else if (q.st === "wait" && state.time >= q.at) Object.assign(q, { st: "idle", pop: 1 });
   }
   P.peak = Math.max(P.peak, balls.length);
-  if (P.pend && (state.time >= P.flushAt || P.left <= 0)) { addScore(P.pend); P.pend = 0; P.flushAt = state.time + 0.1; }
+  if (P.pend && (state.time >= P.flushAt || P.left <= 0)) { addScore(Math.round(P.pend * curseBonus())); P.pend = 0; P.flushAt = state.time + 0.1; }
   if (P.left <= 0 && !P.burns.length) checkLevelDone();
 }
 // Bölüm bitti: kutlama, bonus, yıldız çanları. Koridorda toplar her yere saçılır ve CR7 kutlama yapar
@@ -20999,9 +20999,20 @@ const pactNames = () => run.pacts.map(id => PACT_BY_ID[id] && (PACT_BY_ID[id].ic
 const pactEnabled = () => settings.pacts !== "kapali" && !battle.active && !run.daily && !run.practice && !run.survival && !run.rush && !weekly.active;
 const pactOfferDue = level => level === 1 || level % 5 === 0;
 
+// Bu bölümle birlikte gelecek beş bölüm: bir sonraki pakt teklifine kadar olanlar (şarkı ve editör tek bölümdür, kampanya dünyanın sonunda biter)
+function pactAhead() {
+  if (run.song || run.custom) return [{ pixel: pxWall.active, boss: state.boss }];
+  const n = state.level;
+  if (run.campaign) return CAMPAIGN[run.world - 1].levels.slice(run.cstage - 1);
+  return Array.from({ length: 5 }, (_, i) => LEVELS[(n - 1 + i) % LEVELS.length]);
+}
 // Bedelsiz ya da işe yaramaz pakt sunulmaz: tek canda "can ver" bedava puandır, lanet yokken lanet paktları boştur
 function pactFair(m) {
   if ((m.lives || m.livesSet) && state.lives <= 1) return false;
+  // Bir sonraki teklife kadar yalnız piksel duvar varsa tuğla paktları, boss yoksa boss paktı bedelsiz (ya da boşuna) olur
+  const ahead = pactAhead();
+  if ((m.brickHpAdd || m.virusBricks || m.goldMul) && ahead.every(d => d.pixel)) return false;
+  if (m.bossHpMul && !ahead.some(d => d.boss)) return false;
   const noCurses = hazardLevel() === "kapali" || pactNoCurses();
   return !(noCurses && (m.noCurses || m.curseDurMul));
 }
