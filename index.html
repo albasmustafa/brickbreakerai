@@ -160,12 +160,13 @@ body.focus.zonehint #touchhint { display: block; }
 .rank-card { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--panel2); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 12px; }
 .rank-icon { font-size: 30px; line-height: 1; }
 .rank-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-.rank-name { font-size: 14px; }
+.rank-name { font-size: 14px; white-space: nowrap; }
 .rank-name strong { color: var(--c); color: color-mix(in srgb, var(--c), var(--uitext) var(--inkmix, 0%)); }
 .rank-bar { height: 6px; background: rgba(0, 0, 0, 0.35); border-radius: 3px; overflow: hidden; }
 .rank-bar span { display: block; height: 100%; background: var(--c); }
 .rank-sub { font-size: 11px; color: var(--uidim); }
 .rank-rec { display: flex; flex-direction: column; align-items: flex-end; font-size: 11px; color: var(--uidim); }
+@media (max-width: 560px) { .rank-rec span { width: min-content; text-align: right; } }
 .rank-rec strong { font-size: 16px; color: var(--uitext); }
 #cr-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
 .stat { display: flex; flex-direction: column; gap: 2px; padding: 7px 9px; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; }
@@ -1588,6 +1589,8 @@ const I18N_KEYS = [
 "Ayrılmak için yeniden bas", // 919
 "Oda sahibisin: maç herkes için biter.", // 920
 "Dereceli maçı bırakırsan son sıra sayılırsın.", // 921
+"Rövanş", // 922
+"Rövanşı oda sahibi başlatır, bağlı kal.", // 923
 ];
 const I18N_DATA = {};
 
@@ -2009,6 +2012,8 @@ I18N_DATA.en = {
 919: "Press again to leave",
 920: "You are the host: the match ends for everyone.",
 921: "Leaving a ranked match counts as last place.",
+922: "Rematch",
+923: "The host starts the rematch, stay connected.",
 };
 
 // ======================================================================
@@ -2429,6 +2434,8 @@ I18N_DATA.de = {
 919: "Zum Verlassen noch einmal drücken",
 920: "Du bist der Gastgeber: Das Match endet für alle.",
 921: "Ein verlassenes Ranglistenmatch zählt als letzter Platz.",
+922: "Revanche",
+923: "Der Gastgeber startet die Revanche, bleib verbunden.",
 };
 
 // ======================================================================
@@ -2849,6 +2856,8 @@ I18N_DATA.fr = {
 919: "Appuie encore pour quitter",
 920: "Tu es l'hôte : le match se termine pour tous.",
 921: "Quitter un match classé compte comme une dernière place.",
+922: "Revanche",
+923: "L'hôte lance la revanche, reste connecté.",
 };
 
 // ======================================================================
@@ -3269,6 +3278,8 @@ I18N_DATA.es = {
 919: "Pulsa otra vez para salir",
 920: "Eres el anfitrión: la partida termina para todos.",
 921: "Abandonar una partida clasificatoria cuenta como último puesto.",
+922: "Revancha",
+923: "El anfitrión inicia la revancha, sigue conectado.",
 };
 
 // ======================================================================
@@ -3689,6 +3700,8 @@ I18N_DATA.it = {
 919: "Premi di nuovo per uscire",
 920: "Sei l'host: la partita finisce per tutti.",
 921: "Abbandonare una partita classificata vale l'ultimo posto.",
+922: "Rivincita",
+923: "L'host avvia la rivincita, resta connesso.",
 };
 
 // ======================================================================
@@ -4109,6 +4122,8 @@ I18N_DATA.pt = {
 919: "Pressione de novo para sair",
 920: "Você é o anfitrião: a partida termina para todos.",
 921: "Abandonar uma partida ranqueada conta como último lugar.",
+922: "Revanche",
+923: "O anfitrião inicia a revanche, fique conectado.",
 };
 
 // ======================================================================
@@ -4529,6 +4544,8 @@ I18N_DATA.ru = {
 919: "Нажми ещё раз, чтобы выйти",
 920: "Ты хозяин комнаты: матч закончится для всех.",
 921: "Выход из рейтингового матча считается последним местом.",
+922: "Реванш",
+923: "Реванш запускает хозяин комнаты, оставайся на связи.",
 };
 
 // ======================================================================
@@ -4949,6 +4966,8 @@ I18N_DATA.uk = {
 919: "Натисни ще раз, щоб вийти",
 920: "Ти господар кімнати: матч закінчиться для всіх.",
 921: "Вихід із рейтингового матчу зараховується як останнє місце.",
+922: "Реванш",
+923: "Реванш запускає господар кімнати, залишайся на зв'язку.",
 };
 
 // ======================================================================
@@ -5369,6 +5388,8 @@ I18N_DATA.pl = {
 919: "Naciśnij ponownie, aby wyjść",
 920: "Jesteś gospodarzem: mecz skończy się dla wszystkich.",
 921: "Opuszczenie meczu rankingowego liczy się jako ostatnie miejsce.",
+922: "Rewanż",
+923: "Rewanż uruchamia gospodarz, zostań połączony.",
 };
 
 // ======================================================================
@@ -5789,6 +5810,8 @@ I18N_DATA.nl = {
 919: "Druk nog eens om te verlaten",
 920: "Jij bent de host: de wedstrijd stopt voor iedereen.",
 921: "Een ranglijstwedstrijd verlaten telt als laatste plaats.",
+922: "Revanche",
+923: "De host start de revanche, blijf verbonden.",
 };
 
 // ======================================================================
@@ -6209,6 +6232,8 @@ I18N_DATA.sv = {
 919: "Tryck igen för att lämna",
 920: "Du är värd: matchen slutar för alla.",
 921: "Att lämna en rankad match räknas som sista plats.",
+922: "Revansch",
+923: "Värden startar revanschen, håll dig ansluten.",
 };
 
 // ======================================================================
@@ -6629,6 +6654,8 @@ I18N_DATA.el = {
 919: "Πάτησε ξανά για αποχώρηση",
 920: "Είσαι ο οικοδεσπότης: ο αγώνας τελειώνει για όλους.",
 921: "Η αποχώρηση από αγώνα κατάταξης μετράει ως τελευταία θέση.",
+922: "Ρεβάνς",
+923: "Ο οικοδεσπότης ξεκινά τη ρεβάνς, μείνε συνδεδεμένος.",
 };
 
 // ======================================================================
@@ -7049,6 +7076,8 @@ I18N_DATA.cs = {
 919: "Stiskni znovu pro odchod",
 920: "Jsi hostitel: zápas skončí pro všechny.",
 921: "Opuštění hodnoceného zápasu se počítá jako poslední místo.",
+922: "Odveta",
+923: "Odvetu spouští hostitel, zůstaň připojený.",
 };
 
 // ======================================================================
@@ -7469,6 +7498,8 @@ I18N_DATA.ro = {
 919: "Apasă din nou pentru a ieși",
 920: "Ești gazda: meciul se termină pentru toți.",
 921: "Părăsirea unui meci clasat contează ca ultimul loc.",
+922: "Revanșă",
+923: "Gazda pornește revanșa, rămâi conectat.",
 };
 
 // ======================================================================
@@ -7889,6 +7920,8 @@ I18N_DATA.hu = {
 919: "Nyomd meg újra a kilépéshez",
 920: "Te vagy a házigazda: a meccs mindenkinek véget ér.",
 921: "A rangsorolt meccs elhagyása utolsó helynek számít.",
+922: "Visszavágó",
+923: "A visszavágót a házigazda indítja, maradj kapcsolatban.",
 };
 
 // ======================================================================
@@ -8309,6 +8342,8 @@ I18N_DATA.az = {
 919: "Çıxmaq üçün yenidən bas",
 920: "Otaq sahibisən: matç hamı üçün bitir.",
 921: "Reytinqli matçı tərk etsən, sonuncu yer sayılır.",
+922: "Revanş",
+923: "Revanşı otaq sahibi başladır, bağlı qal.",
 };
 
 // ======================================================================
@@ -8729,6 +8764,8 @@ I18N_DATA.ar = {
 919: "اضغط مجددًا للمغادرة",
 920: "أنت المضيف: ستنتهي المباراة للجميع.",
 921: "مغادرة مباراة مصنفة تُحتسب مركزًا أخيرًا.",
+922: "إعادة المباراة",
+923: "المضيف يبدأ الإعادة، ابقَ متصلًا.",
 };
 
 // ======================================================================
@@ -9149,6 +9186,8 @@ I18N_DATA.fa = {
 919: "برای خروج دوباره بزن",
 920: "تو میزبانی: مسابقه برای همه تمام می‌شود.",
 921: "ترک مسابقه رتبه‌بندی رتبه آخر حساب می‌شود.",
+922: "بازی انتقامی",
+923: "میزبان بازی بعدی را شروع می‌کند، وصل بمان.",
 };
 
 // ======================================================================
@@ -9569,6 +9608,8 @@ I18N_DATA.hi = {
 919: "छोड़ने के लिए फिर दबाओ",
 920: "तुम होस्ट हो: मैच सबके लिए ख़त्म हो जाएगा।",
 921: "रैंक मैच छोड़ना आख़िरी स्थान माना जाता है।",
+922: "रीमैच",
+923: "रीमैच होस्ट शुरू करता है, जुड़े रहो।",
 };
 
 // ======================================================================
@@ -9989,6 +10030,8 @@ I18N_DATA.id = {
 919: "Tekan lagi untuk keluar",
 920: "Kamu tuan rumah: pertandingan berakhir untuk semua.",
 921: "Meninggalkan pertandingan peringkat dihitung posisi terakhir.",
+922: "Tanding ulang",
+923: "Tuan rumah memulai tanding ulang, tetap terhubung.",
 };
 
 // ======================================================================
@@ -10409,6 +10452,8 @@ I18N_DATA.vi = {
 919: "Nhấn lần nữa để rời",
 920: "Bạn là chủ phòng: trận đấu sẽ kết thúc với mọi người.",
 921: "Rời trận xếp hạng bị tính là hạng cuối.",
+922: "Tái đấu",
+923: "Chủ phòng bắt đầu trận tái đấu, hãy giữ kết nối.",
 };
 
 // ======================================================================
@@ -10829,6 +10874,8 @@ I18N_DATA.zh = {
 919: "再按一次离开",
 920: "你是房主：比赛将对所有人结束。",
 921: "离开排位赛将按最后一名计算。",
+922: "再战一局",
+923: "由房主开始再战，请保持连接。",
 };
 
 // ======================================================================
@@ -11249,6 +11296,8 @@ I18N_DATA.ja = {
 919: "もう一度押すと抜けます",
 920: "あなたはホストです：全員の試合が終わります。",
 921: "ランク戦を抜けると最下位扱いになります。",
+922: "再戦",
+923: "再戦はホストが開始します。接続したままでいてください。",
 };
 
 // ======================================================================
@@ -11669,6 +11718,8 @@ I18N_DATA.ko = {
 919: "한 번 더 누르면 나가요",
 920: "방장입니다: 모두의 경기가 끝나요.",
 921: "랭크 경기를 나가면 꼴찌로 처리돼요.",
+922: "재대결",
+923: "재대결은 방장이 시작해요. 연결을 유지하세요.",
 };
 
 // ======================================================================
@@ -16154,7 +16205,7 @@ function drawEndButtons(y) {
   };
   endBoxes = [];
   let x = W / 2 - ((again ? 2 * w + 8 : w) + (share && share + 8)) / 2;
-  if (again) { put(x, w, "🔁 " + tr("Tekrar oyna") + key("A", "␣"), true, replayRun); x += w + 8; }
+  if (again) { put(x, w, "🔁 " + (battle.active && battle.online ? tr("Rövanş") : tr("Tekrar oyna")) + key("A", "␣"), true, replayRun); x += w + 8; }
   put(x, w, "🏠 " + tr("Ana menü") + key("B", "M"), !again, action);
   if (share) put(x + w + 8, share, "📤" + (lastInputTouch || lastInputPad ? "" : " S"), false, shareScore);
 }
@@ -17113,9 +17164,10 @@ function userAction(byKey) {
   action();
 }
 function endToMenu() { if (state.mode === "gameover" && endReady()) liveOnline() ? askLeaveMatch() : action(); }
-// Aynı modu yeniden başlatan işlev; yoksa null (günlük tek denemedir, çevrim içi maçı oda sahibi başlatır)
+// Aynı modu yeniden başlatan işlev; yoksa null (günlük tek denemedir, çevrim içi rövanşı odada biri varken oda sahibi başlatır)
+const canRematch = () => battle.online && battle.over && net.role === "host" && net.peers.size > 0;
 function replayPlan() {
-  if (battle.active) return battle.online ? null : battle.ranked ? startRankedBattle : startBotBattle;
+  if (battle.active) return battle.online ? (canRematch() ? startNetBattle : null) : battle.ranked ? startRankedBattle : startBotBattle;
   if (run.daily) return null;
   if (weekly.active) return startWeekly;
   if (run.song) return songLevel.levels.length ? startSongLevel : null;
@@ -19296,6 +19348,13 @@ function netSync() {
     netBroadcast({ t: "sts", clock: battle.clock, list: battle.players.map(({ id, score, level, lives, alive, left, elimAt, debuffUntil }) => ({ id, score, level, lives, alive, left, elimAt, debuffUntil })) });
   }
 }
+// Aynı adlı oyuncular karışmasın: "Oyuncu", "Oyuncu 2"…
+function freeName(name) {
+  const used = lobbyPlayers().map(p => p.name);
+  let out = name;
+  for (let n = 2; used.includes(out); n++) out = name.slice(0, 14) + " " + n;
+  return out;
+}
 function handleNet(slot, m) {
   const num = v => (Number.isFinite(+v) ? +v : 0);
   if (m.t === "ping") { slot.pings = true; return; }
@@ -19304,7 +19363,7 @@ function handleNet(slot, m) {
     if (m.t === "hello" && !slot.id) {
       if (net.peers.size >= MAX_GUESTS) return slot.pc.close();
       slot.id = "g" + net.nextGuest++;
-      slot.name = String(m.name || tr("Misafir")).slice(0, 16);
+      slot.name = freeName(String(m.name || tr("Misafir")).slice(0, 16));
       slot.lp = m.lp == null ? START_LP : clamp(num(m.lp), 0, 5000);
       net.peers.set(slot.id, slot);
       chanSend(slot, { t: "welcome", id: slot.id });
@@ -19456,7 +19515,8 @@ function drawCountdown(left = battle.countdown, note = tr("rakiplerin hazır…"
 }
 function drawBattleResults() {
   const list = battle.over && battle.results ? battle.results : ranking(), rows = Math.min(list.length, 8), rated = battle.over && battle.rated;
-  const off = rated ? 22 : 0, h = 170 + off + rows * 26 + (battle.over ? 14 : 44), top = H / 2 - h / 2;
+  const wait = battle.over && battle.online && net.role === "guest" && net.hostLink && !net.hostLink.gone;   // misafir: rövanşı bekliyor
+  const off = rated ? 22 : 0, h = (wait ? 24 : 0) + 170 + off + rows * 26 + (battle.over ? 14 : 44), top = H / 2 - h / 2;
   drawCard(W / 2, H / 2, 500, h);
   titleText(!battle.over ? tr("ELENDİN") : battle.myPlace === 1 ? tr("🏆 KAZANDIN!") : tr("{n}. OLDUN", { n: battle.myPlace }), W / 2, top + 52, 38, battle.myPlace === 1 ? "#ffd166" : T().ex, "#ff4d6d", 440);
   text(battle.over ? tr("Skorun: {n}", { n: fmtNum(state.score) }) + (state.lbRank ? "  ·  " + tr("liderlik #{n}", { n: state.lbRank }) : "") : tr("Maç sürüyor… izliyorsun"), W / 2, top + 80, "14px monospace", T().dim, "center", 440);
@@ -19473,6 +19533,7 @@ function drawBattleResults() {
     if (battle.ranked) text(tierTag(lpOf(p)), W / 2 + 130, y, "12px monospace", T().dim, "right");
     text(fmtNum(Math.round(p.score)), W / 2 + 208, y, "bold 14px monospace", p.alive ? T().text : T().dim, "right");
   }
+  if (wait) text(tr("Rövanşı oda sahibi başlatır, bağlı kal."), W / 2, top + h - 78, "13px monospace", T().dim, "center", 440);
   if (battle.over) drawEndButtons(top + h - 62);
   else {
     text((leaveAsked() && leaveNote()) || tr("maç bitince sonuçlar burada"), W / 2, top + h - 78, "14px monospace", T().dim, "center", 440);
