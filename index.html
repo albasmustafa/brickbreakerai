@@ -205,7 +205,11 @@ body.focus.zonehint #touchhint { display: block; }
 #toasts.play.boss { width: 17%; }
 #toasts.play .toast { padding: 4px 10px; max-width: 100%; box-sizing: border-box; }
 #toasts.play .toast strong, #toasts.play .toast span { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; line-height: 1.3; }
-@media (max-width: 560px) { #toasts.play, #toasts.play.boss { right: 1%; width: 38%; } #toasts.play .toast { padding: 2px 6px; } #toasts.play .toast span { display: none; } }
+/* Küçük tuval (telefon): bölüm rozetinin üstünde; skor, ⏸, kalpler ve kapışma saati açık kalır. Boss'ta orta can çubuğunun: sağda durur */
+#toasts.play.sm { left: 30%; right: auto; width: 40%; align-items: center; }
+#toasts.play.sm.boss { left: auto; right: 1%; width: 38%; }
+#toasts.play.sm .toast { padding: 2px 6px; }
+#toasts.play.sm .toast span { display: none; }
 .toast {
   display: flex; flex-direction: column; gap: 2px; padding: 8px 16px; text-align: center; font-size: 13px;
   background: var(--panel); border: 1px solid var(--c); border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 18px -6px var(--c); animation: toast 2.6s forwards;
@@ -233,6 +237,16 @@ input[type="range"] { accent-color: var(--accent); }
 .opp-sub { color: var(--uidim); font-size: 11px; }
 .opp-bar { height: 4px; background: rgba(0, 0, 0, 0.35); border-radius: 2px; overflow: hidden; }
 .opp-bar span { display: block; height: 100%; background: var(--c); }
+/* Dik telefonda rakipler tuvalin altında: iki sütun, ince kartlar */
+@media (max-width: 560px), (max-height: 500px) {      /* yan telefonda da sıkışık: dört kart ekrana sığar */
+  #opponents { max-height: 100vh; gap: 6px; }
+  .opp-head, .opp { padding: 5px 9px; }
+  .opp { gap: 2px; min-width: 0; }
+}
+@media (max-width: 560px) {
+  #opponents { width: calc(100vw - 32px); max-height: none; display: grid; grid-template-columns: 1fr 1fr; }
+  .opp-head, .opp-feed { grid-column: 1 / -1; }
+}
 .opp-feed { font-size: 11px; color: var(--uidim); background: var(--panel-soft); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; }
 
 @media (pointer: coarse) { #toolbar button, #mediabar button { padding: 10px 14px; } }
@@ -17096,8 +17110,13 @@ function touchDrag(e) {
 }
 canvas.addEventListener("touchstart", touchDown, { passive: false });
 canvas.addEventListener("touchmove", touchDrag, { passive: false });
-// Oynarken tuvalin dışındaki boşluk da raketi sürükler: parmak raketi örtmez. Düğme, rakip listesi ve paneller kendi işini görür
-const inTouchZone = e => touchFocus && e.target !== canvas && !(e.target.closest && e.target.closest("button, input, select, textarea, a, #opponents, .panel, #lastchance"));
+// Oynarken tuvalin dışındaki boşluk da raketi sürükler: parmak raketi örtmez. Düğme, kaydırılabilen rakip listesi ve paneller kendi işini görür
+const inTouchZone = e => {
+  const t = e.target;
+  if (!touchFocus || t === canvas || !t.closest) return false;
+  if (t.closest("#opponents") && oppPanel.scrollHeight > oppPanel.clientHeight + 1) return false;
+  return !t.closest("button, input, select, textarea, a, .panel, #lastchance");
+};
 document.addEventListener("touchstart", e => {
   if (!inTouchZone(e)) return;
   touchDown(e);
@@ -17382,8 +17401,8 @@ function toast(title, sub, color) {
 function nextToast() {
   const t = toastQueue.shift();
   if (!t) return;
-  const playing = state.mode === "playing" || state.mode === "serve";
-  toasts.className = playing ? "play" + (state.boss && !state.boss.dead ? " boss" : "") : "";
+  const playing = state.mode === "playing" || state.mode === "serve" || (smallUi && state.mode !== "menu");   // küçük tuvalde sonuç kartını da örtmesin
+  toasts.className = playing ? "play" + (smallUi ? " sm" : "") + (state.boss && !state.boss.dead ? " boss" : "") : "";
   toasts.replaceChildren(t);
   setTimeout(() => { t.remove(); nextToast(); }, TOAST_TIME);
 }
@@ -19295,10 +19314,11 @@ refreshVersusUI();
 function drawBattleHUD() {
   if (!battle.active) return;
   const me = meP(), left = Math.max(0, battle.duration - battle.clock);
-  text("⚔ " + fmtTime(left) + "   #" + (me ? ranking().indexOf(me) + 1 : 0) + "/" + battle.players.length, W - 20, 50,
-       "bold 12px monospace", left < 20 && !battle.over ? "#ff4d6d" : T().text, "right");
-  fillRR(W - 140, 56, 120, 6, 3, "rgba(0,0,0,0.4)");                                   // saldırı enerjisi
-  fillRR(W - 140, 56, 120 * clamp(battle.charge / ATTACK_COST, 0, 1), 6, 3, "#ff4d6d");
+  text((smallUi ? "" : "⚔ ") + fmtTime(left) + "   #" + (me ? ranking().indexOf(me) + 1 : 0) + "/" + battle.players.length, W - 20, smallUi ? 57 : 50,
+       smallUi ? "bold 19px monospace" : "bold 12px monospace", left < 20 && !battle.over ? "#ff4d6d" : T().text, "right");
+  const bw = smallUi ? 160 : 120, by = smallUi ? 61 : 56;
+  fillRR(W - 20 - bw, by, bw, 6, 3, "rgba(0,0,0,0.4)");      // saldırı enerjisi
+  fillRR(W - 20 - bw, by, bw * clamp(battle.charge / ATTACK_COST, 0, 1), 6, 3, "#ff4d6d");
 }
 function drawCountdown(left = battle.countdown, note = tr("rakiplerin hazır…")) {
   const n = Math.ceil(left), f = left - Math.floor(left);
@@ -19314,7 +19334,7 @@ function drawCountdown(left = battle.countdown, note = tr("rakiplerin hazır…"
 }
 function drawBattleResults() {
   const list = battle.over && battle.results ? battle.results : ranking(), rows = Math.min(list.length, 8), rated = battle.over && battle.rated;
-  const off = rated ? 22 : 0, h = 170 + off + rows * 26 + (battle.over ? 34 : 0), top = H / 2 - h / 2;
+  const off = rated ? 22 : 0, h = 170 + off + rows * 26 + (battle.over ? 14 : 0), top = H / 2 - h / 2;
   drawCard(W / 2, H / 2, 500, h);
   titleText(!battle.over ? tr("ELENDİN") : battle.myPlace === 1 ? tr("🏆 KAZANDIN!") : tr("{n}. OLDUN", { n: battle.myPlace }), W / 2, top + 52, 38, battle.myPlace === 1 ? "#ffd166" : T().ex, "#ff4d6d", 440);
   text(battle.over ? tr("Skorun: {n}", { n: fmtNum(state.score) }) + (state.lbRank ? "  ·  " + tr("liderlik #{n}", { n: state.lbRank }) : "") : tr("Maç sürüyor… izliyorsun"), W / 2, top + 80, "14px monospace", T().dim, "center", 440);
