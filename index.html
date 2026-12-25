@@ -281,6 +281,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 /* Kampanya paneli: dünya kartları */
 .camp-world { border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 10px; padding: 8px 10px;
   display: flex; flex-direction: column; gap: 6px; background: var(--panel2); }
+.camp-total { --c: #ffd60a; margin-bottom: 4px; font-size: 14px; }
+.camp-total .rank-bar { margin-top: 5px; }
 .camp-world.locked { opacity: 0.55; }
 .camp-world > strong { font-size: 13px; color: var(--c); color: color-mix(in srgb, var(--c), var(--uitext) var(--inkmix, 0%)); }
 .camp-levels { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -1562,6 +1564,9 @@ const I18N_KEYS = [
 "⚠️ Geçersiz sonuç kodu.", // 909
 "⚠️ Bu kod başka bir haftaya ait: {key}", // 910
 "🏁 Arkadaşının skorunu geçtin!", // 911
+"Yıldız Avcısı", // 912
+"Kusursuz Tur", // 913
+"Kampanyada {n} yıldız topla", // 914
 ];
 const I18N_DATA = {};
 
@@ -1973,6 +1978,9 @@ I18N_DATA.en = {
 909: "⚠️ Invalid result code.",
 910: "⚠️ This code is from another week: {key}",
 911: "🏁 You beat your friend's score!",
+912: "Star Hunter",
+913: "Perfect Tour",
+914: "Collect {n} stars in the campaign",
 };
 
 // ======================================================================
@@ -2383,6 +2391,9 @@ I18N_DATA.de = {
 909: "⚠️ Ungültiger Ergebniscode.",
 910: "⚠️ Dieser Code stammt aus einer anderen Woche: {key}",
 911: "🏁 Du hast den Punktestand deines Freundes übertroffen!",
+912: "Sternenjäger",
+913: "Perfekte Tour",
+914: "Sammle {n} Sterne in der Kampagne",
 };
 
 // ======================================================================
@@ -2793,6 +2804,9 @@ I18N_DATA.fr = {
 909: "⚠️ Code de résultat invalide.",
 910: "⚠️ Ce code vient d'une autre semaine : {key}",
 911: "🏁 Tu as battu le score de ton ami !",
+912: "Chasseur d'étoiles",
+913: "Tour parfait",
+914: "Récolte {n} étoiles dans la campagne",
 };
 
 // ======================================================================
@@ -3203,6 +3217,9 @@ I18N_DATA.es = {
 909: "⚠️ Código de resultado no válido.",
 910: "⚠️ Este código es de otra semana: {key}",
 911: "🏁 ¡Superaste la puntuación de tu amigo!",
+912: "Cazaestrellas",
+913: "Gira perfecta",
+914: "Consigue {n} estrellas en la campaña",
 };
 
 // ======================================================================
@@ -3613,6 +3630,9 @@ I18N_DATA.it = {
 909: "⚠️ Codice risultato non valido.",
 910: "⚠️ Questo codice è di un'altra settimana: {key}",
 911: "🏁 Hai superato il punteggio del tuo amico!",
+912: "Cacciatore di stelle",
+913: "Tour perfetto",
+914: "Raccogli {n} stelle nella campagna",
 };
 
 // ======================================================================
@@ -4023,6 +4043,9 @@ I18N_DATA.pt = {
 909: "⚠️ Código de resultado inválido.",
 910: "⚠️ Este código é de outra semana: {key}",
 911: "🏁 Você superou a pontuação do seu amigo!",
+912: "Caçador de estrelas",
+913: "Turnê perfeita",
+914: "Colete {n} estrelas na campanha",
 };
 
 // ======================================================================
@@ -4433,6 +4456,9 @@ I18N_DATA.ru = {
 909: "⚠️ Неверный код результата.",
 910: "⚠️ Этот код с другой недели: {key}",
 911: "🏁 Ты побил результат друга!",
+912: "Охотник за звёздами",
+913: "Идеальный тур",
+914: "Собери звёзд в кампании: {n}",
 };
 
 // ======================================================================
@@ -4843,6 +4869,9 @@ I18N_DATA.uk = {
 909: "⚠️ Неправильний код результату.",
 910: "⚠️ Цей код з іншого тижня: {key}",
 911: "🏁 Ти побив результат друга!",
+912: "Мисливець за зірками",
+913: "Ідеальний тур",
+914: "Збери зірок у кампанії: {n}",
 };
 
 // ======================================================================
@@ -5253,6 +5282,9 @@ I18N_DATA.pl = {
 909: "⚠️ Nieprawidłowy kod wyniku.",
 910: "⚠️ Ten kod jest z innego tygodnia: {key}",
 911: "🏁 Pobiłeś wynik znajomego!",
+912: "Łowca gwiazd",
+913: "Perfekcyjna trasa",
+914: "Zbierz {n} gwiazdek w kampanii",
 };
 
 // ======================================================================
@@ -5663,6 +5695,9 @@ I18N_DATA.nl = {
 909: "⚠️ Ongeldige resultaatcode.",
 910: "⚠️ Deze code is van een andere week: {key}",
 911: "🏁 Je hebt de score van je vriend verslagen!",
+912: "Sterrenjager",
+913: "Perfecte tour",
+914: "Verzamel {n} sterren in de campagne",
 };
 
 // ======================================================================
@@ -6073,6 +6108,9 @@ I18N_DATA.sv = {
 909: "⚠️ Ogiltig resultatkod.",
 910: "⚠️ Koden är från en annan vecka: {key}",
 911: "🏁 Du slog din väns poäng!",
+912: "Stjärnjägare",
+913: "Perfekt turné",
+914: "Samla {n} stjärnor i kampanjen",
 };
 
 // ======================================================================
@@ -6483,6 +6521,9 @@ I18N_DATA.el = {
 909: "⚠️ Μη έγκυρος κωδικός αποτελέσματος.",
 910: "⚠️ Ο κωδικός είναι από άλλη εβδομάδα: {key}",
 911: "🏁 Ξεπέρασες το σκορ του φίλου σου!",
+912: "Κυνηγός αστεριών",
+913: "Τέλεια περιοδεία",
+914: "Μάζεψε {n} αστέρια στην εκστρατεία",
 };
 
 // ======================================================================
@@ -6893,6 +6934,9 @@ I18N_DATA.cs = {
 909: "⚠️ Neplatný kód výsledku.",
 910: "⚠️ Tento kód je z jiného týdne: {key}",
 911: "🏁 Překonal jsi skóre kamaráda!",
+912: "Lovec hvězd",
+913: "Dokonalé turné",
+914: "Získej {n} hvězd v kampani",
 };
 
 // ======================================================================
@@ -7303,6 +7347,9 @@ I18N_DATA.ro = {
 909: "⚠️ Cod de rezultat nevalid.",
 910: "⚠️ Acest cod este din altă săptămână: {key}",
 911: "🏁 Ai depășit scorul prietenului tău!",
+912: "Vânător de stele",
+913: "Turneu perfect",
+914: "Adună {n} stele în campanie",
 };
 
 // ======================================================================
@@ -7713,6 +7760,9 @@ I18N_DATA.hu = {
 909: "⚠️ Érvénytelen eredménykód.",
 910: "⚠️ Ez a kód egy másik hétről való: {key}",
 911: "🏁 Túlszárnyaltad a barátod pontszámát!",
+912: "Csillagvadász",
+913: "Tökéletes turné",
+914: "Gyűjts {n} csillagot a kampányban",
 };
 
 // ======================================================================
@@ -8123,6 +8173,9 @@ I18N_DATA.az = {
 909: "⚠️ Yanlış nəticə kodu.",
 910: "⚠️ Bu kod başqa həftəyə aiddir: {key}",
 911: "🏁 Dostunun xalını keçdin!",
+912: "Ulduz ovçusu",
+913: "Qüsursuz tur",
+914: "Kampaniyada {n} ulduz topla",
 };
 
 // ======================================================================
@@ -8533,6 +8586,9 @@ I18N_DATA.ar = {
 909: "⚠️ رمز نتيجة غير صالح.",
 910: "⚠️ هذا الرمز من أسبوع آخر: {key}",
 911: "🏁 تجاوزت نتيجة صديقك!",
+912: "صائد النجوم",
+913: "جولة مثالية",
+914: "اجمع {n} نجمة في الحملة",
 };
 
 // ======================================================================
@@ -8943,6 +8999,9 @@ I18N_DATA.fa = {
 909: "⚠️ کد نتیجه نامعتبر است.",
 910: "⚠️ این کد مال هفتهٔ دیگری است: {key}",
 911: "🏁 از امتیاز دوستت گذشتی!",
+912: "شکارچی ستاره",
+913: "تور بی‌نقص",
+914: "در کمپین {n} ستاره جمع کن",
 };
 
 // ======================================================================
@@ -9353,6 +9412,9 @@ I18N_DATA.hi = {
 909: "⚠️ नतीजा कोड अमान्य है।",
 910: "⚠️ यह कोड किसी और हफ़्ते का है: {key}",
 911: "🏁 तुमने दोस्त का स्कोर पार कर लिया!",
+912: "सितारा शिकारी",
+913: "परफ़ेक्ट टूर",
+914: "कैंपेन में {n} सितारे जमा करो",
 };
 
 // ======================================================================
@@ -9763,6 +9825,9 @@ I18N_DATA.id = {
 909: "⚠️ Kode hasil tidak valid.",
 910: "⚠️ Kode ini dari minggu lain: {key}",
 911: "🏁 Kamu melewati skor temanmu!",
+912: "Pemburu Bintang",
+913: "Tur Sempurna",
+914: "Kumpulkan {n} bintang di kampanye",
 };
 
 // ======================================================================
@@ -10173,6 +10238,9 @@ I18N_DATA.vi = {
 909: "⚠️ Mã kết quả không hợp lệ.",
 910: "⚠️ Mã này thuộc tuần khác: {key}",
 911: "🏁 Bạn đã vượt điểm của bạn mình!",
+912: "Thợ săn sao",
+913: "Chuyến đi hoàn hảo",
+914: "Thu thập {n} sao trong chiến dịch",
 };
 
 // ======================================================================
@@ -10583,6 +10651,9 @@ I18N_DATA.zh = {
 909: "⚠️ 结果代码无效。",
 910: "⚠️ 这个代码来自另一周：{key}",
 911: "🏁 你超过了朋友的分数！",
+912: "摘星猎手",
+913: "完美巡回",
+914: "在战役中收集 {n} 颗星",
 };
 
 // ======================================================================
@@ -10993,6 +11064,9 @@ I18N_DATA.ja = {
 909: "⚠️ 結果コードが無効です。",
 910: "⚠️ このコードは別の週のものです：{key}",
 911: "🏁 友だちのスコアを超えました！",
+912: "スターハンター",
+913: "パーフェクトツアー",
+914: "キャンペーンで星を {n} 個集める",
 };
 
 // ======================================================================
@@ -11403,6 +11477,9 @@ I18N_DATA.ko = {
 909: "⚠️ 잘못된 결과 코드입니다.",
 910: "⚠️ 이 코드는 다른 주의 것입니다: {key}",
 911: "🏁 친구의 점수를 넘었습니다!",
+912: "별 사냥꾼",
+913: "완벽한 투어",
+914: "캠페인에서 별 {n}개 모으기",
 };
 
 // ======================================================================
@@ -12243,7 +12320,7 @@ function addScore(n) {
   // Rekoru ilk geçtiğin an duyurulur (callout değil: combo/bölüm yazılarını ezmesin)
   if (rk && !state.recordShown && state.startHigh > 0 && state.score > state.startHigh) {
     state.recordShown = true;
-    toast(tr("🏆 Rekoru geçtin!"), tr("eski rekor {n}", { n: state.startHigh }), T().b2);
+    toast(tr("🏆 Rekoru geçtin!"), tr("eski rekor {n}", { n: fmtNum(state.startHigh) }), T().b2);
     sfx("achieve");
   }
 }
@@ -15640,11 +15717,12 @@ function drawHUD() {
 }
 function drawHudLeft() {
   text(tr("SKOR"), 20, 16, "bold 10px monospace", T().dim, "left", 130);
-  text(String(Math.round(hudScore)), 20, 38, "bold 22px monospace", T().text, "left");
-  const scoreW = ctx.measureText(String(Math.round(hudScore))).width;
-  const recTxt = tr("REKOR {n}", { n: shownRecord() });
+  const scoreTxt = fmtNum(Math.round(hudScore));
+  text(scoreTxt, 20, 38, "bold 22px monospace", T().text, "left");
+  const scoreW = ctx.measureText(scoreTxt).width;
+  const recTxt = tr("REKOR {n}", { n: fmtNum(shownRecord()) });
   if (smallUi) ctx.font = "11px monospace"; else text(recTxt, 20, 55, "11px monospace", T().dim, "left", 200);
-  if (ghost.play && ghostEnabled() && racer().rec.length) text((ghost.rival ? "🆚 " : "👻 ") + ghost.scoreNow, W - 20, 56, "bold 11px monospace", "#9aa5b1", "right");
+  if (ghost.play && ghostEnabled() && racer().rec.length) text((ghost.rival ? "🆚 " : "👻 ") + fmtNum(ghost.scoreNow || 0), W - 20, 56, "bold 11px monospace", "#9aa5b1", "right");
   const colX = smallUi ? 34 + scoreW : Math.max(160, 34 + Math.max(scoreW, ctx.measureText(recTxt).width));
   if (state.combo > comboSeen) { comboSeen = state.combo; comboPop = 1; }   // combo arttığı karede hap zıplar
   else if (state.combo < comboSeen) comboSeen = state.combo;
@@ -15819,7 +15897,7 @@ function drawSmallMenu(pulse) {
   ctx.globalAlpha = 1;
   if (more) drawMenuNew(286, 2.4);
   const tier = tierOf(career.lp);
-  text("🏆 " + tr("REKOR {n}", { n: state.high }) + "   " + tier.icon + " " + tr(tier.name), cx, 398, "bold 28px monospace", T().b2, "center", 690);
+  text("🏆 " + tr("REKOR {n}", { n: fmtNum(state.high) }) + "   " + tier.icon + " " + tr(tier.name), cx, 398, "bold 28px monospace", T().b2, "center", 690);
   drawMenuModes(446, 2.6);
 }
 function drawMenuModes(top = H / 2 + 182, k = 1) {   // k: telefonda büyük haplar
@@ -15922,7 +16000,7 @@ function drawScreens() {
     text(tr("← → / fare: raket • boşluk: fırlat • P/Esc: duraklat • T/R: tema • F: tam ekran"), W / 2, H / 2 + 18, "13px monospace", T().dim, "center", 610);
     text(tr("Raketi hareket ettirerek vur: FALSO!   Uçtan vur: SMASH!"), W / 2, H / 2 + 40, "14px monospace", T().dim, "center", 610);
     const tier = tierOf(career.lp);
-    text("🏆 " + tr("REKOR {n}", { n: state.high }) + "    " + tier.icon + " " + tr(tier.name) + " · " + career.lp + " LP", W / 2, H / 2 + 66, "bold 14px monospace", T().b2, "center", 610);
+    text("🏆 " + tr("REKOR {n}", { n: fmtNum(state.high) }) + "    " + tier.icon + " " + tr(tier.name) + " · " + career.lp + " LP", W / 2, H / 2 + 66, "bold 14px monospace", T().b2, "center", 610);
     LEGEND.forEach(([what, label], i) => {
       const x = W / 2 - 300 + (i % 5) * 122, y = H / 2 + 84 + Math.floor(i / 5) * 26;
       if (typeof what === "string") fillRR(x, y + 1, 44, 12, 6, ZONE_STYLE[what]);
@@ -15994,7 +16072,7 @@ function drawScreens() {
     // cila: karttaki skor 0.7 sn'de yarısından yukarı sayar (zamana bağlı; köşedeki HUD skoruna dokunmaz)
     const up = 1 - (1 - clamp((performance.now() - modeAt) / 700, 0, 1)) ** 3, GW = 490;   // GW: kartın iç genişliği
     // Satırlar sırayla akar, kart boyu içeriğe uyar: [yazı, yazı tipi, renk, önceki satırdan uzaklık, nabız]
-    const rows = [[tr("Skor: {n}", { n: Math.round(state.score * (0.5 + 0.5 * up)) }), "bold 26px monospace", T().text, 50]];
+    const rows = [[tr("Skor: {n}", { n: fmtNum(Math.round(state.score * (0.5 + 0.5 * up))) }), "bold 26px monospace", T().text, 50]];
     rows.push(state.newRecord ? [tr("🏆 YENİ REKOR!"), "bold 22px monospace", T().b2, 34, true] : [tr("Rekor: {n}", { n: shownRecord() }), "17px monospace", T().dim, 30]);
     rows.push([tr("Bölüm {level} · Süre {time}", { level: state.level, time: fmtTime(Math.round(state.time)) }), "15px monospace", T().text, 40]);
     rows.push([tr("Tuğla {bricks} · En iyi combo ×{combo}", { bricks: run.bricks, combo: run.bestCombo }), "15px monospace", T().text, 26]);
@@ -16002,7 +16080,7 @@ function drawScreens() {
     if (run.pacts.length) rows.push(["📜 " + pactNames(), "bold 12px monospace", CURSE_COLOR, 26]);
     if (run.song && typeof songLevel !== "undefined") rows.push(["🎵 " + songLevel.name + " · " + Math.round(songLevel.bpm) + " BPM", "bold 12px monospace", "#ffd166", 26]);
     else if (run.custom) rows.push(["✏️ " + (editor.name.trim() || tr("Benim bölümüm")), "bold 12px monospace", T().accent, 26]);
-    if (run.daily && typeof daily !== "undefined") rows.push([tr("GÜNLÜK · en iyi {best} · seri {n}", { best: daily.best, n: daily.streak }), "bold 15px monospace", T().b2, 34]);
+    if (run.daily && typeof daily !== "undefined") rows.push([tr("GÜNLÜK · en iyi {best} · seri {n}", { best: fmtNum(daily.best), n: daily.streak }), "bold 15px monospace", T().b2, 34]);
     else if (run.practice) rows.push([tr("PRATİK — rekor ve kariyer sayılmadı"), "14px monospace", T().dim, 34]);
     if (state.lbRank) rows.push([tr("Liderlik tablosu: #{n} ({name})", { n: state.lbRank, name: vsCfg.name }), "bold 15px monospace", T().b2, 34]);
     const ch = rows.reduce((h2, q) => h2 + q[3], 0) + 62 + 88;
@@ -17157,6 +17235,7 @@ const STATS = {
   director: tr("Dramaturg görevi"), specials: tr("Yeni tür tuğla"), walls: tr("Yenilen duvar"),
 };
 // test(s, m): s = kariyer sayaçları, m = biten kapışmanın özeti (yalnızca kapışma sonunda verilir)
+const CAMP_STARS = 120;        // 8 dünya × 5 bölüm × 3 yıldız
 const ACHIEVEMENTS = [
   { id: "ilk", icon: "🧱", name: tr("İlk Tuğla"), desc: tr("İlk tuğlanı kır"), test: s => s.bricks >= 1 },
   { id: "yikim", icon: "🏗️", name: tr("Yıkım Ekibi"), desc: tr("Toplam 1.000 tuğla kır"), test: s => s.bricks >= 1000 },
@@ -17177,6 +17256,8 @@ const ACHIEVEMENTS = [
   { id: "kampilk", icon: "🌍", name: tr("İlk Dünya"), desc: tr("Kampanyada bir dünyayı bitir"), test: () => campSave.unlocked >= 2 },
   { id: "kampyarim", icon: "🗺️", name: tr("Turun Yarısı"), desc: tr("Kampanyada 4 dünyayı bitir"), test: () => campSave.unlocked >= 5 },
   { id: "kamptam", icon: "👑", name: tr("Tur Şampiyonu"), desc: tr("Kampanyayı baştan sona bitir"), test: () => campSave.done },
+  { id: "yildiz60", icon: "⭐", name: tr("Yıldız Avcısı"), desc: tr("Kampanyada {n} yıldız topla", { n: 60 }), test: () => campTotalStars() >= 60 },
+  { id: "yildiz120", icon: "🌟", name: tr("Kusursuz Tur"), desc: tr("Kampanyada {n} yıldız topla", { n: CAMP_STARS }), test: () => campTotalStars() >= CAMP_STARS },
   { id: "kapisma", icon: "⚔", name: tr("İlk Kapışma"), desc: tr("Bir kapışmayı bitir"), test: s => s.matches >= 1 },
   { id: "zafer", icon: "🏆", name: tr("İlk Zafer"), desc: tr("Bir kapışmayı kazan"), test: s => s.wins >= 1 },
   { id: "seri3", icon: "📈", name: tr("Seri Galip"), desc: tr("3 kapışmayı üst üste kazan"), test: s => s.bestStreak >= 3 },
@@ -17349,7 +17430,8 @@ const careerPanel = $("careerpanel");
 setupPanel(careerPanel, tr("🏅 Kariyer"));
 const careerBtn = el("button", { textContent: tr("🏅 Kariyer"), title: tr("Dereceli lig, istatistikler, maç geçmişi, başarımlar"), onclick: () => { resetBackupUi(); togglePanel(careerPanel, renderCareer); } });
 toolbar.insertBefore(careerBtn, settingsBtn);
-const fmtNum = v => v.toLocaleString(LOCALE);
+const NUM_FMT = new Intl.NumberFormat(LOCALE);      // her karede kullanılır: biçimleyici bir kez kurulur
+const fmtNum = v => NUM_FMT.format(v);
 const fmtDur = s => (s >= 3600 ? tr("{h} sa {m} dk", { h: Math.floor(s / 3600), m: Math.floor((s % 3600) / 60) }) : tr("{m} dk", { m: Math.floor((s % 3600) / 60) }));
 const fmtDelta = d => (d == null ? "—" : (d >= 0 ? "+" : "−") + Math.abs(d));
 const pad2 = n => String(n).padStart(2, "0");
@@ -17688,7 +17770,7 @@ function renderGhost() {
   ghostCard.textContent = b.rec.length
     ? tr("👻 En iyi hayalet: {score} puan · bölüm {level}", { score: b.score, level: b.level }) + (b.date ? " · " + new Date(b.date).toLocaleDateString(LOCALE) : "")
     : tr("Henüz hayalet yok — bir klasik koşu tamamla; en iyi skorun burada saklanır.");
-  if (ghost.rival) ghostCard.append(el("br"), tr("🆚 Arkadaşının hayaleti: {score} puan · bölüm {level} — klasik koşuda o yarışır", { score: ghost.rival.score, level: ghost.rival.level }));
+  if (ghost.rival) ghostCard.append(el("br"), tr("🆚 Arkadaşının hayaleti: {score} puan · bölüm {level} — klasik koşuda o yarışır", { score: fmtNum(ghost.rival.score), level: ghost.rival.level }));
   ghostMsg.textContent = "";
 }
 onClick("ghost-export", () => {
@@ -18402,7 +18484,7 @@ function campaignStars() {
   campaign.missed = [campaign.stageLost ? tr("2. yıldız: can kaybetmeden bitir") : "", third ? "" : starGoal()].filter(Boolean);
   const row = campSave.stars[w] || (campSave.stars[w] = [0, 0, 0, 0, 0]);
   const gain = Math.max(0, stars - row[s - 1]);
-  if (gain > 0) { row[s - 1] = stars; saveCampaign(); }
+  if (gain > 0) { row[s - 1] = stars; saveCampaign(); checkAchievements(); }
   if (stars >= 2) callout("★".repeat(stars) + "☆".repeat(3 - stars), "#ffd60a");
   return stars;
 }
@@ -18471,10 +18553,12 @@ const campaignPanel = $("campaignpanel"), campaignWorlds = $("campaign-worlds");
 setupPanel(campaignPanel, tr("🗺️ Kampanya"));
 function renderCampaignUI() {
   if (!campaignWorlds || campaignPanel.hidden) return;
-  campaignWorlds.replaceChildren(...CAMPAIGN.map((w, wi) => {
+  const total = campTotalStars();
+  campaignWorlds.replaceChildren(el("div", { className: "camp-total" }, el("strong", { textContent: "★ " + total + "/" + CAMP_STARS }),
+    el("div", { className: "rank-bar" }, el("span", { style: { width: 100 * total / CAMP_STARS + "%" } }))), ...CAMPAIGN.map((w, wi) => {
     const n = wi + 1, locked = n > campSave.unlocked;
     return el("div", { className: "camp-world" + (locked ? " locked" : ""), style: { "--c": THEMES[w.theme].accent } },
-      el("strong", { textContent: (locked ? "🔒 " : "") + tr(w.name) + " · " + "★".repeat(campWorldStars(n)) }),
+      el("strong", { textContent: (locked ? "🔒 " : "") + tr(w.name) + (locked ? "" : " · ★ " + campWorldStars(n) + "/15") }),
       el("div", { className: "camp-levels" }, ...w.levels.map((lv, li) => {
         const st = li + 1, stars = campStars(n, st), boss = !!lv.boss, px = !!lv.pixel;
         return el("button", {
@@ -19053,7 +19137,7 @@ function renderOpponents() {
     const tag = battle.ranked ? tierTag(lpOf(p)) : p.kind === "bot" ? (BOT_SKILL[p.skill] || {}).label || "Bot" : p.kind === "human" ? tr("insan") : tr("sen");
     return el("div", { className: "opp" + (p.id === net.myId ? " me" : "") + (p.alive ? "" : " dead") + (now - (p.hitAt || 0) < 450 ? " hit" : ""), "--c": p.color },
       el("div", { className: "opp-top" }, span("opp-rank", "#" + (i + 1)), span("opp-name", p.name + (p.id === net.myId ? " " + tr("(sen)") : ""))),
-      el("div", { className: "opp-mid" }, span("opp-score", p.score), span("opp-lives", p.alive ? "♥".repeat(clamp(p.lives, 0, 9)) : "☠")),
+      el("div", { className: "opp-mid" }, span("opp-score", fmtNum(Math.round(p.score))), span("opp-lives", p.alive ? "♥".repeat(clamp(p.lives, 0, 9)) : "☠")),
       el("div", { className: "opp-sub", textContent: tr("Bölüm {n}", { n: p.level }) + " · " + tag + (p.debuffUntil > battle.clock && p.alive ? " · " + tr("⚠ lanetli") : "") }),
       el("div", { className: "opp-bar" }, el("span", { style: { width: Math.round(100 * clamp(1 - (p.left || 0) / levelBricks(p.level || 1), 0, 1)) + "%" } })));
   });
@@ -19085,7 +19169,7 @@ function renderLeaderboard() {
   const row = (tag, cells) => el("tr", {}, ...cells.map(c => el(tag, { textContent: c })));
   const kap = lbMode === "kapisma", rows = leaderboard[lbMode].map((r, i) => {
     const d = new Date(r.date);
-    return row("td", [i + 1, r.name, r.score, r.level, kap ? r.place + "/" + r.of : "", d.toLocaleDateString(LOCALE, { day: "2-digit", month: "2-digit" })]);
+    return row("td", [i + 1, r.name, fmtNum(r.score), r.level, kap ? r.place + "/" + r.of : "", d.toLocaleDateString(LOCALE, { day: "2-digit", month: "2-digit" })]);
   });
   if (!rows.length) rows.push(el("tr", {}, el("td", { colSpan: 6, textContent: tr("Henüz skor yok — bir oyun bitir!") })));
   lbTable.replaceChildren(row("th", ["#", tr("Oyuncu"), tr("Skor"), tr("Bölüm"), kap ? tr("Sıra") : "", tr("Tarih")]), ...rows);
@@ -19155,7 +19239,7 @@ function drawBattleResults() {
   const off = rated ? 22 : 0, h = 170 + off + rows * 26 + (battle.over ? 34 : 0), top = H / 2 - h / 2;
   drawCard(W / 2, H / 2, 500, h);
   titleText(!battle.over ? tr("ELENDİN") : battle.myPlace === 1 ? tr("🏆 KAZANDIN!") : tr("{n}. OLDUN", { n: battle.myPlace }), W / 2, top + 52, 38, battle.myPlace === 1 ? "#ffd166" : T().ex, "#ff4d6d", 440);
-  text(battle.over ? tr("Skorun: {n}", { n: state.score }) + (state.lbRank ? "  ·  " + tr("liderlik #{n}", { n: state.lbRank }) : "") : tr("Maç sürüyor… izliyorsun"), W / 2, top + 80, "14px monospace", T().dim, "center", 440);
+  text(battle.over ? tr("Skorun: {n}", { n: fmtNum(state.score) }) + (state.lbRank ? "  ·  " + tr("liderlik #{n}", { n: state.lbRank }) : "") : tr("Maç sürüyor… izliyorsun"), W / 2, top + 80, "14px monospace", T().dim, "center", 440);
   if (rated) {
     const t = tierOf(rated.lp);
     text(t.icon + " " + tr(t.name) + " · " + rated.lp + " LP  (" + fmtDelta(rated.delta) + ")", W / 2, top + 102, "bold 15px monospace", rated.delta >= 0 ? "#06d6a0" : "#ff4d6d");
@@ -19167,7 +19251,7 @@ function drawBattleResults() {
     circle(W / 2 - 162, y - 5, 5, p.color);
     text(p.name + (p.alive ? "" : " ☠"), W / 2 - 148, y, "bold 14px monospace", p.alive ? T().text : T().dim, "left", 190);
     if (battle.ranked) text(tierTag(lpOf(p)), W / 2 + 130, y, "12px monospace", T().dim, "right");
-    text(String(p.score), W / 2 + 208, y, "bold 14px monospace", p.alive ? T().text : T().dim, "right");
+    text(fmtNum(Math.round(p.score)), W / 2 + 208, y, "bold 14px monospace", p.alive ? T().text : T().dim, "right");
   }
   if (battle.over) drawEndButtons(top + h - 62);
   else text(tr("maç bitince sonuçlar burada"), W / 2, top + h - 22, "14px monospace", T().dim, "center", 440);

@@ -72,7 +72,7 @@ Bu dosya, modüllere ayrılmış proje sürümünden derlenir: `/run/media/albas
 - **🌌 Kaos Çekirdeği (30. bölüm, final):** 110 canlı boss. Raketin yerini işaretleyip 1 sn sonra dikey **ışın** indirir (değerse sersemletir, işaretten kaç). Canı 2/3'e ve 1/3'e inince **kalkan** açar: altındaki 4 tuğlayı kırınca (ya da 20 sn sonra) düşer. Her boss'un kendi rengi ve başlığı vardır. Kampanyada Buz Kraliçesi kalkan, Kuzey Işığı ışın, Siber İmparator ikisini birden kullanır.
 - **Piksel duvarlar (12–29)** 🎯 Meydan panelindeki kendi düğmeleriyle her zaman pratik olarak oynanır; kazanınca toplar sahaya saçılır ve kariyerde **Yenilen duvar** sayacı artar.
 - **Modlar (Kolay/Orta/Zor):** menüden hapla seçilir. Kolay: 5 can, top ×0.85 · Orta: 3 can · Zor: 2 can, top ×1.15. Yalnız hız ve can değil — raket genişliği (kolayda ×1.12, zorda ×0.88), kapsül oranı, lanet sıklığı ve puan çarpanı (zorda ×1.35, kolayda ×0.75) da moda bağlıdır.
-- **🗺️ Kampanya — 8 Dünya Turu:** 40 bölüm (her dünyanın 5.'si boss), dünya temaları (kampanyadan çıkınca kendi teman geri gelir), bölüm başına 1-3 yıldız (bitir · can kaybetme · 8 combo; boss'ta can×0,7+30 sn, piksel duvarda 60 sn süre sınırı — hedef servis beklerken, kaçan yıldız bölüm sonunda yazar), kilitler ve kalıcı ilerleme; 8 yeni boss (final: SİBER İMPARATOR, mermi yağmurlu); boss canı dünya başına tanımdan +%20, kampanya liderlik tablosu ve 3 tur başarımı. 🎯 Meydan panelindeki **🗺️ Kampanya'yı aç** düğmesiyle açılır.
+- **🗺️ Kampanya — 8 Dünya Turu:** 40 bölüm (her dünyanın 5.'si boss), dünya temaları (kampanyadan çıkınca kendi teman geri gelir), bölüm başına 1-3 yıldız (bitir · can kaybetme · 8 combo; boss'ta can×0,7+30 sn, piksel duvarda 60 sn süre sınırı — hedef servis beklerken, kaçan yıldız bölüm sonunda yazar), kilitler ve kalıcı ilerleme; 8 yeni boss (final: SİBER İMPARATOR, mermi yağmurlu); boss canı dünya başına tanımdan +%20, kampanya liderlik tablosu, 3 tur ve 2 yıldız başarımı; panelde toplam (★ n/120) ve dünya başına (★ n/15) yıldız sayısı görünür. 🎯 Meydan panelindeki **🗺️ Kampanya'yı aç** düğmesiyle açılır.
 
 ## Tünel Fırtınası (13. bölüm)
 
@@ -174,7 +174,7 @@ Araç çubuğundaki **🏅 Kariyer** (ya da Rekabet panelindeki **📊 Kariyer v
 - **Rütbe kartı:** lig, LP, sonraki lige ilerleme çubuğu, yerleştirme durumu, zirve puan.
 - **21 sayaç:** klasik oyun, kırılan tuğla, en iyi combo, en uzak bölüm, yenilen boss, ÇILGIN MOD, atlatılan lanet, yakalanan kapsül, oynama süresi, kapışma, galibiyet (yüzdesiyle), podyum (ilk 3), en uzun galibiyet serisi (şu anki seriyle), dereceli maç ve galibiyet, çevrim içi maç, gönderilen saldırı, kalkanla engellenen saldırı, dramaturg görevi, yeni tür tuğla, yenilen piksel duvar. Sayaçlar oyun sırasında canlı artar; klasik oyunlar da kapışmalar da sayılır.
 - **Son maçlar:** son 20 kapışma: tarih, mod (🏅 dereceli / 🤖 botlar / 🌐 çevrim içi), sıra (🏆 kazandın, 🏳 yarıda kaldı), skor, LP değişimi.
-- **Başarımlar:** 34 başarım. Açıldığı anda tuvalin üstünde bildirim çıkar (tam ekranda da), kısa bir melodi çalar; birden çok başarım açılırsa bildirimler sırayla gelir. Kilitli başarımlar panelde soluk görünür, açılanın üstüne gelince açıldığı tarih yazar.
+- **Başarımlar:** 36 başarım. Açıldığı anda tuvalin üstünde bildirim çıkar (tam ekranda da), kısa bir melodi çalar; birden çok başarım açılırsa bildirimler sırayla gelir. Kilitli başarımlar panelde soluk görünür, açılanın üstüne gelince açıldığı tarih yazar.
 
 | | Başarım | Nasıl açılır |
 |---|---|---|
@@ -197,6 +197,8 @@ Araç çubuğundaki **🏅 Kariyer** (ya da Rekabet panelindeki **📊 Kariyer v
 | 🌍 | İlk Dünya | Kampanyada bir dünyayı bitir |
 | 🗺️ | Turun Yarısı | Kampanyada 4 dünyayı bitir |
 | 👑 | Tur Şampiyonu | Kampanyayı baştan sona bitir |
+| ⭐ | Yıldız Avcısı | Kampanyada 60 yıldız topla |
+| 🌟 | Kusursuz Tur | Kampanyada 120 yıldız topla |
 | ⚔ | İlk Kapışma | Bir kapışmayı bitir |
 | 🏆 | İlk Zafer | Bir kapışmayı kazan |
 | 📈 | Seri Galip | 3 kapışmayı üst üste kazan |
