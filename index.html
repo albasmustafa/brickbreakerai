@@ -51,6 +51,7 @@ canvas {
 /* Tam ekran: bütün sayfa büyür (paneller, pakt kartları ve bildirimler görünür kalsın). Oynarken (fsplay) tuval ekranı kaplar, durunca çubuklar gelir */
 body.fs canvas { width: min(calc(100vw - 32px), calc((100vh - 150px) * 4 / 3)); }
 body.fsplay { padding: 0; gap: 0; height: 100vh; overflow: hidden; }
+body.fsplay.nocursor { cursor: none; }
 body.fsplay #toolbar, body.fsplay #mediabar { display: none; }
 body.fsplay #stage, body.fsplay canvas, body.fsplay #bgvid { border-radius: 0; }
 body.fsplay canvas { width: min(100vw, 133.33vh); }
@@ -16539,25 +16540,38 @@ function replayRun() {
   plan();
   return true;
 }
-function tryMenuModeClick(clientX, clientY) {   // tuvaldeki düğmeler: ⏸, duraklatma çıkışı, menü hapları
+// Tuvaldeki düğmeler (⏸, duraklatma çıkışı, oyun sonu, menü hapları): noktadaki düğmenin işlevi ya da null
+function canvasButton(clientX, clientY) {
   const rect = canvas.getBoundingClientRect();
   const x = (clientX - rect.left) * (W / rect.width), y = (clientY - rect.top) * (H / rect.height);
   const pad = lastInputTouch ? 8 : 0;            // parmak için biraz daha geniş hedef
   const inside = b => x >= b.x && x <= b.x + b.w && y >= b.y - pad && y <= b.y + b.h + pad;
-  if (pauseBtnOn() && Math.hypot(x - PAUSE_BTN.x, y - PAUSE_BTN.y) < 44) { pauseGame(); return true; }
-  if (state.mode === "paused" && pauseQuitBox && inside(pauseQuitBox)) { quitRun(); return true; }
+  if (pauseBtnOn() && Math.hypot(x - PAUSE_BTN.x, y - PAUSE_BTN.y) < 44) return pauseGame;
+  if (state.mode === "paused" && pauseQuitBox && inside(pauseQuitBox)) return quitRun;
   if (state.mode === "gameover") {
     const b = endReady() && !(battle.active && !battle.over) && endBoxes.find(inside);
-    if (b) b.act();
-    return !!b;
+    return b ? b.act : null;
   }
-  if (state.mode !== "menu") return false;
-  if (menuNewBox && inside(menuNewBox)) { startGame(); return true; }
+  if (state.mode !== "menu") return null;
+  if (menuNewBox && inside(menuNewBox)) return () => startGame();
   const hit = menuModeBoxes.find(inside);
-  if (!hit) return false;
-  if (settings.difficulty !== hit.v) { settings.difficulty = hit.v; saveSettings(); sfx("power"); }
-  return true;
+  return hit ? () => { if (settings.difficulty !== hit.v) { settings.difficulty = hit.v; saveSettings(); sfx("power"); } } : null;
 }
+function tryMenuModeClick(clientX, clientY) {
+  const act = canvasButton(clientX, clientY);
+  if (act) act();
+  return !!act;
+}
+// Fare oku: oynarken tuvalde gizli (tuğlaları örtmez, GÖRÜNMEZ RAKET'te raketin yerini ele vermez), düğmelerin üstünde el
+let mouseAt = null, cursorNow = "";
+const liveMode = () => state.mode === "playing" || state.mode === "serve" || state.mode === "levelclear";
+document.addEventListener("mousemove", e => { mouseAt = e.target === canvas ? [e.clientX, e.clientY] : null; });
+function updateCursor() {
+  const c = liveMode() && pactBar.hidden && !panelOpen() ? "none" : mouseAt && !liveMode() && canvasButton(...mouseAt) ? "pointer" : "default";
+  if (c !== cursorNow) { canvas.style.cursor = cursorNow = c; document.body.classList.toggle("nocursor", c === "none"); }
+}
+// Sağ tık oyunun ortasında tarayıcı menüsü açmasın (menü açıkken fare raketi yönetemez)
+document.addEventListener("contextmenu", e => { if (e.target === canvas || (liveMode() && !panelOpen())) e.preventDefault(); });
 canvas.addEventListener("click", e => { if (!tryMenuModeClick(e.clientX, e.clientY)) userAction(); });
 // Mobil: parmak raketi götürür (mutlak) ya da kaydırdığı kadar iter (göreli); dokunuş aynı zamanda eylemdir
 let touchX = null, lastInputTouch = matchMedia("(pointer: coarse)").matches;
@@ -19342,6 +19356,7 @@ function frame(now) {
   draw();
   updateAwake();
   updateFullscreen();
+  updateCursor();
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });

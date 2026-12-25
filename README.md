@@ -14,7 +14,7 @@ Bu dosya, modüllere ayrılmış proje sürümünden derlenir: `/run/media/albas
 
 ## Kontroller
 
-- **Fare / dokunma** veya **← → / A D**: raket hareketi
+- **Fare / dokunma** veya **← → / A D**: raket hareketi. Oynarken fare oku oyun alanında gizlenir; durunca, pakt kartları ya da panel açıkken geri gelir
 - **Boşluk / tıklama / dokunma**: topu fırlat (YAPIŞ kapsülünde yakalanan topu bırak); menü, duraklatma ve oyun sonu ekranlarında ilerlet
 - **P / Esc**: duraklat (sekme değişince otomatik duraklar); top havadayken dönünce 1,5 sn'lik 3-2-1 sayılır, bu sırada raketi fare ya da parmakla yerine götürebilirsin; bir panel açıksa **Esc** paneli kapatır
 - **Oyun sonu:** “Tekrar oyna” (boşluk / kolda A) aynı modu yeniden başlatır: klasik, hayatta kalma, haftalık, şarkı, editör, pratik ve kampanyada kaldığın bölüm, botlu ve dereceli kapışma. “Ana menü” **M** / kolda B. Günlük meydan okuma ve çevrim içi maçta “Tekrar oyna” yoktur. **📤** (klavyede **S**) skorunu paylaşır: telefonda paylaşım menüsü açılır, bilgisayarda metin panoya kopyalanır.
