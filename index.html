@@ -15311,15 +15311,15 @@ const LEVELS = [
     "1111111111",
     "...+$$+...>",
   ],
-  [ // 9: altın kasa — üstü ve yanları X, altı açık; buz ve virüs kasada bekler (dar girişte top dışarıda oyalanıyordu)
+  [ // 9: altın kasa — üstü ve yanları X, altı açık; buz, virüs ve top çoğaltanlar kasada bekler (dar girişte top dışarıda oyalanıyordu)
     "XXXXXXXXXX",
-    "X22222222X",
+    "X11111111X",
     "X2$$$$$$2X",
     "X2ZI.VIZ2X",
-    "X22.EE.22X",
+    "X22+EE+22X",
     "X........X",
   ],
-  { boss: { name: N_("DEMİR İMPARATOR"), hp: 70, speed: 150, shootEvery: 1.7 },       // 10: BOSS — Kral'ın öfkeli abisi
+  { boss: { name: N_("DEMİR İMPARATOR"), hp: 60, speed: 150, shootEvery: 1.7 },       // 10: BOSS — Kral'ın öfkeli abisi
     map: [...BOSS_ROOM, "X.Z2EE2Z.X", "...+..+...>"] },
   [ // 11: siber labirent — yıldırım, altın ve patlayıcılar kırılmaz duvarların arasında; kalkan, ikiz, buz, yenilenen karışımı
     "Z2A2XX2A2Z",
@@ -15346,7 +15346,7 @@ const LEVELS = [
   { pixel: "h", map: [] },          // 27: H DUVARI — yeşil ızgara içinde gri çelik H; siluet düşmanlar; ▲ +3 ×3 ↔ ★
   { pixel: "ejder", map: [] },      // 28: EJDER ARENASI — yeşil kareli zemin, sarı tuğlalar, beyaz labirent; dövüş animasyonu, Ki barı
   { pixel: "labirent", map: [] },   // 29: LABİRENT — gri çerçeve ve tüneller, içi kırmızı ızgara; kapıdan girince zincir
-  { boss: { name: N_("KAOS ÇEKİRDEĞİ"), hp: 100, speed: 130, shootEvery: 2, volley: 5, beam: true, guard: true },   // 30: FİNAL — ışın + tuğla kalkanı
+  { boss: { name: N_("KAOS ÇEKİRDEĞİ"), hp: 100, par: 1.9, speed: 130, shootEvery: 2, volley: 5, beam: true, guard: true },   // 30: FİNAL — ışın + tuğla kalkanı
     map: [...BOSS_ROOM, "A.2$22$2.A", ".E.+..+.E."] },
 ];
 
@@ -15433,7 +15433,8 @@ const newBall = stuck => ({ x: W / 2, y: H - 60, r: 8, dx: 0, dy: 0, stuck: !!st
                             usefulAt: state.time, rescue: false, p2: run.duo && duoSide() === 0 });   // usefulAt: rakete/kırılabilir hedefe son değdiği an (sıkışma önleyici)
 
 // Bölüm hızı: zorluk çarpanı yeni oyunda kilitlenir (oyun ortasında ayar değişse de oyun bozulmaz)
-const levelSpeed = l => Math.min(BASE_SPEED * state.diffSpeed * 1.07 ** (l - 1) * pactSpeedMul(), MAX_SPEED);
+// Bölüm başına +%5.5: %7'de 6. bölümden sonra top hep en yüksek hızdaydı
+const levelSpeed = l => Math.min(BASE_SPEED * state.diffSpeed * 1.055 ** (l - 1) * pactSpeedMul(), MAX_SPEED);
 // Hedef hız: bölüm hızı + vuruş başı hızlanma, yavaşlatma/hızlandırma çarpanlarıyla
 // Bu duvarlarda top içeri zor girer (çelik, dar koridor), kısa boşlukta sürekli geri döner: biraz yavaş uçar ki yetişilebilsin
 // (hepsi gecikmeli ve hatalı botla ölçüldü: ayarsız hâlleri komşularından 2-4 kat çok can yiyor)
@@ -15572,7 +15573,7 @@ function makeBoss(spec, cycle) {
   // Kampanyada canlar dünyadan dünyaya zaten artıyor: üstüne tam tur çarpanı binince boss'lar dakikalarca sürüyordu
   const hp = Math.round(spec.hp * (1 + (run.campaign ? CAMPAIGN_BOSS_GROW : 0.5) * cycle) * pactBossHpMul() * (run.rush ? 0.7 : 1));   // Boss Koşusu tek oturuşta bitsin
   return { name: spec.name, hp, maxHp: hp, w: 200, h: 62, x: W / 2 - 100, y: 78, baseY: 78, vx: spec.speed * (1 + 0.15 * cycle),
-           shootEvery: spec.shootEvery, shootAt: 2.5, minionAt: 6, t: 0, flash: 0, enraged: false, dead: false,
+           shootEvery: spec.shootEvery, par: spec.par, shootAt: 2.5, minionAt: 6, t: 0, flash: 0, enraged: false, dead: false,
            spread: spec.volley || 3, minions: !!spec.minions, rain: !!spec.rain, rainAt: 0,
            beam: !!spec.beam, beamAt: 6, ray: null, guard: !!spec.guard, stage: 0, guards: [], guardUntil: 0 };   // kampanya boss bayrakları
 }
@@ -16690,7 +16691,7 @@ function updateLastBlow(dt) {
   if (!sealed) callout(tr("SON DARBE!"), "#c77dff");       // duvarın çoğu dururken "son" demesin: yıldırım yeter
   sfx("zap");
   addShake(3);
-  if (!t) hitBoss(SEALED_BOSS_DMG, cx, cy); else damageBrick(t, healer || stalled ? t.hp : 1, 0, "laser");
+  if (!t) hitBoss(SEALED_BOSS_DMG, cx, cy); else damageBrick(t, t.hp, 0, "laser");
   if (stalled) state.dry = STALLED_AFTER - STALLED_REPEAT;
   state.progressAt = state.blowMark = state.time - LAST_BLOW_AFTER + LAST_BLOW_REPEAT;   // hâlâ kaldıysa sıradaki daha çabuk gelir
   state.sealed = sealed;
@@ -17031,7 +17032,15 @@ function killBoss() {
   battleCharge(12);
   checkLevelDone();
 }
+// Sersemlik zincirlenmez: sürerken ve bittikten sonra STUN_SAFE sn gelen isabet boşa gider (öfkeli boss 1.1 sn'de bir atınca raket hiç düzelmiyordu)
+const STUN_SAFE = 2;
+const stunSafe = () => (state.stunUntil > 0 ? clamp((state.stunUntil + STUN_SAFE - state.time) / STUN_SAFE, 0, 1) : 0);   // kalan pay: 1 → 0
 function stunPaddle(x) {
+  if (stunSafe()) {
+    sfx("clank");
+    spawnParticles(x - 6, paddle.y - 5, "#64dfdf", 5, 12, 8);
+    return;
+  }
   state.stunUntil = state.time + FX_TIME.stun;
   sfx("stun");
   addShake(5);
@@ -17649,7 +17658,7 @@ function pxOverlap(x, y, r, steelOnly, out) {
 }
 
 // İçeriden kırılan hücrenin zinciri kaç hücre yayılır (yoksa 5): bu duvarlar komşularından 3-10 kat çok can yiyordu
-const PX_SPREAD = { mikro: 14, tunnel: 12, koridor: 12, core: 4, ejder: 10, labirent: 14, h: 7 };
+const PX_SPREAD = { mikro: 20, tunnel: 18, koridor: 18, core: 4, ejder: 10, labirent: 14, h: 7 };
 
 // Fizik kancası (moveBall'un her alt adımında): tünel rehberliği, duvar çarpışması, oyma
 const pxHits = [];
@@ -19269,6 +19278,15 @@ function drawPaddle() {
   // Desenli raketler rengi göstermez: sersem yanıp sönmesinde ve ikinci oyuncuda yerlerine parlak raket çizilir (koridorda gökkuşağının da)
   const plain = !["yuvarlak", "koseli", "neon"].includes(ps) && (blink || onTwo || (kor && ps === "gokkusagi"));
   paintPaddle(plain ? "yuvarlak" : ps, x, y, w, h, plain && blink ? "#ff4d6d" : pcol, onTwo ? T().b2 : pxSkin() ? pxSkin().cap : T().accent, state.time);
+  const safe = fxOn("stun") ? 0 : stunSafe();
+  if (safe) {                   // sersemlik sonrası koruma: solan camgöbeği çerçeve
+    ctx.globalAlpha *= Math.min(1, 0.35 + safe);
+    ctx.strokeStyle = "#64dfdf";
+    ctx.lineWidth = 2.5;
+    rrPath(x - 4, y - 4, w + 8, h + 8, 9);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
   if (fxOn("magnet")) fillRR(x + 6, y + 4, w - 12, 6, 3, "#b388eb");
   if (fxOn("laser")) { ctx.fillStyle = "#ff4d6d"; ctx.fillRect(x + 3, y - 7, 6, 9); ctx.fillRect(x + w - 9, y - 7, 6, 9); }
   if (paddle.flash > 0) { ctx.globalAlpha = paddle.flash * 0.7; fillRR(x, y, w, h, 6, "#ffffff"); ctx.globalAlpha = 1; }
@@ -22902,7 +22920,8 @@ function resetDirectorRun() {
 }
 
 // Boss'u yenme süresi (sn): görev ve kampanya yıldızı aynı sayıyı kullanır. Gecikmeli botla ölçüldü: iki üç denemede bir tutar
-const bossPar = () => run.campaign && campaignDef().star || 30 + Math.round(state.boss.maxHp * 0.07) * 10;
+// par: can başına sn; kalkanı 40 sn'ye varan final boss'unda genel formül (100 sn) neredeyse hiç tutmuyordu
+const bossPar = () => run.campaign && campaignDef().star || (state.boss.par ? Math.round(state.boss.maxHp * state.boss.par / 10) : 3 + Math.round(state.boss.maxHp * 0.07)) * 10;
 // Küp görevi: duvarın süresine göre, gecikmeli botla üç denemede bir tutacak sayı (ötekiler 12)
 const CUBE_GOAL = { core: 8, koridor: 7, adalar: 9, labirent: 9, mikro: 9, h: 18, ejder: 22 };
 // Süreli tuğla görevi (sn): klasik bölümde hedef tuğlaların kırılma süresi, gecikmeli botun ortancası
