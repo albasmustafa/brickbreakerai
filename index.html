@@ -730,6 +730,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 
 <section id="campaignpanel" class="panel" role="dialog" aria-label="Kampanya" hidden>
   <div class="setnote">⭐ Bölümü bitir · ⭐ can kaybetme · ⭐ 8 combo yap. Boss ve piksel duvar bölümlerinde üçüncü yıldız süreyle kazanılır.</div>
+  <div class="setnote">💪 Aynı bölümde üst üste yanarsan destek gelir: önce kalkan, sonra fazladan can ve zayıflamış boss. Bölümü geçince destek biter.</div>
   <div id="campaign-worlds"></div>
 </section>
 <input type="file" id="vidfile" accept="video/*" hidden>
@@ -2086,6 +2087,9 @@ const I18N_KEYS = [
 "Ejder", // 1093
 "Oyuncak", // 1094
 "Mücevher", // 1095
+"Destek", // 1096
+"Tekrar denersen: {x}", // 1097
+"💪 Aynı bölümde üst üste yanarsan destek gelir: önce kalkan, sonra fazladan can ve zayıflamış boss. Bölümü geçince destek biter.", // 1098
 ];
 const I18N_DATA = {};
 
@@ -2681,6 +2685,9 @@ I18N_DATA.en = {
 1093: "Dragon",
 1094: "Toy blocks",
 1095: "Gems",
+1096: "Boost",
+1097: "Next try: {x}",
+1098: "💪 Keep losing on the same level and a boost arrives: shields first, then extra lives and a weaker boss. It ends once you clear the level.",
 };
 
 // ======================================================================
@@ -3275,6 +3282,9 @@ I18N_DATA.de = {
 1093: "Drache",
 1094: "Spielklötze",
 1095: "Edelsteine",
+1096: "Hilfe",
+1097: "Nächster Versuch: {x}",
+1098: "💪 Scheiterst du mehrmals am selben Level, kommt Hilfe: erst Schilde, dann Extraleben und ein schwächerer Boss. Sie endet, sobald du das Level schaffst.",
 };
 
 // ======================================================================
@@ -3869,6 +3879,9 @@ I18N_DATA.fr = {
 1093: "Dragon",
 1094: "Jouets",
 1095: "Joyaux",
+1096: "Aide",
+1097: "Prochain essai : {x}",
+1098: "💪 Si tu échoues plusieurs fois au même niveau, une aide arrive : d'abord des boucliers, puis des vies en plus et un boss affaibli. Elle s'arrête une fois le niveau réussi.",
 };
 
 // ======================================================================
@@ -4463,6 +4476,9 @@ I18N_DATA.es = {
 1093: "Dragón",
 1094: "Juguete",
 1095: "Joyas",
+1096: "Ayuda",
+1097: "Próximo intento: {x}",
+1098: "💪 Si pierdes varias veces en el mismo nivel, llega ayuda: primero escudos, luego vidas extra y un jefe más débil. Termina al superar el nivel.",
 };
 
 // ======================================================================
@@ -5057,6 +5073,9 @@ I18N_DATA.it = {
 1093: "Drago",
 1094: "Giocattolo",
 1095: "Gemme",
+1096: "Aiuto",
+1097: "Prossimo tentativo: {x}",
+1098: "💪 Se perdi più volte nello stesso livello arriva un aiuto: prima scudi, poi vite extra e un boss più debole. Finisce quando superi il livello.",
 };
 
 // ======================================================================
@@ -5651,6 +5670,9 @@ I18N_DATA.pt = {
 1093: "Dragão",
 1094: "Brinquedo",
 1095: "Joias",
+1096: "Ajuda",
+1097: "Próxima tentativa: {x}",
+1098: "💪 Se você perder várias vezes na mesma fase, chega ajuda: primeiro escudos, depois vidas extras e um chefe mais fraco. Ela acaba quando você passa da fase.",
 };
 
 // ======================================================================
@@ -6245,6 +6267,9 @@ I18N_DATA.ru = {
 1093: "Дракон",
 1094: "Игрушка",
 1095: "Самоцветы",
+1096: "Помощь",
+1097: "Следующая попытка: {x}",
+1098: "💪 Если проигрываешь на одном уровне несколько раз подряд, приходит помощь: сначала щиты, потом лишние жизни и ослабленный босс. Она заканчивается, когда уровень пройден.",
 };
 
 // ======================================================================
@@ -6839,6 +6864,9 @@ I18N_DATA.uk = {
 1093: "Дракон",
 1094: "Іграшка",
 1095: "Самоцвіти",
+1096: "Допомога",
+1097: "Наступна спроба: {x}",
+1098: "💪 Якщо програєш на одному рівні кілька разів поспіль, приходить допомога: спершу щити, потім зайві життя й ослаблений бос. Вона закінчується, коли рівень пройдено.",
 };
 
 // ======================================================================
@@ -7433,6 +7461,9 @@ I18N_DATA.pl = {
 1093: "Smok",
 1094: "Klocki",
 1095: "Klejnoty",
+1096: "Pomoc",
+1097: "Następna próba: {x}",
+1098: "💪 Gdy przegrywasz kilka razy na tym samym poziomie, nadchodzi pomoc: najpierw tarcze, potem dodatkowe życia i słabszy boss. Kończy się po ukończeniu poziomu.",
 };
 
 // ======================================================================
@@ -8027,6 +8058,9 @@ I18N_DATA.nl = {
 1093: "Draak",
 1094: "Speelgoed",
 1095: "Juwelen",
+1096: "Hulp",
+1097: "Volgende poging: {x}",
+1098: "💪 Verlies je steeds in hetzelfde level, dan komt er hulp: eerst schilden, daarna extra levens en een zwakkere baas. De hulp stopt zodra je het level haalt.",
 };
 
 // ======================================================================
@@ -8621,6 +8655,9 @@ I18N_DATA.sv = {
 1093: "Drake",
 1094: "Leksak",
 1095: "Ädelstenar",
+1096: "Hjälp",
+1097: "Nästa försök: {x}",
+1098: "💪 Förlorar du flera gånger på samma nivå kommer hjälp: först sköldar, sedan extraliv och en svagare boss. Den upphör när du klarar nivån.",
 };
 
 // ======================================================================
@@ -9215,6 +9252,9 @@ I18N_DATA.el = {
 1093: "Δράκος",
 1094: "Παιχνίδι",
 1095: "Πετράδια",
+1096: "Βοήθεια",
+1097: "Επόμενη προσπάθεια: {x}",
+1098: "💪 Αν χάνεις συνεχώς στο ίδιο επίπεδο, έρχεται βοήθεια: πρώτα ασπίδες, μετά επιπλέον ζωές και πιο αδύναμος αρχηγός. Σταματά μόλις περάσεις το επίπεδο.",
 };
 
 // ======================================================================
@@ -9809,6 +9849,9 @@ I18N_DATA.cs = {
 1093: "Drak",
 1094: "Hračka",
 1095: "Drahokamy",
+1096: "Pomoc",
+1097: "Další pokus: {x}",
+1098: "💪 Když prohraješ víckrát na stejné úrovni, přijde pomoc: nejdřív štíty, pak životy navíc a slabší boss. Skončí, jakmile úroveň zvládneš.",
 };
 
 // ======================================================================
@@ -10403,6 +10446,9 @@ I18N_DATA.ro = {
 1093: "Dragon",
 1094: "Jucărie",
 1095: "Nestemate",
+1096: "Ajutor",
+1097: "Următoarea încercare: {x}",
+1098: "💪 Dacă pierzi de mai multe ori la același nivel, vine ajutorul: întâi scuturi, apoi vieți în plus și un șef mai slab. Se termină când treci nivelul.",
 };
 
 // ======================================================================
@@ -10997,6 +11043,9 @@ I18N_DATA.hu = {
 1093: "Sárkány",
 1094: "Játékkocka",
 1095: "Drágakövek",
+1096: "Segítség",
+1097: "Következő próba: {x}",
+1098: "💪 Ha többször veszítesz ugyanazon a pályán, segítség érkezik: előbb pajzs, aztán plusz életek és gyengébb főellenség. A pálya teljesítésekor véget ér.",
 };
 
 // ======================================================================
@@ -11591,6 +11640,9 @@ I18N_DATA.az = {
 1093: "Əjdaha",
 1094: "Oyuncaq",
 1095: "Cəvahir",
+1096: "Dəstək",
+1097: "Növbəti cəhd: {x}",
+1098: "💪 Eyni mərhələdə dalbadal uduzsan, dəstək gəlir: əvvəl qalxan, sonra əlavə can və zəifləmiş boss. Mərhələni keçəndə dəstək bitir.",
 };
 
 // ======================================================================
@@ -12185,6 +12237,9 @@ I18N_DATA.ar = {
 1093: "تنين",
 1094: "مكعبات لعب",
 1095: "جواهر",
+1096: "مساعدة",
+1097: "المحاولة التالية: {x}",
+1098: "💪 إذا خسرت عدة مرات في المرحلة نفسها تصلك مساعدة: دروع أولًا، ثم حيوات إضافية وزعيم أضعف. وتنتهي حين تجتاز المرحلة.",
 };
 
 // ======================================================================
@@ -12779,6 +12834,9 @@ I18N_DATA.fa = {
 1093: "اژدها",
 1094: "اسباب‌بازی",
 1095: "جواهر",
+1096: "کمک",
+1097: "تلاش بعدی: {x}",
+1098: "💪 اگر چند بار پشت سر هم در یک مرحله ببازی، کمک می‌رسد: اول سپر، بعد جان اضافه و غول ضعیف‌تر. با گذراندن مرحله کمک تمام می‌شود.",
 };
 
 // ======================================================================
@@ -13373,6 +13431,9 @@ I18N_DATA.hi = {
 1093: "ड्रैगन",
 1094: "खिलौना",
 1095: "रत्न",
+1096: "मदद",
+1097: "अगली कोशिश: {x}",
+1098: "💪 एक ही लेवल में बार-बार हारने पर मदद मिलती है: पहले ढाल, फिर अतिरिक्त जान और कमज़ोर बॉस। लेवल पार होते ही मदद खत्म।",
 };
 
 // ======================================================================
@@ -13967,6 +14028,9 @@ I18N_DATA.id = {
 1093: "Naga",
 1094: "Mainan",
 1095: "Permata",
+1096: "Bantuan",
+1097: "Percobaan berikutnya: {x}",
+1098: "💪 Kalau kalah berkali-kali di level yang sama, bantuan datang: perisai dulu, lalu nyawa tambahan dan bos yang lebih lemah. Bantuan berakhir setelah level selesai.",
 };
 
 // ======================================================================
@@ -14561,6 +14625,9 @@ I18N_DATA.vi = {
 1093: "Rồng",
 1094: "Đồ chơi",
 1095: "Đá quý",
+1096: "Trợ giúp",
+1097: "Lần thử tới: {x}",
+1098: "💪 Thua nhiều lần ở cùng một màn thì có trợ giúp: trước là khiên, sau đó thêm mạng và trùm yếu hơn. Qua màn là hết trợ giúp.",
 };
 
 // ======================================================================
@@ -15155,6 +15222,9 @@ I18N_DATA.zh = {
 1093: "龙",
 1094: "玩具积木",
 1095: "宝石",
+1096: "助力",
+1097: "下次尝试：{x}",
+1098: "💪 在同一关连续失败会获得助力：先是护盾，然后是额外生命和变弱的首领。过关后助力结束。",
 };
 
 // ======================================================================
@@ -15749,6 +15819,9 @@ I18N_DATA.ja = {
 1093: "ドラゴン",
 1094: "おもちゃ",
 1095: "宝石",
+1096: "サポート",
+1097: "次の挑戦：{x}",
+1098: "💪 同じステージで何度もやられるとサポートが入ります。まずシールド、次に追加の残機と弱くなったボス。クリアすると終わります。",
 };
 
 // ======================================================================
@@ -16343,6 +16416,9 @@ I18N_DATA.ko = {
 1093: "용",
 1094: "장난감",
 1095: "보석",
+1096: "도움",
+1097: "다음 도전: {x}",
+1098: "💪 같은 스테이지에서 계속 지면 도움이 옵니다. 먼저 방패, 그다음 추가 목숨과 약해진 보스. 스테이지를 깨면 끝납니다.",
 };
 
 // ======================================================================
@@ -17242,12 +17318,13 @@ function buildLevel(n) {
   state.buildFade = 0;          // tuğlalar satır satır belirsin
   state.lvStart = null; state.lvCombo = state.dry = 0;   // bölüm sonu kartı: süre ilk fırlatışta başlar
 }
-const bossY = () => 78 + Math.round(100 * tall), CAMPAIGN_BOSS_GROW = 0.2;   // kampanyada boss canı dünya başına +%20
+const bossY = () => 78 + Math.round(100 * tall), CAMPAIGN_BOSS_GROW = 0.1;   // kampanyada boss canı dünya başına +%10 (+%20 iken son boss 336 canla 5 dk sürüyordu)
 function makeBoss(spec, cycle) {
-  // Kampanyada canlar dünyadan dünyaya zaten artıyor: üstüne tam tur çarpanı binince boss'lar dakikalarca sürüyordu
+  // Kampanyada canlar dünyadan dünyaya zaten artıyor: üstüne tam tur çarpanı binince boss'lar dakikalarca sürüyordu.
+  // Hız çarpanı kalsın: gezen boss topun önünden sık geçer, yavaşlatınca dövüş uzuyor (nişan alan botla da ölçüldü)
   const cut = 1 - (run.campaign ? 0.4 : 0.3) * tall;      // uzun sahada top boss'a daha seyrek varır: canı azalır ki dövüş ve süreli görevi aynı kalsın
-  const hp = Math.round(spec.hp * (1 + (run.campaign ? CAMPAIGN_BOSS_GROW : 0.5) * cycle) * pactBossHpMul() * (run.rush ? 0.7 : 1) * cut);   // Boss Koşusu tek oturuşta bitsin
-  return { name: spec.name, hp, maxHp: hp, cut, w: 200, h: 62, x: W / 2 - 100, y: bossY(), baseY: bossY(), vx: spec.speed * (1 + 0.15 * cycle),
+  const base = spec.hp * (1 + (run.campaign ? CAMPAIGN_BOSS_GROW : 0.5) * cycle) * (run.rush ? 0.7 : 1) * cut, hp = Math.round(base * pactBossHpMul());   // Boss Koşusu tek oturuşta bitsin
+  return { name: spec.name, hp, maxHp: hp, base, cut, w: 200, h: 62, x: W / 2 - 100, y: bossY(), baseY: bossY(), vx: spec.speed * (1 + 0.15 * cycle),
            shootEvery: spec.shootEvery, par: spec.par, shootAt: 2.5, minionAt: 6, t: 0, flash: 0, enraged: false, dead: false,
            spread: spec.volley || 3, minions: !!spec.minions, rain: !!spec.rain, rainAt: 0,
            beam: !!spec.beam, beamAt: 6, ray: null, guard: !!spec.guard, stage: 0, guards: [], guardUntil: 0 };   // kampanya boss bayrakları
@@ -17659,6 +17736,7 @@ function playEasier() {
 }
 function gameOver() {
   noteShortRun();
+  noteCampFail();
   hidePactOffer();
   hideLastChance();
   if (classicRun() && savedRun) clearSavedRun();
@@ -22056,7 +22134,7 @@ function drawHudCenter() {
     rrPath(bx - 95, 27, 190, 10, 5);
     ctx.stroke();
   } else {
-    const txt = inBonus() ? "💰 " + tr("ÖDÜL TURU") : run.rush ? "👹 " + rushCount() : tr("BÖLÜM {n}", { n: state.level }) + (lifeLevel() && state.lives < MAX_LIVES ? " ♥" : "");   // ♥: bitirince can verir
+    const txt = inBonus() ? "💰 " + tr("ÖDÜL TURU") : run.rush ? "👹 " + rushCount() : tr("BÖLÜM {n}", { n: levelNo() }) + (lifeLevel() && state.lives < MAX_LIVES ? " ♥" : "");   // ♥: bitirince can verir
     ctx.font = fitFont(txt, smallUi ? "bold 16px monospace" : "bold 14px monospace", smallUi ? 170 : 220);
     const tw = ctx.measureText(txt).width + (smallUi ? 22 : 26);
     fillRR(W / 2 - tw / 2, 12, tw, 26, 13, hexToRgba(T().board, 0.85));
@@ -22326,7 +22404,7 @@ function drawPowerHint() {
   ctx.globalAlpha = 1;
 }
 // Bölüm başında: henüz hiç kırılmamış özel tuğla türleri, ne yaptıklarıyla (en çok 3, telefonda 2; bir kez kırılınca bir daha çıkmaz)
-function drawBrickIntro() {
+function drawBrickIntro(up) {        // up: altındaki ipuçlarının üst kenarı (raketten yukarı)
   if (state.lvStart != null || battle.active || run.daily || !pactBar.hidden) return;
   const fresh = [];
   for (const c of CODEX_BRICKS) {
@@ -22343,7 +22421,7 @@ function drawBrickIntro() {
     return cut && ctx.measureText(t).width > maxT ? [t.slice(0, cut), t.slice(cut + 1)] : [t];
   };
   const rows = fresh.map(([b, c]) => [b, smallUi ? [c.name, ...halves(c.desc)].map(fit) : [fit(c.name + ": " + c.desc)]]);   // telefonda ad ve açıklama ayrı satırda
-  const high = rows.map(q => q[1].length * step + 8), w = Math.max(...rows.flatMap(q => q[1].map(l => l[2]))) + bw + 34, h = high.reduce((a, b) => a + b, 12), x = W / 2 - w / 2, y = paddle.y - (smallUi ? 132 : 110) - h;
+  const high = rows.map(q => q[1].length * step + 8), w = Math.max(...rows.flatMap(q => q[1].map(l => l[2]))) + bw + 34, h = high.reduce((a, b) => a + b, 12), x = W / 2 - w / 2, y = paddle.y - Math.max(up, smallUi ? 132 : 110) - h;
   fillRR(x, y, w, h, 10, hexToRgba(T().board, 0.88));
   ctx.strokeStyle = hexToRgba(T().accent, 0.6);
   ctx.lineWidth = 1;
@@ -22354,6 +22432,21 @@ function drawBrickIntro() {
     lines.forEach(([t, font], l) => text(t, x + 22 + bw, cy + px * 0.35 + (l - (lines.length - 1) / 2) * step, font, lines.length > 1 && !l ? T().b2 : T().text, "left", maxT));
   });
   ctx.textAlign = "center";
+}
+// Servis beklerken fırlatma yazısının üstüne dizilen ipuçları, alttan yukarı: [metin, renk, punto, raketten yükseklik]
+function serveHints() {
+  const first = state.lvStart == null, list = [], add = (t, color, small, big) => list.push([t, color, smallUi ? small : big]);
+  if (run.duo && state.level === 1 && first) add("👥 " + (run.duoAi ? tr("Sağdaki raket senin") : lastInputTouch ? tr("Herkes kendi raketini sürükler") : tr("Sol: A D  ·  Sağ: ← → ya da fare")), "#ffd60a", 24, 15);
+  if (run.calm && state.level === 1 && first) add("🌿 " + tr("Kaybetmek yok: son top yerden seker"), CALM_COLOR, 24, 15);
+  if (run.campaign && first) {
+    const help = helpText(run.world, run.cstage);
+    add("⭐ " + starGoal(), "#ffd60a", 24, 14);
+    if (help) add("💪 " + tr("Destek") + "  " + help, "#95e06c", 26, 16);
+  }
+  const s = pxHint();
+  if (s) for (const l of tall || smallUi ? s.split(" · ").reverse() : [s]) add(l, "#9fd3ff", tall ? 26 : 22, tall ? 26 : 14);      // telefonda iki satır
+  list.forEach((q, i) => (q[3] = i ? list[i - 1][3] + q[2] * 1.5 : smallUi ? 94 : 82));
+  return list;
 }
 function drawScreens() {
   drawPowerHint();
@@ -22371,19 +22464,12 @@ function drawScreens() {
   } else if (m === "serve" && battle.active && battle.countdown > 0) {
     drawCountdown();
   } else if (m === "serve") {
-    drawBrickIntro();
+    const hints = serveHints();
+    drawBrickIntro(hints.length ? hints[hints.length - 1][3] + hints[hints.length - 1][2] + 14 : 0);
     ctx.globalAlpha = 0.5 + 0.5 * pulse;           // en soluk anında da okunur
     if (!run.auto) outlinedText(lastInputPad ? tr("topu fırlat: {k}", { k: "A" }) : lastInputTouch ? tr("topu fırlat: dokun") : tr("topu fırlat: tıkla / boşluk"), W / 2, paddle.y - 50, smallUi ? "bold 30px monospace" : "bold 17px monospace", T().text);
     ctx.globalAlpha = 1;
-    if (run.duo && state.level === 1 && state.lvStart == null) outlinedText("👥 " + (run.duoAi ? tr("Sağdaki raket senin") : lastInputTouch ? tr("Herkes kendi raketini sürükler") : tr("Sol: A D  ·  Sağ: ← → ya da fare")),
-                                                                              W / 2, paddle.y - (smallUi ? 94 : 82), smallUi ? "bold 24px monospace" : "bold 15px monospace", "#ffd60a");
-    if (run.calm && state.level === 1 && state.lvStart == null) outlinedText("🌿 " + tr("Kaybetmek yok: son top yerden seker"), W / 2, paddle.y - (smallUi ? 94 : 82), smallUi ? "bold 24px monospace" : "bold 15px monospace", CALM_COLOR);
-    if (run.campaign && state.lvStart == null) outlinedText("⭐ " + starGoal(), W / 2, paddle.y - (smallUi ? 94 : 82), smallUi ? "bold 24px monospace" : "bold 14px monospace", "#ffd60a");
-    const s = pxHint();
-    if (s) {                                     // uzun sahada iki satır, fırlatma yazısının üstünde
-      const lines = tall ? s.split(" · ") : [s];
-      lines.forEach((l, i) => outlinedText(l, W / 2, paddle.y - (tall ? 96 + 34 * (lines.length - 1 - i) : smallUi ? 94 : 82), tall ? "bold 26px monospace" : smallUi ? "bold 22px monospace" : "bold 14px monospace", "#9fd3ff"));
-    }
+    for (const [t, color, px, up] of hints) outlinedText(t, W / 2, paddle.y - up, "bold " + px + "px monospace", color);
   } else if ((m === "playing" || m === "bonus") && state.resumeIn > 0) {
     drawCountdown(state.resumeIn * 2, "");
   } else if (m === "bonus") {
@@ -22400,7 +22486,7 @@ function drawScreens() {
   } else if (m === "levelclear") {
     cardIn();
     drawCard(W / 2, H / 2, 440, 170);
-    titleText(run.rush ? "👹 " + rushCount() : tr("BÖLÜM {n} TAMAM!", { n: state.level }), W / 2, H / 2 - 32, 32, T().b1, T().accent, 410);
+    titleText(run.rush ? "👹 " + rushCount() : tr("BÖLÜM {n} TAMAM!", { n: levelNo() }), W / 2, H / 2 - 32, 32, T().b1, T().accent, 410);
     text("+500" + (run.gold > state.lvGold ? "   💰 +" + (run.gold - state.lvGold) : ""), W / 2, H / 2 + 6, "bold 20px monospace", T().b2);
     const stats = ["⏱ " + fmtTime(Math.round(state.clearAt - 1.8 - (state.lvStart ?? state.time))), "🔥 ×" + state.lvCombo, "❤ " + livesText()];
     stats.forEach((t, i) => {     // süre, en iyi combo, kalan can: sırayla belirir
@@ -22440,10 +22526,12 @@ function drawScreens() {
     // Satırlar sırayla akar, kart boyu içeriğe uyar: [yazı, yazı tipi, renk, önceki satırdan uzaklık, nabız]
     const rows = [[tr("Skor: {n}", { n: fmtNum(Math.round(state.score * (0.5 + 0.5 * up))) }), "bold 26px monospace", T().text, 50]];
     if (!run.calm) rows.push(state.newRecord ? [tr("🏆 YENİ REKOR!"), "bold 22px monospace", T().b2, 34, true] : [tr("Rekor: {n}", { n: fmtNum(shownRecord()) }), "17px monospace", T().dim, 30]);
-    rows.push([run.rush ? "👹 " + rushCount() + " · ⏱ " + fmtTime(Math.round(state.time)) : (run.from > 1 ? "🚩" + localDigits(run.from) + " · " : "") + tr("Bölüm {level} · Süre {time}", { level: state.level, time: fmtTime(Math.round(state.time)) }), "15px monospace", T().text, 40]);
+    rows.push([run.rush ? "👹 " + rushCount() + " · ⏱ " + fmtTime(Math.round(state.time)) : (run.from > 1 ? "🚩" + localDigits(run.from) + " · " : "") + tr("Bölüm {level} · Süre {time}", { level: levelNo(), time: fmtTime(Math.round(state.time)) }), "15px monospace", T().text, 40]);
     rows.push([tr("Tuğla {bricks} · En iyi combo ×{combo}", { bricks: run.bricks, combo: run.bestCombo }), "15px monospace", T().text, 26]);
     rows.push([tr("Kapsül {powers} · Lanet {curses} · Boss {bosses}", { powers: run.powers, curses: state.cursesSurvived, bosses: run.bosses }), "14px monospace", CURSE_COLOR, 26]);
     if (run.gold) rows.push(["💰 " + tr("+{n} altın · kesende {total}", { n: fmtNum(run.gold), total: fmtNum(purse.gold) }), "bold 15px monospace", T().b2, 28]);
+    const help = run.campaign && !state.won && helpText(run.world, run.cstage);
+    if (help) rows.push(["💪 " + tr("Tekrar denersen: {x}", { x: help }), "bold 17px monospace", T().accent, 32]);
     if (run.duo) rows.push(["👥 " + tr("Puan: sol {a} · sağ {b}", { a: duoCrown(0), b: duoCrown(1) }), "bold 17px monospace", T().b2, 30]);
     if (run.duo) rows.push([tr("Karşılanan top: sol {a} · sağ {b}", { a: run.duoHits[0], b: run.duoHits[1] }), "bold 14px monospace", T().accent, 26]);
     if (run.pacts.length) rows.push(["📜 " + pactNames(), "bold 12px monospace", CURSE_COLOR, 26]);
@@ -23494,7 +23582,7 @@ function shareParts() {
     : weekly.active ? tr("🗓 HAFTALIK TOHUM") + " · " + lvl
     : run.song ? "🎵 " + songLevel.name
     : run.custom ? "✏️ " + (editor.name.trim() || tr("Benim bölümüm"))
-    : run.campaign ? tr("Kampanya") + " " + run.world + "-" + run.cstage
+    : run.campaign ? tr("Kampanya") + " " + levelNo()
     : run.rush ? tr("👹 Boss Koşusu") + " · " + rushCount()
     : run.duo ? tr("👥 İki kişilik") + (run.duoAi ? " 🤖" : "") + " · " + lvl
     : run.calm ? "🌿 " + tr("Sakin") + " · " + lvl
@@ -25304,61 +25392,88 @@ const CAMPAIGN = [
     ["X2.2222.2X", "22Z1111Z22", "3.333333.3", "2222$$2222", "1333333331"],
     { pixel: "mikro", map: [] },
     ["Z3333Z3333", "X22..T..22", "333X33X333", "2ZA2222AZ2", "3333333333"],
-    { star: 130, boss: { name: N_("TÜNEL USTASI"), hp: 55, speed: 100, shootEvery: 2.0, minions: true }, map: [...CAMPAIGN_BOSS_ROOM, "X.3Z33Z3.X", "..2.+.2..."] },
+    { star: 90, boss: { name: N_("TÜNEL USTASI"), hp: 55, speed: 100, shootEvery: 2.0, minions: true }, map: [...CAMPAIGN_BOSS_ROOM, "X.3Z33Z3.X", "..2.+.2..."] },
   ]},
   { name: N_("Buz"), theme: 5, levels: [                                     // 4. DÜNYA — buz dondurur, ateş eritir
     ["II111111II", "2I222222I2", "111IIII111", "2222222222", "3I333333I3"],
     ["IIII22IIII", "22II$$II22", "1II1111II1", "2H222222H2", "IIII33IIII"],
     ["3333333333", "III.33.III", "22EIIIIE22", "3II3HH3II3", "3333333333"],
     ["XII3333IIX", "3IIIIIIII3", "II3$$$$3II", "22IIIIII22", "3II3333II3"],
-    { star: 160, boss: { name: N_("BUZ KRALİÇESİ"), hp: 65, speed: 130, shootEvery: 1.9, volley: 5, guard: true }, map: [...CAMPAIGN_BOSS_ROOM, "3.IIIIII.3", "..+.$$.+.."] },
+    { star: 115, boss: { name: N_("BUZ KRALİÇESİ"), hp: 65, speed: 130, shootEvery: 1.9, volley: 5, guard: true }, map: [...CAMPAIGN_BOSS_ROOM, "3.IIIIII.3", "..+.$$.+.."] },
   ]},
   { name: N_("Vampir"), theme: 18, levels: [                                 // 5. DÜNYA — virüsler ve patlamalar
     ["V22222222V", "22E1111E22", "3V333333V3", "2222$$2222", "111V11V111"],
     ["XV33333VXX", "22V1111V22", "3VVE22EVV3", "2222222222", "1V1$11$1V1"],
     ["VV333333VV", "22VE22EV22", "3V333333V3", "11V1HH1V11", "2V22$$22V2"],
     ["3333333333", "VVA3333AVV", "22V1EE1V22", "3VV3333VV3", "1111111111"],
-    { star: 160, boss: { name: N_("KAN KONTU"), hp: 75, speed: 110, shootEvery: 1.8, minions: true }, map: [...CAMPAIGN_BOSS_ROOM, "V.3$$$$3.V", "..E.VV.E.."] },
+    { star: 115, boss: { name: N_("KAN KONTU"), hp: 75, speed: 110, shootEvery: 1.8, minions: true }, map: [...CAMPAIGN_BOSS_ROOM, "V.3$$$$3.V", "..E.VV.E.."] },
   ]},
   { name: N_("Aurora"), theme: 23, levels: [                                 // 6. DÜNYA — ikizler dansı; mozaik ziyareti
     ["TT11111TT1", "22T2222T22", "1T111111T1", "2T2T$$T2T2", "TT111111TT"],
     ["33333T3333", "TT3HHHH3TT", "22T1111T22", "3TT3333TT3", "11TT$$TT11"],
     { pixel: "mozaik", map: [] },
     ["T33333333T", "2T2T1S1T2T", "333T11T333", "22T3$$3T22", "TT222222TT"],
-    { boss: { name: N_("KUZEY IŞIĞI"), hp: 85, speed: 150, shootEvery: 1.7, volley: 5, beam: true }, map: [...CAMPAIGN_BOSS_ROOM, "T.T3$$3T.T", "...TT.TT.."] },
+    { star: 100, boss: { name: N_("KUZEY IŞIĞI"), hp: 85, speed: 150, shootEvery: 1.7, volley: 5, beam: true }, map: [...CAMPAIGN_BOSS_ROOM, "T.T3$$3T.T", "...TT.TT.."] },
   ]},
   { name: N_("Derin Deniz"), theme: 27, levels: [                            // 7. DÜNYA — adalar ziyareti; her şey karışır
     ["Z22XXX22Z2", "22V1TT1V22", "3333$$3333", "1ZA2222AZ1", "22..SS..22"],
     ["XX333333XX", "2Z222222Z2", "3T333333T3", "22$$222$$2", "1V1HHHH1V1"],
     { pixel: "adalar", map: [] },
     ["333X33X333", "22Z1EE1Z22", "3V33TT33V3", "11A2$$2A11", "2222222222"],
-    { boss: { name: N_("DERİNLİK DEVRİ"), hp: 100, speed: 125, shootEvery: 1.6, minions: true, volley: 5 }, map: [...CAMPAIGN_BOSS_ROOM, "3.V.TT.V.3", ".2.E..E.2."] },
+    { star: 140, starTall: 165, boss: { name: N_("DERİNLİK DEVRİ"), hp: 100, speed: 125, shootEvery: 1.6, minions: true, volley: 5 }, map: [...CAMPAIGN_BOSS_ROOM, "3.V.TT.V.3", ".2.E..E.2."] },
   ]},
   { name: N_("Siberpunk"), theme: 24, levels: [                              // 8. DÜNYA — final: her tür, en sert duvarlar
     ["Z33333333Z", "3AT1VV1TA3", "33Z3$$3Z33", "2T222222T2", "1V1E33E1V1"],
     ["XX333333XX", "ZAZ1111ZAZ", "3T3VHHV3T3", "22$3TT3$22", "3333333333"],
     ["3333ZZ3333", "2V2T11T2V2", "3A3VSSV3A3", "11E3333E11", "2Z2$$$$2Z2"],
     { pixel: "koridor", map: [] },
-    { star: 300, boss: { name: N_("SİBER İMPARATOR"), hp: 140, speed: 160, shootEvery: 1.4, minions: true, volley: 5, rain: true, beam: true, guard: true }, map: [...CAMPAIGN_BOSS_ROOM, "Z.3V$$V3.Z", ".E.T..T.E."] },
+    { star: 150, starTall: 190, boss: { name: N_("SİBER İMPARATOR"), hp: 140, speed: 160, shootEvery: 1.4, minions: true, volley: 5, rain: true, beam: true, guard: true }, map: [...CAMPAIGN_BOSS_ROOM, "Z.3V$$V3.Z", ".E.T..T.E."] },
   ]},
 ];
 
 // --- Kalıcı ilerleme: yıldızlar ve açılan dünyalar ---
 const campaign = { world: 1, stage: 1, stageLost: 0, bestCombo: 0, lastStars: 3, missed: [] };
+// Bölüm adı: panelde de oyunda da "3-5". \u200e: Arapça ve Farsçada ters ("5-3") dizilmesin
+const stageNo = (w, s) => "\u200e" + localDigits(w + "-" + s) + "\u200e";
+const levelNo = () => (run.campaign ? stageNo(run.world, run.cstage) : state.level);
 function campaignDef() { return CAMPAIGN[run.world - 1].levels[run.cstage - 1]; }
 let campSave = null;
 const readCampaign = () => {
   const v = store.get("bb_campaign", null);
   if (v && typeof v === "object" && v.stars && typeof v.stars === "object" && Number.isFinite(+v.unlocked)) {
-    return { stars: v.stars, unlocked: clamp(Math.round(+v.unlocked), 1, 8), done: !!v.done };
+    const fails = {};
+    for (const k in v.fails || {}) if (/^[1-8]-[1-5]$/.test(k) && v.fails[k] >= 1) fails[k] = Math.min(9, Math.floor(v.fails[k]));
+    return { stars: v.stars, unlocked: clamp(Math.round(+v.unlocked), 1, 8), done: !!v.done, fails };
   }
-  return { stars: {}, unlocked: 1, done: false };
+  return { stars: {}, unlocked: 1, done: false, fails: {} };
 };
 liveLoad("bb_campaign", () => { campSave = readCampaign(); });
 const saveCampaign = () => store.set("bb_campaign", campSave);
 const campStars = (w, s) => (campSave.stars[w] || [0, 0, 0, 0, 0])[s - 1] || 0;
 const campWorldStars = w => (campSave.stars[w] || [0, 0, 0, 0, 0]).reduce((a, b) => a + b, 0);
 const campTotalStars = () => { let t = 0; for (let w = 1; w <= 8; w++) t += campWorldStars(w); return t; };
+
+// --- DESTEK: aynı bölümde üst üste yanan oyuncuya artan yardım; bölüm geçilince biter (campSave.fails: "7-5" → kaç kez yanıldı).
+//     Gecikmeli acemi bot 3. dünyadan sonra aynı bölümde 12 kez yanabiliyordu. Boss'un canı azalınca süre yıldızı da kısalır, yıldız ucuzlamaz
+const HELP = [{}, {}, { shield: 3 }, { shield: 3, life: 1, boss: 0.15 }, { shield: 3, life: 2, boss: 0.3 }, { shield: 5, life: 2, boss: 0.45 }, { shield: 6, life: 2, boss: 0.6 }];
+const campHelp = (w, s) => HELP[Math.min(campSave.fails[w + "-" + s] || 0, HELP.length - 1)];
+const PERCENT = new Intl.NumberFormat(LOCALE, { style: "percent" });
+function helpText(w, s) {
+  const h = campHelp(w, s), life = Math.min(h.life || 0, MAX_LIVES - startLives(1));
+  return [h.shield && "🛡️×" + localDigits(h.shield), life > 0 && "❤️+" + localDigits(life), h.boss && CAMPAIGN[w - 1].levels[s - 1].boss && "👹−" + PERCENT.format(h.boss)].filter(Boolean).join("  ");
+}
+function applyHelp() {          // bölüm kurulunca, görev seçilmeden önce
+  const h = campHelp(campaign.world, campaign.stage), bo = state.boss;
+  if (h.shield) state.shield = Math.max(state.shield, h.shield);
+  if (h.life) state.lives = Math.max(state.lives, Math.min(MAX_LIVES, startLives(1) + h.life));
+  if (h.boss && bo) bo.hp = bo.maxHp = Math.round(bo.maxHp * (1 - h.boss));
+}
+function noteCampFail() {       // yalnızca canlar bitince: menüye dönmek ya da oyunu bitirmek sayılmaz
+  if (!run.campaign || state.won || state.lives > 0) return;
+  const k = campaign.world + "-" + campaign.stage;
+  campSave.fails[k] = Math.min(9, (campSave.fails[k] || 0) + 1);
+  saveCampaign();
+}
 
 function startCampaign(world, stage = 1) {
   world = clamp(Math.round(world), 1, 8);
@@ -25378,6 +25493,7 @@ function startCampaign(world, stage = 1) {
   guestTheme(THEMES[CAMPAIGN[world - 1].theme]);
   clearEffects();
   buildLevel(state.level);
+  applyHelp();
   startDirectorChallenge(state.level);
   serveBall();
   if (state.boss) callout("⚠ " + tr(state.boss.name) + " ⚠", "#ff4d6d");
@@ -25401,6 +25517,7 @@ function campaignStars() {
   campaign.missed = [campaign.stageLost ? tr("2. yıldız: can kaybetmeden bitir") : "", third ? "" : starGoal()].filter(Boolean);
   const row = campSave.stars[w] || (campSave.stars[w] = [0, 0, 0, 0, 0]);
   const gain = Math.max(0, stars - row[s - 1]);
+  if (campSave.fails[w + "-" + s]) { delete campSave.fails[w + "-" + s]; saveCampaign(); }      // geçildi: destek biter
   if (gain > 0) { row[s - 1] = stars; saveCampaign(); checkAchievements(); earn(gain * GOLD.star); }
   if (stars >= 2) callout("★".repeat(stars) + "☆".repeat(3 - stars), "#ffd60a");
   return stars;
@@ -25428,6 +25545,7 @@ function advanceCampaign() {
   clearEffects();
   if (campaign.stage === 1) guestTheme(THEMES[CAMPAIGN[campaign.world - 1].theme]);   // yeni dünya, yeni tema
   buildLevel(state.level);
+  applyHelp();
   startDirectorChallenge(state.level);
   if (campaign.stage === 1) { startBonus(enterStage); callout(tr("DÜNYA {n} TAMAM!", { n: campaign.world - 1 }), "#ffd60a"); } else enterStage();
 }
@@ -25438,7 +25556,7 @@ function enterStage() {
     const pxLabel = { mikro: tr("🔹 MİKRO DUVAR"), koridor: tr("⚽ CR7 KORİDORU"), mozaik: tr("🧩 MOZAİK DUVAR"), adalar: tr("💠 ADALAR DUVARI") }[pxWall.mode];
     if (pxLabel) callout(pxLabel, "#4cc9f0");
   }
-  else callout(tr("BÖLÜM {n}", { n: state.level }), T().accent);
+  else callout(tr("BÖLÜM {n}", { n: levelNo() }), T().accent);
 }
 
 // Tur bitti (final: true) ya da yeniden oynanan dünya tamamlandı
@@ -25460,7 +25578,7 @@ function campaignFinish(final = true) {
 addCodexCards(CAMPAIGN.map((w, i) => {
   const b = w.levels[4].boss;
   return { id: "boss:" + b.name, type: "boss", key: b.name, name: tr(b.name), icon: "👹", hint: tr("Boss'u yen."),
-           desc: tr("Kampanya {n}-5 bossu · {hp} can", { n: i + 1, hp: Math.round(b.hp * (1 + CAMPAIGN_BOSS_GROW * i)) }) };
+           desc: tr("Kampanya {n}-5 bossu · {hp} can", { n: "\u200e" + (i + 1), hp: Math.round(b.hp * (1 + CAMPAIGN_BOSS_GROW * i)) }) };
 }));
 if (!(codexSaved && codexSaved.camp)) CAMPAIGN.forEach((w, i) => {      // yalnızca eski kayıtta: sıfırlanan koleksiyon geri gelmesin
   const id = "boss:" + w.levels[4].boss.name;
@@ -25492,8 +25610,8 @@ function renderCampaignUI() {
       el("div", { className: "camp-levels" }, ...w.levels.map((lv, li) => {
         const st = li + 1, stars = campStars(n, st), boss = !!lv.boss, px = !!lv.pixel;
         return el("button", {
-          textContent: (boss ? "☠ " : px ? "🌀 " : "") + n + "-" + st + (stars ? " " + "★".repeat(stars) : ""),
-          title: locked ? tr("Önce {n}. dünyayı bitir", { n: n - 1 }) : tr("Bölüm {n}", { n: (n - 1) * 5 + st }),
+          textContent: (boss ? "☠ " : px ? "🌀 " : "") + n + "-" + st + (stars ? " " + "★".repeat(stars) : "") + (helpText(n, st) ? " 💪" : ""),
+          title: locked ? tr("Önce {n}. dünyayı bitir", { n: n - 1 }) : tr("Bölüm {n}", { n: stageNo(n, st) }),
           disabled: locked,
           onclick: () => startCampaign(n, st),
         });
@@ -25575,7 +25693,9 @@ function resetDirectorRun() {
 // Boss'u yenme süresi (sn): görev ve kampanya yıldızı aynı sayıyı kullanır. Gecikmeli botla ölçüldü: iki üç denemede bir tutar
 // par: can başına sn; kalkanı 40 sn'ye varan final boss'unda genel formül (100 sn) neredeyse hiç tutmuyordu
 const bossHp = () => state.boss.maxHp / state.boss.cut;          // kısa sahadaki canı
-const bossPar = () => run.campaign && campaignDef().star || (state.boss.par ? Math.round(bossHp() * state.boss.par / 10) : 3 + Math.round(bossHp() * 0.07)) * 10;
+// Kampanyanın sabit süreleri boss'un canıyla (pakt, destek) uzar kısalır
+const campPar = ({ star, starTall = star }) => Math.round((star + (starTall - star) * tall) * state.boss.maxHp / state.boss.base / 5) * 5;
+const bossPar = () => run.campaign && campaignDef().star ? campPar(campaignDef()) : (state.boss.par ? Math.round(bossHp() * state.boss.par / 10) : 3 + Math.round(bossHp() * 0.07)) * 10;
 // Küp görevi: duvarın süresine göre, gecikmeli botla üç denemede bir tutacak sayı (ötekiler 12)
 const CUBE_GOAL = { core: 8, koridor: 7, adalar: 9, labirent: 9, mikro: 9, h: 18, ejder: 22, bomba: 6, yilan: 9, ucgen: 10, yildiz: 15, kalp: 13 };
 // Süreli tuğla görevi (sn): klasik bölümde hedef tuğlaların kırılma süresi, gecikmeli botun ortancası
@@ -26254,7 +26374,7 @@ function renderLeaderboard() {
   const row = (tag, cells) => el("tr", {}, ...cells.map(c => el(tag, { textContent: c })));
   const kap = lbMode === "kapisma", rows = leaderboard[lbMode].map((r, i) => {
     const d = new Date(r.date);
-    return row("td", [i + 1, r.name, fmtNum(r.score), r.from ? r.from + "–" + r.level : r.level, kap ? r.place + "/" + r.of : "", d.toLocaleDateString(LOCALE, { day: "2-digit", month: "2-digit" })]);
+    return row("td", [i + 1, r.name, fmtNum(r.score), r.from ? r.from + "–" + r.level : lbMode === "kampanya" ? stageNo(Math.ceil(r.level / 5), (r.level - 1) % 5 + 1) : r.level, kap ? r.place + "/" + r.of : "", d.toLocaleDateString(LOCALE, { day: "2-digit", month: "2-digit" })]);
   });
   if (!rows.length) rows.push(el("tr", {}, el("td", { colSpan: 6, textContent: tr("Henüz skor yok — bir oyun bitir!") })));
   lbTable.replaceChildren(row("th", ["#", tr("Oyuncu"), tr("Skor"), tr("Bölüm"), kap ? tr("Sıra") : "", tr("Tarih")]), ...rows);
