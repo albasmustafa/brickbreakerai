@@ -275,6 +275,26 @@ body.tall .pact-card { flex: 1 1 0; min-width: 0; max-width: none; padding: 6px 
 .codex-card.got:hover { transform: translateY(-2px); box-shadow: inset 3px 0 0 #c77dff, 0 8px 18px -10px #c77dff; }
 .codex-icon { font-size: 24px; line-height: 1; }
 .codex-card strong { font-size: 12px; color: var(--uitext); }
+/* Dükkân: kese ve ürün kartları */
+.shop-purse { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.shop-purse .setnote { flex: 1 1 300px; }
+.shop-purse strong { font-size: 22px; white-space: nowrap; }
+.shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 560px) { .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.shop-card { display: flex; flex-direction: column; gap: 7px; padding: 8px; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; }
+.shop-card.own { border-color: var(--accent); }
+#shoppanel canvas { width: 100%; height: 74px; border-radius: 7px; }     /* kimlikle: oyun tuvalinin genişlik kuralları baskın çıkmasın */
+.shop-card strong { font-size: 13px; }
+.panel .shop-card button { margin-top: auto; min-height: 34px; padding: 5px 6px; font-size: 13px; font-weight: bold; background: var(--panel); }
+.panel .shop-card button.active { background: var(--accent); }
+.panel .shop-card button.can { border-color: #ffd60a; }
+.panel .shop-card button.ask { background: #ffd60a; border-color: #ffd60a; color: #1a1a2e; }
+.panel .shop-card button:disabled { opacity: 1; font-weight: normal; background: linear-gradient(to right, rgba(255, 196, 0, 0.26) var(--p), transparent var(--p)); }
+html[dir=rtl] .panel .shop-card button:disabled { background: linear-gradient(to left, rgba(255, 196, 0, 0.26) var(--p), transparent var(--p)); }
+.lookline { display: flex; align-items: center; gap: 8px; }
+.lookline .setnote { flex: 1; min-width: 0; }
+.lookline button { white-space: nowrap; }
+
 /* Nasıl oynanır: kısa kural kartları */
 #help-grid, #help-bricks { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
 .help-brick { display: flex; align-items: center; gap: 10px; }
@@ -2046,6 +2066,26 @@ const I18N_KEYS = [
 "Altın Yağmuru", // 1073
 "Bir ödül turunda hiç altın ve elmas kaçırma", // 1074
 "Her 5 bölümde bir, kampanyada her dünyanın sonunda altın yağar. Topladıkça önce kalkan, sonra +1 can kazanırsın. Elmas 3 altın sayılır; bombaya değen raket kısa süre sersemler.", // 1075
+"💰 Dükkân", // 1076
+"{n} altın", // 1077
+"Altın kazan: ödül turu, altın tuğla, görev, boss, UFO, piksel duvar, yeni kampanya yıldızı ve günlük koşu. Görünümler oyunu kolaylaştırmaz.", // 1078
+"Kullan", // 1079
+"✓ Kullanılıyor", // 1080
+"Satın al?", // 1081
+"💰 Dükkâna uğra!", // 1082
+"+{n} altın · kesende {total}", // 1083
+"Topladığın altınlar birikir; ana menüdeki 💰 düğmesiyle yeni top, iz, raket ve tuğla görünümleri alırsın.", // 1084
+"Kalp", // 1085
+"Karpuz", // 1086
+"Donut", // 1087
+"Göz", // 1088
+"Konfeti", // 1089
+"Kalpler", // 1090
+"Yıldırım", // 1091
+"Ahşap", // 1092
+"Ejder", // 1093
+"Oyuncak", // 1094
+"Mücevher", // 1095
 ];
 const I18N_DATA = {};
 
@@ -2621,6 +2661,26 @@ I18N_DATA.en = {
 1073: "Golden Rain",
 1074: "Don't miss a single coin or gem in a bonus round",
 1075: "Every 5 levels, and at the end of each Campaign world, it rains coins. Collecting them earns you a shield first, then +1 life. A gem counts as 3 coins; a bomb stuns the paddle for a moment.",
+1076: "💰 Shop",
+1077: "{n} coins",
+1078: "Earn coins from bonus rounds, gold bricks, missions, bosses, UFOs, pixel walls, new campaign stars and the daily run. Looks don't make the game easier.",
+1079: "Use",
+1080: "✓ In use",
+1081: "Buy it?",
+1082: "💰 Visit the shop!",
+1083: "+{n} coins · {total} in your purse",
+1084: "The coins you collect add up. Tap 💰 in the main menu to buy new looks for the ball, trail, paddle and bricks.",
+1085: "Heart",
+1086: "Watermelon",
+1087: "Donut",
+1088: "Eye",
+1089: "Confetti",
+1090: "Hearts",
+1091: "Lightning",
+1092: "Wood",
+1093: "Dragon",
+1094: "Toy blocks",
+1095: "Gems",
 };
 
 // ======================================================================
@@ -3195,6 +3255,26 @@ I18N_DATA.de = {
 1073: "Goldregen",
 1074: "Verpasse in einer Bonusrunde keine Münze und keinen Edelstein",
 1075: "Alle 5 Level und am Ende jeder Welt in der Kampagne regnet es Münzen. Beim Sammeln bekommst du erst einen Schild, dann +1 Leben. Ein Edelstein zählt als 3 Münzen; eine Bombe betäubt den Schläger kurz.",
+1076: "💰 Laden",
+1077: "{n} Münzen",
+1078: "Münzen gibt es für Bonusrunden, Goldsteine, Aufgaben, Bosse, UFOs, Pixelwände, neue Kampagnensterne und den Tageslauf. Looks machen das Spiel nicht leichter.",
+1079: "Benutzen",
+1080: "✓ In Benutzung",
+1081: "Kaufen?",
+1082: "💰 Ab in den Laden!",
+1083: "+{n} Münzen · {total} im Beutel",
+1084: "Gesammelte Münzen bleiben dir. Mit 💰 im Hauptmenü kaufst du neue Looks für Ball, Spur, Schläger und Steine.",
+1085: "Herz",
+1086: "Wassermelone",
+1087: "Donut",
+1088: "Auge",
+1089: "Konfetti",
+1090: "Herzen",
+1091: "Blitz",
+1092: "Holz",
+1093: "Drache",
+1094: "Spielklötze",
+1095: "Edelsteine",
 };
 
 // ======================================================================
@@ -3769,6 +3849,26 @@ I18N_DATA.fr = {
 1073: "Pluie d'or",
 1074: "Ne rate aucune pièce ni aucun diamant dans une manche bonus",
 1075: "Tous les 5 niveaux, et à la fin de chaque monde de la Campagne, il pleut des pièces. En les ramassant, tu gagnes d'abord un bouclier, puis +1 vie. Un diamant compte pour 3 pièces ; une bombe étourdit la raquette un instant.",
+1076: "💰 Boutique",
+1077: "{n} pièces",
+1078: "Gagne des pièces : manches bonus, briques en or, missions, boss, OVNI, murs de pixels, nouvelles étoiles de campagne et défi du jour. Les looks ne rendent pas le jeu plus facile.",
+1079: "Utiliser",
+1080: "✓ Utilisé",
+1081: "Acheter ?",
+1082: "💰 Passe à la boutique !",
+1083: "+{n} pièces · {total} dans ta bourse",
+1084: "Les pièces ramassées s'accumulent. Avec 💰 dans le menu principal, achète de nouveaux looks pour la balle, la traînée, la raquette et les briques.",
+1085: "Cœur",
+1086: "Pastèque",
+1087: "Donut",
+1088: "Œil",
+1089: "Confettis",
+1090: "Cœurs",
+1091: "Éclair",
+1092: "Bois",
+1093: "Dragon",
+1094: "Jouets",
+1095: "Joyaux",
 };
 
 // ======================================================================
@@ -4343,6 +4443,26 @@ I18N_DATA.es = {
 1073: "Lluvia de oro",
 1074: "No dejes escapar ninguna moneda ni gema en una ronda extra",
 1075: "Cada 5 niveles, y al final de cada mundo de la Campaña, llueven monedas. Al recogerlas ganas primero un escudo y luego +1 vida. Una gema vale 3 monedas; una bomba aturde la pala un momento.",
+1076: "💰 Tienda",
+1077: "{n} monedas",
+1078: "Gana monedas con rondas extra, ladrillos de oro, misiones, jefes, ovnis, muros de píxeles, estrellas nuevas de la campaña y la partida diaria. Los aspectos no hacen el juego más fácil.",
+1079: "Usar",
+1080: "✓ En uso",
+1081: "¿Comprar?",
+1082: "💰 ¡Pasa por la tienda!",
+1083: "+{n} monedas · {total} en tu bolsa",
+1084: "Las monedas que recoges se acumulan. Con 💰 en el menú principal compras aspectos nuevos para la bola, la estela, la pala y los ladrillos.",
+1085: "Corazón",
+1086: "Sandía",
+1087: "Donut",
+1088: "Ojo",
+1089: "Confeti",
+1090: "Corazones",
+1091: "Rayo",
+1092: "Madera",
+1093: "Dragón",
+1094: "Juguete",
+1095: "Joyas",
 };
 
 // ======================================================================
@@ -4917,6 +5037,26 @@ I18N_DATA.it = {
 1073: "Pioggia d'oro",
 1074: "Non perdere nessuna moneta e nessuna gemma in un turno bonus",
 1075: "Ogni 5 livelli, e alla fine di ogni mondo della Campagna, piovono monete. Raccogliendole ottieni prima uno scudo, poi +1 vita. Una gemma vale 3 monete; una bomba stordisce la racchetta per un attimo.",
+1076: "💰 Negozio",
+1077: "{n} monete",
+1078: "Guadagni monete con turni bonus, mattoni d'oro, missioni, boss, UFO, muri di pixel, nuove stelle della campagna e la partita quotidiana. Gli aspetti non rendono il gioco più facile.",
+1079: "Usa",
+1080: "✓ In uso",
+1081: "Comprare?",
+1082: "💰 Passa in negozio!",
+1083: "+{n} monete · {total} nel borsellino",
+1084: "Le monete raccolte si accumulano. Con 💰 nel menu principale compri nuovi aspetti per palla, scia, racchetta e mattoni.",
+1085: "Cuore",
+1086: "Anguria",
+1087: "Donut",
+1088: "Occhio",
+1089: "Coriandoli",
+1090: "Cuori",
+1091: "Fulmine",
+1092: "Legno",
+1093: "Drago",
+1094: "Giocattolo",
+1095: "Gemme",
 };
 
 // ======================================================================
@@ -5491,6 +5631,26 @@ I18N_DATA.pt = {
 1073: "Chuva de ouro",
 1074: "Não perca nenhuma moeda nem gema em uma rodada bônus",
 1075: "A cada 5 fases, e no fim de cada mundo da Campanha, chovem moedas. Ao juntá-las você ganha primeiro um escudo, depois +1 vida. Uma gema vale 3 moedas; uma bomba atordoa a raquete por um instante.",
+1076: "💰 Loja",
+1077: "{n} moedas",
+1078: "Ganhe moedas com rodadas bônus, tijolos de ouro, missões, chefes, óvnis, paredes de pixels, novas estrelas da campanha e a partida diária. Os visuais não deixam o jogo mais fácil.",
+1079: "Usar",
+1080: "✓ Em uso",
+1081: "Comprar?",
+1082: "💰 Passe na loja!",
+1083: "+{n} moedas · {total} na bolsa",
+1084: "As moedas que você junta se acumulam. Com 💰 no menu principal você compra novos visuais para a bola, o rastro, a raquete e os tijolos.",
+1085: "Coração",
+1086: "Melancia",
+1087: "Donut",
+1088: "Olho",
+1089: "Confete",
+1090: "Corações",
+1091: "Raio",
+1092: "Madeira",
+1093: "Dragão",
+1094: "Brinquedo",
+1095: "Joias",
 };
 
 // ======================================================================
@@ -6065,6 +6225,26 @@ I18N_DATA.ru = {
 1073: "Золотой дождь",
 1074: "Не упусти ни одной монеты и ни одного алмаза в бонусном раунде",
 1075: "Каждые 5 уровней и в конце каждого мира Кампании идёт дождь из монет. Собирая их, ты получишь сначала щит, потом +1 жизнь. Алмаз считается за 3 монеты; бомба ненадолго оглушает ракетку.",
+1076: "💰 Магазин",
+1077: "Монеты: {n}",
+1078: "Монеты дают бонусные раунды, золотые кирпичи, задания, боссы, НЛО, пиксельные стены, новые звёзды кампании и испытание дня. Облики не делают игру легче.",
+1079: "Надеть",
+1080: "✓ Надето",
+1081: "Купить?",
+1082: "💰 Загляни в магазин!",
+1083: "Монеты: +{n} · в кошельке {total}",
+1084: "Собранные монеты копятся. Кнопка 💰 в главном меню открывает магазин: новые облики для мяча, следа, ракетки и кирпичей.",
+1085: "Сердце",
+1086: "Арбуз",
+1087: "Пончик",
+1088: "Глаз",
+1089: "Конфетти",
+1090: "Сердечки",
+1091: "Молния",
+1092: "Дерево",
+1093: "Дракон",
+1094: "Игрушка",
+1095: "Самоцветы",
 };
 
 // ======================================================================
@@ -6639,6 +6819,26 @@ I18N_DATA.uk = {
 1073: "Золотий дощ",
 1074: "Не пропусти жодної монети й жодного діаманта в бонусному раунді",
 1075: "Кожні 5 рівнів і наприкінці кожного світу Кампанії йде дощ із монет. Збираючи їх, ти отримаєш спершу щит, потім +1 життя. Діамант рахується за 3 монети; бомба ненадовго приголомшує ракетку.",
+1076: "💰 Крамниця",
+1077: "Монети: {n}",
+1078: "Монети дають бонусні раунди, золоті цеглини, завдання, боси, НЛО, піксельні стіни, нові зірки кампанії та випробування дня. Оформлення не полегшує гру.",
+1079: "Узяти",
+1080: "✓ Обрано",
+1081: "Купити?",
+1082: "💰 Зазирни в крамницю!",
+1083: "Монети: +{n} · у гаманці {total}",
+1084: "Зібрані монети накопичуються. Кнопка 💰 в головному меню відкриває крамницю: нове оформлення м'яча, сліду, ракетки та цеглин.",
+1085: "Серце",
+1086: "Кавун",
+1087: "Пончик",
+1088: "Око",
+1089: "Конфеті",
+1090: "Сердечка",
+1091: "Блискавка",
+1092: "Дерево",
+1093: "Дракон",
+1094: "Іграшка",
+1095: "Самоцвіти",
 };
 
 // ======================================================================
@@ -7213,6 +7413,26 @@ I18N_DATA.pl = {
 1073: "Złoty deszcz",
 1074: "Nie przegap żadnej monety ani klejnotu w rundzie bonusowej",
 1075: "Co 5 poziomów i na końcu każdego świata Kampanii pada deszcz monet. Zbierając je, zdobywasz najpierw tarczę, potem +1 życie. Klejnot liczy się za 3 monety; bomba na chwilę ogłusza paletkę.",
+1076: "💰 Sklep",
+1077: "Monety: {n}",
+1078: "Monety dają rundy bonusowe, złote cegły, zadania, bossowie, UFO, pikselowe ściany, nowe gwiazdki kampanii i wyzwanie dnia. Wyglądy nie ułatwiają gry.",
+1079: "Użyj",
+1080: "✓ W użyciu",
+1081: "Kupić?",
+1082: "💰 Zajrzyj do sklepu!",
+1083: "Monety: +{n} · w sakiewce {total}",
+1084: "Zebrane monety się sumują. Przyciskiem 💰 w menu głównym kupisz nowe wyglądy piłki, smugi, paletki i cegieł.",
+1085: "Serce",
+1086: "Arbuz",
+1087: "Pączek",
+1088: "Oko",
+1089: "Konfetti",
+1090: "Serduszka",
+1091: "Błyskawica",
+1092: "Drewno",
+1093: "Smok",
+1094: "Klocki",
+1095: "Klejnoty",
 };
 
 // ======================================================================
@@ -7787,6 +8007,26 @@ I18N_DATA.nl = {
 1073: "Gouden regen",
 1074: "Mis geen enkele munt of edelsteen in een bonusronde",
 1075: "Elke 5 levels, en aan het einde van elke wereld in de Campagne, regent het munten. Door ze te verzamelen krijg je eerst een schild, dan +1 leven. Een edelsteen telt als 3 munten; een bom verdooft het batje even.",
+1076: "💰 Winkel",
+1077: "{n} munten",
+1078: "Verdien munten met bonusrondes, gouden stenen, opdrachten, bazen, ufo's, pixelmuren, nieuwe campagnesterren en de dagelijkse run. Looks maken het spel niet makkelijker.",
+1079: "Gebruiken",
+1080: "✓ In gebruik",
+1081: "Kopen?",
+1082: "💰 Kijk in de winkel!",
+1083: "+{n} munten · {total} in je buidel",
+1084: "De munten die je verzamelt blijven van jou. Met 💰 in het hoofdmenu koop je nieuwe looks voor bal, spoor, batje en stenen.",
+1085: "Hart",
+1086: "Watermeloen",
+1087: "Donut",
+1088: "Oog",
+1089: "Confetti",
+1090: "Hartjes",
+1091: "Bliksem",
+1092: "Hout",
+1093: "Draak",
+1094: "Speelgoed",
+1095: "Juwelen",
 };
 
 // ======================================================================
@@ -8361,6 +8601,26 @@ I18N_DATA.sv = {
 1073: "Guldregn",
 1074: "Missa inte ett enda mynt eller en enda ädelsten i en bonusrunda",
 1075: "Var 5:e nivå, och i slutet av varje värld i Kampanjen, regnar det mynt. När du samlar dem får du först en sköld, sedan +1 liv. En ädelsten räknas som 3 mynt; en bomb bedövar racketen en stund.",
+1076: "💰 Butik",
+1077: "{n} mynt",
+1078: "Mynt får du av bonusrundor, guldblock, uppdrag, bossar, UFO:n, pixelväggar, nya kampanjstjärnor och dagens utmaning. Utseenden gör inte spelet lättare.",
+1079: "Använd",
+1080: "✓ Används",
+1081: "Köpa?",
+1082: "💰 Kolla in butiken!",
+1083: "+{n} mynt · {total} i pungen",
+1084: "Mynten du samlar läggs ihop. Med 💰 i huvudmenyn köper du nya utseenden till boll, spår, rack och block.",
+1085: "Hjärta",
+1086: "Vattenmelon",
+1087: "Munk",
+1088: "Öga",
+1089: "Konfetti",
+1090: "Hjärtan",
+1091: "Blixt",
+1092: "Trä",
+1093: "Drake",
+1094: "Leksak",
+1095: "Ädelstenar",
 };
 
 // ======================================================================
@@ -8935,6 +9195,26 @@ I18N_DATA.el = {
 1073: "Χρυσή βροχή",
 1074: "Μη χάσεις κανένα νόμισμα ή διαμάντι σε έναν γύρο μπόνους",
 1075: "Κάθε 5 επίπεδα, και στο τέλος κάθε κόσμου της Εκστρατείας, βρέχει νομίσματα. Μαζεύοντάς τα κερδίζεις πρώτα ασπίδα και μετά +1 ζωή. Ένα διαμάντι μετρά για 3 νομίσματα· μια βόμβα ζαλίζει τη ρακέτα για λίγο.",
+1076: "💰 Κατάστημα",
+1077: "{n} νομίσματα",
+1078: "Κέρδισε νομίσματα από γύρους μπόνους, χρυσά τούβλα, αποστολές, μπος, UFO, τοίχους πίξελ, νέα αστέρια εκστρατείας και την καθημερινή. Οι εμφανίσεις δεν κάνουν το παιχνίδι ευκολότερο.",
+1079: "Χρήση",
+1080: "✓ Σε χρήση",
+1081: "Αγορά;",
+1082: "💰 Δες το κατάστημα!",
+1083: "+{n} νομίσματα · {total} στο πουγκί",
+1084: "Τα νομίσματα που μαζεύεις αθροίζονται. Με το 💰 στο κύριο μενού αγοράζεις νέες εμφανίσεις για μπάλα, ίχνος, ρακέτα και τούβλα.",
+1085: "Καρδιά",
+1086: "Καρπούζι",
+1087: "Ντόνατ",
+1088: "Μάτι",
+1089: "Κομφετί",
+1090: "Καρδούλες",
+1091: "Κεραυνός",
+1092: "Ξύλο",
+1093: "Δράκος",
+1094: "Παιχνίδι",
+1095: "Πετράδια",
 };
 
 // ======================================================================
@@ -9509,6 +9789,26 @@ I18N_DATA.cs = {
 1073: "Zlatý déšť",
 1074: "Nezmeškej v bonusovém kole jedinou minci ani drahokam",
 1075: "Každých 5 úrovní a na konci každého světa v Kampani prší mince. Sbíráním získáš nejdřív štít, pak +1 život. Drahokam se počítá za 3 mince; bomba pálku na chvíli omráčí.",
+1076: "💰 Obchod",
+1077: "Mince: {n}",
+1078: "Mince získáš z bonusových kol, zlatých cihel, úkolů, bossů, UFO, pixelových zdí, nových hvězd kampaně a denní výzvy. Vzhledy hru neulehčují.",
+1079: "Použít",
+1080: "✓ Používá se",
+1081: "Koupit?",
+1082: "💰 Mrkni do obchodu!",
+1083: "Mince: +{n} · v měšci {total}",
+1084: "Nasbírané mince se sčítají. Tlačítkem 💰 v hlavní nabídce koupíš nové vzhledy míčku, stopy, pálky a cihel.",
+1085: "Srdce",
+1086: "Meloun",
+1087: "Donut",
+1088: "Oko",
+1089: "Konfety",
+1090: "Srdíčka",
+1091: "Blesk",
+1092: "Dřevo",
+1093: "Drak",
+1094: "Hračka",
+1095: "Drahokamy",
 };
 
 // ======================================================================
@@ -10083,6 +10383,26 @@ I18N_DATA.ro = {
 1073: "Ploaie de aur",
 1074: "Nu rata nicio monedă și nicio nestemată într-o rundă bonus",
 1075: "La fiecare 5 niveluri, și la sfârșitul fiecărei lumi din Campanie, plouă cu monede. Adunându-le câștigi întâi un scut, apoi +1 viață. O nestemată valorează 3 monede; o bombă amețește paleta o clipă.",
+1076: "💰 Magazin",
+1077: "{n} monede",
+1078: "Câștigi monede din runde bonus, cărămizi de aur, misiuni, boși, OZN-uri, ziduri de pixeli, stele noi din campanie și provocarea zilei. Aspectele nu fac jocul mai ușor.",
+1079: "Folosește",
+1080: "✓ În uz",
+1081: "Cumperi?",
+1082: "💰 Treci pe la magazin!",
+1083: "+{n} monede · {total} în pungă",
+1084: "Monedele adunate se strâng. Cu 💰 din meniul principal cumperi aspecte noi pentru minge, urmă, paletă și cărămizi.",
+1085: "Inimă",
+1086: "Pepene",
+1087: "Gogoașă",
+1088: "Ochi",
+1089: "Confetti",
+1090: "Inimioare",
+1091: "Fulger",
+1092: "Lemn",
+1093: "Dragon",
+1094: "Jucărie",
+1095: "Nestemate",
 };
 
 // ======================================================================
@@ -10657,6 +10977,26 @@ I18N_DATA.hu = {
 1073: "Aranyeső",
 1074: "Ne hagyj ki egyetlen érmét vagy drágakövet sem egy bónuszkörben",
 1075: "Minden 5. pálya után, és a Kampányban minden világ végén érmék hullanak. Gyűjtésükkel először pajzsot, majd +1 életet kapsz. Egy drágakő 3 érmét ér; a bomba rövid időre elkábítja az ütőt.",
+1076: "💰 Bolt",
+1077: "{n} érme",
+1078: "Érmét adnak a bónuszkörök, aranytéglák, feladatok, bossok, ufók, pixelfalak, új kampánycsillagok és a napi kihívás. A megjelenések nem könnyítik a játékot.",
+1079: "Használom",
+1080: "✓ Használatban",
+1081: "Megveszed?",
+1082: "💰 Nézz be a boltba!",
+1083: "+{n} érme · {total} az erszényben",
+1084: "Az összegyűjtött érmék megmaradnak. A főmenü 💰 gombjával új megjelenést vehetsz a labdának, a nyomának, az ütőnek és a tégláknak.",
+1085: "Szív",
+1086: "Dinnye",
+1087: "Fánk",
+1088: "Szem",
+1089: "Konfetti",
+1090: "Szívecskék",
+1091: "Villám",
+1092: "Fa",
+1093: "Sárkány",
+1094: "Játékkocka",
+1095: "Drágakövek",
 };
 
 // ======================================================================
@@ -11231,6 +11571,26 @@ I18N_DATA.az = {
 1073: "Qızıl yağışı",
 1074: "Bir mükafat turunda heç bir qızıl və almaz qaçırma",
 1075: "Hər 5 mərhələdən bir, kampaniyada isə hər dünyanın sonunda qızıl yağır. Topladıqca əvvəlcə qalxan, sonra +1 can qazanırsan. Almaz 3 qızıl sayılır; bombaya dəyən raket qısa müddət sərsəmləyir.",
+1076: "💰 Dükan",
+1077: "{n} qızıl",
+1078: "Qızıl qazan: mükafat turu, qızıl kərpic, tapşırıq, boss, UFO, piksel divar, yeni kampaniya ulduzu və günün çağırışı. Görünüşlər oyunu asanlaşdırmır.",
+1079: "İstifadə et",
+1080: "✓ İstifadədə",
+1081: "Alırsan?",
+1082: "💰 Dükana baş çək!",
+1083: "+{n} qızıl · kisəndə {total}",
+1084: "Topladığın qızıllar yığılır; ana menyudakı 💰 düyməsi ilə top, iz, raket və kərpic üçün yeni görünüşlər alırsan.",
+1085: "Ürək",
+1086: "Qarpız",
+1087: "Donut",
+1088: "Göz",
+1089: "Konfeti",
+1090: "Ürəklər",
+1091: "İldırım",
+1092: "Taxta",
+1093: "Əjdaha",
+1094: "Oyuncaq",
+1095: "Cəvahir",
 };
 
 // ======================================================================
@@ -11805,6 +12165,26 @@ I18N_DATA.ar = {
 1073: "مطر الذهب",
 1074: "لا تفوّت أي عملة أو جوهرة في جولة مكافأة",
 1075: "كل 5 مراحل، وفي نهاية كل عالم في الحملة، تمطر عملات. بجمعها تكسب درعًا أولًا ثم +1 حياة. الجوهرة تساوي 3 عملات، والقنبلة تدوّخ المضرب لحظة.",
+1076: "💰 المتجر",
+1077: "{n} عملة",
+1078: "اكسب العملات من جولات المكافأة والطوب الذهبي والمهام والزعماء والأطباق الطائرة وجدران البكسل ونجوم الحملة الجديدة وتحدي اليوم. المظاهر لا تجعل اللعبة أسهل.",
+1079: "استخدام",
+1080: "✓ قيد الاستخدام",
+1081: "شراء؟",
+1082: "💰 زُر المتجر!",
+1083: "+{n} عملة · في محفظتك {total}",
+1084: "تتراكم العملات التي تجمعها. اضغط 💰 في القائمة الرئيسية لشراء مظاهر جديدة للكرة والأثر والمضرب والطوب.",
+1085: "قلب",
+1086: "بطيخ",
+1087: "دونات",
+1088: "عين",
+1089: "قصاصات ملونة",
+1090: "قلوب",
+1091: "برق",
+1092: "خشب",
+1093: "تنين",
+1094: "مكعبات لعب",
+1095: "جواهر",
 };
 
 // ======================================================================
@@ -12379,6 +12759,26 @@ I18N_DATA.fa = {
 1073: "باران طلا",
 1074: "در یک دور جایزه هیچ سکه و جواهری را از دست نده",
 1075: "هر ۵ مرحله یک بار، و در پایان هر دنیای کمپین، سکه می‌بارد. با جمع کردنشان اول یک سپر و بعد +۱ جان می‌گیری. هر جواهر ۳ سکه حساب می‌شود؛ بمب راکت را لحظه‌ای گیج می‌کند.",
+1076: "💰 فروشگاه",
+1077: "{n} سکه",
+1078: "سکه از دور جایزه، آجر طلایی، مأموریت، غول‌ها، بشقاب‌پرنده، دیوار پیکسلی، ستاره‌های تازهٔ کمپین و چالش روزانه می‌آید. ظاهرها بازی را آسان‌تر نمی‌کنند.",
+1079: "استفاده",
+1080: "✓ در حال استفاده",
+1081: "می‌خری؟",
+1082: "💰 سری به فروشگاه بزن!",
+1083: "+{n} سکه · {total} در کیسه",
+1084: "سکه‌هایی که جمع می‌کنی می‌مانند. با دکمهٔ 💰 در منوی اصلی برای توپ، ردّ، راکت و آجرها ظاهر جدید بخر.",
+1085: "قلب",
+1086: "هندوانه",
+1087: "دونات",
+1088: "چشم",
+1089: "کاغذرنگی",
+1090: "قلب‌ها",
+1091: "آذرخش",
+1092: "چوبی",
+1093: "اژدها",
+1094: "اسباب‌بازی",
+1095: "جواهر",
 };
 
 // ======================================================================
@@ -12953,6 +13353,26 @@ I18N_DATA.hi = {
 1073: "सोने की बारिश",
 1074: "बोनस राउंड में एक भी सिक्का या हीरा मत छोड़ो",
 1075: "हर 5 लेवल पर, और अभियान में हर दुनिया के अंत में, सिक्कों की बारिश होती है। इकट्ठा करने पर पहले ढाल, फिर +1 जान मिलती है। एक हीरा 3 सिक्कों के बराबर है; बम से पैडल थोड़ी देर सुन्न हो जाता है।",
+1076: "💰 दुकान",
+1077: "{n} सिक्के",
+1078: "सिक्के मिलते हैं: बोनस राउंड, सोने की ईंट, मिशन, बॉस, UFO, पिक्सेल दीवार, कैंपेन के नए सितारे और आज की चुनौती से। रूप से खेल आसान नहीं होता।",
+1079: "लगाओ",
+1080: "✓ लगा हुआ",
+1081: "खरीदें?",
+1082: "💰 दुकान देखो!",
+1083: "+{n} सिक्के · थैली में {total}",
+1084: "जमा किए सिक्के जुड़ते जाते हैं। मुख्य मेन्यू के 💰 बटन से गेंद, लकीर, पैडल और ईंटों के नए रूप खरीदो।",
+1085: "दिल",
+1086: "तरबूज",
+1087: "डोनट",
+1088: "आँख",
+1089: "कंफ़ेटी",
+1090: "छोटे दिल",
+1091: "बिजली",
+1092: "लकड़ी",
+1093: "ड्रैगन",
+1094: "खिलौना",
+1095: "रत्न",
 };
 
 // ======================================================================
@@ -13527,6 +13947,26 @@ I18N_DATA.id = {
 1073: "Hujan Emas",
 1074: "Jangan lewatkan satu pun koin atau permata dalam ronde bonus",
 1075: "Setiap 5 level, dan di akhir tiap dunia Kampanye, turun hujan koin. Dengan mengumpulkannya kamu mendapat perisai dulu, lalu +1 nyawa. Satu permata dihitung 3 koin; bom membuat pemukul pusing sebentar.",
+1076: "💰 Toko",
+1077: "{n} koin",
+1078: "Dapatkan koin dari ronde bonus, bata emas, misi, bos, UFO, dinding piksel, bintang kampanye baru, dan tantangan harian. Tampilan tidak membuat game lebih mudah.",
+1079: "Pakai",
+1080: "✓ Dipakai",
+1081: "Beli?",
+1082: "💰 Mampir ke toko!",
+1083: "+{n} koin · {total} di kantong",
+1084: "Koin yang kamu kumpulkan terus bertambah. Dengan tombol 💰 di menu utama, beli tampilan baru untuk bola, jejak, pemukul, dan bata.",
+1085: "Hati",
+1086: "Semangka",
+1087: "Donat",
+1088: "Mata",
+1089: "Konfeti",
+1090: "Hati kecil",
+1091: "Petir",
+1092: "Kayu",
+1093: "Naga",
+1094: "Mainan",
+1095: "Permata",
 };
 
 // ======================================================================
@@ -14101,6 +14541,26 @@ I18N_DATA.vi = {
 1073: "Mưa vàng",
 1074: "Không bỏ lỡ đồng xu hay viên ngọc nào trong một vòng thưởng",
 1075: "Cứ 5 màn một lần, và cuối mỗi thế giới trong Chiến dịch, xu sẽ rơi như mưa. Nhặt xu để nhận khiên trước, rồi +1 mạng. Một viên ngọc tính bằng 3 xu; bom làm vợt choáng một lúc.",
+1076: "💰 Cửa hàng",
+1077: "{n} xu",
+1078: "Kiếm xu từ vòng thưởng, gạch vàng, nhiệm vụ, trùm, UFO, tường pixel, sao chiến dịch mới và thử thách hằng ngày. Giao diện không làm trò chơi dễ hơn.",
+1079: "Dùng",
+1080: "✓ Đang dùng",
+1081: "Mua nhé?",
+1082: "💰 Ghé cửa hàng nhé!",
+1083: "+{n} xu · trong túi {total}",
+1084: "Xu bạn nhặt được cộng dồn lại. Nhấn 💰 ở menu chính để mua giao diện mới cho bóng, vệt bóng, vợt và gạch.",
+1085: "Trái tim",
+1086: "Dưa hấu",
+1087: "Bánh vòng",
+1088: "Con mắt",
+1089: "Hoa giấy",
+1090: "Tim nhỏ",
+1091: "Tia sét",
+1092: "Gỗ",
+1093: "Rồng",
+1094: "Đồ chơi",
+1095: "Đá quý",
 };
 
 // ======================================================================
@@ -14675,6 +15135,26 @@ I18N_DATA.zh = {
 1073: "黄金雨",
 1074: "在一次奖励关中不漏掉任何金币和宝石",
 1075: "每过 5 关，以及战役中每个世界结束时，会下起金币雨。收集金币先得护盾，再得 +1 命。一颗宝石算 3 枚金币；碰到炸弹球拍会短暂眩晕。",
+1076: "💰 商店",
+1077: "{n} 金币",
+1078: "金币来自奖励关、黄金砖、任务、首领、UFO、像素墙、战役新星星和每日挑战。外观不会让游戏变简单。",
+1079: "使用",
+1080: "✓ 使用中",
+1081: "购买？",
+1082: "💰 去商店看看！",
+1083: "+{n} 金币 · 钱袋里有 {total}",
+1084: "收集的金币会累积。点主菜单的 💰 按钮，可为球、拖尾、球拍和砖块购买新外观。",
+1085: "爱心",
+1086: "西瓜",
+1087: "甜甜圈",
+1088: "眼睛",
+1089: "彩纸",
+1090: "小爱心",
+1091: "闪电",
+1092: "木头",
+1093: "龙",
+1094: "玩具积木",
+1095: "宝石",
 };
 
 // ======================================================================
@@ -15249,6 +15729,26 @@ I18N_DATA.ja = {
 1073: "黄金の雨",
 1074: "ボーナスステージでコインも宝石も1つも逃さない",
 1075: "5ステージごと、そしてキャンペーンの各ワールドの終わりに、コインが降ってきます。集めるとまずシールド、次に残機+1がもらえます。宝石はコイン3枚分。爆弾に当たるとパドルが少しの間しびれます。",
+1076: "💰 ショップ",
+1077: "コイン {n} 枚",
+1078: "コインはボーナスステージ、金ブロック、お題、ボス、UFO、ピクセルの壁、キャンペーンの新しい星、デイリーで手に入る。見た目でゲームが簡単になることはない。",
+1079: "使う",
+1080: "✓ 使用中",
+1081: "買う？",
+1082: "💰 ショップへ行こう！",
+1083: "コイン +{n} · 所持 {total}",
+1084: "集めたコインは貯まっていく。メインメニューの 💰 ボタンで、ボール・軌跡・パドル・ブロックの新しい見た目が買える。",
+1085: "ハート",
+1086: "スイカ",
+1087: "ドーナツ",
+1088: "目玉",
+1089: "紙吹雪",
+1090: "小さなハート",
+1091: "稲妻",
+1092: "木",
+1093: "ドラゴン",
+1094: "おもちゃ",
+1095: "宝石",
 };
 
 // ======================================================================
@@ -15823,6 +16323,26 @@ I18N_DATA.ko = {
 1073: "황금비",
 1074: "보너스 라운드에서 코인과 보석을 하나도 놓치지 않기",
 1075: "5스테이지마다, 그리고 캠페인의 각 월드가 끝날 때 코인 비가 내려요. 모으면 먼저 방패, 그다음 +1 목숨을 받아요. 보석은 코인 3개로 계산되고, 폭탄에 맞으면 패들이 잠시 기절해요.",
+1076: "💰 상점",
+1077: "코인 {n}개",
+1078: "코인은 보너스 라운드, 황금 벽돌, 미션, 보스, UFO, 픽셀 벽, 새 캠페인 별, 오늘의 도전에서 얻습니다. 외형은 게임을 쉽게 만들지 않습니다.",
+1079: "사용",
+1080: "✓ 사용 중",
+1081: "살까요?",
+1082: "💰 상점에 들러 보세요!",
+1083: "코인 +{n} · 보유 {total}",
+1084: "모은 코인은 계속 쌓입니다. 메인 메뉴의 💰 버튼으로 공, 궤적, 패들, 벽돌의 새 외형을 사세요.",
+1085: "하트",
+1086: "수박",
+1087: "도넛",
+1088: "눈알",
+1089: "색종이",
+1090: "작은 하트",
+1091: "번개",
+1092: "나무",
+1093: "용",
+1094: "장난감",
+1095: "보석",
 };
 
 // ======================================================================
@@ -16134,8 +16654,33 @@ const REWARDS = [
   { key: "ballShape", v: "kaos", icon: "🌌", name: tr("Kaos"), ach: "kaos" },
   { key: "paddleStyle", v: "kral", icon: "👑", name: tr("Kral"), ach: "taht" },
 ];
-for (const w of REWARDS) OPT[w.key].opts.push([w.v, w.icon + " " + w.name, w.ach]);
-const openAch = new Set(), lockedOpt = o => !!o[2] && !openAch.has(o[2]);       // openAch: açılan başarımlar (syncRewards)
+// Dükkân görünümleri: oyunda toplanan altınla alınır (js/shop.js). Kilidinin adı başarım yerine "$anahtar.değer"dir
+const SHOP = [
+  { key: "ballShape", v: "kalp", icon: "❤️", name: tr("Kalp"), price: 50 },
+  { key: "ballShape", v: "karpuz", icon: "🍉", name: tr("Karpuz"), price: 100 },
+  { key: "ballShape", v: "donut", icon: "🍩", name: tr("Donut"), price: 150 },
+  { key: "ballShape", v: "goz", icon: "👁️", name: tr("Göz"), price: 250 },
+  { key: "trail", v: "konfeti", icon: "🎊", name: tr("Konfeti"), price: 75 },
+  { key: "trail", v: "kopuk", icon: "🔵", name: tr("Kabarcık"), price: 125 },
+  { key: "trail", v: "kalpler", icon: "💕", name: tr("Kalpler"), price: 200 },
+  { key: "trail", v: "yildirim", icon: "⚡", name: tr("Yıldırım"), price: 300 },
+  { key: "paddleStyle", v: "ahsap", icon: "🌳", name: tr("Ahşap"), price: 60 },
+  { key: "paddleStyle", v: "seker", icon: "🍬", name: tr("Şeker"), price: 120 },
+  { key: "paddleStyle", v: "uzay", icon: "🚀", name: tr("Uzay"), price: 250 },
+  { key: "paddleStyle", v: "ejder", icon: "🐉", name: tr("Ejder"), price: 400 },
+  { key: "brickStyle", v: "oyuncak", icon: "🧩", name: tr("Oyuncak"), price: 175 },
+  { key: "brickStyle", v: "mucevher", icon: "💎", name: tr("Mücevher"), price: 350 },
+].map(w => ({ ...w, ach: "$" + w.key + "." + w.v })), LOCKED_LOOKS = [...REWARDS, ...SHOP];
+for (const w of LOCKED_LOOKS) OPT[w.key].opts.push([w.v, w.icon + " " + w.name, w.ach]);
+const openAch = new Set(), lockedOpt = o => !!o[2] && !openAch.has(o[2]);       // openAch: açılan başarımlar ve alınan görünümler (syncRewards)
+// Altın kesesi: { altın, alınan görünümlerin kilit adları }
+const purse = { gold: 0, owned: [] };
+function loadPurse() {
+  const v = store.get("bb_purse", null) || {};
+  purse.gold = Number.isFinite(v.gold) ? clamp(Math.floor(v.gold), 0, 999999) : 0;
+  purse.owned = SHOP.map(w => w.ach).filter(id => Array.isArray(v.owned) && v.owned.includes(id));
+}
+liveLoad("bb_purse", loadPurse);
 liveLoad("bb_settings", () => { // Kayıtlı ayarları yükle, yalnızca geçerli değerleri al
   const saved = store.get("bb_settings", {}) || {};
   for (const k in OPT) {
@@ -16149,7 +16694,7 @@ const saveSettings = () => store.set("bb_settings", settings);
 // Görünüm seçenekleri (ilk değer varsayılan) — "Görünümü varsayılana döndür" bunları sıfırlar
 const LOOKS = {};
 for (const k in OPT) if (OPT[k].look) LOOKS[k] = [OPT[k].def, ...OPT[k].opts.map(o => o[0]).filter(v => v !== OPT[k].def)];
-const TRAIL_LEN = { normal: 10, uzun: 24, gokkusagi: 16, kapali: 0, alev: 14, toz: 26 };
+const TRAIL_LEN = { normal: 10, uzun: 24, gokkusagi: 16, kapali: 0, alev: 14, toz: 26, konfeti: 26, kopuk: 24, kalpler: 26, yildirim: 20 };
 // Erişilebilirlik: renk körü paleti (Okabe-Ito: açık mavi, sarı, kızıl; parlaklıkları da ayrık) ve sakin efektler
 const CVD_HP = { 1: "#56b4e9", 2: "#f0e442", 3: "#d55e00" };
 const PAD_SPEED = { yavas: 0.7, normal: 1, hizli: 1.35, cokhizli: 1.75 };
@@ -17014,6 +17559,7 @@ function toMenu() {
 function serveBall() {
   state.mode = "serve";
   state.combo = 0;              // top yeniden rakette: geçen bölümün combosu yeni bölümün görevini ve yıldızını bedava vermesin
+  if (state.lvStart == null) state.lvGold = run.gold;       // bölüm sonu kartı bu bölümde kazanılan altını yazar
   balls = [newBall(true)];
   if (run.duo) { balls[0].p2 = !run.duoAi && (run.duoServe = !run.duoServe); duoLast = balls[0].p2 ? 0 : 1; }      // servis sırayla
   powerups = []; bullets = []; lasers = [];   // düşen kapsüller bölüm/can geçişinde taşınmaz
@@ -17226,12 +17772,12 @@ const classicRun = () => !battle.active && !run.daily && !run.practice && !run.d
 // Klasikte her 3. bölümü bitirmek can verir: canlar yalnız azalınca botun yarısı 6. bölümü geçemiyordu, piksel duvarları (12+) görmüyordu
 const LIFE_EVERY = 3;
 const lifeLevel = () => (classicRun() || run.duo) && state.level % LIFE_EVERY === 0;
-const RUN_FIELDS = ["bonusTime", "lifeLost", "bricks", "goldBricks", "powers", "bosses", "bestCombo", "zapBricks", "twinBricks", "virusBricks", "specials", "beats", "walls", "cubes", "pactOfferLevel", "from"];
+const RUN_FIELDS = ["gold", "bonusTime", "lifeLost", "bricks", "goldBricks", "powers", "bosses", "bestCombo", "zapBricks", "twinBricks", "virusBricks", "specials", "beats", "walls", "cubes", "pactOfferLevel", "from"];
 const SAVED_STATE = ["score", "time", "startHigh", "diffSpeed", "diffPaddle", "diffDrop", "diffCurseGap", "diffScoreMul", "cursesSurvived"];
 const readRun = () => {         // bozuk ya da elle değiştirilmiş kayıt oyunu bozmasın
   const v = store.get("bb_run", null);
   const num = (o, ks) => o && ks.every(k => Number.isFinite(o[k]) && o[k] >= 0);
-  if (v && v.run && typeof v.run === "object") v.run = { cubes: 0, from: 1, bonusTime: 0, ...v.run };      // sonradan eklenenler: eski kayıt da açılsın
+  if (v && v.run && typeof v.run === "object") v.run = { cubes: 0, from: 1, bonusTime: 0, gold: 0, ...v.run };      // sonradan eklenenler: eski kayıt da açılsın
   if (!v || !Number.isInteger(v.level) || v.level < 2 || v.level > 9999 || !Number.isInteger(v.lives) || v.lives < 1) return null;
   if (!num(v.state, SAVED_STATE) || !num(v.run, RUN_FIELDS) || !Array.isArray(v.pacts) || !Array.isArray(v.ghost)) return null;
   if (!["diffSpeed", "diffPaddle", "diffScoreMul"].every(k => v.state[k] > 0.1 && v.state[k] < 10)) return null;
@@ -17646,7 +18192,7 @@ function destroyBrick(b) {
     addScore(15);
     addFloater(cx, b.y - 14, tr("RİTİM!") + " +15", "#ffd166");
   }
-  if (b.gold) { spawnCoins(cx, b.y + BRICK.h / 2, 26); sfx("coin"); dropPowerupAt(cx, b.y, true); }   // altın: kesin iyi kapsül
+  if (b.gold) { spawnCoins(cx, b.y + BRICK.h / 2, 26); sfx("coin"); dropPowerupAt(cx, b.y, true); earn(GOLD.brick, cx, b.y + 22); }   // altın: kesin iyi kapsül
   else if (gameRandom() < 0.16 * (state.diffDrop ?? 1)) dropPowerupAt(cx, b.y);   // mod: kapsül düşme oranı
   if (b.splitter) spawnSplitBall(cx, b.y + BRICK.h + 10);
   if (b.ice) freezeNeighbors(b);          // BUZ: kırılınca komşuları donar
@@ -18285,6 +18831,7 @@ function killBoss() {
   const bonus = 5000 * Math.ceil(state.level / 5);
   addScore(bonus);
   addFloater(cx, cy, "+" + bonus, "#ffd166");
+  earn(GOLD.boss, cx, cy + 26);
   callout(tr("{name} YENİLDİ!", { name: tr(bo.name) }), "#ffd166");
   if (!run.custom) codexBump("boss:" + bo.name);   // editörde boss seçip yenmek kartını açmaz
   run.bosses++;
@@ -19366,6 +19913,7 @@ function pxWin() {
   state.callout = null;
   state.clearAt = state.time + 4.2;
   addScore(2500);
+  earn(GOLD.wall);
   for (let k = 0; k < 6; k++) spawnCoins(rnd(150, 650), fy(rnd(140, 320)), 18);
   for (let k = 0; k < 3; k++) tone("triangle", [784, 988, 1318][k], 0, 0.35, 0.2, 0.45 + k * 0.3);
   if (pxWall.mode) {
@@ -19589,7 +20137,7 @@ function drawPixelWin() {
     ctx.stroke();
     ctx.restore();
   }
-  text(tr("+3000 · en çok {n} top", { n: pxWall.peak }), W / 2, H / 2 + 110, "bold 15px monospace", T().b2, "center", 500);
+  text(tr("+3000 · en çok {n} top", { n: pxWall.peak }) + (run.gold > state.lvGold ? " · 💰 +" + (run.gold - state.lvGold) : ""), W / 2, H / 2 + 110, "bold 15px monospace", T().b2, "center", 500);
 }
 
 // ======================================================================
@@ -19778,6 +20326,7 @@ function hitUfo() {
   addShake(6);
   spawnParticles(u.x, u.y, "#80ffdb", 30, u.w, u.h);
   spawnCoins(u.x + u.w / 2, u.y, 20);
+  earn(GOLD.ufo, u.x + u.w / 2, u.y + 16);
   addScore(750);
   addFloater(u.x + u.w / 2, u.y - 10, tr("UFO DÜŞTÜ! +750"), "#80ffdb");
   dropPowerupAt(u.x + u.w / 2, u.y + u.h, true);
@@ -20076,6 +20625,7 @@ function catchCoin(b, q) {
   b.row++;
   b.pop = 1;
   addScore(gem ? 200 : 20 + 4 * Math.min(b.row, 20));
+  earn(gem ? GEM : 1);
   sfx("catch", b.row, gem);
   paddle.flash = 0.5;
   spawnParticles(q.x - 8, paddle.y - 8, gem ? "#7ae7ff" : "#ffd60a", gem ? 16 : 6, 16, 8);
@@ -20283,10 +20833,10 @@ const easeOutBack = t => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2;
 let hudScore = 0, comboSeen = 0, comboPop = 0, modeSeen = "", modeAt = 0;
 const brickKind = b => b.unbreakable ? "un" : b.explosive ? "ex" : b.electric ? "el" : b.gold ? "gold" : b.splitter ? "split"
   : b.regen ? "reg" : (b.armored && b.armorHp > 0) ? "ar" : b.wasTwin ? "twin" : b.ice ? "ice" : b.virus ? "vir" : b.healer ? "heal" : "n";
-const roundedStyle = () => settings.brickStyle === "parlak" || settings.brickStyle === "yuvarlak";
+const roundedStyle = () => ["parlak", "yuvarlak", "oyuncak", "mucevher"].includes(settings.brickStyle);
 
-function brickSprite(col, kind) {
-  const key = settings.brickStyle + "|" + col + "|" + kind;
+function brickSprite(col, kind, style = settings.brickStyle) {
+  const key = style + "|" + col + "|" + kind;
   let c = brickSprites.get(key);
   if (c) return c;
   if (brickSprites.size > 400) brickSprites.clear();
@@ -20294,7 +20844,7 @@ function brickSprite(col, kind) {
   const g = c.getContext("2d");
   g.scale(DPR, DPR);
   g.translate(SPRITE_PAD, SPRITE_PAD);
-  paintBrickBody(g, col, settings.brickStyle);
+  paintBrickBody(g, col, style);
   paintBrickIcon(g, kind, col);
   brickSprites.set(key, c);
   return c;
@@ -20302,7 +20852,7 @@ function brickSprite(col, kind) {
 // Sprite'ı (x, y) tuğla köşesine, istenirse ölçekli çiz
 const blitBrick = (c, x, y, sc = 1, g = ctx) => g.drawImage(c, x - SPRITE_PAD * sc, y - SPRITE_PAD * sc, (BRICK.w + SPRITE_PAD * 2) * sc, (BRICK.h + SPRITE_PAD * 2) * sc);
 
-// Tuğla gövdesi: Parlak / Düz / Yuvarlak / 3D / Cam / Neon (yerel koordinat 0,0)
+// Tuğla gövdesi: Parlak / Düz / Yuvarlak / 3D / Cam / Neon / Oyuncak / Mücevher (yerel koordinat 0,0)
 function paintBrickBody(g, col, style) {
   const w = BRICK.w, h = BRICK.h;
   const rect = (x, y, rw, rh, c) => { g.fillStyle = c; g.fillRect(x, y, rw, rh); };
@@ -20342,6 +20892,32 @@ function paintBrickBody(g, col, style) {
     rect(0, 0, w, h, hexToRgba(col, 0.14));
     frame(2, 6, hexToRgba(col, 0.3));
     frame(2, 2, col);
+  } else if (style === "oyuncak") {      // oyuncak blok: iki yanında yuvarlak çıkıntı (ortası simgelere kalır)
+    fillRR(1.5, 2.5, w, h, 3, "rgba(0,0,0,0.26)", g);
+    fillRR(0, 0, w, h, 3, col, g);
+    fillRR(0, h - 4, w, 4, [0, 0, 3, 3], "rgba(0,0,0,0.22)", g);
+    fillRR(2, 1.2, w - 4, 1.6, 1, "rgba(255,255,255,0.42)", g);
+    for (const x of [12, w - 12]) {
+      circle(x + 0.9, 10.2, 6, "rgba(0,0,0,0.32)", g);
+      circle(x, 9, 6, shade(col, 0.1), g);
+      circle(x, 8.4, 4.9, shade(col, 0.34), g);
+    }
+    g.strokeStyle = shade(col, -0.45);
+    g.lineWidth = 1;
+    rrPath(0.5, 0.5, w - 1, h - 1, 3, g);
+    g.stroke();
+  } else if (style === "mucevher") {     // kesme taş: köşeleri kırık, her yüzü ayrı tonda
+    const c = 6, i = 5, facet = (pts, cc) => { g.fillStyle = cc; path(pts, true, g); g.fill(); };
+    const outer = [[c, 0], [w - c, 0], [w, c], [w, h - c], [w - c, h], [c, h], [0, h - c], [0, c]];
+    const inner = [[c + 3, i], [w - c - 3, i], [w - i, c + 2], [w - i, h - c - 2], [w - c - 3, h - i], [c + 3, h - i], [i, h - c - 2], [i, c + 2]];
+    facet(outer.map(([x, y]) => [x + 1.5, y + 2.5]), "rgba(0,0,0,0.26)");
+    [0.5, 0.18, -0.12, -0.34, -0.42, -0.3, 0.05, 0.3].forEach((k, n) => { const m = (n + 1) % 8; facet([outer[n], outer[m], inner[m], inner[n]], shade(col, k)); });
+    facet(inner, lgrad(0, i, 0, h - i, [shade(col, 0.24), col], g));
+    facet([[c + 6, i + 1], [c + 14, i + 1], [c + 9, h - i - 1], [c + 3, h - i - 1]], "rgba(255,255,255,0.3)");
+    g.strokeStyle = shade(col, -0.5);
+    g.lineWidth = 0.8;
+    path(outer, true, g);
+    g.stroke();
   } else rect(0, 0, w, h, col);
 }
 // Özel tuğla ikonları (durağan kısım; kıvılcım/parıltı her karede ayrıca çizilir)
@@ -20928,6 +21504,61 @@ function paintPaddle(ps, x, y, w, h, pcol, cap, t, g = ctx) {
     path([[cx - 8, y + h - 3], [cx - 10, y + 2.5], [cx - 4.5, y + 6], [cx, y + 0.5], [cx + 4.5, y + 6], [cx + 10, y + 2.5], [cx + 8, y + h - 3]], true, g);
     g.fill();
     circle(cx, y + h - 5, 1.4, "#e5383b", g);
+  } else if (ps === "ahsap") {  // kalas: damarlar, budak, uçlarda çivi
+    rr(0, 0, w, h, 7, v(["#d9a066", "#a9672f", "#6b3a14"]));
+    for (const [dy, k] of [[3.6, 0], [7, 2.1], [10.4, 4]]) {
+      const pts = [];
+      for (let i = 5; i <= w - 5; i += 6) pts.push([x + i, y + dy + Math.sin(i * 0.09 + k) * 1.1]);
+      line(pts, 1, "rgba(74,38,12,0.55)");
+    }
+    g.strokeStyle = "rgba(74,38,12,0.8)";
+    g.lineWidth = 1.2;
+    g.beginPath();
+    g.ellipse(x + w * 0.64, y + h * 0.5, 5, 2.6, 0, 0, TAU);
+    g.stroke();
+    for (const d of [6, w - 6]) { circle(x + d, y + h / 2, 2.2, "#3b2412", g); circle(x + d - 0.6, y + h / 2 - 0.7, 0.8, "#e8d5b7", g); }
+    edge("#4a260c");
+  } else if (ps === "seker") {  // naneli şeker: kayan kırmızı-beyaz şeritler
+    rr(0, 0, w, h, 7, "#ffffff");
+    g.save();
+    rrPath(x, y, w, h, 7, g);
+    g.clip();
+    g.fillStyle = "#ef233c";
+    for (let i = -2 + (t * 0.9) % 1; i * 18 < w + 18; i++) { path([[x + i * 18, y + h], [x + i * 18 + 9, y + h], [x + i * 18 + 19, y], [x + i * 18 + 10, y]], true, g); g.fill(); }
+    g.restore();
+    rr(5, 2, w - 10, 3, 2, "rgba(255,255,255,0.6)");
+    rr(3, h - 4, w - 6, 3, 2, "rgba(90,0,20,0.18)");
+    edge("#a4161a");
+  } else if (ps === "uzay") {   // gece göğü: göz kırpan yıldızlar, geçen kuyruklu yıldız
+    rr(0, 0, w, h, 7, lgrad(x, 0, x + w, 0, ["#3a0ca3", "#7209b7", "#f72585", "#4361ee", "#1b1464"], g));
+    rr(0, 0, w, h, 7, "rgba(8,6,34,0.5)");
+    for (let i = 0; i * 7 < w - 10; i++) circle(x + 6 + i * 7, y + 2.5 + (i * 5.3) % (h - 5), 0.7 + 0.6 * Math.abs(Math.sin(t * 2.4 + i * 1.9)), i % 4 ? "#ffffff" : "#ffd6ff", g);
+    const cx = x + ((t * 0.35) % 1.6) * w;
+    g.save();
+    rrPath(x, y, w, h, 7, g);
+    g.clip();
+    g.fillStyle = lgrad(cx - 26, 0, cx, 0, ["rgba(155,231,255,0)", "#9be7ff"], g);
+    path([[cx - 26, y + h * 0.3], [cx, y + h * 0.42], [cx, y + h * 0.62]], true, g);
+    g.fill();
+    circle(cx, y + h * 0.52, 2.2, "#ffffff", g);
+    g.restore();
+    edge("#c8a2ff");
+  } else if (ps === "ejder") {  // pullu gövde, sırtında dikenler, sağda göz
+    g.fillStyle = "#ffb703";
+    for (let i = 14; i < w - 20; i += 11) { path([[x + i - 4, y + 1.5], [x + i + 3, y - 3], [x + i + 4, y + 1.5]], true, g); g.fill(); }
+    rr(0, 0, w, h, 7, v(["#74d680", "#2b9348", "#0b5d2a"]));
+    g.save();
+    rrPath(x, y, w - 17, h, 7, g);
+    g.clip();
+    g.strokeStyle = "rgba(4,60,28,0.6)";
+    g.lineWidth = 1.1;
+    for (let j = 0; j < 3; j++) for (let i = 0; i * 8 < w; i++) { g.beginPath(); g.arc(x + i * 8 + (j % 2) * 4, y + 1 + j * 4.6, 4, 0, Math.PI); g.stroke(); }
+    g.restore();
+    rr(w - 18, 0, 18, h, [3, 7, 7, 3], v(["#9be7a5", "#2b9348"]));
+    circle(x + w - 9, y + 5.4, 3, "#ffe45e", g);
+    rr(w - 9.6, 3, 1.4, 4.8, 0.7, "#10002b");
+    line([[x + w - 12, y + h - 3.2], [x + w - 1.5, y + h - 3.8]], 1.2, "#0b5d2a");
+    edge("#064420");
   } else {                      // parlak: dikey degrade + vurgu renginde uç kapakları + üst parlama
     rr(0, 0, w, h, 7, v([shade(pcol, 0.45), pcol, shade(pcol, -0.35)]));
     rr(0, 0, 9, h, [7, 0, 0, 7], cap);
@@ -21048,10 +21679,56 @@ function drawBalls() {
 // Topun izi: pts eskiden yeniye noktalar, a saydamlık. ATEŞ kapsülünün izi ("ates") her görünümde aynıdır: oyuncu gücün sürdüğünü görsün
 function paintTrail(style, pts, r, col, t, a, g = ctx) {
   const n = pts.length, vivid = style === "ates" || style === "gokkusagi" || style === "alev", light = relLum(T().board) > 0.25;
+  if (style === "yildirim") {   // topun ardında çakan yıldırım
+    const k = Math.floor(t * (calmFx() ? 5 : 22)), z = pts.filter((_, i) => i % 3 === 0 || i === n - 1).map((p, i, q) => {
+      const o = q[i ? i - 1 : 1] || p, m = Math.hypot(p.x - o.x, p.y - o.y) || 1;      // yola dik sapar, topta biter
+      const j = i === q.length - 1 ? 0 : (Math.abs(Math.sin(i * 91.7 + k * 13.3) * 4375.5) % 1 - 0.5) * r * 2.8;
+      return [p.x + (p.y - o.y) / m * j, p.y - (p.x - o.x) / m * j];
+    });
+    for (const [lw, c] of [[r * 0.75, light ? "rgba(67,97,238,0.4)" : "rgba(76,201,240,0.4)"], [r * 0.26, light ? "#3a0ca3" : "#ffffff"]]) {
+      g.strokeStyle = c;
+      g.lineWidth = lw;
+      for (let i = 1; i < z.length; i++) { g.globalAlpha = (0.15 + 0.85 * i / z.length) * a; path([z[i - 1], z[i]], false, g); g.stroke(); }
+    }
+    return;
+  }
+  const seed = p => Math.abs(Math.sin(p.x * 12.99 + p.y * 78.23) * 43758.5) % 1;       // parçaların dağılımı noktanın yerinden çıkar: titremez
   pts.forEach((p, i) => {
     const f = i / n;
-    if (style === "toz") {      // yıldız tozu: yerinde kalan, sönerken süzülen kıvılcımlar (dağılım noktanın yerinden çıkar: titremez)
-      const h = Math.abs(Math.sin(p.x * 12.99 + p.y * 78.23) * 43758.5) % 1;
+    if (style === "konfeti") {  // dönerek düşen renkli kâğıtlar
+      const h = seed(p), q = (h * 17) % 1, spin = h * 40 + t * (3 + 5 * q);
+      if (h > 0.55) return;
+      g.globalAlpha = Math.min(1, 1.7 * f) * a;
+      g.fillStyle = `hsl(${(h * 1800) % 360},92%,${light ? 44 : 63}%)`;
+      g.save();
+      g.translate(p.x + (q - 0.5) * r * 3.4, p.y + ((h * 7) % 1 - 0.5) * r * 2.2 + (1 - f) ** 2 * r * 2);
+      g.rotate(spin);
+      g.fillRect(-r * 0.36, -r * 0.24 * Math.abs(Math.cos(spin * 0.7)), r * 0.72, r * 0.48 * Math.abs(Math.cos(spin * 0.7)) + 0.6);
+      g.restore();
+      return;
+    }
+    if (style === "kopuk") {    // yükselen sabun köpükleri
+      const h = seed(p);
+      if (h > 0.4) return;
+      const R = r * (0.25 + 1.2 * h) * (1.35 - 0.5 * f), sx = p.x + (h - 0.2) * r * 5 + Math.sin(h * 50 + t * 3) * r * 0.4, sy = p.y - (1 - f) * r * 2.6;
+      g.globalAlpha = 0.95 * f * a;
+      g.strokeStyle = light ? "#0077b6" : "#9be7ff";
+      g.lineWidth = Math.max(1, r * 0.15);
+      g.beginPath();
+      g.arc(sx, sy, R, 0, TAU);
+      g.stroke();
+      circle(sx - R * 0.35, sy - R * 0.35, R * 0.22, light ? "#0077b6" : "#ffffff", g);
+      return;
+    }
+    if (style === "kalpler") {  // süzülen kalpler
+      const h = seed(p), z = r * (0.9 + 3 * h) * (0.5 + 0.5 * f);
+      if (h > 0.3) return;
+      g.globalAlpha = 0.95 * f * a;
+      drawHeart(p.x + ((h * 23) % 1 - 0.5) * r * 2.6, p.y - (1 - f) * r * 2 - z / 2, z, h < 0.12 ? "#ff8fab" : "#ff4d6d", g);
+      return;
+    }
+    if (style === "toz") {      // yıldız tozu: yerinde kalan, sönerken süzülen kıvılcımlar
+      const h = seed(p);
       if (h > 0.6) return;
       const s = r * (0.35 + 0.55 * Math.abs(Math.sin(h * 40 + t * 7))) * (0.45 + 0.55 * f), sx = p.x + (h - 0.25) * r * 3, sy = p.y + ((h * 7) % 1 - 0.5) * r * 1.6 + (1 - f) * 9;
       g.globalAlpha = (0.2 + 0.75 * f) * a;
@@ -21067,7 +21744,7 @@ function paintTrail(style, pts, r, col, t, a, g = ctx) {
   });
 }
 // Top şekli (çarpışma her zaman daire; şekil yalnızca görünüş ve topla birlikte döner)
-const BALL_SKINS = new Set(["bomba", "futbol", "gezegen", "kaos"]);       // ayrıntılı toplar: top fırtınasında düz küre çizilir
+const BALL_SKINS = new Set(["bomba", "futbol", "gezegen", "kaos", "kalp", "karpuz", "donut", "goz"]);       // ayrıntılı toplar: top fırtınasında düz küre çizilir
 function paintBall(shape, b, col, t, g = ctx) {
   const { x, y, r, rot } = b, ring = (n, rad) => path(Array.from({ length: n }, (_, i) => { const a = rot + i * TAU / n; return [x + Math.cos(a) * rad(i), y + Math.sin(a) * rad(i)]; }), true, g);
   const ball = (rad, kind, turn = 0) => {        // önbellekteki küre
@@ -21120,6 +21797,48 @@ function paintBall(shape, b, col, t, g = ctx) {
         circle(x + Math.cos(a) * r * 1.12, y + Math.sin(a) * r * 1.12, r * 0.34, `hsl(${(t * 90 + i * 120) % 360},95%,${relLum(T().board) > 0.25 ? 42 : 66}%)`, g);
       }
       return;
+    case "kalp":                // topun renginde çerçeveli kalp, hep dik durur
+      drawHeart(x, y - r * 1.12, r * 2.5, col, g);
+      drawHeart(x, y - r * 0.86, r * 1.96, "#ff3358", g);
+      circle(x - r * 0.42, y - r * 0.32, r * 0.17, "rgba(255,255,255,0.85)", g);
+      return;
+    case "karpuz":              // kabuk, beyazı, çekirdekli içi
+      circle(x, y, r, "#1f8a43", g);
+      circle(x, y, r * 0.84, "#e3ffd0", g);
+      circle(x, y, r * 0.7, "#ff4757", g);
+      for (let i = 0; i < 5; i++) { const a = rot + i * TAU / 5; circle(x + Math.cos(a) * r * 0.4, y + Math.sin(a) * r * 0.4, r * 0.11, "#3b1020", g); }
+      return;
+    case "donut": {             // ortası boş; pembe soslu, renkli şekerli
+      const band = (lw, c) => { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); g.arc(x, y, r * 0.67, 0, TAU); g.stroke(); };
+      band(r * 0.74, "#b8692c");
+      band(r * 0.56, "#ff85b8");
+      g.lineWidth = r * 0.16;
+      for (let i = 0; i < 7; i++) {
+        const a = rot + i * TAU / 7, q = r * (i % 2 ? 0.58 : 0.76), px = x + Math.cos(a) * q, py = y + Math.sin(a) * q, c = Math.cos(a * 3) * r * 0.14, d = Math.sin(a * 3) * r * 0.14;
+        g.strokeStyle = ["#ffffff", "#ffe45e", "#4cc9f0", "#06d6a0"][i % 4];
+        path([[px - c, py - d], [px + c, py + d]], false, g);
+        g.stroke();
+      }
+      return;
+    }
+    case "goz": {               // gittiği yöne bakan göz, ara sıra kırpar
+      const vx = b.dx ?? b.vx ?? 0, vy = b.dy ?? b.vy ?? 0, m = Math.hypot(vx, vy) || 1, ex = x + vx / m * r * 0.32, ey = y + vy / m * r * 0.32;
+      circle(x, y, r, col, g);
+      circle(x, y, r * 0.9, "#ffffff", g);
+      if (t % 3.1 < 0.13) {
+        circle(x, y, r * 0.9, "#f4a9b8", g);
+        g.strokeStyle = "#7a3040";
+        g.lineWidth = r * 0.16;
+        g.beginPath();
+        g.arc(x, y - r * 0.3, r * 0.72, 0.5, Math.PI - 0.5);
+        g.stroke();
+        return;
+      }
+      circle(ex, ey, r * 0.54, "#1d8fe1", g);
+      circle(ex, ey, r * 0.29, "#0b132b", g);
+      circle(ex - r * 0.16, ey - r * 0.18, r * 0.13, "#ffffff", g);
+      return;
+    }
     default: return ball(r);    // parlak küre: üst-solda ışık lekesi
   }
   g.fill();                     // elmas / yıldız
@@ -21219,15 +21938,15 @@ function activeEffects() {
   if (gameSpeed() < 1) list.push({ text: "🐢×" + gameSpeed(), color: T().dim, frac: null });      // puan çarpanı da budur
   return list;
 }
-function drawHeart(x, y, s, fill) {
-  ctx.beginPath();
-  ctx.moveTo(x, y + s * 0.3);
-  ctx.bezierCurveTo(x, y, x - s * 0.5, y, x - s * 0.5, y + s * 0.3);
-  ctx.bezierCurveTo(x - s * 0.5, y + s * 0.6, x, y + s * 0.78, x, y + s);
-  ctx.bezierCurveTo(x, y + s * 0.78, x + s * 0.5, y + s * 0.6, x + s * 0.5, y + s * 0.3);
-  ctx.bezierCurveTo(x + s * 0.5, y, x, y, x, y + s * 0.3);
-  ctx.fillStyle = fill;
-  ctx.fill();
+function drawHeart(x, y, s, fill, g = ctx) {
+  g.beginPath();
+  g.moveTo(x, y + s * 0.3);
+  g.bezierCurveTo(x, y, x - s * 0.5, y, x - s * 0.5, y + s * 0.3);
+  g.bezierCurveTo(x - s * 0.5, y + s * 0.6, x, y + s * 0.78, x, y + s);
+  g.bezierCurveTo(x, y + s * 0.78, x + s * 0.5, y + s * 0.6, x + s * 0.5, y + s * 0.3);
+  g.bezierCurveTo(x + s * 0.5, y, x, y, x, y + s * 0.3);
+  g.fillStyle = fill;
+  g.fill();
 }
 // Yuvarlak köşeli hap: yarı saydam dolgu + kenar + isteğe bağlı ilerleme çubuğu
 function drawPill(x, y, w, h, color, frac) {
@@ -21521,7 +22240,9 @@ function drawMenu(pulse) {
   if (rows[2]) row(2, [...points.map(p => ({ pick: true, on: p === from, label: (p === from ? "" : "🚩 ") + localDigits(p), name: tr("Bölüm {n}", { n: p }), act: () => pickStart(p) })),
                        ...(next ? [{ dim: true, label: "🔒 " + localDigits(next), act: () => pickStart(next) }] : [])]);
   row(3, [more ? { label: tr("Yeni oyun") + (from > 1 ? " · " + tr("Bölüm {n}", { n: from }) : "") + key("NX"), act: newGame } : { label: tr("❓ Nasıl oynanır"), act: () => togglePanel(helpPanel, renderHelp) },
-          { label: tr("🤖 Yapay zekâyı izle"), act: watchAi }]);
+          { label: tr("🤖 Yapay zekâyı izle"), act: watchAi },
+          ...(purse.gold || purse.owned.length ? [{ label: "💰 " + fmtNum(purse.gold), name: tr("💰 Dükkân") + " · " + tr("{n} altın", { n: fmtNum(purse.gold) }), color: "#ffc300", act: openShop }] : [])]);
+  if (canShop()) { const b = menuBoxes[menuBoxes.length - 1], q = 0.17 * b.h; circle(b.x + b.w - 1.4 * q, b.y + 1.4 * q, 0.6 * q + 1.6 * pulse, "#ffd60a"); }        // alınabilecek bir şey var
   const card = b => {
     const info = b.info(), size = pxIcon * s, hot = b.hot && b.hot();
     if (L.side) {                                 // sağdan sola dillerde simge sağda
@@ -21680,7 +22401,7 @@ function drawScreens() {
     cardIn();
     drawCard(W / 2, H / 2, 440, 170);
     titleText(run.rush ? "👹 " + rushCount() : tr("BÖLÜM {n} TAMAM!", { n: state.level }), W / 2, H / 2 - 32, 32, T().b1, T().accent, 410);
-    text("+500", W / 2, H / 2 + 6, "bold 20px monospace", T().b2);
+    text("+500" + (run.gold > state.lvGold ? "   💰 +" + (run.gold - state.lvGold) : ""), W / 2, H / 2 + 6, "bold 20px monospace", T().b2);
     const stats = ["⏱ " + fmtTime(Math.round(state.clearAt - 1.8 - (state.lvStart ?? state.time))), "🔥 ×" + state.lvCombo, "❤ " + livesText()];
     stats.forEach((t, i) => {     // süre, en iyi combo, kalan can: sırayla belirir
       const a = clamp((performance.now() - modeAt - 250 - i * 140) / 220, 0, 1);
@@ -21722,6 +22443,7 @@ function drawScreens() {
     rows.push([run.rush ? "👹 " + rushCount() + " · ⏱ " + fmtTime(Math.round(state.time)) : (run.from > 1 ? "🚩" + localDigits(run.from) + " · " : "") + tr("Bölüm {level} · Süre {time}", { level: state.level, time: fmtTime(Math.round(state.time)) }), "15px monospace", T().text, 40]);
     rows.push([tr("Tuğla {bricks} · En iyi combo ×{combo}", { bricks: run.bricks, combo: run.bestCombo }), "15px monospace", T().text, 26]);
     rows.push([tr("Kapsül {powers} · Lanet {curses} · Boss {bosses}", { powers: run.powers, curses: state.cursesSurvived, bosses: run.bosses }), "14px monospace", CURSE_COLOR, 26]);
+    if (run.gold) rows.push(["💰 " + tr("+{n} altın · kesende {total}", { n: fmtNum(run.gold), total: fmtNum(purse.gold) }), "bold 15px monospace", T().b2, 28]);
     if (run.duo) rows.push(["👥 " + tr("Puan: sol {a} · sağ {b}", { a: duoCrown(0), b: duoCrown(1) }), "bold 17px monospace", T().b2, 30]);
     if (run.duo) rows.push([tr("Karşılanan top: sol {a} · sağ {b}", { a: run.duoHits[0], b: run.duoHits[1] }), "bold 14px monospace", T().accent, 26]);
     if (run.pacts.length) rows.push(["📜 " + pactNames(), "bold 12px monospace", CURSE_COLOR, 26]);
@@ -22475,12 +23197,13 @@ const LOOK_BRICKS = [{ hp: 3 }, { hp: 2 }, { hp: 1 }, { hp: 1, explosive: true }
 let lookTry = null;             // denenen kilitli görünüm: { key, v }
 lookCanvas.setAttribute("aria-hidden", "true");
 lookNote.setAttribute("aria-live", "polite");
-$("looks").prepend(el("div", { id: "lookbox" }, lookCanvas, lookNote));
+$("looks").prepend(el("div", { id: "lookbox" }, lookCanvas, el("div", { className: "lookline" }, lookNote, el("button", { textContent: tr("💰 Dükkân"), onclick: () => openShop() }))));
 function tryLook(key, v) {
-  const w = key && REWARDS.find(w => w.key === key && w.v === v), a = w && ACHIEVEMENTS.find(a => a.id === w.ach), [now, goal] = a && a.prog ? a.prog(career.stats) : [];
+  const w = key && LOCKED_LOOKS.find(w => w.key === key && w.v === v), a = w && ACHIEVEMENTS.find(a => a.id === w.ach), [now, goal] = a && a.prog ? a.prog(career.stats) : [];
   lookTry = w ? { key, v } : null;
   for (const b of settingsPanel.querySelectorAll("[data-ach]")) b.classList.toggle("trying", !!w && b.dataset.opt === key && b.dataset.val === v);
-  lookNote.textContent = w ? "🔒 " + w.icon + " " + w.name + " — " + a.icon + " " + a.name + ": " + a.desc + (goal ? " (" + fmtNum(clamp(now, 0, goal)) + " / " + fmtNum(goal) + ")" : "")
+  lookNote.textContent = w && w.price ? "🔒 " + w.icon + " " + w.name + " — 💰 " + fmtNum(w.price)
+    : w ? "🔒 " + w.icon + " " + w.name + " — " + a.icon + " " + a.name + ": " + a.desc + (goal ? " (" + fmtNum(clamp(now, 0, goal)) + " / " + fmtNum(goal) + ")" : "")
     : tr("🎁 Kilitli görünümler başarımlarla açılır · {a}/{b}", { a: REWARDS.filter(w => openAch.has(w.ach)).length, b: REWARDS.length });
 }
 settingsPanel.onClosed = () => tryLook(null);
@@ -22511,7 +23234,7 @@ function drawLooks(dt) {        // her karede; panel kapalıyken ya da kutu gör
   const n = Math.min(LOOK_BRICKS.length, Math.floor((w - 8) / (BRICK.w + BRICK.gap))), x0 = (w - n * (BRICK.w + BRICK.gap) + BRICK.gap) / 2;
   LOOK_BRICKS.slice(0, n).forEach((b, i) => {
     const x = x0 + i * (BRICK.w + BRICK.gap), col = brickColor(b), kind = brickKind(b);
-    blitBrick(brickSprite(col, kind), x, 10, 1, g);
+    blitBrick(brickSprite(col, kind, val("brickStyle")), x, 10, 1, g);
     paintBrickMarks(b, kind, col, x, 10, g);
   });
   paintTrail(val("trail"), p.trail, p.r, T().ball, p.t, 1, g);
@@ -23257,8 +23980,8 @@ liveLoad("bb_career", () => { // Kayıtlı kariyeri yükle, yalnızca geçerli d
 // Açılan başarımların görünümleri seçilebilir; kariyer silinince ya da yedek yüklenince kilitlenen görünüm varsayılana döner
 function syncRewards() {
   openAch.clear();
-  for (const id in career.ach) openAch.add(id);
-  const lost = REWARDS.filter(w => settings[w.key] === w.v && !openAch.has(w.ach));
+  for (const id of [...Object.keys(career.ach), ...purse.owned]) openAch.add(id);
+  const lost = LOCKED_LOOKS.filter(w => settings[w.key] === w.v && !openAch.has(w.ach));
   for (const w of lost) settings[w.key] = OPT[w.key].def;
   if (lost.length) saveSettings();
   refreshRows(settingsPanel, settings);
@@ -23286,11 +24009,11 @@ function nextToast() {
 }
 
 // --- Sayaçlar ve başarımlar: oyun içi olaylar sayaçları canlı artırır, başarım anında açılır ---
-const run = { bonusTime: 0, lifeLost: 0, ended: false, practice: false, daily: false, dailyFinished: false, survival: false, calm: false, campaign: false, rush: false, from: 1, world: 1, cstage: 1, bricks: 0, goldBricks: 0, powers: 0, bosses: 0, bestCombo: 0,
+const run = { gold: 0, bonusTime: 0, lifeLost: 0, ended: false, practice: false, daily: false, dailyFinished: false, survival: false, calm: false, campaign: false, rush: false, from: 1, world: 1, cstage: 1, bricks: 0, goldBricks: 0, powers: 0, bosses: 0, bestCombo: 0,
               zapBricks: 0, twinBricks: 0, virusBricks: 0, specials: 0, beats: 0, walls: 0, cubes: 0,
               pacts: [], pactOfferLevel: 0, lastChanceUsed: false, song: false, custom: false, auto: false, noTime: 0, slowed: false,
               duo: false, duoAi: false, duoServe: false, duoHits: [0, 0], duoPts: [0, 0] };
-const resetRun = () => Object.assign(run, { bonusTime: 0, lifeLost: 0, ended: false, practice: false, daily: false, dailyFinished: false, survival: false, calm: false, campaign: false, rush: false, from: 1, world: 1, cstage: 1, bricks: 0, goldBricks: 0, powers: 0, bosses: 0, bestCombo: 0,
+const resetRun = () => Object.assign(run, { gold: 0, bonusTime: 0, lifeLost: 0, ended: false, practice: false, daily: false, dailyFinished: false, survival: false, calm: false, campaign: false, rush: false, from: 1, world: 1, cstage: 1, bricks: 0, goldBricks: 0, powers: 0, bosses: 0, bestCombo: 0,
               zapBricks: 0, twinBricks: 0, virusBricks: 0, specials: 0, beats: 0, walls: 0, cubes: 0,
               pacts: [], pactOfferLevel: 0, lastChanceUsed: false, song: false, custom: false, auto: false, noTime: 0, slowed: false,
               duo: false, duoAi: false, duoServe: false, duoHits: [0, 0], duoPts: [0, 0] });
@@ -23442,7 +24165,7 @@ function renderCareer() {
 }
 // --- İlerleme yedeği: bütün bb_* kayıtları tek dosyada; başka tarayıcıya/cihaza taşınır ---
 // Değerler burada tek tek denetlenmez: açılışta her modül kendi kaydını zaten doğruluyor
-const BACKUP_KEYS = ["calm", "campaign", "career", "codex", "custom_themes", "daily", "eddraft", "edtimes", "ghost", "highscore", "rival", "lang", "leaderboard", "muted", "mylevels", "run", "rush",
+const BACKUP_KEYS = ["calm", "campaign", "career", "codex", "custom_themes", "daily", "eddraft", "edtimes", "ghost", "highscore", "rival", "lang", "leaderboard", "muted", "mylevels", "purse", "run", "rush",
                      "settings", "song_profiles", "start", "times", "theme", "theme_cur", "versus", "weekly", "zone"].map(k => "bb_" + k);
 const makeBackup = () => {
   const data = {};
@@ -23518,6 +24241,115 @@ calmAsks.push(askTwice("cr-reset", tr("Emin misin? Puan, istatistik ve başarım
 store.set("bb_muted", muted ? 1 : 0);          // depo hiç yazılamıyorsa oyuncu baştan öğrensin
 keepSaves();
 if (career.pending) careerAbandon();           // önceki oturumda yarım kalan dereceli maç
+
+// ======================================================================
+// js/shop.js
+// ======================================================================
+// 15b. KESE ve DÜKKÂN: oynarken kazanılan altın kesede birikir, dükkânda yeni top, iz, raket ve tuğla görünümü alır (liste: SHOP, ayarlar).
+//      Yalnızca görünüştür, oyunu kolaylaştırmaz; altın yalnızca oynayarak kazanılır.
+// ======================================================================
+const GOLD = { brick: 3, ufo: 3, mission: 5, star: 5, wall: 10, boss: 10, daily: 20 };        // ödül turunda altın 1, elmas GEM
+const savePurse = () => store.set("bb_purse", purse);
+const canShop = () => SHOP.some(w => !openAch.has(w.ach) && w.price <= purse.gold);
+// Altın kazan; x, y verilirse kazancı orada yazar. Yapay zekâ izlerken, pratikte ve editör bölümünde altın yok
+function earn(n, x, y) {
+  if (run.auto || run.custom || (run.practice && !run.calm && !run.duoAi)) return;
+  const could = canShop();
+  purse.gold = Math.min(purse.gold + n, 999999);
+  run.gold += n;
+  savePurse();
+  if (x != null) addFloater(x, y, "+" + n + " 💰", "#ffd60a");
+  if (!could && canShop()) toast(tr("💰 Dükkâna uğra!"), tr("Ana menü") + (LANG_RTL ? " ← " : " → ") + "💰", "#ffd60a");
+}
+const shopPanel = el("section", { id: "shoppanel", className: "panel", hidden: true });
+shopPanel.setAttribute("role", "dialog");
+shopPanel.setAttribute("aria-label", tr("💰 Dükkân"));
+document.body.append(shopPanel);
+setupPanel(shopPanel, tr("💰 Dükkân"));
+const openShop = () => togglePanel(shopPanel, renderShop);
+const shopGold = el("strong", {});
+shopPanel.append(el("div", { className: "shop-purse" }, shopGold, el("span", { className: "setnote", textContent: tr("Altın kazan: ödül turu, altın tuğla, görev, boss, UFO, piksel duvar, yeni kampanya yıldızı ve günlük koşu. Görünümler oyunu kolaylaştırmaz.") })));
+let shopAsk = null, shopAskAt = 0, shopT = 1.1;    // shopAsk: onayı beklenen ürün (yanlış dokunuş altını harcamasın)
+const shopCards = SHOP.map(w => {
+  const canvas = el("canvas", {}), btn = el("button", { type: "button", onclick: () => shopPress(w) });
+  canvas.setAttribute("aria-hidden", "true");
+  return { w, canvas, btn, box: el("div", { className: "shop-card" }, canvas, el("strong", { textContent: w.icon + " " + w.name }), btn) };
+});
+for (const key of new Set(SHOP.map(w => w.key)))
+  shopPanel.append(el("div", { className: "sethead", textContent: OPT[key].label }), el("div", { className: "shop-grid" }, ...shopCards.filter(c => c.w.key === key).map(c => c.box)));
+shopPanel.onClosed = () => { shopAsk = null; };
+storeLoaders.bb_purse = () => { loadPurse(); syncRewards(); renderShop(); };         // öbür sekmede kazanılan ya da harcanan
+function renderShop() {
+  shopGold.textContent = "💰 " + fmtNum(purse.gold);
+  for (const { w, btn, box } of shopCards) {
+    const own = openAch.has(w.ach), on = own && settings[w.key] === w.v, can = purse.gold >= w.price, ask = shopAsk === w;
+    box.classList.toggle("own", own);
+    btn.classList.toggle("active", on);
+    btn.classList.toggle("can", !own && can);
+    btn.classList.toggle("ask", ask);
+    btn.disabled = !own && !can;
+    btn.style.setProperty("--p", Math.floor(100 * Math.min(1, purse.gold / w.price)) + "%");
+    btn.textContent = on ? tr("✓ Kullanılıyor") : own ? tr("Kullan") : ask ? tr("Satın al?") : "💰 " + (can ? "" : fmtNum(purse.gold) + " / ") + fmtNum(w.price);
+    btn.setAttribute("aria-label", w.name + ": " + btn.textContent);
+    if (own) btn.setAttribute("aria-pressed", on); else btn.removeAttribute("aria-pressed");
+  }
+}
+// Alınmamış ürüne iki kez basılır (fiyat → "Satın al?"); alınan hemen takılır. Takılı olana basmak varsayılan görünüme döndürür
+function shopPress(w) {
+  const own = openAch.has(w.ach), now = performance.now();
+  if (!own) {
+    if (purse.gold < w.price) return;
+    if (shopAsk !== w) { shopAsk = w; shopAskAt = now; return renderShop(); }
+    if (now - shopAskAt < 400) return;             // çift tıklama onay sayılmaz
+    shopAsk = null;
+    purse.gold -= w.price;
+    purse.owned.push(w.ach);
+    savePurse();
+    openAch.add(w.ach);
+    sfx("coin");
+    sfx("achieve");
+    announce(tr("🎁 Yeni görünüm: {name}", { name: w.name }));
+  }
+  settings[w.key] = own && settings[w.key] === w.v ? OPT[w.key].def : w.v;
+  saveSettings();
+  refreshRows(settingsPanel, settings);
+  renderShop();
+}
+// Vitrin: her ürün kendi kartında, oyundaki çizimiyle ve büyütülmüş canlanır. Panel kapalıyken iş yapmaz
+function paintPeek(w, g, cw, ch, t) {
+  const fit = (bw, bh, most) => Math.min(most, cw / (bw + 12), ch / (bh + 12));
+  const z = w.key === "ballShape" ? 2.3 : w.key === "trail" ? 1.3 : w.key === "paddleStyle" ? fit(PADDLE_W, PADDLE_H, 1.4) : fit(2 * BRICK.w + BRICK.gap, 2 * BRICK.h + BRICK.gap, 1.2);
+  const cx = cw / z / 2, cy = ch / z / 2;
+  g.setTransform(DPR * z, 0, 0, DPR * z, 0, 0);
+  g.globalAlpha = 1;
+  g.fillStyle = T().board;
+  g.fillRect(0, 0, 2 * cx, 2 * cy);
+  if (w.key === "paddleStyle") return paintPaddle(w.v, cx - PADDLE_W / 2, cy - PADDLE_H / 2, PADDLE_W, PADDLE_H, T().pad, T().accent, t, g);
+  if (w.key === "brickStyle") {
+    [{ hp: 3 }, { hp: 2 }, { hp: 1 }, { hp: 1, gold: true }].forEach((q, i) => {
+      const b = { row: i >> 1, col: i % 2, maxHp: q.hp, ...q };
+      blitBrick(brickSprite(brickColor(b), brickKind(b), w.v), cx + (i % 2 ? BRICK.gap / 2 : -BRICK.w - BRICK.gap / 2), cy + (i > 1 ? BRICK.gap / 2 : -BRICK.h - BRICK.gap / 2), 1, g);
+    });
+    return;
+  }
+  const at = q => ({ x: cx + Math.sin(q * 1.7) * (cx - 14), y: cy + Math.sin(q * 3.4) * Math.max(0, cy - 13) }), p = at(t), n = at(t + 0.01), trail = w.key === "trail";      // sekiz çizen yol
+  if (trail) {
+    const len = TRAIL_LEN[w.v], last = Math.floor(t * 30);
+    paintTrail(w.v, Array.from({ length: len }, (_, i) => at((last - len + 1 + i) / 30)), 8, T().ball, t, 1, g);
+    g.globalAlpha = 1;
+  }
+  paintBall(trail ? settings.ballShape : w.v, { ...p, r: 8, rot: t * 4, dx: n.x - p.x, dy: n.y - p.y }, T().ball, t, g);
+}
+function drawShop(dt) {
+  if (shopPanel.hidden) return;
+  if (!lookStill.matches) shopT += dt;
+  for (const { w, canvas: c } of shopCards) {
+    const box = c.getBoundingClientRect(), cw = Math.round(box.width), ch = Math.round(box.height);
+    if (!cw || box.bottom < 0 || box.top > innerHeight) continue;
+    if (c.width !== Math.round(cw * DPR) || c.height !== Math.round(ch * DPR)) { c.width = Math.round(cw * DPR); c.height = Math.round(ch * DPR); }
+    paintPeek(w, c.getContext("2d"), cw, ch, shopT);
+  }
+}
 
 // ======================================================================
 // js/codex.js
@@ -23690,6 +24522,7 @@ $("help-grid").append(...[
   ["👹", bare(tr("👹 Bosslar")), tr("Mermilerinden kaç: değerse raket kısa süre sersemler. Canı yarıya inince öfkelenir ve hızlanır.")],
   ["🟦", tr("Piksel duvarlar"), tr("12. bölümden sonra binlerce minik tuğla gelir. Düşen küpleri raketle yakala: +3 ve ×3 topları çoğaltır.")],
   ["💰", tr("ÖDÜL TURU"), tr("Her 5 bölümde bir, kampanyada her dünyanın sonunda altın yağar. Topladıkça önce kalkan, sonra +1 can kazanırsın. Elmas 3 altın sayılır; bombaya değen raket kısa süre sersemler.")],
+  ["🛒", bare(tr("💰 Dükkân")), tr("Topladığın altınlar birikir; ana menüdeki 💰 düğmesiyle yeni top, iz, raket ve tuğla görünümleri alırsın.")],
   ["🌿", tr("Sakin"), tr("Sakin'de kaybetmek yok: son top yerden seker; lanet, kötü kapsül ve boss saldırısı çıkmaz. Kaldığın bölüm saklanır, rekor ve kariyer sayılmaz. Kampanya gibi öteki modlarda kaybetmek yine var: yalnızca top yavaş, raket geniş, can çoktur.")],
   ["👥", bare(tr("👥 İki kişilik")), tr("Aynı ekranda iki raket, ortak skor ve can. Soldaki A ve D ile, sağdaki ← → ya da fareyle oynar. Telefonda herkes kendi raketini sürükler. İlk oyun kolu soldaki, ikincisi sağdaki raketi yönetir.") + " " + tr("Yapışan topu herkes kendisi bırakır: soldaki W, sağdaki ↑ ya da tıklama ile. Altta kimin kaç puan kazandırdığı yazar; önde olan 👑 taşır.")],
   ["🚩", bare(tr("🚩 Kontrol noktası")), tr("6, 11, 16, 21 ve 26. bölüme bir kez ulaşınca yeni oyuna oradan başlayabilirsin. Her kontrol noktası bir can ekler; bu koşuların rekoru ayrı tutulur.")],
@@ -24305,6 +25138,7 @@ function finishDaily() {
   daily.best = Math.max(daily.best, daily.score);
   daily.used = true;
   saveDaily();
+  earn(GOLD.daily);
   renderChallenge();
 }
 
@@ -24567,7 +25401,7 @@ function campaignStars() {
   campaign.missed = [campaign.stageLost ? tr("2. yıldız: can kaybetmeden bitir") : "", third ? "" : starGoal()].filter(Boolean);
   const row = campSave.stars[w] || (campSave.stars[w] = [0, 0, 0, 0, 0]);
   const gain = Math.max(0, stars - row[s - 1]);
-  if (gain > 0) { row[s - 1] = stars; saveCampaign(); checkAchievements(); }
+  if (gain > 0) { row[s - 1] = stars; saveCampaign(); checkAchievements(); earn(gain * GOLD.star); }
   if (stars >= 2) callout("★".repeat(stars) + "☆".repeat(3 - stars), "#ffd60a");
   return stars;
 }
@@ -24824,6 +25658,7 @@ function completeDirectorChallenge(atEnd) {      // atEnd: bölüm bitti, kapsü
   director.completed++;
   director.story.push(tr("{x} — TAMAM", { x: c.text }));
   addScore(c.reward);
+  earn(GOLD.mission);
   if (!atEnd) dropPowerupAt(paddle.x + paddle.w / 2, paddle.y - 150, true);
   callout(tr("🎬 {x} TAMAM! +{n}", { x: c.text, n: c.reward }), "#ffd166");
   sfx("level");
@@ -26514,6 +27349,7 @@ function frame(now) {
     if (drawError !== e.message) { drawError = e.message; setTimeout(() => { throw e; }); }   // konsola bir kez
   }
   drawLooks(dt);
+  drawShop(dt);
   recFrame(dt);
   updateAwake();
   updateFullscreen();
