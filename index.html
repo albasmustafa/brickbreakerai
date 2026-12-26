@@ -747,9 +747,10 @@ const SLOW_FACTOR = 0.65, SLOW_TIME = 8, WIDE_TIME = 10;
 const MAX_BALLS = 8, MAX_LIVES = 9;
 const FX_GAIN_MAX = 0.55;                    // efekt sesi üst sınırı (ses ayarıyla çarpılır)
 const SHAKE_SCALE = { acik: 1, azaltilmis: 0.35, kapali: 0 };
-// Modlar (kolay/orta/zor): yeni oyunda kilitlenir. Yalnız hız ve can değil — raket genişliği,
+// Modlar (sakin/kolay/orta/zor): yeni oyunda kilitlenir. Yalnız hız ve can değil — raket genişliği,
 // kapsül düşme oranı (dropMul), lanet aralığı (curseGap: büyük = seyrek) ve puan çarpanı da moda bağlı.
 const DIFFICULTY = {
+  sakin: { speedMul: 0.75, lives: 7, paddleMul: 1.35, dropMul: 1.4, curseGap: 1.7, scoreMul: 0.5 },     // klasik oyunda ayrıca kaybetmek yok: startCalm
   kolay: { speedMul: 0.85, lives: 5, paddleMul: 1.12, dropMul: 1.3, curseGap: 1.35, scoreMul: 0.75 },
   normal: { speedMul: 1, lives: 3, paddleMul: 1, dropMul: 1, curseGap: 1, scoreMul: 1 },
   zor: { speedMul: 1.15, lives: 2, paddleMul: 0.88, dropMul: 0.85, curseGap: 0.8, scoreMul: 1.35 },
@@ -2029,6 +2030,9 @@ const I18N_KEYS = [
 "Lanet Paktı açıkken ilk bölümde ve her 5 bölümde bir ödülü ve bedeli olan üç kart çıkar. Dramaturg her bölüme ödüllü küçük bir görev koyar. Hayalet koşu, en iyi klasik koşunu yarı saydam rakip olarak yanında oynatır.", // 1058
 "Boss seçilirse ilk 5 sıra boss'a ayrılır.", // 1059
 "Bağlantıyla açılan bölüm doğrudan editöre yüklenir.", // 1060
+"Sakin", // 1061
+"Kaybetmek yok: son top yerden seker", // 1062
+"Sakin'de kaybetmek yok: son top yerden seker; lanet, kötü kapsül ve boss saldırısı çıkmaz. Kaldığın bölüm saklanır, rekor ve kariyer sayılmaz. Kampanya gibi öteki modlarda kaybetmek yine var: yalnızca top yavaş, raket geniş, can çoktur.", // 1063
 ];
 const I18N_DATA = {};
 
@@ -2589,6 +2593,9 @@ I18N_DATA.en = {
 1058: "Curse Pact: on the first level and every 5 levels, three cards appear, each with a reward and a price. Director adds a small bonus task to each level. Ghost run replays your best classic run as a translucent rival.",
 1059: "Choosing a boss reserves the top 5 rows for it.",
 1060: "A level opened from a link loads straight into the editor.",
+1061: "Calm",
+1062: "You can't lose: the last ball bounces back up",
+1063: "You can't lose on Calm: the last ball bounces off the ground, and there are no curses, bad capsules or boss attacks. Your level is saved; records and career don't count. You can still lose in other modes such as the campaign: the ball is just slower, the paddle wider and you get more lives.",
 };
 
 // ======================================================================
@@ -3148,6 +3155,9 @@ I18N_DATA.de = {
 1058: "Fluchpakt: Im ersten Level und alle 5 Level erscheinen drei Karten mit Belohnung und Preis. Regie gibt jedem Level eine kleine Bonusaufgabe. Geister-Run lässt deinen besten klassischen Run als durchsichtigen Rivalen mitspielen.",
 1059: "Ein Boss belegt die oberen 5 Reihen.",
 1060: "Ein per Link geöffnetes Level landet direkt im Editor.",
+1061: "Ruhig",
+1062: "Kein Verlieren: letzter Ball prallt vom Boden ab",
+1063: "Auf Ruhig kannst du nicht verlieren: Der letzte Ball prallt vom Boden ab; Flüche, schlechte Kapseln und Boss-Angriffe gibt es nicht. Dein Level wird gespeichert, Rekorde und Karriere zählen nicht. In anderen Modi wie der Kampagne kannst du weiterhin verlieren: Der Ball ist nur langsamer, der Schläger breiter und du hast mehr Leben.",
 };
 
 // ======================================================================
@@ -3707,6 +3717,9 @@ I18N_DATA.fr = {
 1058: "Pacte maudit : au premier niveau puis tous les 5 niveaux, trois cartes apparaissent, chacune avec une récompense et un prix. Metteur en scène ajoute un petit défi bonus à chaque niveau. Partie fantôme rejoue ta meilleure partie classique comme rival translucide.",
 1059: "Choisir un boss lui réserve les 5 rangées du haut.",
 1060: "Un niveau ouvert par un lien arrive directement dans l'éditeur.",
+1061: "Calme",
+1062: "Impossible de perdre : la dernière balle rebondit",
+1063: "En Calme, impossible de perdre : la dernière balle rebondit au sol, sans malédictions, mauvaises capsules ni attaques de boss. Ton niveau est sauvegardé ; records et carrière ne comptent pas. Dans les autres modes, comme la campagne, on peut toujours perdre : la balle est juste plus lente, la raquette plus large et tu as plus de vies.",
 };
 
 // ======================================================================
@@ -4266,6 +4279,9 @@ I18N_DATA.es = {
 1058: "Pacto maldito: en el primer nivel y cada 5 niveles aparecen tres cartas, cada una con recompensa y precio. Director añade un pequeño reto con premio a cada nivel. Partida fantasma repite tu mejor partida clásica como rival translúcido.",
 1059: "Si eliges un jefe, las 5 filas superiores quedan para él.",
 1060: "Un nivel abierto desde un enlace se carga directamente en el editor.",
+1061: "Calma",
+1062: "No se pierde: la última bola rebota en el suelo",
+1063: "En Calma no se pierde: la última bola rebota en el suelo y no hay maldiciones, cápsulas malas ni ataques de jefes. Se guarda tu nivel; los récords y la carrera no cuentan. En otros modos, como la campaña, sí puedes perder: solo que la bola va más lenta, la pala es más ancha y tienes más vidas.",
 };
 
 // ======================================================================
@@ -4825,6 +4841,9 @@ I18N_DATA.it = {
 1058: "Patto maledetto: al primo livello e ogni 5 livelli compaiono tre carte, ognuna con un premio e un prezzo. Regista aggiunge a ogni livello una piccola missione bonus. Partita fantasma ripropone la tua migliore partita classica come rivale traslucido.",
 1059: "Scegliendo un boss, le 5 file in alto sono riservate a lui.",
 1060: "Un livello aperto da un link si carica direttamente nell'editor.",
+1061: "Calma",
+1062: "Non si perde: l'ultima palla rimbalza a terra",
+1063: "In Calma non si perde: l'ultima palla rimbalza a terra e non ci sono maledizioni, capsule cattive o attacchi dei boss. Il tuo livello viene salvato; record e carriera non contano. In altre modalità, come la campagna, puoi ancora perdere: la palla è solo più lenta, la racchetta più larga e hai più vite.",
 };
 
 // ======================================================================
@@ -5384,6 +5403,9 @@ I18N_DATA.pt = {
 1058: "Pacto maldito: na primeira fase e a cada 5 fases aparecem três cartas, cada uma com recompensa e preço. Diretor acrescenta uma pequena missão bônus a cada fase. Partida fantasma repete sua melhor partida clássica como um rival translúcido.",
 1059: "Escolher um chefe reserva as 5 fileiras de cima para ele.",
 1060: "Uma fase aberta por link vai direto para o editor.",
+1061: "Calmo",
+1062: "Não dá para perder: a última bola quica no chão",
+1063: "No Calmo não dá para perder: a última bola quica no chão e não há maldições, cápsulas ruins nem ataques de chefes. Sua fase fica salva; recordes e carreira não contam. Em outros modos, como a campanha, ainda dá para perder: a bola só é mais lenta, a raquete mais larga e você tem mais vidas.",
 };
 
 // ======================================================================
@@ -5943,6 +5965,9 @@ I18N_DATA.ru = {
 1058: "Пакт проклятий: на первом уровне и каждые 5 уровней появляются три карты с наградой и ценой. Режиссёр добавляет на каждый уровень небольшое задание с бонусом. Забег с призраком повторяет твой лучший классический забег в виде полупрозрачного соперника.",
 1059: "Если выбрать босса, верхние 5 рядов отводятся ему.",
 1060: "Уровень, открытый по ссылке, сразу попадает в редактор.",
+1061: "Спокойно",
+1062: "Проиграть нельзя: последний мяч отскочит от земли",
+1063: "На «Спокойно» проиграть нельзя: последний мяч отскакивает от земли, нет проклятий, плохих капсул и атак боссов. Твой уровень сохраняется; рекорды и карьера не засчитываются. В других режимах, например в кампании, проиграть можно: просто мяч медленнее, ракетка шире, а жизней больше.",
 };
 
 // ======================================================================
@@ -6502,6 +6527,9 @@ I18N_DATA.uk = {
 1058: "Пакт прокльонів: на першому рівні та кожні 5 рівнів з'являються три картки з нагородою й ціною. Режисер додає на кожен рівень невелике завдання з бонусом. Забіг із привидом повторює твій найкращий класичний забіг у вигляді напівпрозорого суперника.",
 1059: "Якщо обрати боса, верхні 5 рядів відводяться йому.",
 1060: "Рівень, відкритий за посиланням, одразу потрапляє в редактор.",
+1061: "Спокійно",
+1062: "Програти не можна: останній м'яч відскочить",
+1063: "На «Спокійно» програти не можна: останній м'яч відскакує від землі, немає проклять, поганих капсул і атак босів. Твій рівень зберігається; рекорди й кар'єра не зараховуються. В інших режимах, як-от кампанія, програти можна: просто м'яч повільніший, ракетка ширша, а життів більше.",
 };
 
 // ======================================================================
@@ -7061,6 +7089,9 @@ I18N_DATA.pl = {
 1058: "Pakt klątw: na pierwszym poziomie i co 5 poziomów pojawiają się trzy karty z nagrodą i ceną. Reżyser dodaje do każdego poziomu małe zadanie z premią. Wyścig z duchem odtwarza twoją najlepszą klasyczną grę jako półprzezroczystego rywala.",
 1059: "Wybrany boss zajmuje 5 górnych rzędów.",
 1060: "Poziom otwarty z linku trafia prosto do edytora.",
+1061: "Spokojny",
+1062: "Nie przegrasz: ostatnia piłka odbija się od ziemi",
+1063: "Na Spokojnym nie da się przegrać: ostatnia piłka odbija się od ziemi, nie ma klątw, złych kapsułek ani ataków bossów. Twój poziom jest zapisywany; rekordy i kariera się nie liczą. W innych trybach, jak kampania, nadal można przegrać: piłka jest tylko wolniejsza, paletka szersza, a żyć jest więcej.",
 };
 
 // ======================================================================
@@ -7620,6 +7651,9 @@ I18N_DATA.nl = {
 1058: "Vloekpact: in het eerste level en elke 5 levels verschijnen drie kaarten met een beloning en een prijs. Regie geeft elk level een kleine bonusopdracht. Spookrun speelt je beste klassieke run opnieuw af als doorschijnende rivaal.",
 1059: "Kies je een baas, dan zijn de bovenste 5 rijen voor hem.",
 1060: "Een level dat via een link wordt geopend, komt meteen in de editor.",
+1061: "Rustig",
+1062: "Verliezen kan niet: de laatste bal stuitert terug",
+1063: "Op Rustig kun je niet verliezen: de laatste bal stuitert op de grond en er zijn geen vloeken, slechte capsules of aanvallen van bazen. Je level wordt bewaard; records en carrière tellen niet mee. In andere modi, zoals de campagne, kun je nog wel verliezen: de bal is alleen trager, je racket breder en je hebt meer levens.",
 };
 
 // ======================================================================
@@ -8179,6 +8213,9 @@ I18N_DATA.sv = {
 1058: "Förbannelsepakt: på första nivån och var femte nivå dyker tre kort med belöning och pris upp. Regi ger varje nivå ett litet bonusuppdrag. Spökrunda spelar upp din bästa klassiska omgång som en genomskinlig rival.",
 1059: "Väljer du en boss reserveras de 5 översta raderna för den.",
 1060: "En nivå som öppnas via länk hamnar direkt i redigeraren.",
+1061: "Lugn",
+1062: "Du kan inte förlora: sista bollen studsar upp",
+1063: "På Lugn kan du inte förlora: sista bollen studsar på marken, och det finns inga förbannelser, dåliga kapslar eller bossattacker. Din nivå sparas; rekord och karriär räknas inte. I andra lägen, som kampanjen, kan du fortfarande förlora: bollen är bara långsammare, racketen bredare och du har fler liv.",
 };
 
 // ======================================================================
@@ -8738,6 +8775,9 @@ I18N_DATA.el = {
 1058: "Σύμφωνο κατάρας: στο πρώτο επίπεδο και κάθε 5 επίπεδα εμφανίζονται τρεις κάρτες με ανταμοιβή και τίμημα. Ο Σκηνοθέτης βάζει σε κάθε επίπεδο μια μικρή αποστολή με μπόνους. Η Διαδρομή φαντάσματος παίζει ξανά την καλύτερη κλασική σου παρτίδα ως ημιδιάφανο αντίπαλο.",
 1059: "Αν διαλέξεις αρχηγό, οι 5 πάνω σειρές κρατιούνται γι' αυτόν.",
 1060: "Ένα επίπεδο που ανοίγει από σύνδεσμο φορτώνεται κατευθείαν στον επεξεργαστή.",
+1061: "Ήρεμη",
+1062: "Δεν χάνεις: η τελευταία μπάλα αναπηδά στο έδαφος",
+1063: "Στην Ήρεμη δεν χάνεις: η τελευταία μπάλα αναπηδά στο έδαφος και δεν υπάρχουν κατάρες, κακές κάψουλες ή επιθέσεις αρχηγών. Το επίπεδό σου αποθηκεύεται· ρεκόρ και καριέρα δεν μετράνε. Σε άλλους τρόπους, όπως η εκστρατεία, μπορείς ακόμη να χάσεις: απλώς η μπάλα είναι πιο αργή, η ρακέτα πιο φαρδιά και οι ζωές περισσότερες.",
 };
 
 // ======================================================================
@@ -9297,6 +9337,9 @@ I18N_DATA.cs = {
 1058: "Pakt kleteb: v první úrovni a pak každých 5 úrovní se objeví tři karty s odměnou a cenou. Režisér přidá do každé úrovně malý bonusový úkol. Běh s duchem přehrává tvou nejlepší klasickou hru jako průsvitného soupeře.",
 1059: "Zvolený boss zabere horních 5 řad.",
 1060: "Úroveň otevřená z odkazu se načte rovnou do editoru.",
+1061: "Klidná",
+1062: "Prohrát nejde: poslední míček se odrazí od země",
+1063: "Na Klidnou nejde prohrát: poslední míček se odrazí od země a nejsou tu kletby, špatné kapsle ani útoky bossů. Tvoje úroveň se ukládá; rekordy a kariéra se nepočítají. V jiných režimech, třeba v kampani, prohrát můžeš: míček je jen pomalejší, pálka širší a životů je víc.",
 };
 
 // ======================================================================
@@ -9856,6 +9899,9 @@ I18N_DATA.ro = {
 1058: "Pactul blestemelor: la primul nivel și la fiecare 5 niveluri apar trei cărți cu o recompensă și un preț. Regizorul adaugă fiecărui nivel o mică misiune cu bonus. Cursa cu fantomă redă cea mai bună partidă clasică a ta ca rival translucid.",
 1059: "Dacă alegi un șef, primele 5 rânduri îi sunt rezervate.",
 1060: "Un nivel deschis dintr-un link se încarcă direct în editor.",
+1061: "Calm",
+1062: "Nu poți pierde: ultima minge sare de la sol",
+1063: "Pe Calm nu poți pierde: ultima minge sare de la sol și nu există blesteme, capsule rele sau atacuri ale șefilor. Nivelul tău se salvează; recordurile și cariera nu contează. În alte moduri, precum campania, încă poți pierde: mingea e doar mai lentă, paleta mai lată și ai mai multe vieți.",
 };
 
 // ======================================================================
@@ -10415,6 +10461,9 @@ I18N_DATA.hu = {
 1058: "Átokpaktum: az első pályán, majd 5 pályánként három kártya jelenik meg jutalommal és árral. A Rendező minden pályához ad egy kis bónuszfeladatot. A Szellemfutam a legjobb klasszikus futamodat játssza vissza áttetsző riválisként.",
 1059: "Főellenség választásakor a felső 5 sor neki jut.",
 1060: "A linkről megnyitott pálya egyből a szerkesztőbe töltődik.",
+1061: "Nyugodt",
+1062: "Nem veszíthetsz: az utolsó labda visszapattan",
+1063: "Nyugodt fokozaton nem lehet veszíteni: az utolsó labda visszapattan a földről, és nincs átok, rossz kapszula vagy főellenség-támadás. A pályád mentődik; a rekord és a karrier nem számít. Más módokban, például a kampányban, továbbra is lehet veszíteni: csak a labda lassabb, az ütő szélesebb, és több az életed.",
 };
 
 // ======================================================================
@@ -10974,6 +11023,9 @@ I18N_DATA.az = {
 1058: "Lənət paktı: birinci mərhələdə və hər 5 mərhələdən bir mükafatı və bədəli olan üç kart çıxır. Rejissor hər mərhələyə mükafatlı kiçik tapşırıq qoyur. Xəyalət qaçışı ən yaxşı klassik qaçışını yarışəffaf rəqib kimi yanında oynadır.",
 1059: "Boss seçsən, yuxarıdakı 5 sıra ona ayrılır.",
 1060: "Keçidlə açılan mərhələ birbaşa redaktora yüklənir.",
+1061: "Sakit",
+1062: "Uduzmaq yoxdur: son top yerdən sıçrayır",
+1063: "Sakit çətinlikdə uduzmaq yoxdur: son top yerdən sıçrayır; lənət, pis kapsul və boss hücumu olmur. Qaldığın mərhələ saxlanılır, rekord və karyera sayılmır. Kampaniya kimi başqa rejimlərdə uduzmaq yenə var: sadəcə top yavaş, raket enli, can çoxdur.",
 };
 
 // ======================================================================
@@ -11533,6 +11585,9 @@ I18N_DATA.ar = {
 1058: "ميثاق اللعنة: في المرحلة الأولى وكل 5 مراحل تظهر ثلاث بطاقات لكل منها مكافأة وثمن. يضيف المخرج إلى كل مرحلة مهمة صغيرة بمكافأة. جولة الشبح تعيد أفضل جولة كلاسيكية لك كمنافس شبه شفاف.",
 1059: "اختيار زعيم يحجز له الصفوف الخمسة العليا.",
 1060: "المرحلة المفتوحة من رابط تُحمَّل مباشرة في المحرر.",
+1061: "هادئ",
+1062: "لا خسارة: الكرة الأخيرة ترتد عن الأرض",
+1063: "في «هادئ» لا يمكن أن تخسر: الكرة الأخيرة ترتد عن الأرض، ولا لعنات ولا كبسولات سيئة ولا هجمات زعماء. تُحفظ مرحلتك، ولا تُحتسب الأرقام القياسية والمسيرة. في الأوضاع الأخرى مثل الحملة ما زالت الخسارة ممكنة: الكرة أبطأ والمضرب أعرض والأرواح أكثر فقط.",
 };
 
 // ======================================================================
@@ -12092,6 +12147,9 @@ I18N_DATA.fa = {
 1058: "پیمان نفرین: در مرحلهٔ اول و هر ۵ مرحله، سه کارت با پاداش و بها ظاهر می‌شود. کارگردان به هر مرحله یک مأموریت کوچک جایزه‌دار اضافه می‌کند. دور شبح بهترین دور کلاسیکت را به شکل حریفی نیمه‌شفاف بازپخش می‌کند.",
 1059: "با انتخاب غول، ۵ ردیف بالا برای او کنار گذاشته می‌شود.",
 1060: "مرحله‌ای که از پیوند باز شود مستقیم در ویرایشگر بارگذاری می‌شود.",
+1061: "آرام",
+1062: "باختی در کار نیست: آخرین توپ از زمین برمی‌گردد",
+1063: "در «آرام» نمی‌بازی: آخرین توپ از زمین برمی‌گردد و نفرین، کپسول بد و حملهٔ غول نیست. مرحله‌ات ذخیره می‌شود؛ رکورد و کارنامه حساب نمی‌شود. در حالت‌های دیگر مثل کمپین هنوز ممکن است ببازی: فقط توپ کندتر، راکت پهن‌تر و جان بیشتر است.",
 };
 
 // ======================================================================
@@ -12651,6 +12709,9 @@ I18N_DATA.hi = {
 1058: "श्राप समझौता: पहले लेवल में और हर 5 लेवल पर इनाम और क़ीमत वाले तीन कार्ड आते हैं। निर्देशक हर लेवल में बोनस वाला एक छोटा काम जोड़ता है। भूत दौड़ तुम्हारी सबसे अच्छी क्लासिक दौड़ को पारदर्शी प्रतिद्वंद्वी के रूप में दोहराती है।",
 1059: "बॉस चुनने पर ऊपर की 5 पंक्तियाँ उसके लिए रहती हैं।",
 1060: "लिंक से खुला लेवल सीधे एडिटर में आता है।",
+1061: "शांत",
+1062: "हार नहीं होती: आख़िरी गेंद ज़मीन से उछल जाती है",
+1063: "शांत में हार नहीं होती: आख़िरी गेंद ज़मीन से उछल जाती है; श्राप, ख़राब कैप्सूल और बॉस के हमले नहीं आते। तुम्हारा लेवल सहेजा जाता है; रिकॉर्ड और करियर नहीं गिने जाते। अभियान जैसे दूसरे मोड में हार हो सकती है: बस गेंद धीमी, पैडल चौड़ा और जानें ज़्यादा होती हैं।",
 };
 
 // ======================================================================
@@ -13210,6 +13271,9 @@ I18N_DATA.id = {
 1058: "Pakta kutukan: di level pertama dan setiap 5 level muncul tiga kartu dengan hadiah dan harga. Sutradara menambahkan tugas bonus kecil di setiap level. Balapan hantu memutar ulang sesi klasik terbaikmu sebagai lawan tembus pandang.",
 1059: "Memilih bos menyisakan 5 baris teratas untuknya.",
 1060: "Level yang dibuka dari tautan langsung dimuat ke editor.",
+1061: "Santai",
+1062: "Tidak bisa kalah: bola terakhir memantul lagi",
+1063: "Di Santai kamu tidak bisa kalah: bola terakhir memantul dari tanah, dan tidak ada kutukan, kapsul buruk, atau serangan bos. Levelmu disimpan; rekor dan karier tidak dihitung. Di mode lain seperti kampanye kamu tetap bisa kalah: hanya saja bola lebih lambat, pemukul lebih lebar, dan nyawa lebih banyak.",
 };
 
 // ======================================================================
@@ -13769,6 +13833,9 @@ I18N_DATA.vi = {
 1058: "Hiệp ước nguyền: ở màn đầu và cứ 5 màn lại hiện ba thẻ có phần thưởng và cái giá. Đạo diễn thêm một nhiệm vụ thưởng nhỏ vào mỗi màn. Lượt bóng ma phát lại lượt cổ điển hay nhất của bạn như một đối thủ trong suốt.",
 1059: "Chọn trùm thì 5 hàng trên cùng dành cho trùm.",
 1060: "Màn mở từ liên kết được tải thẳng vào trình chỉnh.",
+1061: "Thư giãn",
+1062: "Không thể thua: quả bóng cuối sẽ nảy lên lại",
+1063: "Ở mức Thư giãn bạn không thể thua: quả bóng cuối nảy lên từ mặt đất, không có lời nguyền, viên nang xấu hay đòn tấn công của trùm. Màn của bạn được lưu; không tính kỷ lục và sự nghiệp. Ở chế độ khác như chiến dịch bạn vẫn có thể thua: chỉ là bóng chậm hơn, vợt rộng hơn và nhiều mạng hơn.",
 };
 
 // ======================================================================
@@ -14328,6 +14395,9 @@ I18N_DATA.zh = {
 1058: "诅咒契约：第一关以及每隔 5 关会出现三张有奖励也有代价的卡片。导演会给每一关加上一个有奖励的小任务。幽灵赛跑会把你最好的一局经典模式重放为半透明的对手。",
 1059: "选择首领后，最上面 5 行留给首领。",
 1060: "从链接打开的关卡会直接载入编辑器。",
+1061: "轻松",
+1062: "不会输：最后一个球会从地面弹起",
+1063: "轻松难度不会输：最后一个球会从地面弹起，没有诅咒、坏胶囊和首领攻击。会保存你到达的关卡；不计纪录和生涯。在战役等其他模式中仍然会输：只是球更慢、球拍更宽、生命更多。",
 };
 
 // ======================================================================
@@ -14887,6 +14957,9 @@ I18N_DATA.ja = {
 1058: "呪いの契約：最初のステージと5ステージごとに、報酬と代償のあるカードが3枚出る。ディレクターは各ステージにボーナス付きの小さな課題を加える。ゴーストランは自己ベストのクラシックランを半透明のライバルとして再生する。",
 1059: "ボスを選ぶと上の5段はボス用になります。",
 1060: "リンクから開いたステージはそのままエディターに読み込まれます。",
+1061: "のんびり",
+1062: "負けなし：最後のボールは地面で跳ね返る",
+1063: "「のんびり」では負けません。最後のボールは地面で跳ね返り、呪い、悪いカプセル、ボスの攻撃は出ません。進んだステージは保存され、記録とキャリアには数えません。キャンペーンなど他のモードでは負けることがあります。ボールが遅く、パドルが広く、ライフが多いだけです。",
 };
 
 // ======================================================================
@@ -15446,6 +15519,9 @@ I18N_DATA.ko = {
 1058: "저주 계약: 첫 스테이지와 5스테이지마다 보상과 대가가 있는 카드 세 장이 나와. 감독은 스테이지마다 보너스가 걸린 작은 과제를 더해. 유령 런은 네 최고의 클래식 런을 반투명한 라이벌로 다시 보여 줘.",
 1059: "보스를 고르면 위쪽 5줄은 보스 자리입니다.",
 1060: "링크로 연 스테이지는 바로 에디터에 불러옵니다.",
+1061: "편안",
+1062: "질 일이 없어요: 마지막 공은 바닥에서 튕겨요",
+1063: "편안에서는 질 일이 없습니다. 마지막 공은 바닥에서 튕기고 저주, 나쁜 캡슐, 보스 공격이 나오지 않습니다. 진행한 스테이지는 저장되며 기록과 커리어에는 반영되지 않습니다. 캠페인 같은 다른 모드에서는 질 수 있습니다. 공이 느리고 패들이 넓고 목숨이 많을 뿐입니다.",
 };
 
 // ======================================================================
@@ -15692,8 +15768,9 @@ const parseOpts = s => s.split("|").map(p => {
 });
 const SETTING_ROWS = [
   { tab: "🎮", name: tr("Oyun") },
-  { key: "difficulty", label: tr("Zorluk"), def: "normal", opts: "kolay:Kolay|normal:Orta|zor:Zor" },
+  { key: "difficulty", label: tr("Zorluk"), def: "normal", opts: "sakin:Sakin|kolay:Kolay|normal:Orta|zor:Zor" },
   { note: tr("Zorluk yalnızca yeni oyunda uygulanır.") },
+  { note: tr("Sakin'de kaybetmek yok: son top yerden seker; lanet, kötü kapsül ve boss saldırısı çıkmaz. Kaldığın bölüm saklanır, rekor ve kariyer sayılmaz. Kampanya gibi öteki modlarda kaybetmek yine var: yalnızca top yavaş, raket geniş, can çoktur.") },
   { key: "gameSpeed", label: tr("Oyun hızı"), def: 1, opts: "1:Normal|0.85:Biraz yavaş|0.7:Yavaş|0.55:Çok yavaş" },
   { note: tr("Oyun hızı her şeyi yavaşlatır: top, boss ve kapsüller; raketin hızı düşmez. Puan aynı oranda azalır, bölüm süresi rekora yazılmaz. Günlük, haftalık ve kapışmada geçerli değildir.") },
   { key: "hazards", label: tr("Lanetler"), def: "normal", opts: "kapali:Kapalı|az:Az|normal:Normal|kabus:Kâbus" },
@@ -15779,7 +15856,7 @@ const padSpeedMul = () => PAD_SPEED[settings.padSpeed] || 1;   // fare ve "Parma
 // Oyun hızı (erişilebilirlik): herkesin aynı koşullarda yarıştığı modlarda hep 1
 const gameSpeed = () => (battle.active || run.daily || weekly.active ? 1 : settings.gameSpeed);
 const cvdOn = () => settings.colorblind === "acik";
-const calmFx = () => settings.flashes === "azaltilmis";
+const calmFx = () => settings.flashes === "azaltilmis" || run.calm;
 const PARTICLE_MUL = { az: 0.4, normal: 1, cok: 2, asiri: 4 };
 
 // ======================================================================
@@ -15900,6 +15977,7 @@ const SFX = {
   shield:    [["triangle", 500, 1000, 0.12, 0.18], ["n", 3000, 0, 0.06, 0.08]],
   hole:      [["sine", 90, 30, 1.2, 0.35], ["sawtooth", 60, 25, 1.2, 0.08]],              // kara delik uğultusu
   sling:     [["sine", 120, 1600, 0.25, 0.18]],
+  soft:      [["sine", 230, 340, 0.14, 0.16]],                                          // sakin mod: çimenden sekme
   fever:     arp("square", [523, 659, 784, 1046, 1318, 1568], 0.09, 0.09, 0.05),
   bossHit:   [["square", 140, 90, 0.1, 0.2], ["n:lowpass", 700, 0, 0.07, 0.14]],
   bossShoot: [["sawtooth", 400, 120, 0.15, 0.12]],
@@ -16174,13 +16252,13 @@ const newBall = stuck => ({ x: W / 2, y: H - 60, r: 8, dx: 0, dy: 0, stuck: !!st
 
 // Bölüm hızı: zorluk çarpanı yeni oyunda kilitlenir (oyun ortasında ayar değişse de oyun bozulmaz)
 // Bölüm başına +%5.5: %7'de 6. bölümden sonra top hep en yüksek hızdaydı
-const levelSpeed = l => Math.min(BASE_SPEED * state.diffSpeed * 1.055 ** (l - 1) * pactSpeedMul(), MAX_SPEED);
+const levelSpeed = l => Math.min(BASE_SPEED * state.diffSpeed * 1.055 ** (run.calm ? 0 : l - 1) * pactSpeedMul(), MAX_SPEED);
 // Hedef hız: bölüm hızı + vuruş başı hızlanma, yavaşlatma/hızlandırma çarpanlarıyla
 // Bu duvarlarda top içeri zor girer (çelik, dar koridor), kısa boşlukta sürekli geri döner: biraz yavaş uçar ki yetişilebilsin
 // (hepsi gecikmeli ve hatalı botla ölçüldü: ayarsız hâlleri komşularından 2-4 kat çok can yiyor)
 const PX_PACE = { mikro: 0.75, labirent: 0.8, koridor: 0.75, tunnel: 0.8, h: 0.92, ejder: 0.9, core: 0.92 };
 let fieldPace = 1;               // uzun sahada top biraz hızlı uçar: yol uzadı (setField)
-const mag = () => state.speed * fieldPace * (pxWall.active && PX_PACE[pxWall.mode] || 1) * (fxOn("slow") ? SLOW_FACTOR : 1) * (fxOn("haste") ? 1.3 : 1)
+const mag = () => state.speed * fieldPace * (pxWall.active && !run.calm && PX_PACE[pxWall.mode] || 1) * (fxOn("slow") ? SLOW_FACTOR : 1) * (fxOn("haste") ? 1.3 : 1)
              * (run.survival ? Math.min(1.8, 1 + state.time * 0.012) : 1);   // HAYATTA KALMA: süreyle hızlanır
 function setSpeed(b, m) {
   const s = Math.hypot(b.dx, b.dy) || 1;
@@ -16504,7 +16582,8 @@ let startAt = 1;                 // menüde seçilen başlangıç
 liveLoad("bb_start", () => { startAt = +store.get("bb_start", 1) || 1; });
 const startFrom = () => (openFlags().includes(startAt) ? startAt : 1);
 const startLives = from => Math.min(MAX_LIVES, DIFFICULTY[settings.difficulty].lives + (from - 1) / FLAG_EVERY);
-const newGame = () => startGame(startFrom());
+const calmPick = () => settings.difficulty === "sakin";
+const newGame = () => (calmPick() ? startCalm(1) : startGame(startFrom()));
 function pickStart(n) {
   if (!openFlags().includes(n)) { toast("🔒 " + tr("Bölüm {n}", { n }), tr("Önce klasik oyunda {n}. bölüme ulaş", { n })); return; }
   if (n !== startFrom()) sfx("power");
@@ -16512,6 +16591,7 @@ function pickStart(n) {
   announce(tr("Bölüm {n}", { n }));
 }
 function stepStart(d) {          // menüde ← → (klavye, oyun kolu)
+  if (calmPick()) return;
   const open = openFlags();
   if (open.length > 1) pickStart(open[clamp(open.indexOf(startFrom()) + d, 0, open.length - 1)]);
 }
@@ -16545,6 +16625,35 @@ function startSurvival() {
   callout(tr("🔥 HAYATTA KALMA"), "#ff9f1c");
   return true;
 }
+// SAKİN: bu zorluktaki klasik oyunda kaybetmek yok. Sahadaki son top çimenden seker; lanet, kötü kapsül, boss saldırısı, pakt ve görev
+// yok, top hep aynı rahat hızda uçar. 30 bölüm sırayla gelir, kalınan bölüm saklanır. Rekor ve kariyer pratikteki gibi sayılmaz
+let calmAt = 1;
+liveLoad("bb_calm", () => { calmAt = clamp(Math.round(+store.get("bb_calm", 1)) || 1, 1, LEVELS.length); });
+function startCalm(from = calmAt) {
+  closePanels();
+  if (battle.active) closeBattle();
+  startGame();
+  run.calm = run.practice = true;
+  hidePactOffer();
+  stopGhost();
+  Object.assign(state, { level: from - 1, lives: MAX_LIVES });
+  nextLevel();                  // bölüm sakin kurallarla kurulur
+  if (from === 1) callout("🌿 " + tr("Sakin").toLocaleUpperCase(LOCALE), CALM_COLOR);
+  return true;
+}
+// Sıradaki bölüme geçilecekse true; son bölüm de bittiyse koşu kutlamayla biter, bir dahaki baştan başlar
+function calmNext() {
+  const end = state.level >= LEVELS.length;
+  if (state.mode === "levelclear") store.set("bb_calm", (calmAt = end ? 1 : state.level + 1));     // "Yeni oyun" eski yeri ancak ilk bölüm bitince siler
+  if (!end) return true;
+  state.won = true;
+  spawnConfetti(W / 2, H / 2 - 60, 80);
+  gameOver();
+  return false;
+}
+const CALM_COLOR = "#90be6d";
+// Sahada başka top kalmadıysa yere inen top seker (çoklu toplar düşebilir: onları tutmak yine işe yarar)
+const softFloor = b => run.calm && !balls.some(o => o !== b && !o.gone && !o.decoy && o.y + o.r <= H - 6);
 // İKİ KİŞİLİK: aynı ekranda iki raket, ortak skor ve can. ai: soldaki raketi yapay zekâ oynar (pratik sayılır)
 function startDuo(ai) {
   closePanels();
@@ -16567,7 +16676,7 @@ function toMenu() {
   if (run.daily && typeof finishDaily === "function") finishDaily();
   run.daily = false;
   run.dailyFinished = false;
-  run.practice = run.auto = false;
+  run.practice = run.auto = run.calm = false;
   run.survival = run.rush = run.duo = run.duoAi = false;
   run.campaign = false;
   run.from = 1;
@@ -16680,13 +16789,13 @@ function loseLife() {
   updateSavedLives();
   if (state.lives <= 0) { if (!showLastChance()) gameOver(); } else serveBall();
 }
-// Üst üste iki klasik oyun ilk iki bölümünde bittiyse oyun sonu kartı bir alt zorluğu önerir (yeni oyuncu Kolay'ı bilmeyebilir)
+// Üst üste iki klasik oyun ilk iki bölümünde bittiyse oyun sonu kartı bir alt zorluğu önerir (yeni oyuncu Kolay'ı, Sakin'i bilmeyebilir)
 let shortRuns = 0, easierMode = "";
 function noteShortRun() {
   easierMode = "";
   if (!classicRun()) return;
-  shortRuns = state.level <= run.from + 1 && settings.difficulty !== "kolay" ? shortRuns + 1 : 0;
-  if (shortRuns >= 2) easierMode = settings.difficulty === "zor" ? "normal" : "kolay";
+  shortRuns = state.level <= run.from + 1 ? shortRuns + 1 : 0;
+  if (shortRuns >= 2) easierMode = { zor: "normal", normal: "kolay", kolay: "sakin" }[settings.difficulty];
 }
 function playEasier() {
   settings.difficulty = easierMode;
@@ -16710,7 +16819,7 @@ function gameOver() {
   announce((state.won ? (LANG === "tr" ? "TEBRİKLER" : tr("Congratulations")) : tr("OYUN BİTTİ")) + ". " + tr("Skor: {n}", { n: state.score }));
   state.newRecord = !!recordKey() && state.score > state.startHigh && state.score > 0;
   if (state.newRecord) spawnConfetti(W / 2, H / 2 - 60, 60);   // cila: yeni rekor konfetisi
-  sfx("gameover");
+  sfx(state.won ? "achieve" : "gameover");
   if (battle.active) battleEliminated();   // kapışmada elendin
   else if (run.practice || wasWeekly || run.song) {     // tabloya girmez; süresi yine kariyere işlenir (pratik hariç)
     state.lbRank = 0;
@@ -16759,6 +16868,7 @@ function sweepField() {
 function nextLevel() {
   if (run.campaign) return advanceCampaign();              // KAMPANYA: dünya içi ilerleme
   if (run.rush && !rushNext()) return;                     // BOSS KOŞUSU: son boss da yenildi
+  if (run.calm && !calmNext()) return;                     // SAKİN: 30 bölüm de bitti
   if (run.custom) { editorComplete(); return; }   // editör bölümü tek bölümdür
   if (typeof songLevel !== "undefined" && songLevel.active && state.level >= songLevel.run.length) { songComplete(); return; }
   state.level++;
@@ -16867,7 +16977,7 @@ function resumeRun() {
   return true;
 }
 // Menüdeki ana eylem: yarım koşu varsa sürdür, yoksa yeni oyun
-const menuStart = () => { if (!resumeRun()) newGame(); };
+const menuStart = () => { if (calmPick()) startCalm(); else if (!resumeRun()) newGame(); };
 
 function pauseGame() {
   if (battle.active && battle.online) return;   // çevrim içi maçta zaman durmaz
@@ -16926,7 +17036,7 @@ function action(two) {
 // ======================================================================
 // 8. EFEKTLER: parçacık, tuğla parçaları, çatlaklar, yıldırım, yazılar, sarsıntı
 // ======================================================================
-const addShake = p => { state.shake = Math.max(state.shake, p * SHAKE_SCALE[settings.shake]); if (p >= 5) haptic(p); };
+const addShake = p => { state.shake = Math.max(state.shake, p * SHAKE_SCALE[run.calm && settings.shake === "acik" ? "azaltilmis" : settings.shake]); if (p >= 5) haptic(p); };
 // Titreşim: güçlü anlarda (patlama, can kaybı, boss) telefonu ya da oyun kolunu titretir
 let hapticAt = -1e9;
 function haptic(p) {
@@ -17115,8 +17225,8 @@ function bombBlast() {
   explode(t.brick);
   checkLevelDone();             // bomba son tuğlayı kırdıysa bölüm biter (yoksa oyun kilitlenirdi)
 }
-// Can doluyken +CAN, lanetler (ayardan ya da SESSİZ GECE paktıyla) kapalıyken LANET düşmez
-const powerAllowed = k => !(k === "H" && state.lives >= MAX_LIVES) && !(k === "C" && (hazardLevel() === "kapali" || pactNoCurses()));
+// Can doluyken +CAN, lanetler (ayardan ya da SESSİZ GECE paktıyla) kapalıyken LANET düşmez; SAKİN'de kötüler ve YAVAŞ da (top zaten yavaş)
+const powerAllowed = k => !(k === "H" && state.lives >= MAX_LIVES) && !(run.calm && (POWERS[k].bad || k === "S")) && !(k === "C" && (hazardLevel() === "kapali" || pactNoCurses()));
 function pickPower(goodOnly) {
   const ok = ([k, p]) => !(goodOnly && (p.bad || k === "Q")) && powerAllowed(k), wr = weeklyRandom("kapsul");
   if (wr) {                     // haftalık: bölümün n. kapsülü herkeste aynı; o an yasaksa aynı sıradan bir sonraki çekilir
@@ -17420,7 +17530,7 @@ function sling(b, h, m) {
 // --- Raket vuruşu: ortaya yakın dik, uçlara yakın 60°'ye kadar eğik; hareketliyken falso, uçtan SMASH ---
 function paddleHit(b) {
   const t = clamp((b.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2), -1, 1);
-  state.speed = Math.min(state.speed * 1.015, levelSpeed(state.level) * 1.3, MAX_SPEED);   // vuruş başı hızlanma
+  if (!run.calm) state.speed = Math.min(state.speed * 1.015, levelSpeed(state.level) * 1.3, MAX_SPEED);   // vuruş başı hızlanma
   state.combo = 0;
   b.usefulAt = state.time;
   b.p2 = onTwo;
@@ -17605,6 +17715,16 @@ function moveBall(b, dt) {
       sfx("shield");
       addShake(2);
       spawnParticles(b.x - 20, H - 8, "#64dfdf", 12, 40, 4);
+    } else if (!b.decoy && b.dy > 0 && b.y + b.r >= H - 6 && softFloor(b)) {     // SAKİN: çimenden yumuşakça seker
+      b.y = H - 6 - b.r;
+      b.dy = -Math.abs(b.dy);
+      rotate(b, grnd(-0.3, 0.3));     // hep aynı yolu çizmesin
+      b.dy = -Math.abs(b.dy);
+      fixAngle(b);
+      b.usefulAt = state.time;        // sıkışmış değil
+      state.combo = 0;                // raket vuruşu gibi
+      sfx("soft");
+      spawnParticles(b.x - 14, H - 12, CALM_COLOR, 8, 28, 6);
     }
     if (b.y - b.r > H + 20) b.gone = true;              // bu top kayboldu
   }
@@ -17621,7 +17741,7 @@ function updateBalls(dt) {
   balls = balls.filter(b => !b.gone);
   if (state.mode === "playing" && !balls.some(b => !b.decoy)) {
     popDecoys();                // gerçek top kalmadıysa sahteler de söner
-    if (state.safeBall > 0) rescueBall(); else loseLife();
+    if (state.safeBall > 0 || run.calm) rescueBall(); else loseLife();
   }
 }
 // Hareketli her toptan ±25° döndürülmüş iki kopya çıkar
@@ -17716,6 +17836,8 @@ function updateBoss(dt) {
   if (bo.x < 20 || bo.x + bo.w > W - 20) { bo.x = clamp(bo.x, 20, W - 20 - bo.w); bo.vx = bo.x <= 20 ? Math.abs(bo.vx) : -Math.abs(bo.vx); }
   bo.y = bo.baseY + Math.sin(bo.t * 1.6) * 10;
   if (state.mode !== "playing") return;
+  if (bo.guards.length && !bossGuarded(bo)) dropBossGuard(bo);
+  if (run.calm) return;         // SAKİN: boss yalnızca gezer
   if (bo.rain && bo.enraged && (bo.rainAt -= dt) <= 0) {   // kampanya: öfkeli boss tepeden mermi yağmuru yağdırır
     bo.rainAt = 2.8;
     for (let i = 0; i < 3; i++) bullets.push({ x: grnd(state.inset + 30, W - state.inset - 30), y: -10, vx: grnd(-40, 40), vy: 300 * fallMul(), r: 7, dead: false });
@@ -17732,7 +17854,6 @@ function updateBoss(dt) {
     sfx("bossShoot");
   }
   if (bo.beam) updateBossRay(bo, dt);
-  if (bo.guards.length && !bossGuarded(bo)) dropBossGuard(bo);
   if (bo.enraged && bo.minions && (bo.minionAt -= dt) <= 0) { bo.minionAt = 7; spawnMinions(); }
 }
 // IŞIN: boss raketin o anki yerini işaretler, RAY_WARN sn sonra oraya dikey ışın indirir. İşaretten kaçılır.
@@ -18508,7 +18629,7 @@ function pxBall(b, ox, oy, sdt) {
   if (!b.decoy) {
     const inside = b.tunnelUntil > state.time;        // tünelden yeni çıktı: içeriden oyuyor
     let broke = 0;
-    const most = fxOn("big") ? 12 : 4;                 // DEV top duvarda da iki üç kat kırar
+    const most = fxOn("big") ? 12 : run.calm ? 8 : 4;  // DEV top duvarda da iki üç kat kırar; SAKİN'in yavaş topu da çok kırar (yoksa duvar 12 dakika sürüyordu)
     if (most > 4) { pxHits.length = 0; pxOverlap(b.x, b.y, b.r + 6, false, pxHits); }
     for (const i of pxHits) {
       if (broke >= most || pxWall.grid[i] === PX_STEEL || !pxBreak(i)) continue;
@@ -18651,7 +18772,7 @@ function pxCatch(q) {
     addScore(100 * (q.n || 5));
     addFloater(paddle.x + paddle.w / 2, paddle.y - 18, "+" + 100 * (q.n || 5), cubeColor(q));
     sfx("coin");
-  } else if (q.kind === "eksi") {
+  } else if (q.kind === "eksi" && !run.calm) {
     state.miniUntil = Math.max(state.miniUntil, state.time + FX_TIME.mini);
     addFloater(paddle.x + paddle.w / 2, paddle.y - 18, "− " + tr("MİNİ") + "!", cubeColor(q));
     sfx("bad");
@@ -18674,7 +18795,7 @@ function pxCatch(q) {
 // tek topla binlerce pikseli kemirmek gerekmez (MİKRO DUVAR 15 dakikayı aşıyordu)
 // Can gidince (toplar da gider) ilk küp yeni toptan hemen sonra düşer: duvar bölümleri komşularından 5 kat çok can yiyordu
 const CUBE_GIFT_AFTER = 18, CUBE_GIFT_HARD = 9, CUBE_GIFT_LOST = 3, CUBE_GIFT_FIRST = 4;      // HARD: zor girilen duvarlarda daha sık, ilki FIRST sn'de
-const cubeGiftAfter = () => (PX_PACE[pxWall.mode] ? CUBE_GIFT_HARD : CUBE_GIFT_AFTER);
+const cubeGiftAfter = () => (run.calm || PX_PACE[pxWall.mode] ? CUBE_GIFT_HARD : CUBE_GIFT_AFTER);
 // Final zincirinin başladığı kalan oran (yoksa %3): bu duvarlarda dağınık kırıntılar sürenin yarısını yiyordu
 const PX_FINALE = { core: 0.2, ejder: 0.2, labirent: 0.2, tunnel: 0.2, koridor: 0.2, mikro: 0.3, h: 0.12, adalar: 0.1 };
 function pxGift(dt) {
@@ -18722,7 +18843,7 @@ function pxUpdate(dt) {
     for (const b of due) if (pxBreak(b.i, b.ki) && b.e > 0) pxIgnite(b.i, b.e);
   }
   // Az kalınca kalanların hepsi tutuşur: son kırıntıları kovalamak gerekmez
-  if (!P.finale && state.mode === "playing" && P.left > 0 && P.left <= P.total * (PX_FINALE[P.mode] || 0.03)) {
+  if (!P.finale && state.mode === "playing" && P.left > 0 && P.left <= P.total * (run.calm ? 0.3 : PX_FINALE[P.mode] || 0.03)) {
     P.finale = true;
     callout(tr("FİNAL ZİNCİRİ!"), "#ffd60a");
     sfx("fever");
@@ -19211,7 +19332,7 @@ function drawWind() {
     ctx.lineTo(x - 40 * d, y);
   }
   ctx.stroke();
-  text(d > 0 ? "≫ " + tr("RÜZGAR") + " ≫" : "≪ " + tr("RÜZGAR") + " ≪", W / 2, 96, "bold 16px monospace", hexToRgba(T().text, 0.5));
+  text(d > 0 ? "≫ " + tr("RÜZGAR") + " ≫" : "≪ " + tr("RÜZGAR") + " ≪", W / 2, paddle.y - 130, "bold " + (smallUi ? 26 : 18) + "px monospace", hexToRgba(T().text, 0.5));   // duvarın altında: göz orada
 }
 function drawFog() {
   if (!curseOn("sis")) return;
@@ -20133,6 +20254,20 @@ function drawPaddle() {
     ctx.globalAlpha = 1;
   }
 }
+// SAKİN'in çimeni: sahada tek top kalınca canlanır, o top buradan seker
+function drawGrass() {
+  if (!run.calm) return;
+  const last = balls.filter(b => !b.decoy).length < 2;
+  ctx.strokeStyle = hexToRgba(CALM_COLOR, last ? 0.95 : 0.4);
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  for (let x = 3, i = 0; x < W; x += 9, i++) {
+    const h = 9 + 6 * Math.abs(Math.sin(i * 2.4));
+    ctx.moveTo(x, H);
+    ctx.quadraticCurveTo(x, H - h * 0.6, x + (last ? 3.5 : 1.5) * Math.sin(state.time * 1.8 + i * 0.35), H - h);
+  }
+  ctx.stroke();
+}
 // YAPIŞ: noktalı çizgi topun nereye gideceğini gösterir, oyuncu raketi kaydırıp nişan alır
 function drawAim() {
   if (state.mode !== "playing" && state.mode !== "paused") return;
@@ -20413,7 +20548,7 @@ function drawHudLeft() {
   const scoreTxt = fmtNum(Math.round(hudScore));
   text(scoreTxt, 20, 38, "bold 22px monospace", T().text, "left");
   const scoreW = ctx.measureText(scoreTxt).width;
-  const recTxt = tr("REKOR {n}", { n: fmtNum(shownRecord()) });
+  const recTxt = run.calm ? "🌿 " + tr("Sakin") : tr("REKOR {n}", { n: fmtNum(shownRecord()) });
   if (smallUi) ctx.font = "11px monospace"; else text(recTxt, 20, 55, "11px monospace", T().dim, "left", 200);
   if (ghost.play && ghostEnabled() && racer().rec.length) text((ghost.rival ? "🆚 " : "👻 ") + fmtNum(ghost.scoreNow || 0), W - 20, 56, "bold 11px monospace", "#9aa5b1", "right");
   const colX = smallUi ? 34 + scoreW : Math.max(160, 34 + Math.max(scoreW, ctx.measureText(recTxt).width));
@@ -20482,10 +20617,11 @@ function drawPauseButton() {
   if (liveOnline()) text("✕", x, y + 8, "bold 22px monospace", leaveAsked() ? "#ff4d6d" : T().text);
   else for (const d of [-8, 3]) fillRR(x + d, y - 8, 5, 16, 1.5, T().text);
 }
+const livesText = (x = "") => (run.calm ? "∞" : x + Math.max(0, state.lives));      // SAKİN'de can sayılmaz
 function drawHudLives() {
-  const n = Math.max(0, state.lives), wide = n > (smallUi ? 4 : 5);   // sağ: kalpler (tek can kaldıysa nabız atar; 5'ten çoksa ♥×n)
-  if (wide) text("×" + n, W - 20, 29, "bold 16px monospace", T().text, "right");
-  const x0 = wide ? W - 24 - ctx.measureText("×" + n).width - 12 : W - 28;
+  const n = Math.max(0, state.lives), wide = n > (smallUi ? 4 : 5), many = livesText("×");   // sağ: kalpler (tek can kaldıysa nabız atar; 5'ten çoksa ♥×n)
+  if (wide) text(many, W - 20, run.calm ? 31 : 29, run.calm ? "bold 24px monospace" : "bold 16px monospace", T().text, "right");
+  const x0 = wide ? W - 24 - ctx.measureText(many).width - 12 : W - 28;
   for (let i = 0; i < (wide ? 1 : n); i++) {
     const hx = x0 - i * 21, s = 16 * (n === 1 ? 1 + 0.12 * Math.sin(state.time * 8) : 1);
     drawHeart(hx + 1, 17, s, "rgba(0,0,0,0.35)");
@@ -20568,17 +20704,21 @@ function titleText(s, x, y, size, c1, c2, maxW = W - 40, glow = 18) {
   ctx.restore();
 }
 // Kenarlıklı yazı (her zeminde okunur)
+// Doğrudan tahtanın üstündeki yazılar: açık temada siyah kenar yazıyı boğuyordu, orada kenar tahta renginde, yazı koyu
+const textEdge = () => (relLum(T().board) > 0.4 ? hexToRgba(T().board, 0.85) : "rgba(0,0,0,0.55)");
 function outlinedText(s, x, y, font, color, maxW = W - 40) {
   ctx.font = fitFont(s, font, maxW);
   ctx.lineWidth = 4;
-  ctx.strokeStyle = "rgba(0,0,0,0.55)";
+  ctx.strokeStyle = textEdge();
+  ctx.lineJoin = "round";       // sivri köşeler harflerden diken gibi taşmasın
   ctx.strokeText(s, x, y);
-  ctx.fillStyle = color;
+  ctx.lineJoin = "miter";
+  ctx.fillStyle = ink(color);
   ctx.fillText(s, x, y);
 }
 // Perde tahta renginde: açık temalarda da yazı okunur kalır
 const overlay = alpha => { ctx.fillStyle = hexToRgba(T().board, Math.min(1, alpha + 0.2)); ctx.fillRect(0, 0, W, H); };
-const MODE_NAMES = { kolay: tr("Kolay"), normal: tr("Orta"), zor: tr("Zor") };
+const MODE_NAMES = { sakin: tr("Sakin"), kolay: tr("Kolay"), normal: tr("Orta"), zor: tr("Zor") };
 // Baştan değil de kontrol noktasından başlanacaksa ana eylem bunu söyler
 const startLabel = from => tr("Yeni oyun") + " · " + tr("Bölüm {n}", { n: from }) + " · ❤ " + localDigits(startLives(from));
 // MENÜ: oyna düğmesi, kontrol noktaları, altı mod ve zorluk; hepsi tek dokunuşla. Telefonda tuvali doldurur (dik tutunca menuGoal kadar uzar),
@@ -20602,7 +20742,7 @@ const MENU_WIDE = { x: 26, room: 40, max: 1.15, gap: [10, 22], rows: [102, 94, 5
 const MENU_DESK = { x: 96, room: 140, max: 1.08, gap: [9, 11], rows: [76, 60, 36, 38, 58, 58, 38], px: [50, 15, 24, 16, 16, 13, 27], side: true, keys: 26 };
 function drawMenu(pulse) {
   const L = tall ? MENU_TALL : smallUi ? MENU_WIDE : MENU_DESK, [pxHead, pxSub, pxPlay, pxBtn, pxName, pxInfo, pxIcon] = L.px;
-  const x = L.x, w = W - 2 * x, cx = W / 2, from = startFrom(), points = openFlags(), next = FLAGS[points.length], more = canResume(), keys = L.keys || 0;
+  const x = L.x, w = W - 2 * x, cx = W / 2, calm = calmPick(), from = calm ? 1 : startFrom(), points = calm ? [1] : openFlags(), next = FLAGS[points.length], more = calm ? calmAt > 1 : canResume(), keys = L.keys || 0;
   const rows = L.rows.map((h, i) => (i === 2 && points.length < 2 ? 0 : h)), sum = rows.reduce((a, b) => a + b), n = rows.filter(Boolean).length, room = H - L.room;
   const s = Math.min(L.max, (room - L.gap[0] * (n - 1)) / sum), gap = Math.min(L.gap[1], (room - sum * s) / (n - 1)), all = sum * s + gap * (n - 1) + keys;
   const font = px => "bold " + Math.round(px * s) + "px monospace", key = k => (lastInputTouch ? "" : lastInputPad ? " (" + k[1] + ")" : " (" + k[0] + ")");
@@ -20633,7 +20773,7 @@ function drawMenu(pulse) {
   if (state.high) text("🏆 " + tr("REKOR {n}", { n: fmtNum(state.high) }) + "   " + tier.icon + " " + tr(tier.name), cx, subY, font(pxSub), T().b2, "center", w);
   else text(tr("★ KAOS SÜRÜMÜ ★"), cx, subY, font(pxSub), "#ff5d8f", "center", w);
   y += rows[0] * s + gap;
-  const play = more ? tr("Devam et: Bölüm {n} · {s} puan", { n: savedRun.level, s: fmtNum(savedRun.state.score) }) : from > 1 ? startLabel(from)
+  const play = calm && more ? tr("Devam et") + " · " + tr("Bölüm {n}", { n: calmAt }) : more ? tr("Devam et: Bölüm {n} · {s} puan", { n: savedRun.level, s: fmtNum(savedRun.state.score) }) : from > 1 ? startLabel(from)
     : lastInputTouch ? tr("Yeni oyun için dokun") : lastInputPad ? tr("Yeni oyun") + " (A)" : tr("Yeni oyun için tıkla veya boşluk");
   row(1, [{ on: true, name: play, act: () => userAction(false) }], b => {
     const o = 0.055 * b.h;
@@ -20771,11 +20911,12 @@ function drawScreens() {
     drawCountdown();
   } else if (m === "serve") {
     drawBrickIntro();
-    ctx.globalAlpha = pulse;
+    ctx.globalAlpha = 0.5 + 0.5 * pulse;           // en soluk anında da okunur
     if (!run.auto) outlinedText(lastInputPad ? tr("topu fırlat: {k}", { k: "A" }) : lastInputTouch ? tr("topu fırlat: dokun") : tr("topu fırlat: tıkla / boşluk"), W / 2, paddle.y - 50, smallUi ? "bold 30px monospace" : "bold 17px monospace", T().text);
     ctx.globalAlpha = 1;
     if (run.duo && state.level === 1 && state.lvStart == null) outlinedText("👥 " + (run.duoAi ? tr("Sağdaki raket senin") : lastInputTouch ? tr("Herkes kendi raketini sürükler") : tr("Sol: A D  ·  Sağ: ← → ya da fare")),
                                                                               W / 2, paddle.y - (smallUi ? 94 : 82), smallUi ? "bold 24px monospace" : "bold 15px monospace", "#ffd60a");
+    if (run.calm && state.level === 1 && state.lvStart == null) outlinedText("🌿 " + tr("Kaybetmek yok: son top yerden seker"), W / 2, paddle.y - (smallUi ? 94 : 82), smallUi ? "bold 24px monospace" : "bold 15px monospace", CALM_COLOR);
     if (run.campaign && state.lvStart == null) outlinedText("⭐ " + starGoal(), W / 2, paddle.y - (smallUi ? 94 : 82), smallUi ? "bold 24px monospace" : "bold 14px monospace", "#ffd60a");
     if (pxWall.tunnels.length) {                 // yalnız tüneli olan modlarda; uzun sahada iki satır, fırlatma yazısının üstünde
       const s = tr("Topu tünele sok · sarı +3 ve turuncu x3 küpleri raketle yakala"), lines = tall ? s.split(" · ") : [s];
@@ -20797,7 +20938,7 @@ function drawScreens() {
     drawCard(W / 2, H / 2, 440, 170);
     titleText(run.rush ? "👹 " + rushCount() : tr("BÖLÜM {n} TAMAM!", { n: state.level }), W / 2, H / 2 - 32, 32, T().b1, T().accent, 410);
     text("+500", W / 2, H / 2 + 6, "bold 20px monospace", T().b2);
-    const stats = ["⏱ " + fmtTime(Math.round(state.clearAt - 1.8 - (state.lvStart ?? state.time))), "🔥 ×" + state.lvCombo, "❤ " + state.lives];
+    const stats = ["⏱ " + fmtTime(Math.round(state.clearAt - 1.8 - (state.lvStart ?? state.time))), "🔥 ×" + state.lvCombo, "❤ " + livesText()];
     stats.forEach((t, i) => {     // süre, en iyi combo, kalan can: sırayla belirir
       const a = clamp((performance.now() - modeAt - 250 - i * 140) / 220, 0, 1);
       ctx.globalAlpha = a;
@@ -20834,7 +20975,7 @@ function drawScreens() {
     const up = 1 - (1 - clamp((performance.now() - modeAt) / 700, 0, 1)) ** 3, GW = 490;   // GW: kartın iç genişliği
     // Satırlar sırayla akar, kart boyu içeriğe uyar: [yazı, yazı tipi, renk, önceki satırdan uzaklık, nabız]
     const rows = [[tr("Skor: {n}", { n: fmtNum(Math.round(state.score * (0.5 + 0.5 * up))) }), "bold 26px monospace", T().text, 50]];
-    rows.push(state.newRecord ? [tr("🏆 YENİ REKOR!"), "bold 22px monospace", T().b2, 34, true] : [tr("Rekor: {n}", { n: fmtNum(shownRecord()) }), "17px monospace", T().dim, 30]);
+    if (!run.calm) rows.push(state.newRecord ? [tr("🏆 YENİ REKOR!"), "bold 22px monospace", T().b2, 34, true] : [tr("Rekor: {n}", { n: fmtNum(shownRecord()) }), "17px monospace", T().dim, 30]);
     rows.push([run.rush ? "👹 " + rushCount() + " · ⏱ " + fmtTime(Math.round(state.time)) : (run.from > 1 ? "🚩" + localDigits(run.from) + " · " : "") + tr("Bölüm {level} · Süre {time}", { level: state.level, time: fmtTime(Math.round(state.time)) }), "15px monospace", T().text, 40]);
     rows.push([tr("Tuğla {bricks} · En iyi combo ×{combo}", { bricks: run.bricks, combo: run.bestCombo }), "15px monospace", T().text, 26]);
     rows.push([tr("Kapsül {powers} · Lanet {curses} · Boss {bosses}", { powers: run.powers, curses: state.cursesSurvived, bosses: run.bosses }), "14px monospace", CURSE_COLOR, 26]);
@@ -20847,7 +20988,7 @@ function drawScreens() {
                                                                  : tr("🤖 Yapay zekâ bölümü geçemedi"), "bold 14px monospace", T().b2, 26]);
     else if (run.custom && state.won && lastTime && !lastTime.ai) rows.push(["⏱ " + fmtTenths(lastTime.t) + " · " + tr("En iyi süre: {t}", { t: fmtTenths(lastTime.isNew ? lastTime.t : lastTime.best) }), "bold 14px monospace", T().b2, 26]);
     if (run.daily && typeof daily !== "undefined") rows.push([tr("GÜNLÜK · en iyi {best} · seri {n}", { best: fmtNum(daily.best), n: daily.streak }), "bold 15px monospace", T().b2, 34]);
-    else if (run.practice) rows.push([tr("PRATİK — rekor ve kariyer sayılmadı"), "14px monospace", T().dim, 34]);
+    else if (run.practice) rows.push(run.calm ? ["🌿 " + tr("Sakin"), "bold 15px monospace", CALM_COLOR, 34] : [tr("PRATİK — rekor ve kariyer sayılmadı"), "14px monospace", T().dim, 34]);
     if (state.lbRank) rows.push([tr("Liderlik tablosu: #{n} ({name})", { n: state.lbRank, name: vsCfg.name }), "bold 15px monospace", T().b2, 34]);
     const ch = rows.reduce((h2, q) => h2 + q[3], 0) + 62 + 88 + (easierMode || reachedFlag() ? 54 : 0);
     let ry = H / 2 - ch / 2 + 62;
@@ -20925,11 +21066,12 @@ function draw() {
     ctx.restore();
   }
   ctx.globalAlpha = 1;
-  drawBolts(); drawMusicMid(); drawLasersAndBullets(); drawGhost(); drawCr7(); drawPaddle(); if (run.duo) onPad2(drawPaddle); drawAim(); drawBalls();
+  drawBolts(); drawMusicMid(); drawLasersAndBullets(); drawGhost(); drawCr7(); drawGrass(); drawPaddle(); if (run.duo) onPad2(drawPaddle); drawAim(); drawBalls();
   ctx.font = "bold 14px monospace";   // skor yazıları: kenarlıklı, büyüyerek belirir
   ctx.textAlign = "center";
   ctx.lineWidth = 3;
-  ctx.strokeStyle = "rgba(0,0,0,0.55)";
+  ctx.strokeStyle = textEdge();
+  ctx.lineJoin = "round";
   for (const f of floaters) {
     const age = 0.8 - f.life, sc = age < 0.1 ? 0.6 + age * 6 : 1.2 - Math.min(0.2, (age - 0.1) * 2);
     ctx.globalAlpha = clamp(f.life / 0.8, 0, 1);
@@ -20937,10 +21079,11 @@ function draw() {
     ctx.translate(f.x, f.y);
     ctx.scale(sc * (smallUi ? 1.4 : 1), sc * (smallUi ? 1.4 : 1));
     ctx.strokeText(f.text, 0, 0);
-    ctx.fillStyle = f.color;
+    ctx.fillStyle = f.color.length === 7 ? ink(f.color) : f.color;
     ctx.fillText(f.text, 0, 0);
     ctx.restore();
   }
+  ctx.lineJoin = "miter";
   ctx.globalAlpha = 1;
   drawWind(); drawFog();
   const camM = ctx.getTransform();
@@ -21410,7 +21553,7 @@ const panels = [];
 function setupPanel(panel, title) {
   panel.setAttribute("aria-modal", "true");
   panel.prepend(el("div", { className: "panel-head" }, el("strong", { textContent: title }),
-    el("button", { className: "panel-x", textContent: "✕", title: tr("Kapat (Esc)"), onclick: closePanels })));
+    el("button", { className: "panel-x", textContent: "✕", title: tr("Kapat (Esc)"), onclick: leavePanel })));
   panels.push(panel);
 }
 // Uzun panel sekmelere bölünür: .tab kutuları, adları sırayla [simge, ad]. Sekme düğmeleri başlıkta sabit durur, yalnız açık kutu kayar
@@ -21447,6 +21590,7 @@ document.addEventListener("click", () => {
   if (!kbNav && a && a.tagName === "BUTTON" && !a.closest(".panel, #lastchance")) a.blur();
 });
 let panelOpener = null;          // paneli açan düğme: kapanınca odak oraya döner (klavye kullanıcısı)
+let panelTrail = [];             // panelin içinden panel açıldıysa (Kariyer → Koleksiyon) arkada bekleyenler: { panel, opener, button, tops }
 function closePanels() {
   calmAll();
   const shown = panels.filter(p => !p.hidden), wasOpen = shown.length > 0;
@@ -21456,17 +21600,32 @@ function closePanels() {
   if (wasOpen && kbNav && panelOpener && document.body.contains(panelOpener) && document.activeElement && document.activeElement !== document.body) panelOpener.focus();
   else if (wasOpen && document.activeElement && document.activeElement.closest && document.activeElement.closest(".panel")) document.activeElement.blur();
   panelOpener = null;
+  panelTrail = [];
+}
+// ✕, Esc, dış tık, geri tuşu, oyun kolunda B: bir önceki panele, yoksa oyuna döner
+function leavePanel() {
+  const trail = panelTrail, to = trail.pop();
+  closePanels();
+  if (!to) return;
+  panelTrail = trail;
+  panelOpener = to.opener;
+  to.panel.hidden = backdrop.hidden = false;
+  if (to.panel.onOpen) to.panel.onOpen();         // içeride değişen sayılar tazelensin
+  for (const [e, top] of to.tops) e.scrollTop = top;
+  if (to.panel.contains(to.button)) to.button.focus({ preventScroll: true });
 }
 const focusables = root => [...root.querySelectorAll("button:not([disabled]), input:not([type=hidden]), textarea, select, [tabindex]:not([tabindex='-1'])")]
   .filter(e => !e.closest("[hidden]"));
 const panelOpen = () => panels.some(p => !p.hidden);
 const isTextBox = e => !!(e && e.matches && e.matches("input[type=text], textarea"));
 function togglePanel(panel, onOpen) {
-  const open = panel.hidden;
+  const open = panel.hidden, from = panels.find(p => !p.hidden), opener = document.activeElement;
+  const trail = from ? [...panelTrail, { panel: from, opener: panelOpener, button: opener, tops: [from, ...from.querySelectorAll(".tab")].map(e => [e, e.scrollTop]) }] : [];
   closePanels();
   if (!open) return;
   pauseGame();                  // panel açıkken top öksüz kalmasın
-  const opener = document.activeElement;
+  panelTrail = trail;
+  panel.onOpen = onOpen;
   panel.hidden = backdrop.hidden = false;
   if (onOpen) onOpen();
   // Odak panelin ilk denetimine geçer (✕ düğmesi değil, içerik; yazı kutusu da değil: telefonda ekran klavyesi paneli örtüyordu)
@@ -21476,7 +21635,7 @@ function togglePanel(panel, onOpen) {
     (f[0] || panel.querySelector(".tabs .active") || panel.querySelector(".panel-x")).focus();
   }
 }
-backdrop.addEventListener("click", closePanels);
+backdrop.addEventListener("click", leavePanel);
 
 // --- Seçenek satırları (ayarlar ve rekabet paneli): her seçenek bir düğme, etkin olan vurgulu ---
 function buildRows(container, rows, target, onChange) {
@@ -21533,7 +21692,7 @@ const themeBtn = toolBtn("", tr("Sıradaki tema (T)"), () => { pauseGame(); cycl
 const refreshThemeButton = () => { themeBtn.textContent = "🎨 " + themeName(T()); };
 toolBtn(tr("🎲 Tema"), tr("Sonsuz rastgele tema (R)"), () => { pauseGame(); randomTheme(); });
 toolBtn(tr("🖌️ Tema stüdyosu"), tr("Temaları gez, düzenle, kaydet, paylaş"), () => togglePanel(themePanel, refreshThemeUI));
-const settingsBtn = toolBtn(tr("⚙️ Ayarlar"), tr("Ses, zorluk, lanetler, görünüm, müzik"), () => togglePanel(settingsPanel));
+const settingsBtn = toolBtn(tr("⚙️ Ayarlar"), tr("Ses, zorluk, lanetler, görünüm, müzik"), () => togglePanel(settingsPanel, () => refreshRows(settingsPanel, settings)));    // zorluk menüden de değişir
 const fsBtn = toolBtn("🖥️", tr("Tam ekran (F)"), () => toggleFullscreen());
 refreshMuteButton();
 refreshThemeButton();
@@ -21775,7 +21934,7 @@ document.addEventListener("keydown", e => {
   if (["ArrowLeft", "ArrowRight", " "].includes(e.key) || (liveMode() && !panelOpen() && SCROLL_KEYS.has(e.key))) e.preventDefault();
   keys[k] = true;
   if (e.repeat) return;
-  if (k === "Escape" && panelOpen()) return closePanels();
+  if (k === "Escape" && panelOpen()) return leavePanel();
   if (k === "t") cycleTheme();
   if (k === "r") randomTheme();
   if (k === "f") toggleFullscreen();
@@ -21838,7 +21997,7 @@ function updateBack() {                                         // ana döngüde
   } catch (e) { back.on = false; }
 }
 function goBack() {
-  if (panelOpen()) return closePanels();
+  if (panelOpen()) return leavePanel();
   if (liveOnline()) return askLeaveMatch();
   if (state.mode === "paused") { if (!battle.active && quitKeepsRun()) quitRun(); }   // yalnız kaybı olmayan çıkış; diğerleri düğmeyle
   else if (state.mode === "gameover") endToMenu();
@@ -21854,9 +22013,10 @@ function replayPlan() {
   if (run.duo) { const ai = run.duoAi; return () => startDuo(ai); }
   if (run.custom) { const ai = run.auto; return () => playEditorLevel(ai); }
   if (run.campaign) { const w = run.world, s = run.cstage; return () => startCampaign(w, s); }
+  if (run.calm) return menuStart;                  // zorluk bu arada değiştiyse yenisiyle
   if (run.practice) { const l = (state.level - 1) % LEVELS.length + 1; const ai = run.auto; return () => startPractice(l, true, ai); }
   const from = run.from;
-  return run.survival ? startSurvival : run.rush ? startRush : () => startGame(from);
+  return run.survival ? startSurvival : run.rush ? startRush : calmPick() ? () => startCalm() : () => startGame(from);
 }
 // Skoru paylaş: telefonda paylaşım menüsü açılır, bilgisayarda metin panoya kopyalanır
 function shareParts() {
@@ -21868,6 +22028,7 @@ function shareParts() {
     : run.campaign ? tr("Kampanya") + " " + run.world + "-" + run.cstage
     : run.rush ? tr("👹 Boss Koşusu") + " · " + rushCount()
     : run.duo ? tr("👥 İki kişilik") + (run.duoAi ? " 🤖" : "") + " · " + lvl
+    : run.calm ? "🌿 " + tr("Sakin") + " · " + lvl
     : run.practice ? tr("Bölüm {n} pratiği", { n: (state.level - 1) % LEVELS.length + 1 })
     : (run.survival ? tr("🔥 HAYATTA KALMA") : tr("Klasik") + (run.from > 1 ? " 🚩" + localDigits(run.from) : "")) + " · " + lvl;
   const web = /^https?:$/.test(location.protocol), level = web && run.custom && editor.playKey === edKey() ? editorLink() : "";   // level: bölümün kendisi bağlantıda
@@ -21917,7 +22078,13 @@ function canvasButton(clientX, clientY) {
   }
   return null;
 }
-function pickMode(v) { if (settings.difficulty !== v) { settings.difficulty = v; saveSettings(); sfx("power"); } }
+function pickMode(v) {
+  if (settings.difficulty === v) return;
+  settings.difficulty = v;
+  saveSettings();
+  sfx("power");
+  if (calmPick()) toast("🌿 " + tr("Sakin"), tr("Kaybetmek yok: son top yerden seker"), CALM_COLOR);
+}
 // Menü düğmeleri: çizilen her kutunun üstünde saydam ama gerçek bir düğme durur; fare, parmak (kaydırınca basılmaz), Tab, oklar,
 // oyun kolu ve ekran okuyucu aynı yoldan çalışır
 const menuBtns = $("menubtns");
@@ -22148,7 +22315,7 @@ function padNavigate(g, root, hit, on) {
     padMove(root, dir);
   }
   padDir = dir;
-  if (hit(1)) { if (panelOpen()) closePanels(); else leavePadBar(); }
+  if (hit(1)) { if (panelOpen()) leavePanel(); else leavePadBar(); }
   else if (hit(0)) {
     const a = document.activeElement;
     if (!padItems(root).includes(a)) return padMove(root, "d");
@@ -22372,11 +22539,11 @@ function nextToast() {
 }
 
 // --- Sayaçlar ve başarımlar: oyun içi olaylar sayaçları canlı artırır, başarım anında açılır ---
-const run = { lifeLost: 0, ended: false, practice: false, daily: false, dailyFinished: false, survival: false, campaign: false, rush: false, from: 1, world: 1, cstage: 1, bricks: 0, goldBricks: 0, powers: 0, bosses: 0, bestCombo: 0,
+const run = { lifeLost: 0, ended: false, practice: false, daily: false, dailyFinished: false, survival: false, calm: false, campaign: false, rush: false, from: 1, world: 1, cstage: 1, bricks: 0, goldBricks: 0, powers: 0, bosses: 0, bestCombo: 0,
               zapBricks: 0, twinBricks: 0, virusBricks: 0, specials: 0, beats: 0, walls: 0, cubes: 0,
               pacts: [], pactOfferLevel: 0, lastChanceUsed: false, song: false, custom: false, auto: false, noTime: 0, slowed: false,
               duo: false, duoAi: false, duoServe: false, duoHits: [0, 0], duoPts: [0, 0] };
-const resetRun = () => Object.assign(run, { lifeLost: 0, ended: false, practice: false, daily: false, dailyFinished: false, survival: false, campaign: false, rush: false, from: 1, world: 1, cstage: 1, bricks: 0, goldBricks: 0, powers: 0, bosses: 0, bestCombo: 0,
+const resetRun = () => Object.assign(run, { lifeLost: 0, ended: false, practice: false, daily: false, dailyFinished: false, survival: false, calm: false, campaign: false, rush: false, from: 1, world: 1, cstage: 1, bricks: 0, goldBricks: 0, powers: 0, bosses: 0, bestCombo: 0,
               zapBricks: 0, twinBricks: 0, virusBricks: 0, specials: 0, beats: 0, walls: 0, cubes: 0,
               pacts: [], pactOfferLevel: 0, lastChanceUsed: false, song: false, custom: false, auto: false, noTime: 0, slowed: false,
               duo: false, duoAi: false, duoServe: false, duoHits: [0, 0], duoPts: [0, 0] });
@@ -22528,7 +22695,7 @@ function renderCareer() {
 }
 // --- İlerleme yedeği: bütün bb_* kayıtları tek dosyada; başka tarayıcıya/cihaza taşınır ---
 // Değerler burada tek tek denetlenmez: açılışta her modül kendi kaydını zaten doğruluyor
-const BACKUP_KEYS = ["campaign", "career", "codex", "custom_themes", "daily", "eddraft", "edtimes", "ghost", "highscore", "rival", "lang", "leaderboard", "muted", "mylevels", "run", "rush",
+const BACKUP_KEYS = ["calm", "campaign", "career", "codex", "custom_themes", "daily", "eddraft", "edtimes", "ghost", "highscore", "rival", "lang", "leaderboard", "muted", "mylevels", "run", "rush",
                      "settings", "song_profiles", "start", "times", "theme", "theme_cur", "versus", "weekly", "zone"].map(k => "bb_" + k);
 const makeBackup = () => {
   const data = {};
@@ -23348,7 +23515,7 @@ const saveDaily = () => { store.set("bb_daily", daily); renderDailyBadge(); };
 const dailyUsed = () => daily.date === localDate() && daily.used;
 // İLK OYUN: hiç oyun bitirmemiş, 2. bölümü görmemiş oyuncunun ilk bölümü (klasik, kampanya, iki kişilik) sade geçer: lanet, lanet görevi ve pakt yok (pakt 2. bölümde sorulur)
 const rookie = () => state.level === 1 && !career.stats.games && career.stats.bestLevel < 2 && settings.hazards !== "kabus" && (classicRun() || run.campaign || run.duo);
-const hazardLevel = () => (run.daily ? "kabus" : weekly.active || battle.active ? "normal" : rookie() ? "kapali" : settings.hazards);   // haftalık koşu ve kapışma ayardan etkilenmez
+const hazardLevel = () => (run.daily ? "kabus" : weekly.active || battle.active ? "normal" : run.calm || rookie() ? "kapali" : settings.hazards);   // haftalık koşu ve kapışma ayardan etkilenmez
 const currentStreak = () => {
   const today = localDate();
   return daily.last === today || daily.last === yesterdayOf(today) ? daily.streak : 0;
@@ -23407,7 +23574,7 @@ let lastTime = null;               // bölüm sonu kartı: { t, best, isNew }
 function recordLevelTime() {
   lastTime = null;
   if (run.custom && run.auto) { lastTime = { t: stageTime(), ai: true }; return; }     // yapay zekânın süresi: yalnız kartta görünür
-  const n = state.level, counted = (classicRun() || run.practice) && !run.duo && run.noTime !== n;   // noTime: yapay zekâ oynadı ya da oyun yavaştı
+  const n = state.level, counted = (classicRun() || run.practice) && !run.duo && !run.calm && run.noTime !== n;   // noTime: yapay zekâ oynadı ya da oyun yavaştı
   if (!counted || n > LEVELS.length || state.lvStart == null) return;
   const t = Math.max(0.1, Math.floor(stageTime() * 10) / 10);
   if (run.custom) { lastTime = recordEditorTime(t); return; }
@@ -23814,7 +23981,7 @@ onClick("rush-start", startRush);
 //     Ayrıca oyuncu zorlanınca "nefes" ve ara ara "gösteri" anları yaratır.
 // ======================================================================
 const director = { challenge: null, story: [], tick: 0, lastMercy: -99, lastSpectacle: -99, completed: 0 };
-const directorEnabled = () => (battle.active && battle.online) || run.daily || (settings.director !== "kapali" && !weekly.active);   // çevrim içi maçta ve günlük koşuda görev puanı herkese açık
+const directorEnabled = () => (battle.active && battle.online) || run.daily || (settings.director !== "kapali" && !weekly.active && !run.calm);   // çevrim içi maçta ve günlük koşuda görev puanı herkese açık
 function resetDirectorRun() {
   Object.assign(director, { challenge: null, story: [], tick: 0, lastMercy: -99, lastSpectacle: -99, completed: 0 });
 }
