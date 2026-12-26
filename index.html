@@ -17183,7 +17183,9 @@ const newBall = stuck => ({ x: W / 2, y: H - 60, r: 8, dx: 0, dy: 0, stuck: !!st
 
 // Bölüm hızı: zorluk çarpanı yeni oyunda kilitlenir (oyun ortasında ayar değişse de oyun bozulmaz)
 // Bölüm başına +%5.5: %7'de 6. bölümden sonra top hep en yüksek hızdaydı
-const levelSpeed = l => Math.min(BASE_SPEED * state.diffSpeed * 1.055 ** (run.calm ? 0 : l - 1) * pactSpeedMul(), MAX_SPEED);
+// Tavan da moda göre: herkese aynı olunca Kolay'ın yavaş topu 16. bölümden sonra Orta'ya eşitleniyordu
+const speedCap = () => MAX_SPEED * Math.min(1, state.diffSpeed);
+const levelSpeed = l => Math.min(BASE_SPEED * state.diffSpeed * 1.055 ** (run.calm ? 0 : l - 1) * pactSpeedMul(), speedCap());
 // Hedef hız: bölüm hızı + vuruş başı hızlanma, yavaşlatma/hızlandırma çarpanlarıyla
 // Bu duvarlarda top içeri zor girer (çelik, dar koridor), kısa boşlukta sürekli geri döner: biraz yavaş uçar ki yetişilebilsin
 // (hepsi gecikmeli ve hatalı botla ölçüldü: ayarsız hâlleri komşularından 2-4 kat çok can yiyor)
@@ -17720,18 +17722,22 @@ function loseLife() {
   updateSavedLives();
   if (state.lives <= 0) { if (!showLastChance()) gameOver(); } else serveBall();
 }
-// Üst üste iki klasik oyun ilk iki bölümünde bittiyse oyun sonu kartı bir alt zorluğu önerir (yeni oyuncu Kolay'ı, Sakin'i bilmeyebilir)
+// Oyun sonu kartı bir alt zorluğu önerir (yeni oyuncu Kolay'ı, Sakin'i bilmeyebilir): üst üste iki klasik oyun ilk iki bölümünde bittiyse
+// ya da üç oyun yeni kontrol noktası açmadan bittiyse (career.stats.stuck: sayfa yenilense de sayılır)
 let shortRuns = 0, easierMode = "";
 function noteShortRun() {
   easierMode = "";
-  if (!classicRun()) return;
+  if (!classicRun() || state.lives > 0) return;
+  const st = career.stats;
   shortRuns = state.level <= run.from + 1 ? shortRuns + 1 : 0;
-  if (shortRuns >= 2) easierMode = { zor: "normal", normal: "kolay", kolay: "sakin" }[settings.difficulty];
+  st.stuck = reachedFlag() ? 0 : st.stuck + 1;
+  if (shortRuns >= 2 || st.stuck >= 3) easierMode = { zor: "normal", normal: "kolay", kolay: "sakin" }[settings.difficulty];
 }
 function playEasier() {
   settings.difficulty = easierMode;
   saveSettings();
-  shortRuns = 0;
+  shortRuns = career.stats.stuck = 0;
+  if (calmPick()) store.set("bb_calm", (calmAt = Math.max(calmAt, state.level)));      // Sakin'in kontrol noktası yok: takıldığı bölümden sürer
   replayRun();
 }
 function gameOver() {
@@ -18470,7 +18476,7 @@ function sling(b, h, m) {
 // --- Raket vuruşu: ortaya yakın dik, uçlara yakın 60°'ye kadar eğik; hareketliyken falso, uçtan SMASH ---
 function paddleHit(b) {
   const t = clamp((b.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2), -1, 1);
-  if (!run.calm) state.speed = Math.min(state.speed * 1.015, levelSpeed(state.level) * 1.3, MAX_SPEED);   // vuruş başı hızlanma
+  if (!run.calm) state.speed = Math.min(state.speed * 1.015, levelSpeed(state.level) * 1.3, speedCap());   // vuruş başı hızlanma
   state.combo = 0;
   b.usefulAt = state.time;
   b.p2 = onTwo;
@@ -24052,7 +24058,7 @@ const ACHIEVEMENTS = [
 const career = { lp: START_LP, peak: START_LP, stats: {}, history: [], ach: {}, pending: null };
 function resetCareer() {
   Object.assign(career, { lp: START_LP, peak: START_LP, history: [], ach: {}, pending: null });
-  for (const k of [...Object.keys(STATS), "streak"]) career.stats[k] = 0;
+  for (const k of [...Object.keys(STATS), "streak", "stuck"]) career.stats[k] = 0;
 }
 liveLoad("bb_career", () => { // Kayıtlı kariyeri yükle, yalnızca geçerli değerleri al
   resetCareer();
@@ -25506,7 +25512,7 @@ function startCampaign(world, stage = 1) {
 // 3. yıldız: tuğla bölümünde 8 combo; boss ve piksel duvarda (combo neredeyse yapılamaz) süre sınırı, sn. 0 = combo
 // Süreler gecikmeli botla ölçüldü: yaklaşık üç denemede bir tutsun. Kalkanı ya da kaçışı uzun süren boss'lar kendi süresini taşır
 const STAR_WALL = { adalar: 100, koridor: 45, mikro: 20, mozaik: 75 };
-const starTime = () => (state.boss ? bossPar() : pxWall.mode ? STAR_WALL[pxWall.mode] || 60 : 0);
+const starTime = () => (state.boss ? bossPar() : pxWall.mode ? easyTime(STAR_WALL[pxWall.mode] || 60) : 0);
 const stageTime = () => (state.lvStart == null ? 0 : state.time - state.lvStart);
 const starGoal = () => { const n = starTime(); return n ? tr("3. yıldız: {n} sn içinde bitir", { n }) : tr("3. yıldız: 8 combo yap"); };
 function campaignStars() {
@@ -25695,7 +25701,8 @@ function resetDirectorRun() {
 const bossHp = () => state.boss.maxHp / state.boss.cut;          // kısa sahadaki canı
 // Kampanyanın sabit süreleri boss'un canıyla (pakt, destek) uzar kısalır
 const campPar = ({ star, starTall = star }) => Math.round((star + (starTall - star) * tall) * state.boss.maxHp / state.boss.base / 5) * 5;
-const bossPar = () => run.campaign && campaignDef().star ? campPar(campaignDef()) : (state.boss.par ? Math.round(bossHp() * state.boss.par / 10) : 3 + Math.round(bossHp() * 0.07)) * 10;
+const easyTime = s => Math.round(s / Math.min(1, state.diffSpeed) / 5) * 5;      // Kolay ve Sakin'de top yavaş: süre de o oranda uzar
+const bossPar = () => easyTime(run.campaign && campaignDef().star ? campPar(campaignDef()) : (state.boss.par ? Math.round(bossHp() * state.boss.par / 10) : 3 + Math.round(bossHp() * 0.07)) * 10);
 // Küp görevi: duvarın süresine göre, gecikmeli botla üç denemede bir tutacak sayı (ötekiler 12)
 const CUBE_GOAL = { core: 8, koridor: 7, adalar: 9, labirent: 9, mikro: 9, h: 18, ejder: 22, bomba: 6, yilan: 9, ucgen: 10, yildiz: 15, kalp: 13 };
 // Süreli tuğla görevi (sn): klasik bölümde hedef tuğlaların kırılma süresi, gecikmeli botun ortancası
