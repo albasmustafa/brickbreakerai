@@ -27442,6 +27442,16 @@ initStars();
   document.addEventListener("visibilitychange", () => { if (document.hidden) stashRun(); else store.set("bb_pending", null); });
 }
 let last = performance.now(), acc = 0, drawError = "";
+// Duraklatılmış oyun ve panelin arkası değişmez: saniyede 60 yerine 4 kez çizilir (pil harcanmaz, bulanık arka planlı panel telefonda
+// takılmadan kayar). Tıklama, tuş, kaydırgaç, ekranın dönmesi ve yeni beliren kart tam hızda çizdirir
+const STILL_GAP = 250, STILL_WAKE = 600;     // ms
+let drawnAt = 0, wakeUntil = 0;
+for (const t of ["click", "keydown", "input", "resize"]) window.addEventListener(t, () => { wakeUntil = performance.now() + STILL_WAKE; }, true);
+function stillScreen(now) {
+  const still = (state.mode === "paused" || (!liveMode() && panelOpen())) && state.mode === modeSeen && now > modeAt + 900 && now > wakeUntil && now - drawnAt < STILL_GAP;
+  if (!still) drawnAt = now;
+  return still;
+}
 function frame(now) {
   requestAnimationFrame(frame);   // en başta: tek bir hata oyunu sonsuza dek dondurmasın
   const dt = Math.min((now - last) / 1000, 0.05);
@@ -27471,7 +27481,7 @@ function frame(now) {
   updateMusic(dt);
   updateTune();
   if (!(state.resumeIn > 0)) updateBattle(dt);
-  try { draw(); } catch (e) {
+  try { if (!stillScreen(now)) draw(); } catch (e) {
     for (let i = 0; i < 60; i++) ctx.restore();   // yarıda kalan çizimin save()'leri birikmesin
     if (drawError !== e.message) { drawError = e.message; setTimeout(() => { throw e; }); }   // konsola bir kez
   }
