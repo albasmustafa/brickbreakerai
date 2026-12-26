@@ -265,6 +265,11 @@ body.tall .pact-card { flex: 1 1 0; min-width: 0; max-width: none; padding: 6px 
 .ach div { display: flex; flex-direction: column; gap: 1px; font-size: 12px; }
 .ach div span { font-size: 11px; color: var(--uidim); }
 .ach div .ach-gift { color: var(--accent-text, var(--accent)); }
+#task-list { display: flex; flex-direction: column; gap: 6px; }
+#task-list .ach:not(.got) .ach-icon { opacity: 1; filter: none; }
+#task-list .ach:not(.got) strong { color: inherit; }
+#task-list b { font-size: 12px; white-space: nowrap; }
+#task-list button { padding: 6px 12px; }
 
 /* Koleksiyon: lanet / tuğla / boss kartları */
 #codex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 7px; }
@@ -642,6 +647,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 </section>
 <section id="challengepanel" class="panel" role="dialog" aria-label="Meydan okuma" hidden>
   <div class="tab">
+  <div class="sethead">📅 Günün görevleri</div>
+  <div id="task-list"></div>
+  <div id="task-left" class="setnote"></div>
+  <div class="setnote">Her gün üç yeni görev gelir, biten görev altın verir. Sakin modda da sayılır.</div>
   <div class="sethead">Günlük meydan okuma</div>
   <div id="daily-card"></div>
   <div class="setrow"><button id="daily-start">☀️ Bugünün koşusunu başlat</button></div>
@@ -2090,6 +2099,15 @@ const I18N_KEYS = [
 "Destek", // 1096
 "Tekrar denersen: {x}", // 1097
 "💪 Aynı bölümde üst üste yanarsan destek gelir: önce kalkan, sonra fazladan can ve zayıflamış boss. Bölümü geçince destek biter.", // 1098
+"📅 Günün görevleri", // 1099
+"{n} bölüm bitir", // 1100
+"{n} kapsül yakala", // 1101
+"{n} lanet atlat", // 1102
+"Kampanyada {n} bölüm geç", // 1103
+"Boss Koşusu'nda {n} boss yen", // 1104
+"Hayatta Kalma'da {n} sn dayan", // 1105
+"⏳ Yeni görevlere {t} kaldı", // 1106
+"Her gün üç yeni görev gelir, biten görev altın verir. Sakin modda da sayılır.", // 1107
 ];
 const I18N_DATA = {};
 
@@ -2688,6 +2706,15 @@ I18N_DATA.en = {
 1096: "Boost",
 1097: "Next try: {x}",
 1098: "💪 Keep losing on the same level and a boost arrives: shields first, then extra lives and a weaker boss. It ends once you clear the level.",
+1099: "📅 Today's missions",
+1100: "Finish {n} levels",
+1101: "Catch {n} capsules",
+1102: "Survive {n} curses",
+1103: "Clear {n} Campaign levels",
+1104: "Defeat {n} bosses in Boss Rush",
+1105: "Last {n} s in Survival",
+1106: "⏳ New missions in {t}",
+1107: "Three new missions every day; each one you finish pays coins. Calm mode counts too.",
 };
 
 // ======================================================================
@@ -3285,6 +3312,15 @@ I18N_DATA.de = {
 1096: "Hilfe",
 1097: "Nächster Versuch: {x}",
 1098: "💪 Scheiterst du mehrmals am selben Level, kommt Hilfe: erst Schilde, dann Extraleben und ein schwächerer Boss. Sie endet, sobald du das Level schaffst.",
+1099: "📅 Aufgaben des Tages",
+1100: "Schaffe {n} Level",
+1101: "Fange {n} Kapseln",
+1102: "Überstehe {n} Flüche",
+1103: "Schaffe {n} Level in der Kampagne",
+1104: "Besiege {n} Bosse im Boss-Rausch",
+1105: "Halte {n} s in Überleben durch",
+1106: "⏳ Neue Aufgaben in {t}",
+1107: "Jeden Tag drei neue Aufgaben; jede erledigte bringt Münzen. Der Modus Ruhig zählt auch.",
 };
 
 // ======================================================================
@@ -3882,6 +3918,15 @@ I18N_DATA.fr = {
 1096: "Aide",
 1097: "Prochain essai : {x}",
 1098: "💪 Si tu échoues plusieurs fois au même niveau, une aide arrive : d'abord des boucliers, puis des vies en plus et un boss affaibli. Elle s'arrête une fois le niveau réussi.",
+1099: "📅 Missions du jour",
+1100: "Termine {n} niveaux",
+1101: "Attrape {n} capsules",
+1102: "Surmonte {n} malédictions",
+1103: "Termine {n} niveaux de la Campagne",
+1104: "Bats {n} boss dans la Course aux boss",
+1105: "Tiens {n} s en Survie",
+1106: "⏳ Nouvelles missions dans {t}",
+1107: "Trois nouvelles missions chaque jour ; chaque mission terminée rapporte des pièces. Le mode Calme compte aussi.",
 };
 
 // ======================================================================
@@ -4479,6 +4524,15 @@ I18N_DATA.es = {
 1096: "Ayuda",
 1097: "Próximo intento: {x}",
 1098: "💪 Si pierdes varias veces en el mismo nivel, llega ayuda: primero escudos, luego vidas extra y un jefe más débil. Termina al superar el nivel.",
+1099: "📅 Misiones del día",
+1100: "Supera {n} niveles",
+1101: "Atrapa {n} cápsulas",
+1102: "Supera {n} maldiciones",
+1103: "Supera {n} niveles de la Campaña",
+1104: "Derrota a {n} jefes en la Carrera de jefes",
+1105: "Aguanta {n} s en Supervivencia",
+1106: "⏳ Nuevas misiones en {t}",
+1107: "Tres misiones nuevas cada día; cada una que completes da monedas. El modo Calma también cuenta.",
 };
 
 // ======================================================================
@@ -5076,6 +5130,15 @@ I18N_DATA.it = {
 1096: "Aiuto",
 1097: "Prossimo tentativo: {x}",
 1098: "💪 Se perdi più volte nello stesso livello arriva un aiuto: prima scudi, poi vite extra e un boss più debole. Finisce quando superi il livello.",
+1099: "📅 Missioni del giorno",
+1100: "Completa {n} livelli",
+1101: "Prendi {n} capsule",
+1102: "Supera {n} maledizioni",
+1103: "Completa {n} livelli della Campagna",
+1104: "Sconfiggi {n} boss nella Corsa ai boss",
+1105: "Resisti {n} s in Sopravvivenza",
+1106: "⏳ Nuove missioni tra {t}",
+1107: "Tre nuove missioni ogni giorno; ogni missione completata dà monete. Vale anche la modalità Calma.",
 };
 
 // ======================================================================
@@ -5673,6 +5736,15 @@ I18N_DATA.pt = {
 1096: "Ajuda",
 1097: "Próxima tentativa: {x}",
 1098: "💪 Se você perder várias vezes na mesma fase, chega ajuda: primeiro escudos, depois vidas extras e um chefe mais fraco. Ela acaba quando você passa da fase.",
+1099: "📅 Missões do dia",
+1100: "Termine {n} fases",
+1101: "Pegue {n} cápsulas",
+1102: "Supere {n} maldições",
+1103: "Termine {n} fases da Campanha",
+1104: "Derrote {n} chefes na Corrida de chefes",
+1105: "Aguente {n} s em Sobrevivência",
+1106: "⏳ Novas missões em {t}",
+1107: "Três missões novas por dia; cada missão concluída dá moedas. O modo Calmo também conta.",
 };
 
 // ======================================================================
@@ -6270,6 +6342,15 @@ I18N_DATA.ru = {
 1096: "Помощь",
 1097: "Следующая попытка: {x}",
 1098: "💪 Если проигрываешь на одном уровне несколько раз подряд, приходит помощь: сначала щиты, потом лишние жизни и ослабленный босс. Она заканчивается, когда уровень пройден.",
+1099: "📅 Задания дня",
+1100: "Пройди {n} уровня",
+1101: "Поймай {n} капсул",
+1102: "Переживи {n} проклятий",
+1103: "Пройди {n} уровня в Кампании",
+1104: "Победи {n} боссов в «Битве с боссами»",
+1105: "Продержись {n} с в «Выживании»",
+1106: "⏳ Новые задания через {t}",
+1107: "Каждый день три новых задания, за каждое выполненное дают монеты. Режим «Спокойно» тоже считается.",
 };
 
 // ======================================================================
@@ -6867,6 +6948,15 @@ I18N_DATA.uk = {
 1096: "Допомога",
 1097: "Наступна спроба: {x}",
 1098: "💪 Якщо програєш на одному рівні кілька разів поспіль, приходить допомога: спершу щити, потім зайві життя й ослаблений бос. Вона закінчується, коли рівень пройдено.",
+1099: "📅 Завдання дня",
+1100: "Пройди {n} рівні",
+1101: "Спіймай {n} капсул",
+1102: "Переживи {n} прокльонів",
+1103: "Пройди {n} рівні в Кампанії",
+1104: "Переможи {n} босів у «Битві з босами»",
+1105: "Протримайся {n} с у «Виживанні»",
+1106: "⏳ Нові завдання через {t}",
+1107: "Щодня три нові завдання, за кожне виконане дають монети. Режим «Спокійно» теж зараховується.",
 };
 
 // ======================================================================
@@ -7333,7 +7423,7 @@ I18N_DATA.pl = {
 965: "Po 12. poziomie pojawiają się tysiące malutkich cegieł. Łap kostki paletką: +3 i ×3 mnożą piłki.",
 966: "Graj dalej",
 967: "Od 2. poziomu klasyczna gra zapisuje się na początku każdego poziomu. Gdy długo nie trafiasz w cegły, gra pomoże kapsułką, kostką lub piorunem.",
-968: "Złap paletką {n} kostki",
+968: "Złap paletką kostki: {n}",
 969: "PIŁKA BEZPIECZNA",
 970: "Za trudno? Spróbuj: {mode}",
 971: "⚠️ Nie można zapisać postępów",
@@ -7464,6 +7554,15 @@ I18N_DATA.pl = {
 1096: "Pomoc",
 1097: "Następna próba: {x}",
 1098: "💪 Gdy przegrywasz kilka razy na tym samym poziomie, nadchodzi pomoc: najpierw tarcze, potem dodatkowe życia i słabszy boss. Kończy się po ukończeniu poziomu.",
+1099: "📅 Zadania dnia",
+1100: "Ukończ {n} poziomy",
+1101: "Złap {n} kapsułek",
+1102: "Przetrwaj {n} klątw",
+1103: "Ukończ {n} poziomy w Kampanii",
+1104: "Pokonaj {n} bossów w Szturmie bossów",
+1105: "Wytrzymaj {n} s w trybie Przetrwanie",
+1106: "⏳ Nowe zadania za {t}",
+1107: "Codziennie trzy nowe zadania, za każde ukończone dostajesz monety. Tryb Spokojny też się liczy.",
 };
 
 // ======================================================================
@@ -8061,6 +8160,15 @@ I18N_DATA.nl = {
 1096: "Hulp",
 1097: "Volgende poging: {x}",
 1098: "💪 Verlies je steeds in hetzelfde level, dan komt er hulp: eerst schilden, daarna extra levens en een zwakkere baas. De hulp stopt zodra je het level haalt.",
+1099: "📅 Opdrachten van vandaag",
+1100: "Haal {n} levels",
+1101: "Vang {n} capsules",
+1102: "Overleef {n} vloeken",
+1103: "Haal {n} levels in de Campagne",
+1104: "Versla {n} bazen in de Bazenrace",
+1105: "Houd {n} s vol in Overleven",
+1106: "⏳ Nieuwe opdrachten over {t}",
+1107: "Elke dag drie nieuwe opdrachten; elke voltooide opdracht levert munten op. De stand Rustig telt ook mee.",
 };
 
 // ======================================================================
@@ -8658,6 +8766,15 @@ I18N_DATA.sv = {
 1096: "Hjälp",
 1097: "Nästa försök: {x}",
 1098: "💪 Förlorar du flera gånger på samma nivå kommer hjälp: först sköldar, sedan extraliv och en svagare boss. Den upphör när du klarar nivån.",
+1099: "📅 Dagens uppdrag",
+1100: "Klara {n} nivåer",
+1101: "Fånga {n} kapslar",
+1102: "Överlev {n} förbannelser",
+1103: "Klara {n} nivåer i Kampanjen",
+1104: "Besegra {n} bossar i Bossrusningen",
+1105: "Håll ut {n} s i Överlevnad",
+1106: "⏳ Nya uppdrag om {t}",
+1107: "Tre nya uppdrag varje dag; varje avklarat uppdrag ger mynt. Läget Lugn räknas också.",
 };
 
 // ======================================================================
@@ -9255,6 +9372,15 @@ I18N_DATA.el = {
 1096: "Βοήθεια",
 1097: "Επόμενη προσπάθεια: {x}",
 1098: "💪 Αν χάνεις συνεχώς στο ίδιο επίπεδο, έρχεται βοήθεια: πρώτα ασπίδες, μετά επιπλέον ζωές και πιο αδύναμος αρχηγός. Σταματά μόλις περάσεις το επίπεδο.",
+1099: "📅 Αποστολές της ημέρας",
+1100: "Τελείωσε {n} επίπεδα",
+1101: "Πιάσε {n} κάψουλες",
+1102: "Ξεπέρασε {n} κατάρες",
+1103: "Τελείωσε {n} επίπεδα στην Εκστρατεία",
+1104: "Νίκησε {n} αφεντικά στο Κυνήγι αφεντικών",
+1105: "Άντεξε {n} δ στην Επιβίωση",
+1106: "⏳ Νέες αποστολές σε {t}",
+1107: "Τρεις νέες αποστολές κάθε μέρα· κάθε αποστολή που τελειώνεις δίνει νομίσματα. Μετράει και η λειτουργία Ήρεμη.",
 };
 
 // ======================================================================
@@ -9721,7 +9847,7 @@ I18N_DATA.cs = {
 965: "Po 12. úrovni přijdou tisíce drobných cihel. Chytej kostky pálkou: +3 a ×3 znásobí míčky.",
 966: "Pokračuj, kde jsi skončil",
 967: "Klasická hra se od 2. úrovně ukládá na začátku každé úrovně. Když dlouho netrefíš cihlu, hra pomůže kapslí, kostkou nebo bleskem.",
-968: "Chyť pálkou {n} kostky",
+968: "Chyť pálkou kostky: {n}",
 969: "MÍČEK V BEZPEČÍ",
 970: "Moc těžké? Zkus: {mode}",
 971: "⚠️ Postup nelze uložit",
@@ -9852,6 +9978,15 @@ I18N_DATA.cs = {
 1096: "Pomoc",
 1097: "Další pokus: {x}",
 1098: "💪 Když prohraješ víckrát na stejné úrovni, přijde pomoc: nejdřív štíty, pak životy navíc a slabší boss. Skončí, jakmile úroveň zvládneš.",
+1099: "📅 Úkoly dne",
+1100: "Dokonči {n} úrovně",
+1101: "Chyť {n} kapslí",
+1102: "Přežij {n} kleteb",
+1103: "Dokonči {n} úrovně v Kampani",
+1104: "Poraz {n} bossy v Maratonu bossů",
+1105: "Vydrž {n} s v Přežití",
+1106: "⏳ Nové úkoly za {t}",
+1107: "Každý den tři nové úkoly, za každý splněný dostaneš mince. Počítá se i režim Klidná.",
 };
 
 // ======================================================================
@@ -10449,6 +10584,15 @@ I18N_DATA.ro = {
 1096: "Ajutor",
 1097: "Următoarea încercare: {x}",
 1098: "💪 Dacă pierzi de mai multe ori la același nivel, vine ajutorul: întâi scuturi, apoi vieți în plus și un șef mai slab. Se termină când treci nivelul.",
+1099: "📅 Misiunile zilei",
+1100: "Termină {n} niveluri",
+1101: "Prinde {n} de capsule",
+1102: "Depășește {n} blesteme",
+1103: "Termină {n} niveluri în Campanie",
+1104: "Învinge {n} șefi în Cursa boșilor",
+1105: "Rezistă {n} s în Supraviețuire",
+1106: "⏳ Misiuni noi în {t}",
+1107: "Trei misiuni noi în fiecare zi; fiecare misiune terminată aduce monede. Se pune la socoteală și modul Calm.",
 };
 
 // ======================================================================
@@ -11046,6 +11190,15 @@ I18N_DATA.hu = {
 1096: "Segítség",
 1097: "Következő próba: {x}",
 1098: "💪 Ha többször veszítesz ugyanazon a pályán, segítség érkezik: előbb pajzs, aztán plusz életek és gyengébb főellenség. A pálya teljesítésekor véget ér.",
+1099: "📅 A nap feladatai",
+1100: "Teljesíts {n} pályát",
+1101: "Kapj el {n} kapszulát",
+1102: "Élj túl {n} átkot",
+1103: "Teljesíts {n} pályát a Kampányban",
+1104: "Győzz le {n} főellenséget a Főellenség-rohamban",
+1105: "Bírd ki {n} mp-ig a Túlélésben",
+1106: "⏳ Új feladatok: {t} múlva",
+1107: "Minden nap három új feladat; minden teljesített feladat érmét ad. A Nyugodt mód is számít.",
 };
 
 // ======================================================================
@@ -11643,6 +11796,15 @@ I18N_DATA.az = {
 1096: "Dəstək",
 1097: "Növbəti cəhd: {x}",
 1098: "💪 Eyni mərhələdə dalbadal uduzsan, dəstək gəlir: əvvəl qalxan, sonra əlavə can və zəifləmiş boss. Mərhələni keçəndə dəstək bitir.",
+1099: "📅 Günün tapşırıqları",
+1100: "{n} mərhələ bitir",
+1101: "{n} kapsul tut",
+1102: "{n} lənəti dəf et",
+1103: "Kampaniyada {n} mərhələ keç",
+1104: "Boss yürüşündə {n} boss məğlub et",
+1105: "Sağ Qalmada {n} san dözüm göstər",
+1106: "⏳ Yeni tapşırıqlara {t} qalıb",
+1107: "Hər gün üç yeni tapşırıq gəlir, bitən tapşırıq qızıl verir. Sakit rejim də sayılır.",
 };
 
 // ======================================================================
@@ -12240,6 +12402,15 @@ I18N_DATA.ar = {
 1096: "مساعدة",
 1097: "المحاولة التالية: {x}",
 1098: "💪 إذا خسرت عدة مرات في المرحلة نفسها تصلك مساعدة: دروع أولًا، ثم حيوات إضافية وزعيم أضعف. وتنتهي حين تجتاز المرحلة.",
+1099: "📅 مهام اليوم",
+1100: "أنهِ {n} مراحل",
+1101: "التقط {n} كبسولة",
+1102: "تجاوز {n} لعنات",
+1103: "أنهِ {n} من مراحل الحملة",
+1104: "اهزم {n} من الزعماء في سباق الزعماء",
+1105: "اصمد {n} ث في البقاء",
+1106: "⏳ مهام جديدة بعد {t}",
+1107: "ثلاث مهام جديدة كل يوم، وكل مهمة تنجزها تمنحك عملات. وضع «هادئ» يُحتسب أيضًا.",
 };
 
 // ======================================================================
@@ -12837,6 +13008,15 @@ I18N_DATA.fa = {
 1096: "کمک",
 1097: "تلاش بعدی: {x}",
 1098: "💪 اگر چند بار پشت سر هم در یک مرحله ببازی، کمک می‌رسد: اول سپر، بعد جان اضافه و غول ضعیف‌تر. با گذراندن مرحله کمک تمام می‌شود.",
+1099: "📅 مأموریت‌های امروز",
+1100: "{n} مرحله را تمام کن",
+1101: "{n} کپسول بگیر",
+1102: "از {n} نفرین جان سالم به در ببر",
+1103: "{n} مرحلهٔ کمپین را تمام کن",
+1104: "در نبرد غول‌ها {n} غول را شکست بده",
+1105: "در بقا {n} ثانیه دوام بیاور",
+1106: "⏳ مأموریت‌های تازه تا {t} دیگر",
+1107: "هر روز سه مأموریت تازه می‌آید و هر مأموریتِ تمام‌شده سکه می‌دهد. حالت آرام هم حساب می‌شود.",
 };
 
 // ======================================================================
@@ -13434,6 +13614,15 @@ I18N_DATA.hi = {
 1096: "मदद",
 1097: "अगली कोशिश: {x}",
 1098: "💪 एक ही लेवल में बार-बार हारने पर मदद मिलती है: पहले ढाल, फिर अतिरिक्त जान और कमज़ोर बॉस। लेवल पार होते ही मदद खत्म।",
+1099: "📅 आज के मिशन",
+1100: "{n} लेवल पूरे करो",
+1101: "{n} कैप्सूल पकड़ो",
+1102: "{n} श्राप झेलो",
+1103: "अभियान में {n} लेवल पूरे करो",
+1104: "बॉस रश में {n} बॉस हराओ",
+1105: "अस्तित्व में {n} सेकंड टिको",
+1106: "⏳ नए मिशन {t} में",
+1107: "हर दिन तीन नए मिशन आते हैं, पूरा करने पर सिक्के मिलते हैं। शांत मोड भी गिना जाता है।",
 };
 
 // ======================================================================
@@ -14031,6 +14220,15 @@ I18N_DATA.id = {
 1096: "Bantuan",
 1097: "Percobaan berikutnya: {x}",
 1098: "💪 Kalau kalah berkali-kali di level yang sama, bantuan datang: perisai dulu, lalu nyawa tambahan dan bos yang lebih lemah. Bantuan berakhir setelah level selesai.",
+1099: "📅 Misi hari ini",
+1100: "Selesaikan {n} level",
+1101: "Tangkap {n} kapsul",
+1102: "Lewati {n} kutukan",
+1103: "Selesaikan {n} level di Kampanye",
+1104: "Kalahkan {n} bos di Serbuan bos",
+1105: "Bertahan {n} dtk di mode Bertahan",
+1106: "⏳ Misi baru dalam {t}",
+1107: "Tiga misi baru setiap hari; setiap misi yang selesai memberi koin. Mode Santai juga dihitung.",
 };
 
 // ======================================================================
@@ -14628,6 +14826,15 @@ I18N_DATA.vi = {
 1096: "Trợ giúp",
 1097: "Lần thử tới: {x}",
 1098: "💪 Thua nhiều lần ở cùng một màn thì có trợ giúp: trước là khiên, sau đó thêm mạng và trùm yếu hơn. Qua màn là hết trợ giúp.",
+1099: "📅 Nhiệm vụ hôm nay",
+1100: "Hoàn thành {n} màn",
+1101: "Bắt {n} viên nang",
+1102: "Vượt {n} lời nguyền",
+1103: "Hoàn thành {n} màn trong Chiến dịch",
+1104: "Hạ {n} trùm trong Đua trùm",
+1105: "Trụ {n} giây trong Sinh Tồn",
+1106: "⏳ Nhiệm vụ mới sau {t}",
+1107: "Mỗi ngày có ba nhiệm vụ mới, hoàn thành nhiệm vụ sẽ nhận xu. Chế độ Thư giãn cũng được tính.",
 };
 
 // ======================================================================
@@ -15225,6 +15432,15 @@ I18N_DATA.zh = {
 1096: "助力",
 1097: "下次尝试：{x}",
 1098: "💪 在同一关连续失败会获得助力：先是护盾，然后是额外生命和变弱的首领。过关后助力结束。",
+1099: "📅 今日任务",
+1100: "通过 {n} 关",
+1101: "接住 {n} 个胶囊",
+1102: "挺过 {n} 个诅咒",
+1103: "在战役中通过 {n} 关",
+1104: "在首领连战中击败 {n} 个首领",
+1105: "在生存中坚持 {n} 秒",
+1106: "⏳ 距离新任务还有 {t}",
+1107: "每天三个新任务，完成即可获得金币。轻松模式也算。",
 };
 
 // ======================================================================
@@ -15822,6 +16038,15 @@ I18N_DATA.ja = {
 1096: "サポート",
 1097: "次の挑戦：{x}",
 1098: "💪 同じステージで何度もやられるとサポートが入ります。まずシールド、次に追加の残機と弱くなったボス。クリアすると終わります。",
+1099: "📅 今日のお題",
+1100: "ステージを{n}つクリアする",
+1101: "カプセルを{n}個取る",
+1102: "呪いを{n}回乗り越える",
+1103: "キャンペーンでステージを{n}つクリアする",
+1104: "ボスラッシュでボスを{n}体倒す",
+1105: "サバイバルで{n}秒生き残る",
+1106: "⏳ 次のお題まで {t}",
+1107: "毎日新しいお題が3つ届き、達成するとコインがもらえる。のんびりモードでも数える。",
 };
 
 // ======================================================================
@@ -16419,6 +16644,15 @@ I18N_DATA.ko = {
 1096: "도움",
 1097: "다음 도전: {x}",
 1098: "💪 같은 스테이지에서 계속 지면 도움이 옵니다. 먼저 방패, 그다음 추가 목숨과 약해진 보스. 스테이지를 깨면 끝납니다.",
+1099: "📅 오늘의 미션",
+1100: "스테이지 {n}개를 클리어하세요",
+1101: "캡슐 {n}개를 잡으세요",
+1102: "저주를 {n}번 이겨내세요",
+1103: "캠페인에서 스테이지 {n}개를 클리어하세요",
+1104: "보스 러시에서 보스 {n}명을 쓰러뜨리세요",
+1105: "생존에서 {n}초 버티세요",
+1106: "⏳ 새 미션까지 {t}",
+1107: "매일 새 미션 세 개가 나오고, 끝낼 때마다 코인을 받습니다. 편안 모드도 집계됩니다.",
 };
 
 // ======================================================================
@@ -17743,6 +17977,7 @@ function playEasier() {
 function gameOver() {
   noteShortRun();
   noteCampFail();
+  if (run.survival) taskTick("survival", state.time, true);
   hidePactOffer();
   hideLastChance();
   if (classicRun() && savedRun) clearSavedRun();
@@ -17770,6 +18005,7 @@ function gameOver() {
 function levelCleared() {
   if (state.mode !== "playing") return;    // aynı karede iki kez tetiklenmesin
   addScore(500);
+  taskTick("levels");
   if (run.rush) rushProgress();
   if (lifeLevel() && state.lives < MAX_LIVES) {
     state.lives++;
@@ -18920,6 +19156,7 @@ function killBoss() {
   if (!run.custom) codexBump("boss:" + bo.name);   // editörde boss seçip yenmek kartını açmaz
   run.bosses++;
   track("bosses");
+  if (run.rush) taskTick("rush");
   battleCharge(12);
   checkLevelDone();
 }
@@ -19847,6 +20084,7 @@ function pxCatch(q) {
   addShake(3);
   run.powers++;
   run.cubes++;
+  taskTick("cubes");
   if (q.kind === "plus") {
     for (let k = -1; k <= 1 && balls.length < STORM_MAX; k++) {
       const a = -Math.PI / 2 + k * 0.45;
@@ -22265,7 +22503,7 @@ let menuBoxes = [], menuCard = null;                     // { x, y, w, h, act, n
 const bestOf = n => (n ? "🏆 " + fmtNum(n) : ""), bareIcon = s => s.replace("\ufe0f", "");
 const MENU_CARDS = [             // info: rekor ya da ilerleme; hot: bugün yapılacak bir şey var
   { icon: "🗺️", title: N_("🗺️ Kampanya"), color: "#4cc9f0", info: () => "★ " + localDigits(campTotalStars() + "/" + CAMP_STARS), act: () => togglePanel(campaignPanel, renderCampaignUI) },
-  { icon: "☀️", title: N_("☀️ Günlük"), color: "#ffd166", info: () => (dailyUsed() ? "✓ " + fmtNum(daily.score) : bestOf(daily.best)), hot: () => !dailyUsed() && career.stats.games > 0,
+  { icon: "☀️", title: N_("☀️ Günlük"), color: "#ffd166", info: taskInfo, hot: () => !dailyUsed() && career.stats.games > 0,
     act: () => { challengePanel.showTab(0); togglePanel(challengePanel, renderChallenge); } },        // tek deneme: önce kurallarını gör
   { icon: "⚔️", title: N_("⚔ Rekabet"), color: "#b388eb", info: () => tierTag(career.lp), act: () => togglePanel(versusPanel, refreshVersusUI) },
   { icon: "🔥", title: N_("🔥 Hayatta Kalma"), color: "#ff6b35", info: () => bestOf(modeBest("kalma")), act: startSurvival },
@@ -23942,6 +24180,7 @@ function pollGamepad() {
 // Sekme değişince / pencere odağı gidince otomatik duraklat; basılı kalan tuşları unut
 function autoPause() {
   pauseGame();
+  saveTasks();
   if (state.mode !== "menu" && state.mode !== "gameover") { if (!run.practice) saveCareer(); saveCodex(); }   // öbür sekme güncel sayaçları görsün
   for (const k in keys) keys[k] = false;
 }
@@ -24112,6 +24351,7 @@ const resetRun = () => Object.assign(run, { gold: 0, bonusTime: 0, lifeLost: 0, 
               pacts: [], pactOfferLevel: 0, lastChanceUsed: false, song: false, custom: false, auto: false, noTime: 0, slowed: false,
               duo: false, duoAi: false, duoServe: false, duoHits: [0, 0], duoPts: [0, 0] });
 function track(key, n = 1) {
+  taskTick(key, n);
   if (run.practice) return;
   career.stats[key] += n;
   checkAchievements();
@@ -24193,6 +24433,7 @@ function careerBattleEnd(list) {
   let delta = null;
   if (battle.ranked && place > 0) { delta = eloDelta(career.lp, rivalsOf(list)); applyLp(delta); s.ranked++; }
   s.matches++;
+  taskTick("matches");
   if (battle.online) s.online++;
   if (place === 1) { s.wins++; s.streak++; if (battle.ranked) s.rankedWins++; } else s.streak = 0;
   if (place >= 1 && place <= 3) s.podiums++;
@@ -24260,7 +24501,7 @@ function renderCareer() {
 // --- İlerleme yedeği: bütün bb_* kayıtları tek dosyada; başka tarayıcıya/cihaza taşınır ---
 // Değerler burada tek tek denetlenmez: açılışta her modül kendi kaydını zaten doğruluyor
 const BACKUP_KEYS = ["calm", "campaign", "career", "codex", "custom_themes", "daily", "eddraft", "edtimes", "ghost", "highscore", "rival", "lang", "leaderboard", "muted", "mylevels", "purse", "run", "rush",
-                     "settings", "song_profiles", "start", "times", "theme", "theme_cur", "versus", "weekly", "zone"].map(k => "bb_" + k);
+                     "settings", "song_profiles", "start", "tasks", "times", "theme", "theme_cur", "versus", "weekly", "zone"].map(k => "bb_" + k);
 const makeBackup = () => {
   const data = {};
   for (const k of BACKUP_KEYS) { const v = store.get(k, null); if (v !== null) data[k] = v; }
@@ -24345,9 +24586,10 @@ if (career.pending) careerAbandon();           // önceki oturumda yarım kalan 
 const GOLD = { brick: 3, ufo: 3, mission: 5, star: 5, wall: 10, boss: 10, daily: 20 };        // ödül turunda altın 1, elmas GEM
 const savePurse = () => store.set("bb_purse", purse);
 const canShop = () => SHOP.some(w => !openAch.has(w.ach) && w.price <= purse.gold);
-// Altın kazan; x, y verilirse kazancı orada yazar. Yapay zekâ izlerken, pratikte ve editör bölümünde altın yok
+// Altın kazan; x, y verilirse kazancı orada yazar. Yapay zekâ izlerken, pratikte ve editör bölümünde altın yok, görev de sayılmaz
+const goldCounts = () => !(run.auto || run.custom || (run.practice && !run.calm && !run.duoAi));
 function earn(n, x, y) {
-  if (run.auto || run.custom || (run.practice && !run.calm && !run.duoAi)) return;
+  if (!goldCounts()) return;
   const could = canShop();
   purse.gold = Math.min(purse.gold + n, 999999);
   run.gold += n;
@@ -25222,6 +25464,7 @@ function startDaily() {
   buildLevel(1);                    // günlük haritası tohumdan kurulur (startGame daily bayrağını sıfırlamıştı)
   startDirectorChallenge(1);        // görev de tohumdan gelen duvara göre seçilsin
   callout(tr("☀️ GÜNLÜK MEYDAN OKUMA"), "#ffd166");
+  taskTick("daily");
   return true;
 }
 
@@ -25308,7 +25551,7 @@ function renderChallenge() {
   if (typeof renderGhost === "function") renderGhost();
   if (typeof renderWeekly === "function") renderWeekly();
   if (typeof renderSong === "function") renderSong();
-  if (!challengePanel.hidden) { renderCampaignCard(); renderRush(); }   // açılışta kampanya kaydı henüz okunmadı
+  if (!challengePanel.hidden) { renderTasks(); renderCampaignCard(); renderRush(); }   // açılışta kampanya kaydı henüz okunmadı
   renderDailyBadge();
 }
 // Bugünün koşusu oynanmadıysa düğmede ☀️ durur; süren bir seri varsa gün sayısıyla. İlk oyununu bitirmemiş oyuncuya gösterilmez
@@ -25520,6 +25763,7 @@ function campaignStars() {
   const third = lim ? stageTime() <= lim : campaign.bestCombo >= 8;
   const stars = 1 + (campaign.stageLost === 0 ? 1 : 0) + (third ? 1 : 0);
   campaign.lastStars = stars;
+  taskTick("campaign");
   campaign.missed = [campaign.stageLost ? tr("2. yıldız: can kaybetmeden bitir") : "", third ? "" : starGoal()].filter(Boolean);
   const row = campSave.stars[w] || (campSave.stars[w] = [0, 0, 0, 0, 0]);
   const gain = Math.max(0, stars - row[s - 1]);
@@ -25682,6 +25926,93 @@ function renderRush() {
   $("rush-best").textContent = rush.best ? tr("En uzun koşu: {n}/{m} boss", { n: rush.best, m: RUSH.length }) + (rush.time ? " · " + tr("En iyi süre: {t}", { t: fmtTenths(rush.time) }) : "") : "";
 }
 onClick("rush-start", startRush);
+
+// ======================================================================
+// js/tasks.js
+// ======================================================================
+// 20c. GÜNÜN GÖREVLERİ: her gün üç kısa görev (ısınma, beceri, mod), biten başına altın. Liste günden ve oyuncunun ulaştığı yerden
+//      seçilir, gün boyu değişmez (bb_tasks). Olaylar taskTick ile gelir: kariyer sayaçları track()'ten, ötekiler kendi yerinden.
+// ======================================================================
+const TASK_GOLD = [10, 15, 20], wallsOpen = () => unlockedLevel() >= 12 || campSave.unlocked >= 3;
+// n: hedef (çevirilerdeki çoğul ekleri bu sayılara göre); ok: bu oyuncu bugün yapabilir mi; go: ▶ düğmesi doğrudan o moda götürür
+const TASKS = [
+  [{ id: "bricks", n: 150, icon: "🧱", text: n => tr("{n} tuğla kır", { n }) },
+   { id: "levels", n: 4, icon: "🏁", text: n => tr("{n} bölüm bitir", { n }) },
+   { id: "powers", n: 20, icon: "💊", text: n => tr("{n} kapsül yakala", { n }) }],
+  [{ id: "bosses", n: 1, icon: "👹", text: () => tr("Bir boss yen"), go: () => startRush() },
+   { id: "fevers", n: 3, icon: "⭐", text: n => tr("ÇILGIN MOD'a gir") + " ×" + localDigits(n) },
+   { id: "curses", n: 10, icon: "🔮", text: n => tr("{n} lanet atlat", { n }), ok: () => settings.hazards !== "kapali" && !calmPick() },
+   { id: "cubes", n: 15, icon: "🧊", text: n => tr("{n} küpü raketle yakala", { n }), ok: wallsOpen },
+   { id: "walls", n: 1, icon: "🧱", text: () => tr("Bir piksel duvar kazan"), ok: wallsOpen }],
+  [{ id: "campaign", n: 2, icon: "🗺️", text: n => tr("Kampanyada {n} bölüm geç", { n }), go: () => { const c = campNext(); if (c) startCampaign(...c); else togglePanel(campaignPanel, renderCampaignUI); } },
+   { id: "daily", n: 1, icon: "☀️", text: () => tr("☀️ Bugünün koşusunu başlat").replace(/^☀️\s*/, ""), ok: () => !dailyUsed() },
+   { id: "rush", n: 3, icon: "👹", text: n => tr("Boss Koşusu'nda {n} boss yen", { n }), go: () => startRush() },
+   { id: "survival", n: 60, icon: "🔥", text: n => tr("Hayatta Kalma'da {n} sn dayan", { n }), go: () => startSurvival() },
+   { id: "matches", n: 1, icon: "⚔️", text: () => tr("Bir kapışmayı bitir"), go: () => togglePanel(versusPanel, refreshVersusUI) }],
+];
+const TASK = {};
+TASKS.forEach((slot, i) => { for (const t of slot) TASK[t.id] = { ...t, gold: TASK_GOLD[i] }; });
+const tasks = { date: "", list: [] };             // list: { id, have }, her sıradan bir görev
+let tasksUnsaved = 0;                             // kaydedilmemiş ilk ilerlemenin anı (ms)
+function saveTasks() {
+  if (!tasksUnsaved) return;
+  tasksUnsaved = 0;
+  store.set("bb_tasks", tasks);
+}
+// Yeni gün: her sıradan sıradaki uygun görev; art arda aynısı gelmez
+function rollTasks() {
+  const today = localDate();
+  if (tasks.date === today) return;
+  const day = Math.round(Date.parse(today + "T12:00:00Z") / 864e5);
+  tasks.date = today;
+  tasks.list = TASKS.map((slot, i) => {
+    const c = slot.filter(t => !t.ok || t.ok()), k = (day + i * Math.floor(day / c.length)) % c.length, was = tasks.list[i];      // i ×: ikililer hep yan yana düşmesin
+    return { id: c[was && c[k].id === was.id ? (k + 1) % c.length : k].id, have: 0 };
+  });
+  tasksUnsaved = 1;
+  saveTasks();
+  if (!challengePanel.hidden) renderTasks();
+}
+liveLoad("bb_tasks", () => {
+  const v = store.get("bb_tasks", null) || {}, list = Array.isArray(v.list) ? v.list : [];
+  const fits = TASKS.every((slot, i) => list[i] && slot.some(t => t.id === list[i].id));
+  tasks.date = fits && typeof v.date === "string" ? v.date : "";
+  tasks.list = fits ? TASKS.map((_, i) => ({ id: list[i].id, have: clamp(Math.floor(+list[i].have) || 0, 0, TASK[list[i].id].n) })) : [];
+  rollTasks();
+});
+setInterval(rollTasks, 5000);                     // gece yarısı
+const taskDone = q => q.have >= TASK[q.id].n;
+// best: toplam değil en iyi değer sayılır (Hayatta Kalma süresi)
+function taskTick(id, n = 1, best = false) {
+  const q = tasks.list.find(t => t.id === id), t = TASK[id];
+  if (!q || taskDone(q) || !goldCounts()) return;
+  q.have = Math.min(t.n, best ? Math.max(q.have, Math.floor(n)) : q.have + n);
+  tasksUnsaved = tasksUnsaved || performance.now();
+  if (taskDone(q)) {
+    saveTasks();
+    toast("📅 " + t.text(t.n) + " ✓", "\u200e+" + t.gold + " 💰", "#ffd60a");
+    sfx("achieve");
+    earn(t.gold);
+  } else if (performance.now() - tasksUnsaved > 3000) saveTasks();
+}
+function taskInfo() {                             // menüdeki Günlük kartı
+  const n = tasks.list.filter(taskDone).length;
+  return "📅 " + (n < TASKS.length ? localDigits(n + "/" + TASKS.length) : "✓");
+}
+function renderTasks() {
+  rollTasks();
+  $("task-list").replaceChildren(...tasks.list.map(q => {
+    const t = TASK[q.id], done = taskDone(q), name = t.text(t.n);
+    return el("div", { className: "ach" + (done ? " got" : "") },
+      el("span", { className: "ach-icon", textContent: t.icon }),
+      el("div", {}, el("strong", { textContent: name }),
+        ...(done ? [] : [el("div", { className: "ach-bar" }, el("i", { style: { width: 100 * q.have / t.n + "%" } })), el("span", { textContent: fmtNum(q.have) + " / " + fmtNum(t.n) })])),
+      el("b", { textContent: done ? "✓" : "\u200e+" + fmtNum(t.gold) + " 💰" }),        // \u200e: Arapça ve Farsçada + işareti sayının sağına geçmesin
+      t.go && !done ? el("button", { type: "button", textContent: "▶", title: name, onclick: t.go }) : "");
+  }));
+  for (const b of $("task-list").querySelectorAll("button")) b.setAttribute("aria-label", b.title);
+  $("task-left").textContent = tr("⏳ Yeni görevlere {t} kaldı", { t: fmtDur(Math.ceil((nextMidnight() - Date.now()) / 60000) * 60) });
+}
 
 // ======================================================================
 // js/director.js
