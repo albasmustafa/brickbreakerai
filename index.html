@@ -921,7 +921,17 @@ function uiInk(color) {
   return c;
 }
 const textInk = c => { if (c[0] !== "#" || c.length !== 7 || c === theme.bg || c === theme.board) return c; const l = relLum(c); return l < 0.03 || l > 0.85 ? c : ink(c); };
-function text(s, x, y, font, color, align = "center", maxW = W - 24) { ctx.font = fitFont(s, font, maxW); ctx.fillStyle = textInk(color); ctx.textAlign = align; ctx.fillText(s, x, y); }
+// AYNA DÜNYA'da kamera ters döner; sahadaki yazılar (kapsül, küp, uçan puan) yerlerinde geri çevrilir ki okunsun. x: yazının ortası
+let camFlip = false;
+function unflip(x, paint) {
+  if (!camFlip) return paint();
+  ctx.save();
+  ctx.translate(2 * x, 0);
+  ctx.scale(-1, 1);
+  paint();
+  ctx.restore();
+}
+function text(s, x, y, font, color, align = "center", maxW = W - 24) { ctx.font = fitFont(s, font, maxW); ctx.fillStyle = textInk(color); ctx.textAlign = align; unflip(x, () => ctx.fillText(s, x, y)); }
 // Bir noktanın çevresinde ölçekle (yakınlaşma efektleri)
 function zoomAt(z, cx = W / 2, cy = H / 2) { ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy); }
 
@@ -2113,6 +2123,9 @@ const I18N_KEYS = [
 "Işının ineceği yer önce işaretlenir: oradan kaç.", // 1110
 "Öfkelenince tepeden mermi yağdırır.", // 1111
 "Öfkelenince altına yeni tuğlalar diker.", // 1112
+"OYUNU BİTİRDİN!", // 1113
+"{n}. tura geç", // 1114
+"{n}. turda tuğlalar değişir, boss'lar güçlenir", // 1115
 ];
 const I18N_DATA = {};
 
@@ -2725,6 +2738,9 @@ I18N_DATA.en = {
 1110: "A mark shows where its beam will strike: get away from it.",
 1111: "When enraged, it rains shots from above.",
 1112: "When enraged, it plants new bricks below.",
+1113: "YOU BEAT THE GAME!",
+1114: "Start loop {n}",
+1115: "Loop {n}: new bricks, stronger bosses",
 };
 
 // ======================================================================
@@ -3336,6 +3352,9 @@ I18N_DATA.de = {
 1110: "Eine Markierung zeigt, wo sein Strahl einschlägt: Weg von dort!",
 1111: "Wird er wütend, regnet es Schüsse von oben.",
 1112: "Wird er wütend, setzt er neue Steine unter sich.",
+1113: "DURCHGESPIELT!",
+1114: "Weiter: Runde {n}",
+1115: "Runde {n}: neue Steine, stärkere Bosse",
 };
 
 // ======================================================================
@@ -3947,6 +3966,9 @@ I18N_DATA.fr = {
 1110: "Une marque montre où son rayon va frapper : écarte-toi.",
 1111: "Enragé, il fait pleuvoir des tirs d'en haut.",
 1112: "Enragé, il pose de nouvelles briques sous lui.",
+1113: "TU AS FINI LE JEU !",
+1114: "Passer au tour {n}",
+1115: "Tour {n} : nouvelles briques, boss plus forts",
 };
 
 // ======================================================================
@@ -4236,7 +4258,7 @@ I18N_DATA.es = {
 792: "GIGANTE DEL ABISMO",
 793: "EMPERADOR CIBERNÉTICO",
 794: "¡MUNDO {n} COMPLETO!",
-795: "¡🌍 GIRA COMPLETO!",
+795: "🌍 ¡GIRA COMPLETADA!",
 796: "🗺️ Abrir la Campaña",
 797: "Campaña",
 798: "🗺️ Campaña",
@@ -4558,6 +4580,9 @@ I18N_DATA.es = {
 1110: "Una marca muestra dónde caerá su rayo: apártate de ahí.",
 1111: "Cuando se enfurece, llueven disparos desde arriba.",
 1112: "Cuando se enfurece, pone ladrillos nuevos debajo.",
+1113: "¡TE HAS PASADO EL JUEGO!",
+1114: "Ir a la vuelta {n}",
+1115: "Vuelta {n}: ladrillos nuevos, jefes más fuertes",
 };
 
 // ======================================================================
@@ -5169,6 +5194,9 @@ I18N_DATA.it = {
 1110: "Un segno mostra dove colpirà il raggio: spostati da lì.",
 1111: "Quando si infuria, fa piovere colpi dall'alto.",
 1112: "Quando si infuria, mette nuovi mattoni sotto di sé.",
+1113: "HAI FINITO IL GIOCO!",
+1114: "Vai al giro {n}",
+1115: "Giro {n}: nuovi mattoni, boss più forti",
 };
 
 // ======================================================================
@@ -5780,6 +5808,9 @@ I18N_DATA.pt = {
 1110: "Uma marca mostra onde o raio vai cair: saia de lá.",
 1111: "Quando fica furioso, chovem tiros de cima.",
 1112: "Quando fica furioso, coloca tijolos novos embaixo.",
+1113: "VOCÊ ZEROU O JOGO!",
+1114: "Ir para a volta {n}",
+1115: "Volta {n}: tijolos novos, chefes mais fortes",
 };
 
 // ======================================================================
@@ -6391,6 +6422,9 @@ I18N_DATA.ru = {
 1110: "Метка показывает, куда ударит луч: уйди оттуда.",
 1111: "В ярости осыпает выстрелами сверху.",
 1112: "В ярости ставит под собой новые кирпичи.",
+1113: "ИГРА ПРОЙДЕНА!",
+1114: "Начать круг {n}",
+1115: "Круг {n}: новые кирпичи, боссы сильнее",
 };
 
 // ======================================================================
@@ -7002,6 +7036,9 @@ I18N_DATA.uk = {
 1110: "Позначка показує, куди вдарить промінь: тікай звідти.",
 1111: "У люті засипає пострілами згори.",
 1112: "У люті ставить під собою нові цеглини.",
+1113: "ГРУ ПРОЙДЕНО!",
+1114: "Почати коло {n}",
+1115: "Коло {n}: нові цеглини, сильніші боси",
 };
 
 // ======================================================================
@@ -7613,6 +7650,9 @@ I18N_DATA.pl = {
 1110: "Znacznik pokazuje, gdzie uderzy promień: uciekaj stamtąd.",
 1111: "Gdy się wścieknie, z góry sypią się pociski.",
 1112: "Gdy się wścieknie, stawia pod sobą nowe cegły.",
+1113: "GRA UKOŃCZONA!",
+1114: "Zacznij okrążenie {n}",
+1115: "Okrążenie {n}: nowe cegły, silniejsi bossowie",
 };
 
 // ======================================================================
@@ -8224,6 +8264,9 @@ I18N_DATA.nl = {
 1110: "Een markering toont waar zijn straal inslaat: ga daar weg.",
 1111: "Als hij woedend wordt, regent het schoten van boven.",
 1112: "Als hij woedend wordt, zet hij nieuwe stenen onder zich.",
+1113: "SPEL UITGESPEELD!",
+1114: "Naar ronde {n}",
+1115: "Ronde {n}: nieuwe stenen, sterkere bazen",
 };
 
 // ======================================================================
@@ -8835,6 +8878,9 @@ I18N_DATA.sv = {
 1110: "En markering visar var strålen slår ner: flytta dig därifrån.",
 1111: "När den blir rasande regnar det skott uppifrån.",
 1112: "När den blir rasande ställer den nya tegelstenar under sig.",
+1113: "DU KLARADE SPELET!",
+1114: "Starta varv {n}",
+1115: "Varv {n}: nya tegelstenar, starkare bossar",
 };
 
 // ======================================================================
@@ -9446,6 +9492,9 @@ I18N_DATA.el = {
 1110: "Ένα σημάδι δείχνει πού θα χτυπήσει η ακτίνα: φύγε από εκεί.",
 1111: "Όταν εξαγριωθεί, βρέχει βολές από ψηλά.",
 1112: "Όταν εξαγριωθεί, βάζει νέα τούβλα από κάτω του.",
+1113: "ΤΕΡΜΑΤΙΣΕΣ ΤΟ ΠΑΙΧΝΙΔΙ!",
+1114: "Έναρξη γύρου {n}",
+1115: "Γύρος {n}: νέα τούβλα, πιο δυνατά αφεντικά",
 };
 
 // ======================================================================
@@ -10057,6 +10106,9 @@ I18N_DATA.cs = {
 1110: "Značka ukazuje, kam dopadne paprsek: uteč odtamtud.",
 1111: "Když se rozzuří, shora prší střely.",
 1112: "Když se rozzuří, postaví pod sebe nové cihly.",
+1113: "HRA DOHRÁNA!",
+1114: "Začít kolo {n}",
+1115: "Kolo {n}: nové cihly, silnější bossové",
 };
 
 // ======================================================================
@@ -10668,6 +10720,9 @@ I18N_DATA.ro = {
 1110: "Un semn arată unde va lovi raza: fugi de acolo.",
 1111: "Când se înfurie, plouă cu proiectile de sus.",
 1112: "Când se înfurie, pune cărămizi noi sub el.",
+1113: "AI TERMINAT JOCUL!",
+1114: "Începe tura {n}",
+1115: "Tura {n}: cărămizi noi, boși mai puternici",
 };
 
 // ======================================================================
@@ -11279,6 +11334,9 @@ I18N_DATA.hu = {
 1110: "Jelzés mutatja, hová csap le a sugár: menj el onnan.",
 1111: "Ha feldühödik, felülről záporoznak a lövedékei.",
 1112: "Ha feldühödik, új téglákat rak maga alá.",
+1113: "VÉGIGJÁTSZOTTAD!",
+1114: "{n}. kör indítása",
+1115: "{n}. kör: új téglák, erősebb főellenségek",
 };
 
 // ======================================================================
@@ -11890,6 +11948,9 @@ I18N_DATA.az = {
 1110: "Şüanın düşəcəyi yer əvvəlcədən işarələnir: oradan qaç.",
 1111: "Qəzəblənəndə yuxarıdan güllə yağdırır.",
 1112: "Qəzəblənəndə altına yeni kərpiclər qoyur.",
+1113: "OYUNU BİTİRDİN!",
+1114: "{n}. tura keç",
+1115: "{n}. turda kərpiclər dəyişir, bosslar güclənir",
 };
 
 // ======================================================================
@@ -12501,6 +12562,9 @@ I18N_DATA.ar = {
 1110: "تظهر علامة حيث سيضرب الشعاع: ابتعد عنها.",
 1111: "عندما يغضب يُمطر الطلقات من الأعلى.",
 1112: "عندما يغضب يضع طوبات جديدة تحته.",
+1113: "أنهيتَ اللعبة!",
+1114: "ابدأ الجولة {n}",
+1115: "الجولة {n}: طوب جديد وزعماء أقوى",
 };
 
 // ======================================================================
@@ -13112,6 +13176,9 @@ I18N_DATA.fa = {
 1110: "جایی که پرتو فرود می‌آید از قبل علامت می‌خورد: از آنجا دور شو.",
 1111: "وقتی خشمگین شود از بالا گلوله می‌باراند.",
 1112: "وقتی خشمگین شود زیر خودش آجرهای تازه می‌گذارد.",
+1113: "بازی را تمام کردی!",
+1114: "شروع دور {n}",
+1115: "دور {n}: آجرهای تازه، غول‌های قوی‌تر",
 };
 
 // ======================================================================
@@ -13723,6 +13790,9 @@ I18N_DATA.hi = {
 1110: "किरण जहाँ गिरेगी, वहाँ पहले निशान दिखता है: वहाँ से हटो।",
 1111: "गुस्से में ऊपर से गोलियाँ बरसाता है।",
 1112: "गुस्से में अपने नीचे नई ईंटें लगाता है।",
+1113: "तुमने गेम पूरा कर लिया!",
+1114: "चक्कर {n} शुरू करो",
+1115: "चक्कर {n}: नई ईंटें, ज़्यादा ताक़तवर बॉस",
 };
 
 // ======================================================================
@@ -14334,6 +14404,9 @@ I18N_DATA.id = {
 1110: "Tanda muncul di tempat sinar akan jatuh: menjauhlah dari sana.",
 1111: "Saat murka, ia menghujani tembakan dari atas.",
 1112: "Saat murka, ia memasang bata baru di bawahnya.",
+1113: "KAMU MENAMATKAN GAME!",
+1114: "Mulai putaran {n}",
+1115: "Putaran {n}: bata baru, bos lebih kuat",
 };
 
 // ======================================================================
@@ -14945,6 +15018,9 @@ I18N_DATA.vi = {
 1110: "Dấu hiệu cho biết tia sáng sắp giáng xuống đâu: tránh khỏi đó.",
 1111: "Khi nổi điên, nó trút mưa đạn từ trên xuống.",
 1112: "Khi nổi điên, nó dựng thêm gạch mới bên dưới.",
+1113: "BẠN ĐÃ PHÁ ĐẢO!",
+1114: "Vào vòng {n}",
+1115: "Vòng {n}: gạch mới, trùm mạnh hơn",
 };
 
 // ======================================================================
@@ -15556,6 +15632,9 @@ I18N_DATA.zh = {
 1110: "光束落下前会先标出位置：快离开那里。",
 1111: "暴怒后会从上方降下弹雨。",
 1112: "暴怒后会在下方放置新的砖。",
+1113: "全部通关！",
+1114: "进入第 {n} 轮",
+1115: "第 {n} 轮：新的砖块，更强的首领",
 };
 
 // ======================================================================
@@ -16167,6 +16246,9 @@ I18N_DATA.ja = {
 1110: "ビームが落ちる場所には先に印が出ます：そこから離れよう。",
 1111: "激怒すると上から弾の雨を降らせます。",
 1112: "激怒すると下に新しいブロックを置きます。",
+1113: "ゲームクリア！",
+1114: "{n}周目へ",
+1115: "{n}周目：ブロックが変わり、ボスが強くなる",
 };
 
 // ======================================================================
@@ -16778,6 +16860,9 @@ I18N_DATA.ko = {
 1110: "광선이 떨어질 곳이 미리 표시됩니다: 그 자리를 벗어나세요.",
 1111: "격노하면 위에서 탄을 비처럼 쏟아냅니다.",
 1112: "격노하면 아래에 새 벽돌을 놓습니다.",
+1113: "게임 클리어!",
+1114: "{n}회차 시작",
+1115: "{n}회차: 새 벽돌, 더 강한 보스",
 };
 
 // ======================================================================
@@ -17283,6 +17368,9 @@ const SFX = {
   go:        [["square", 990, 0, 0.3, 0.14]],
   attack:    [["sawtooth", 220, 880, 0.18, 0.13], ["n:highpass", 2500, 0, 0.1, 0.1]],
   achieve:   arp("triangle", [784, 988, 1175, 1568], 0.18, 0.13, 0.07),             // başarım açıldı
+  finale:    [...arp("square", [392, 392, 392, 523], 0.17, 0.08, 0.13), ["square", 523, 0, 0.4, 0.08, 0.4], ["square", 659, 0, 0.2, 0.08, 0.76], ["square", 784, 0, 0.2, 0.08, 0.94],
+              ...[131, 262, 523, 659, 784, 1046].map(f => ["triangle", f, 0, 1.8, 0.11, 1.12]), ["n:highpass", 5000, 0, 1.2, 0.07, 1.12]],      // oyun bitti: boru fanfarı
+  firework:  [["n:lowpass", 420, 0, 0.45, 0.12], ["n:highpass", 5200, 0, 0.35, 0.025, 0.14]],
 };
 const sfxLast = {};
 function sfx(name, ...args) {
@@ -17723,6 +17811,7 @@ function clearEffects() {
   if (state.boss) { state.boss.ray = null; state.boss.beamAt = 6; }   // can kaybından sonra ışın hemen gelmesin
   state.curses = {}; state.pendingCurse = null; state.ufo = null;
   paddle.iceV = pad2.iceV = 0; paddle.aimX = pad2.aimX = null;
+  state.slowmo = state.hitstop = 0;    // bölüm sonu kartı hemen geçilince yeni bölüm ağır çekimde ve yakınlaşmış başlamasın
 }
 // Koşunun liderlik tablosu
 const boardKey = () => (run.duo ? "ikili" : run.survival ? "kalma" : run.campaign ? "kampanya" : run.rush ? "boss" : run.from > 1 ? "kontrol" : "klasik");
@@ -17848,7 +17937,7 @@ function startGame(from = 1) {     // from: kontrol noktası
                          diffPaddle: diff.paddleMul ?? 1, diffDrop: diff.dropMul ?? 1, diffCurseGap: diff.curseGap ?? 1, diffScoreMul: diff.scoreMul ?? 1,
                          newRecord: false, recordShown: false, time: 0, shake: 0, callout: null, cursesSurvived: 0, inset: 0, hurt: 0, safeBall: 0 });
   easierMode = "";
-  state.won = false;            // tur, şarkı ya da editör bölümü tamamlandıysa oyun sonu kartı kutlar
+  state.won = state.finale = false;      // won: tur, şarkı ya da editör bölümü tamamlandıysa oyun sonu kartı kutlar
   state.resumeIn = 0;
   shockAt = -1;                 // oyun saati sıfırlandı: eski damga kırılma halkalarını susturmasın
   state.speed = levelSpeed(1);
@@ -18102,6 +18191,7 @@ function playEasier() {
   replayRun();
 }
 function gameOver() {
+  state.finale = false;
   noteShortRun();
   noteCampFail();
   if (run.survival) taskTick("survival", state.time, true);
@@ -18166,12 +18256,13 @@ function sweepField() {
   state.ufo = state.pendingCurse = null;
   state.curses = {};
 }
-function nextLevel(cleared) {      // cleared: bölüm bitirilerek gelindi (kontrol noktası ya da "Devam et" değil)
+function nextLevel(cleared) {      // cleared: bölüm bitirilerek gelindi (kontrol noktası ya da "Devam et" değil); "tur": final kartından
   if (run.campaign) return advanceCampaign();              // KAMPANYA: dünya içi ilerleme
   if (run.rush && !rushNext()) return;                     // BOSS KOŞUSU: son boss da yenildi
   if (run.calm && !calmNext()) return;                     // SAKİN: 30 bölüm de bitti
   if (run.custom) { editorComplete(); return; }   // editör bölümü tek bölümdür
   if (typeof songLevel !== "undefined" && songLevel.active && state.level >= songLevel.run.length) { songComplete(); return; }
+  if (cleared === true && finaleDue()) return finale();
   state.level++;
   if (!run.song && !run.rush && !run.duo) {
     const fresh = !run.practice && FLAGS.includes(state.level) && state.level > career.stats.bestLevel;
@@ -18212,6 +18303,28 @@ function enterLevel() {
   else callout(tr("BÖLÜM {n}", { n: state.level }), T().accent);
 }
 
+// FİNAL: 30 bölümün sonuncusu (Kaos Çekirdeği) yenilince klasik ve iki kişilik koşu kutlamayla durur, ama bitmez: oyun sonu kartından
+// aynı koşuyla sıradaki tura geçilir. Klasik koşu kart açılırken sıradaki turun başından kaydedilir; sekme kapansa da boss yeniden dövüşülmez
+const tourNo = () => Math.ceil(state.level / LEVELS.length);
+const finaleDue = () => state.level % LEVELS.length === 0 && (classicRun() || run.duo);
+function finale() {
+  state.finale = state.won = true;
+  if (classicRun()) {
+    trackBest("bestLevel", state.level + 1);
+    saveRun(state.level + 1);
+    saveCareer();
+  }
+  state.mode = "gameover";
+  state.newRecord = !!recordKey() && state.score > state.startHigh && state.score > 0;
+  spawnConfetti(W / 2, H / 2 - 60, 80);
+  announce(tr("OYUNU BİTİRDİN!") + " " + tr("Skor: {n}", { n: state.score }));
+  sfx("finale");
+}
+function nextTour() {
+  state.finale = state.won = false;
+  nextLevel("tur");
+}
+
 // YARIM KALAN KOŞU: klasik koşu her bölüm başında kaydedilir, menüden o bölümün başından sürer.
 // Kaybedilen can kayda hemen işlenir (sayfayı yenilemek can kazandırmaz); skor bölüm başındaki skordur.
 const classicRun = () => !battle.active && !run.daily && !run.practice && !run.duo && !run.survival && !run.campaign && !run.rush && !run.song && !run.custom &&
@@ -18237,9 +18350,9 @@ let savedRun = null;
 liveLoad("bb_run", () => { savedRun = readRun(); });
 const canResume = () => !!savedRun && savedRun.lives > 0;
 const only = (o, ks) => Object.fromEntries(ks.map(k => [k, o[k]]));
-function saveRun() {
-  if (!classicRun() || state.level <= run.from) return;       // ilk bölümde saklanacak bir şey yok
-  savedRun = { level: state.level, lives: state.lives, state: only(state, SAVED_STATE),
+function saveRun(level = state.level) {
+  if (!classicRun() || level <= run.from) return;       // ilk bölümde saklanacak bir şey yok
+  savedRun = { level, lives: state.lives, state: only(state, SAVED_STATE),
                run: { ...only(run, RUN_FIELDS), ...(!pactBar.hidden && { pactOfferLevel: 0 }) },      // teklif hâlâ açıksa sürdürünce yeniden gelsin
                recordShown: !!state.recordShown, lastChanceUsed: run.lastChanceUsed, pacts: run.pacts.slice(), ghost: ghost.runRec.slice() };
   store.set("bb_run", savedRun);
@@ -18333,6 +18446,7 @@ function action(two) {
     case "gameover":
       if (battle.active && !battle.over) break;              // izleyici: maç bitene kadar bekle
       if (battle.active) closeBattle();
+      if (state.finale && run.duo) { modeSeen = ""; return gameOver(); }      // iki kişilikte kayıt yok: koşu burada biter, skoru yazılır
       toMenu();
   }
 }
@@ -18432,7 +18546,23 @@ function age(list, dt, gravity, keep) {
   for (const p of list) { p.vy += gravity * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.vr) p.rot += p.vr * dt; p.life -= dt; }
   return list.filter(keep);
 }
+// BÜYÜK ZAFER: final, kampanya, Boss Koşusu ve Sakin'in son kartında havai fişekler sürer
+const grandWin = () => state.mode === "gameover" && state.won && !battle.active && !run.custom && !run.song;
+let rockets = [], rocketAt = 0, rocketN = 0;       // { x, y, r, t, color, spin }
+function updateRockets(dt) {
+  if (!grandWin()) { if (rocketN) { rockets = []; rocketAt = rocketN = 0; } return; }
+  for (const q of rockets) q.t += dt;
+  rockets = rockets.filter(q => q.t < 1.4);
+  if ((rocketAt -= dt) > 0) return;
+  rocketAt = calmFx() ? 1.6 : rnd(0.4, 0.9);
+  const side = Math.random() < 0.35, x = side ? pick([rnd(40, 110), W - rnd(40, 110)]) : rnd(90, W - 90), y = side ? rnd(0.2, 0.75) * H : rnd(60, 0.26 * H);
+  const color = pick(["#ffd60a", "#ff5d8f", "#4cc9f0", "#80ffdb", "#c77dff", "#ff9f1c"]);
+  rockets.push({ x, y, r: rnd(70, 125), t: 0, color, spin: rnd(0, TAU) });
+  for (let i = scaled(8); i > 0 && confetti.length <= 120; i--) confetti.push({ x, y, vx: rnd(-150, 150), vy: rnd(-160, 40), size: rnd(2.5, 5), life: rnd(0.9, 1.6), color });
+  if (++rocketN <= 9) sfx("firework");             // sesi ilk saniyelerde: kart açık kalınca kulak yormasın
+}
 function updateEffects(dt) {
+  updateRockets(dt);
   particles = age(particles, dt, 900, p => p.life > 0 && p.y < H + 20);
   confetti = age(confetti, dt, 900, p => p.life > 0 && p.y < H + 20);
   fragments = age(fragments, dt, 1100, f => f.life > 0 && f.y < H + 40);
@@ -20853,7 +20983,7 @@ function drawWind() {
     ctx.lineTo(x - 40 * d, y);
   }
   ctx.stroke();
-  text(d > 0 ? "≫ " + tr("RÜZGAR") + " ≫" : "≪ " + tr("RÜZGAR") + " ≪", W / 2, paddle.y - 130, "bold " + (smallUi ? 26 : 18) + "px monospace", hexToRgba(T().text, 0.5));   // duvarın altında: göz orada
+  text(d > 0 !== camFlip ? "≫ " + tr("RÜZGAR") + " ≫" : "≪ " + tr("RÜZGAR") + " ≪", W / 2, paddle.y - 130, "bold " + (smallUi ? 26 : 18) + "px monospace", hexToRgba(T().text, 0.5));   // duvarın altında: göz orada
 }
 function drawFog() {
   if (!curseOn("sis")) return;
@@ -21867,7 +21997,7 @@ function drawCr7() {
   rrPath(x - 9, y - 50, 18, 18, 4);
   ctx.stroke();
   Object.assign(ctx, { fillStyle: "#ffffff", font: "bold 10px monospace", textAlign: "center" });
-  ctx.fillText("7", x, y - 38);
+  unflip(x, () => ctx.fillText("7", x, y - 38));
   circle(x, y - 58, 7, "#e8b17a");                                              // kafa
   ctx.fillStyle = "#2b2117";                                                    // saç
   ctx.beginPath();
@@ -22567,7 +22697,7 @@ function drawPowerups() {
     ctx.font = fitFont(P.label, "bold " + Math.round(h * 0.61) + "px monospace", (w - 7) * 1.25);      // uzun çeviri önce küçülür, sonra daralır: boyu okunur kalsın
     ctx.textAlign = "center";
     ctx.fillStyle = P.bad || dotColorFor(col) !== HP_DOT.dark ? "#ffffff" : "#16213e";
-    ctx.fillText(P.label, x + w / 2, y + h * 0.72, w - 7);
+    unflip(x + w / 2, () => ctx.fillText(P.label, x + w / 2, y + h * 0.72, w - 7));
   }
 }
 
@@ -22609,10 +22739,9 @@ function outlinedText(s, x, y, font, color, maxW = W - 40) {
   ctx.lineWidth = 4;
   ctx.strokeStyle = textEdge();
   ctx.lineJoin = "round";       // sivri köşeler harflerden diken gibi taşmasın
-  ctx.strokeText(s, x, y);
-  ctx.lineJoin = "miter";
   ctx.fillStyle = ink(color);
-  ctx.fillText(s, x, y);
+  unflip(x, () => { ctx.strokeText(s, x, y); ctx.fillText(s, x, y); });
+  ctx.lineJoin = "miter";
 }
 // Perde tahta renginde: açık temalarda da yazı okunur kalır
 const overlay = alpha => { ctx.fillStyle = hexToRgba(T().board, Math.min(1, alpha + 0.2)); ctx.fillRect(0, 0, W, H); };
@@ -22667,6 +22796,14 @@ function drawMenu(pulse) {
   menuCard = keys ? { x: x - 24, y: y - 20, w: w + 48, h: all + 34 } : { x: -4, y: -4, w: W + 8, h: H + 8 };      // telefonda kenarları tuvalin dışında kalır: çerçeve sahneninki
   drawCard(menuCard.x + menuCard.w / 2, menuCard.y + menuCard.h / 2, menuCard.w, menuCard.h);
   titleText("BRICK BREAKER AI", cx, y + 0.86 * pxHead * s, Math.round(pxHead * s), T().ex, T().accent, w, 14 + 10 * (0.5 + 0.5 * Math.sin(state.time * 3)));      // nabız atan parlama
+  if (career.stats.bestLevel > LEVELS.length) {      // oyunu bitirenin adına taç: başlığın ilk harfine eğik oturur
+    const tw = ctx.measureText("BRICK BREAKER AI").width, z = tw / 16;
+    ctx.save();
+    ctx.translate(cx - tw / 2 + 0.12 * z, y + 0.86 * pxHead * s - 1.32 * z);
+    ctx.rotate(-0.38);
+    text("👑", 0, 0.36 * z, Math.round(1.15 * z) + "px monospace", "#ffd60a");
+    ctx.restore();
+  }
   const tier = tierOf(career.lp), subY = y + rows[0] * s - 0.43 * pxSub * s;
   if (state.high) text("🏆 " + tr("REKOR {n}", { n: fmtNum(state.high) }) + "   " + tier.icon + " " + tr(tier.name), cx, subY, font(pxSub), T().b2, "center", w);
   else text(tr("★ KAOS SÜRÜMÜ ★"), cx, subY, font(pxSub), "#ff5d8f", "center", w);
@@ -22713,22 +22850,61 @@ function drawMenu(pulse) {
   if (keys && !lastInputTouch && !lastInputPad) text(tr("← → / fare: raket • boşluk: fırlat • P/Esc: duraklat • T/R: tema • F: tam ekran"), cx, y + 12, "13px monospace", T().dim, "center", w);
 }
 
+// Telefonda kartların büyütmesi: 1,3; dik ekranda yer bol, kart sahanın enine sığdığı kadar (en çok 1,5) büyür. Çok satırlı kart
+// sahadan taşmasın diye küçülür. w, h: kartın kendi boyu
+const cardK = (w, h) => Math.min((H - 8) / h, smallUi ? Math.max(1.3, Math.min(1.3 + 0.2 * tall, (W - 16) / w, (H - 130) / h)) : 1);
+let cardZoom = 1;                // çizilen kartınki: düğmelerin ekrandaki yeri buna göre
 let pauseQuitBox = null;
 // Kampanya: kaçan yıldızların nasıl alınacağı bölüm sonu kartının altında
 function drawMissedStars(y) {
-  if (run.campaign) campaign.missed.forEach((t, i) => outlinedText("⭐ " + t, W / 2, y + i * 22, smallUi ? "bold 17px monospace" : "bold 14px monospace", "#ffd60a"));
+  if (run.campaign) campaign.missed.forEach((t, i) => outlinedText("⭐ " + t, W / 2, y + i * 22, smallUi ? "bold 17px monospace" : "bold 14px monospace", "#ffd60a", (W - 40) / cardZoom));
 }
 // Klasik, pratik ve editör: bölümün en iyi süresi, bölüm sonu kartının altında
 function drawBestTime(y) {
   if (!lastTime || lastTime.ai) return;
   const { t, best, isNew } = lastTime;
   outlinedText("⏱ " + (isNew ? tr("YENİ EN İYİ SÜRE: {t}", { t: fmtTenths(t) }) + (best ? " (" + fmtTenths(best) + ")" : "") : tr("En iyi süre: {t}", { t: fmtTenths(best) })),
-               W / 2, y, smallUi ? "bold 20px monospace" : "bold 14px monospace", isNew ? "#ffd60a" : T().text);
+               W / 2, y, smallUi ? "bold 20px monospace" : "bold 14px monospace", isNew ? "#ffd60a" : T().text, (W - 40) / cardZoom);
+}
+// Büyük zaferin kartının arkası: dönen ışık huzmeleri, havai fişekler ve (kartın üstünde yer varsa) kupa. top: kartın üst kenarı
+function drawGrandWin(top) {
+  const now = performance.now() / 1000, cx = W / 2, cy = H / 2, R = Math.hypot(W, H) / 2, g = ctx.createRadialGradient(cx, cy, 60, cx, cy, R);
+  g.addColorStop(0, "rgba(255,214,10,0.26)");
+  g.addColorStop(1, "rgba(255,214,10,0)");
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  for (let i = 0; i < 12; i++) {
+    const a = now * (calmFx() ? 0.04 : 0.14) + i * TAU / 12;
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + R * Math.cos(a), cy + R * Math.sin(a));
+    ctx.lineTo(cx + R * Math.cos(a + 0.24), cy + R * Math.sin(a + 0.24));
+  }
+  ctx.fill();
+  for (const q of rockets) {
+    const u = q.t / 1.4, far = q.r * (1 - (1 - u) ** 3), fall = 50 * u * u;
+    ctx.globalAlpha = (1 - u) ** 0.7;
+    for (const [n, k0, color] of [[18, 1, q.color], [10, 0.55, "#ffffff"]]) {       // dış halka renkli, iç halka beyaz
+      ctx.fillStyle = color;
+      for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) {                     // uçta iri, içe doğru küçülen iz
+        const a = q.spin * k0 + i * TAU / n, d = far * k0 * (1 - k * 0.12), z = 5 - 1.3 * k - 1.5 * u;
+        ctx.fillRect(q.x + d * Math.cos(a) - z / 2, q.y + d * Math.sin(a) + fall - z / 2, z, z);
+      }
+    }
+  }
+  ctx.globalAlpha = 1;
+  const room = top - 66, px = Math.min(120, room * 0.72);
+  if (px < 56) return;
+  const pop = Math.max(0.01, easeOutBack(clamp((performance.now() - modeAt - 250) / 450, 0, 1)));
+  ctx.save();
+  ctx.translate(cx, 66 + room / 2 + (calmFx() ? 0 : 4 * Math.sin(now * 2.2)));
+  ctx.scale(pop, pop);
+  text("🏆", 0, px * 0.36, px + "px monospace", "#ffd60a");
+  ctx.restore();
 }
 let endBoxes = [];               // oyun sonu düğmeleri: { x, y, w, h, act }
 // Oyun sonu kartının dibi: "Tekrar oyna" + "Ana menü" (günlük ve çevrim içi maçta yalnız menü). Çağıran kartı k kat büyütmüş olabilir
 function drawEndButtons(y0) {
-  const again = !!replayPlan(), k = smallUi ? 1.3 : 1, w = again ? 200 : 300, h = 46;
+  const fin = state.finale, again = fin || !!replayPlan(), k = cardZoom, w = again ? 200 : 300, h = 46;
   const share = state.score > 0 ? 62 : 0;      // 📤 paylaş: dar, sağda
   const key = (a, b) => (lastInputTouch ? "" : " (" + (lastInputPad ? a : b) + ")");
   const put = (x, w, label, main, act, y = y0) => {
@@ -22741,15 +22917,16 @@ function drawEndButtons(y0) {
   };
   endBoxes = [];
   let x = W / 2 - ((again ? 2 * w + 8 : w) + (share && share + 8)) / 2;
-  if (again) { put(x, w, "🔁 " + (battle.active && battle.online ? tr("Rövanş") : tr("Tekrar oyna")) + key("A", "␣"), true, replayRun); x += w + 8; }
-  put(x, w, "🏠 " + tr("Ana menü") + key("B", "M"), !again, action);
+  if (again) { put(x, w, (fin ? "▶ " + tr("{n}. tura geç", { n: tourNo() + 1 }) : "🔁 " + (battle.active && battle.online ? tr("Rövanş") : tr("Tekrar oyna"))) + key("A", "␣"), true, replayRun); x += w + 8; }
+  put(x, w, (fin && run.duo ? "🏁 " + tr("Oyunu bitir") : "🏠 " + tr("Ana menü")) + key("B", "M"), !again, action);
   if (share) put(x + w + 8, share, "📤" + (lastInputTouch || lastInputPad ? "" : " S"), false, shareScore);
+  if (fin) return;
   if (easierMode && !battle.active) put(W / 2 - 200, 400, "🌱 " + tr("Zor mu geldi? {mode} modu dene", { mode: MODE_NAMES[easierMode] }), false, playEasier, y0 - 54);
   else if (reachedFlag()) put(W / 2 - 200, 400, tr("🚩 {n}. bölümden başla", { n: reachedFlag() }), false, playFlag, y0 - 54);
 }
 // Elenen izleyici: maçın bitmesini beklemeden ayrılabilir
 function drawLeaveButton(y) {
-  const k = smallUi ? 1.3 : 1, asked = leaveAsked();
+  const k = cardZoom, asked = leaveAsked();
   drawPauseChoice(y, asked ? tr("Ayrılmak için yeniden bas") : tr("🚪 Maçtan ayrıl") + (lastInputTouch ? "" : lastInputPad ? " (B)" : " (M)"), asked);
   endBoxes = [{ x: W / 2 - 150 * k, y: H / 2 + (y - H / 2) * k, w: 300 * k, h: 50 * k, act: askLeaveMatch }];
 }
@@ -22835,11 +23012,10 @@ function drawScreens() {
   const pulse = 0.65 + 0.35 * Math.sin(state.time * 4), m = state.mode;
   if (m !== modeSeen) { modeSeen = m; modeAt = performance.now(); }
   const cs = Math.max(0.01, easeOutBack(clamp((performance.now() - modeAt) / 300, 0, 1)));   // kartlar mod değişince büyüyerek belirir
-  const ck = cs * (smallUi && m !== "menu" ? 1.3 : 1);
-  const cardIn = () => { ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(ck, ck); ctx.translate(-W / 2, -H / 2); };
+  const cardIn = k => { cardZoom = k; ctx.save(); zoomAt(cs * k); };
   ctx.textAlign = "center";
   if (m === "menu") {
-    cardIn();
+    cardIn(1);
     overlay(0.2);
     drawMenu(pulse);
     ctx.restore();
@@ -22860,13 +23036,13 @@ function drawScreens() {
     const k = lastInputPad ? "A" : lastInputTouch ? "👆" : run.duo && !run.duoAi ? "W · ↑" : "";
     outlinedText(k ? tr("YAPIŞ: bırakmak için {k}", { k }) : tr("YAPIŞ: bırakmak için tıkla / boşluk"), W / 2, paddle.y - 50, smallUi ? "bold 26px monospace" : "bold 15px monospace", POWERS.Y.color);
   } else if (m === "levelclear" && pxWall.won) {
-    cardIn();
+    cardIn(cardK(540, 270));
     drawPixelWin();
     drawMissedStars(H / 2 + 164);
     drawBestTime(H / 2 + 164);
     ctx.restore();
   } else if (m === "levelclear") {
-    cardIn();
+    cardIn(cardK(440, 170));
     drawCard(W / 2, H / 2, 440, 170);
     titleText(run.rush ? "👹 " + rushCount() : tr("BÖLÜM {n} TAMAM!", { n: levelNo() }), W / 2, H / 2 - 32, 32, T().b1, T().accent, 410);
     text(levelGain("   "), W / 2, H / 2 + 6, "bold 20px monospace", T().b2);
@@ -22883,9 +23059,9 @@ function drawScreens() {
     ctx.restore();
   } else if (m === "paused") {
     overlay(0.35);
-    cardIn();
     // Etkin paktlar düğmelerin altında: 5'e kadar etkisiyle, fazlası ikişerli yalnız adıyla
     const pacts = pactLines(), lh = smallUi && pacts.length > 4 ? 19 : 22, ph = pacts.length ? 10 + pacts.length * lh : 0;
+    cardIn(cardK(ph ? 570 : 380, 230 + 2 * ph));
     drawCard(W / 2, H / 2 + ph / 2, ph ? 570 : 380, 230 + ph);
     pacts.forEach((s, i) => text(s, W / 2, H / 2 + 116 + i * lh, (smallUi ? 17 : 14) + "px monospace", CURSE_COLOR, "center", 540));
     titleText(tr("DURAKLATILDI"), W / 2, H / 2 - 56, 34, T().text, T().accent, 350);
@@ -22894,11 +23070,11 @@ function drawScreens() {
     drawPauseChoice(H / 2 + 36, quitKeepsRun() ? "🏠 " + tr("Ana menü") + key(lastInputPad ? "B" : "M") : "🏁 " + tr("Oyunu bitir") + key(lastInputPad ? "B" : "M"), false);
     ctx.restore();
     // çıkış düğmesinin ekrandaki yeri (kart telefonda büyütülür)
-    const k = smallUi ? 1.3 : 1;
+    const k = cardZoom;
     pauseQuitBox = { x: W / 2 - 150 * k, y: H / 2 + 36 * k, w: 300 * k, h: 50 * k };
   } else if (m === "gameover" && battle.active) {
     overlay(0.45);
-    cardIn();
+    cardIn(smallUi ? 1.3 : 1);
     drawBattleResults();
     ctx.restore();
   } else if (m === "gameover") {
@@ -22924,12 +23100,16 @@ function drawScreens() {
     else if (run.custom && state.won && lastTime && !lastTime.ai) rows.push(["⏱ " + fmtTenths(lastTime.t) + " · " + tr("En iyi süre: {t}", { t: fmtTenths(lastTime.isNew ? lastTime.t : lastTime.best) }), "bold 14px monospace", T().b2, 26]);
     if (run.daily && typeof daily !== "undefined") rows.push([tr("GÜNLÜK · en iyi {best} · seri {n}", { best: fmtNum(daily.best), n: daily.streak }), "bold 15px monospace", T().b2, 34]);
     else if (run.practice) rows.push(run.calm ? ["🌿 " + tr("Sakin"), "bold 15px monospace", CALM_COLOR, 34] : [tr("PRATİK — rekor ve kariyer sayılmadı"), "14px monospace", T().dim, 34]);
-    if (state.lbRank) rows.push([tr("Liderlik tablosu: #{n} ({name})", { n: state.lbRank, name: vsCfg.name }), "bold 15px monospace", T().b2, 34]);
-    const ch = rows.reduce((h2, q) => h2 + q[3], 0) + 62 + 88 + (easierMode || reachedFlag() ? 54 : 0);
+    if (state.finale) rows.push(["🔁 " + tr("{n}. turda tuğlalar değişir, boss'lar güçlenir", { n: tourNo() + 1 }), "bold 15px monospace", T().accent, 34]);
+    else if (state.lbRank) rows.push([tr("Liderlik tablosu: #{n} ({name})", { n: state.lbRank, name: vsCfg.name }), "bold 15px monospace", T().b2, 34]);
+    const ch = rows.reduce((h2, q) => h2 + q[3], 0) + 62 + 88 + (!state.finale && (easierMode || reachedFlag()) ? 54 : 0);
+    const k = cardK(520, ch);
     let ry = H / 2 - ch / 2 + 62;
-    cardIn();
+    if (grandWin()) drawGrandWin(H / 2 - ch / 2 * k);
+    cardIn(k);
     drawCard(W / 2, H / 2, 520, ch);
-    if (state.won && run.auto) titleText(tr("✏️ BÖLÜM TAMAM!"), W / 2, ry, 44, "#ffd60a", T().accent, GW);
+    if (state.finale) titleText(tr("OYUNU BİTİRDİN!"), W / 2, ry, 44, "#ffd60a", "#ff9f1c", GW);
+    else if (state.won && run.auto) titleText(tr("✏️ BÖLÜM TAMAM!"), W / 2, ry, 44, "#ffd60a", T().accent, GW);
     else if (state.won) titleText(LANG === "tr" ? "TEBRİKLER" : tr("Congratulations"), W / 2, ry, 44, "#ffd60a", T().accent, GW);
     else titleText(tr("OYUN BİTTİ"), W / 2, ry, 44, T().ex, "#ff4d6d", GW);
     for (const [t, font, color, gap, blink] of rows) {
@@ -22951,7 +23131,7 @@ function drawCallout() {
   ctx.font = fitFont(c.text, "bold 44px monospace", (W - 60) / 1.2);   // en büyük ölçekte bile ekrana sığar
   const tw = ctx.measureText(c.text).width, k = c.at ? 0.72 : 1, side = (tw / 2 + 16) * 1.2 * k + 6;
   if (c.at) ctx.translate(clamp(curseOn("ayna") ? W - c.at.x : c.at.x, side, W - side), c.at.y);
-  else ctx.translate(W / 2, state.mode === "levelclear" ? H / 2 - 150 : H / 2 - 80);   // bölüm sonu kartının üstünde kalsın
+  else ctx.translate(W / 2, state.mode === "levelclear" ? H / 2 - Math.max(150, 85 * cardK(440, 170) + 46) : H / 2 - 80);   // bölüm sonu kartının üstünde kalsın
   ctx.scale(s * k, s * k);
   ctx.rotate(Math.sin(age * 20) * 0.03);
   ctx.textAlign = "center";
@@ -22985,7 +23165,8 @@ function draw() {
     ctx.scale(1 + 0.05 * Math.sin(t * 0.9), 1 + 0.05 * Math.sin(t * 0.9));
     ctx.translate(-W / 2 + Math.sin(t * 0.7) * 20, -H / 2);
   }
-  if (curseOn("ayna")) { ctx.translate(W, 0); ctx.scale(-1, 1); }
+  camFlip = !!curseOn("ayna");
+  if (camFlip) { ctx.translate(W, 0); ctx.scale(-1, 1); }
   const feverHue = (state.time * (calmFx() ? 30 : 300)) % 360;   // parlama azaltılınca renkler yavaş döner
   if (isFever()) { ctx.fillStyle = `hsla(${feverHue},90%,55%,0.10)`; ctx.fillRect(0, 0, W, H); }   // ÇILGIN MOD tonu
 
@@ -23015,7 +23196,7 @@ function draw() {
     ctx.globalAlpha = clamp(f.life / 0.8, 0, 1);
     ctx.save();
     ctx.translate(f.x, f.y);
-    ctx.scale(sc, sc);
+    ctx.scale(camFlip ? -sc : sc, sc);
     ctx.strokeText(f.text, 0, 0);
     ctx.fillStyle = f.color.length === 7 ? ink(f.color) : f.color;
     ctx.fillText(f.text, 0, 0);
@@ -23026,6 +23207,7 @@ function draw() {
   drawWind(); drawFog();
   const camM = ctx.getTransform();
   ctx.restore();                // kamera alanı sonu
+  camFlip = false;
   drawDarkness(camM); drawMusicFlash(); drawBlackout();
   if (state.hurt > 0) {           // cila: can kaybında kenarlarda sönen kırmızı vinyet
     const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.38, W / 2, H / 2, H * 0.82);
@@ -23959,7 +24141,7 @@ function replayPlan() {
 }
 // Skoru paylaş: telefonda paylaşım menüsü açılır, bilgisayarda metin panoya kopyalanır
 function shareParts() {
-  const lvl = tr("Bölüm {n}", { n: state.level }), mode = battle.active ? "⚔ #" + battle.myPlace + "/" + battle.results.length
+  const lvl = (state.finale ? "🏆 " : "") + tr("Bölüm {n}", { n: state.level }), mode = battle.active ? "⚔ #" + battle.myPlace + "/" + battle.results.length
     : run.daily ? tr("☀️ GÜNLÜK MEYDAN OKUMA") + " " + new Date(daily.date + "T12:00").toLocaleDateString(LOCALE) + " · " + lvl
     : weekly.active ? tr("🗓 HAFTALIK TOHUM") + " · " + lvl
     : run.song ? "🎵 " + songLevel.name
@@ -23995,6 +24177,7 @@ function shareScore() {
   else copy();
 }
 function replayRun() {
+  if (state.finale) { nextTour(); return true; }
   const plan = replayPlan();
   if (!plan) return false;
   if (battle.active) closeBattle();
