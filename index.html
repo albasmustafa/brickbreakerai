@@ -851,12 +851,13 @@ function lgrad(x0, y0, x1, y1, stops, g = ctx) {
 }
 // Yazı en çok maxW genişliğe sığar: çevirilerde uzun metin taşmaz, yazı boyutu küçülür
 // Telefonda tuval 370 px'e iner: yazılar okunmaz olmasın diye skor alanı ve kartlar büyütülür
-let smallUi = false, fieldK = 1;     // fieldK: düşen kapsül ve küplerin büyütmesi (1.8: dik telefon, 1: 680 pikselden geniş tuval)
+let smallUi = false, fieldK = 1, hudK = 1;     // fieldK: düşen kapsül ve küplerin büyütmesi (1.8: dik telefon, 1: 680 pikselden geniş tuval)
 const coarse = window.matchMedia ? matchMedia("(pointer: coarse)") : { matches: false };
 const measureUi = () => {
   const w = canvas.clientWidth;
   smallUi = w > 0 && w < (coarse.matches ? 600 : 520);         // büyük telefon yan tutulunca tuval 563 px
   fieldK = w > 0 ? clamp(680 / w, 1, 1.8) : 1;
+  hudK = w > 0 ? clamp(1.12 * W / w, 1, 2.45) : 1;             // skor alanındaki 10 birimlik yazılar telefonda da 11 piksel görünsün
 };
 window.addEventListener("resize", measureUi);
 if (window.ResizeObserver) new ResizeObserver(measureUi).observe(canvas);
@@ -17226,8 +17227,12 @@ function addShock(x, y, color) {
 
 function addFloater(x, y, text, color) {
   if (floaters.length > 30) floaters.shift();
+  const half = text.length * 4.3 * floatK();          // kenardaki raketin yazısı ekrandan taşmasın, aynı anda çıkan ikisi üst üste binmesin
+  x = half < W / 2 ? clamp(x, half, W - half) : W / 2;
+  if (text[0] !== "+" && text[0] !== "-") while (floaters.some(f => f.life > 0.6 && f.text !== text && !/^[+-]\d/.test(f.text) && Math.abs(f.y - y) < 15 * floatK() && Math.abs(f.x - x) < half + f.text.length * 4.3 * floatK())) y -= 17 * floatK();
   floaters.push({ x, y, text, color, life: 0.8 });
 }
+const floatK = () => Math.max(smallUi ? 1.4 : 1, hudK * 0.72);
 // Konfeti: tema renkleriyle yukarı fışkıran kutlama yağmuru (bölüm sonu, yeni rekor)
 function spawnConfetti(x, y, count) {
   const cols = [T().b1, T().b2, T().b3, T().accent, "#ffd166", "#ffffff"];
@@ -19249,6 +19254,7 @@ function pxPaintCell(i) {
 const star5 = (x, y, R) => path(Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? R * 0.45 : R; return [x + Math.cos(a) * r, y + Math.sin(a) * r]; }), true);
 function drawCube(x, y, q, rot, sc) {
   const K = CUBE_KINDS[q.kind], col = cubeColor(q), h = CUBE / 2;
+  const label = c => text(cubeLabel(q), 0, smallUi ? 4.3 : 3.5, smallUi ? "bold 12px monospace" : "bold 9px monospace", c, "center", CUBE - 0.5);
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(rot);
@@ -19260,7 +19266,7 @@ function drawCube(x, y, q, rot, sc) {
     circle(0, 0, h + 1, shade(col, -0.45));
     circle(0, 0, h - 0.5, col);
     fillRR(-h + 3, -h + 2, CUBE - 6, 4, 2, "rgba(255,255,255,0.45)");
-    text(cubeLabel(q), 0, 3.5, "bold 9px monospace", dotColorFor(col));
+    label(dotColorFor(col));
   } else if (K.shape === "star") {                       // yıldız kapsülü
     star5(0, 1.5, h + 3);
     ctx.fillStyle = col;
@@ -19284,7 +19290,7 @@ function drawCube(x, y, q, rot, sc) {
     ctx.strokeStyle = shade(col, -0.45);
     ctx.lineWidth = 1;
     ctx.strokeRect(-h + 0.5, -h + 0.5, CUBE - 1, CUBE - 1);
-    text(cubeLabel(q), 0, 3.5, "bold 9px monospace", "#2b1a00");
+    label("#2b1a00");
   }
   ctx.restore();
 }
@@ -19395,7 +19401,6 @@ function drawPixelWall() {
     ctx.fillStyle = `rgba(76,201,240,${0.05 + 0.03 * Math.sin(state.time * 5)})`;
     ctx.fillRect(0, 0, W, H);
   }
-  if (balls.length > 1 && !run.duo) text("● " + tr("{n} TOP", { n: balls.length }), 20, pactNames() ? H - (smallUi ? 42 : 30) : H - 12, smallUi ? "bold 18px monospace" : "bold 12px monospace", balls.length >= STORM_AT ? "#4cc9f0" : T().dim, "left");
 }
 function drawPixelWin() {
   const t = (performance.now() - pxWall.wonAt) / 1000;
@@ -20608,7 +20613,7 @@ function drawPaddle() {
   }
   ctx.globalAlpha = 1;
   ctx.restore();                // raket eğim/squash dönüşümü sonu
-  if (fxOn("reverse")) text("⇄ " + tr("TERS") + " ⇄", x + w / 2, y + h + 14, "bold 12px monospace", "#ff4d6d");   // yazı eğilmez
+  if (fxOn("reverse")) outlinedText("⇄ " + tr("TERS") + " ⇄", x + w / 2, y - 14, "bold " + Math.round(13 * hudK) + "px monospace", "#ff4d6d");   // yazı eğilmez; alttaki şeride binmesin
   if (state.shield > 0 && !onTwo) {       // kalkan çizgisi
     ctx.globalAlpha = 0.6 + 0.3 * Math.sin(state.time * 8);
     ctx.fillStyle = "#64dfdf";
@@ -20887,26 +20892,36 @@ function drawHudParts() {
   uiScaled(8, 6, drawHudLeft);
   uiScaled(W / 2, 6, drawHudCenter);
   uiScaled(W - 6, 6, drawHudLives);
-  const low = uiK() + 0.6 * tall;       // uzun sahada yer var: efekt hapları ve raketin altındaki görev yazısı büyür
-  if (smallUi) uiScaled(8, 6, () => drawHudPills(20, 41 - 5 * tall, low), low);
-  const half = tall && !run.duo && !run.auto ? 210 : (W / 2 - 36) / low;       // solda yazı varsa ikisi yarı yarıya sığar
-  uiScaled(run.duo ? W / 2 : W - 12, H - 8, () => drawHudChallenge(half), low);
-  uiScaled(12, H - 8, () => drawHudAuto(half), low);
-  drawHudDuo();
+  if (smallUi) drawHudPills(26, 58 + 10 * tall);
+  drawHudBelow();
   drawPauseButton();
-  if (run.campaign && state.mode === "playing" && starTime()) {       // süreli yıldız: kalan süre
-    const left = Math.ceil(starTime() - stageTime());
-    if (left > 0) text("⭐ " + fmtTime(left), W - 20, H - 34 - 14 * tall, smallUi ? "bold 20px monospace" : "bold 13px monospace", left <= 10 ? "#ff4d6d" : "#ffd60a", "right");
-  }
-  const pn = pactNames();
-  // Çok paktta adlar sağdaki görev yazısına taşar: yalnız simgeleri kalır (etkileri duraklatma kartında yazar)
-  ctx.font = "bold 10px monospace";
-  const icons = smallUi || (pn && ctx.measureText(pn).width > W / 2 - 60);
-  if (pn) text("📜 " + (icons ? pn.replace(/[^\p{Extended_Pictographic}]+/gu, " ") : pn), 20, H - 14, smallUi ? "bold 18px monospace" : icons ? "bold 13px monospace" : "bold 10px monospace", T().dim, "left", smallUi ? 160 : W / 2 - 30);
   drawBattleHUD();
 }
+// Raketin altındaki şerit: solda kim oynuyor, süreli yıldız, top sayısı ve paktlar; kalan yer görevin. Yazılar üst üste binmez
+function drawHudBelow() {
+  const px = Math.round(10 * hudK), font = "bold " + px + "px monospace", y = Math.round((H - 5 + paddle.y + paddle.h) / 2 + px * 0.36);     // en altta kalkan çizgisi var
+  let x = 20, end = W - 20;
+  const put = (s, color, maxW) => { text(s, x, y, font, color, "left", maxW); x += ctx.measureText(s).width + px; };
+  if (state.mode !== "gameover") {
+    if (run.duo) {               // iki kişilikte: kim kaç puan kazandırdı, raketinin renginde
+      const own = duoCrown(1);
+      put((run.duoAi ? "🤖 " : "") + duoCrown(0) + (balls.length > 1 && !smallUi ? " · ● " + balls.length : ""), pad2Color(), W / 2 - 130);
+      text(own, end, y, font, pxSkin() ? pxSkin().pad : T().pad, "right", W / 2 - 130);
+      end -= ctx.measureText(own).width + px;
+    } else if (run.auto) put("🤖 " + tr("Yapay zekâ oynuyor") + " · " + tr("devral: {k}", { k: lastInputTouch ? "👆" : lastInputPad ? "A" : "🖱️" }), T().accent, smallUi ? W - 190 : W / 2 - 36);
+    const left = run.campaign && state.mode === "playing" && starTime() ? Math.ceil(starTime() - stageTime()) : 0;
+    if (left > 0) put("⭐ " + fmtTime(left), left <= 10 ? "#ff4d6d" : "#ffd60a");
+  }
+  if (pxWall.active && balls.length > 1 && !run.duo) put("● " + tr("{n} TOP", { n: balls.length }), balls.length >= STORM_AT ? "#4cc9f0" : T().dim, W / 2 - 60);
+  const pn = pactNames();
+  if (pn) {                      // sığmayan adların yalnız simgeleri kalır (etkileri duraklatma kartında yazar)
+    ctx.font = font;
+    put("📜 " + (smallUi || ctx.measureText(pn).width > W / 2 - 60 - x ? pn.replace(/[^\p{Extended_Pictographic}]+/gu, " ").trim() : pn), T().dim, W / 2 - 60);
+  }
+  if (!run.auto || !smallUi) drawHudChallenge(run.duo ? (x + end) / 2 : end, y, font, end - x);
+}
 function drawHudLeft() {
-  text(tr("SKOR"), 20, 16, "bold 10px monospace", T().dim, "left", 130);
+  text(tr("SKOR"), 20, smallUi ? 17 : 16, smallUi ? "bold 14px monospace" : "bold 10px monospace", T().dim, "left", 130);
   const scoreTxt = fmtNum(Math.round(hudScore));
   text(scoreTxt, 20, 38, "bold 22px monospace", T().text, "left");
   const scoreW = ctx.measureText(scoreTxt).width;
@@ -20929,24 +20944,29 @@ function drawHudLeft() {
     text(txt, -pw / 2 + 9, 5, ctx.font, ccol, "left");
     ctx.restore();
   }
-  if (!smallUi) drawHudPills(colX, 41, 1);
+  if (!smallUi) drawHudPills(colX, 41);
 }
-function drawHudPills(x0, ey, k) {      // efekt hapları (sığmazsa alt satıra)
-  let ex = x0;
-  ctx.font = "bold 10px monospace";
+function drawHudPills(x, y) {           // efekt hapları (sığmazsa alt satıra)
+  const end = (W - (battle.active ? (smallUi ? 190 : 160) : 20) - x) / hudK;
+  let ex = 0, ey = 0;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(hudK, hudK);
   for (const e of activeEffects()) {
+    ctx.font = "bold 10px monospace";
     const pw = ctx.measureText(e.text).width + 14;
-    if (ex + pw > (battle.active ? W - 160 : W - 20) / k) { ex = x0; ey += 19; }
+    if (ex && ex + pw > end) { ex = 0; ey += 19; }
     drawPill(ex, ey, pw, 16, e.color, e.frac);
     text(e.text, ex + 7, ey + 11, "bold 10px monospace", e.color, "left");
     ex += pw + 6;
   }
+  ctx.restore();
 }
 function drawHudCenter() {
   const bo = state.boss;        // orta: boss can çubuğu ya da bölüm rozeti
   if (bo && !bo.dead) {
     const bx = W / 2 + 40;
-    text("☠ " + (run.rush ? state.level + "/" + RUSH.length + " " : "") + tr(bo.name), bx, 20, "bold 13px monospace", "#ff4d6d", "center", 300);
+    text("☠ " + (run.rush ? state.level + "/" + RUSH.length + " " : "") + tr(bo.name), bx, 20, smallUi ? "bold 16px monospace" : "bold 13px monospace", "#ff4d6d", "center", smallUi ? 202 : 300);
     fillRR(bx - 95, 27, 190, 10, 5, "rgba(0,0,0,0.5)");
     fillRR(bx - 95, 27, 190 * clamp(bo.hp / bo.maxHp, 0, 1), 10, 5, lgrad(bx - 95, 0, bx + 95, 0, bo.enraged ? ["#ff4d6d", "#c9184a"] : ["#ffd166", "#f48c06"]));
     ctx.strokeStyle = "rgba(255,255,255,0.35)";
@@ -20955,8 +20975,8 @@ function drawHudCenter() {
     ctx.stroke();
   } else {
     const txt = run.rush ? "👹 " + rushCount() : tr("BÖLÜM {n}", { n: state.level }) + (lifeLevel() && state.lives < MAX_LIVES ? " ♥" : "");   // ♥: bitirince can verir
-    ctx.font = fitFont(txt, "bold 14px monospace", 220);
-    const tw = ctx.measureText(txt).width + 26;
+    ctx.font = fitFont(txt, smallUi ? "bold 16px monospace" : "bold 14px monospace", smallUi ? 170 : 220);
+    const tw = ctx.measureText(txt).width + (smallUi ? 22 : 26);
     fillRR(W / 2 - tw / 2, 12, tw, 26, 13, hexToRgba(T().board, 0.85));
     ctx.strokeStyle = T().accent;
     ctx.lineWidth = 1.5;
@@ -20991,18 +21011,8 @@ function drawHudLives() {
     circle(hx - s * 0.22, 15 + s * 0.28, s * 0.09, "rgba(255,255,255,0.6)");
   }
 }
-function drawHudAuto(maxW) {       // yapay zekâ oynarken sol altta: kim oynuyor, nasıl devralınır
-  if (!run.auto || state.mode === "gameover") return;
-  text("🤖 " + tr("Yapay zekâ oynuyor") + " · " + tr("devral: {k}", { k: lastInputTouch ? "👆" : lastInputPad ? "A" : "🖱️" }), 20, H - 14, "bold 10px monospace", T().accent, "left", maxW);
-}
 const duoCrown = i => (run.duoPts[i] > run.duoPts[1 - i] ? "👑 " : "") + fmtNum(run.duoPts[i]);
-function drawHudDuo() {        // iki kişilikte altta: kim kaç puan kazandırdı, raketinin renginde
-  if (!run.duo || state.mode === "gameover") return;
-  const font = smallUi ? "bold 20px monospace" : "bold 14px monospace";
-  text((run.duoAi ? "🤖 " : "") + duoCrown(0) + (balls.length > 1 ? " · ● " + balls.length : ""), 20, H - 12, font, pad2Color(), "left", W / 2 - 130);
-  text(duoCrown(1), W - 20, H - 12, font, pxSkin() ? pxSkin().pad : T().pad, "right", W / 2 - 130);
-}
-function drawHudChallenge(maxW) {
+function drawHudChallenge(x, y, font, maxW) {      // iki kişilikte raketlerin arasında ortalı
   const dc = director.challenge;
   if (!dc) return;
   const [v, target] = directorProgress(dc);
@@ -21010,7 +21020,7 @@ function drawHudChallenge(maxW) {
   const label = dc.done ? tr("🎬 TAMAM! +{n}", { n: dc.reward })
     : (missed ? "✗ " : "🎬 ") + dc.text + (target && !missed ? " (" + v + "/" + target + (dc.limit ? " ⏱ " + left : "") + ")" : "");
   ctx.globalAlpha = missed ? 0.55 : 1;
-  text(label, run.duo ? W / 2 : W - 20, H - 14, "bold 10px monospace", dc.done ? T().b2 : T().dim, run.duo ? "center" : "right", maxW);   // iki kişilikte raketlerin arasında
+  text(label, x, y, font, dc.done ? T().b2 : T().dim, run.duo ? "center" : "right", maxW);
   ctx.globalAlpha = 1;
 }
 function drawPowerups() {
@@ -21241,18 +21251,23 @@ function drawBrickIntro() {
     if (b) fresh.push([b, c]);
   }
   if (!fresh.length) return;
-  const px = smallUi ? 23 : 13, rowH = smallUi ? 64 : 24, bw = smallUi ? 60 : 34, maxT = W - 60 - bw - 34;
+  const px = smallUi ? Math.round(10.2 * hudK) : 13, step = px * 1.2, bw = smallUi ? 60 : 34, maxT = W - 60 - bw - 34;
   const fit = t => { const font = fitFont(t, "bold " + px + "px monospace", maxT); ctx.font = font; return [t, font, ctx.measureText(t).width]; };
-  const rows = fresh.map(([b, c]) => [b, smallUi ? [fit(c.name), fit(c.desc)] : [fit(c.name + ": " + c.desc)]]);   // telefonda ad ve açıklama ayrı satırda
-  const w = Math.max(...rows.flatMap(q => q[1].map(l => l[2]))) + bw + 34, h = rows.length * rowH + 12, x = W / 2 - w / 2, y = paddle.y - (smallUi ? 132 : 110) - h;
+  const halves = t => {         // uzun açıklama küçülmesin: ortasına en yakın boşluktan ikiye bölünür
+    ctx.font = "bold " + px + "px monospace";
+    const cut = [...t.matchAll(/ /g)].map(m => m.index).sort((a, b) => Math.abs(a - t.length / 2) - Math.abs(b - t.length / 2))[0];
+    return cut && ctx.measureText(t).width > maxT ? [t.slice(0, cut), t.slice(cut + 1)] : [t];
+  };
+  const rows = fresh.map(([b, c]) => [b, smallUi ? [c.name, ...halves(c.desc)].map(fit) : [fit(c.name + ": " + c.desc)]]);   // telefonda ad ve açıklama ayrı satırda
+  const high = rows.map(q => q[1].length * step + 8), w = Math.max(...rows.flatMap(q => q[1].map(l => l[2]))) + bw + 34, h = high.reduce((a, b) => a + b, 12), x = W / 2 - w / 2, y = paddle.y - (smallUi ? 132 : 110) - h;
   fillRR(x, y, w, h, 10, hexToRgba(T().board, 0.88));
   ctx.strokeStyle = hexToRgba(T().accent, 0.6);
   ctx.lineWidth = 1;
   ctx.stroke();
   rows.forEach(([b, lines], i) => {
-    const cy = y + 6 + (i + 0.5) * rowH;
+    const cy = y + 6 + high.slice(0, i).reduce((a, b) => a + b, high[i] / 2);
     blitBrick(brickSprite(brickColor(b), brickKind(b)), x + 12, cy - BRICK.h * bw / BRICK.w / 2, bw / BRICK.w);
-    lines.forEach(([t, font], l) => text(t, x + 22 + bw, cy + px * 0.35 + (l - (lines.length - 1) / 2) * 28, font, lines.length > 1 && !l ? T().b2 : T().text, "left", maxT));
+    lines.forEach(([t, font], l) => text(t, x + 22 + bw, cy + px * 0.35 + (l - (lines.length - 1) / 2) * step, font, lines.length > 1 && !l ? T().b2 : T().text, "left", maxT));
   });
   ctx.textAlign = "center";
 }
@@ -21438,11 +21453,11 @@ function draw() {
   ctx.strokeStyle = textEdge();
   ctx.lineJoin = "round";
   for (const f of floaters) {
-    const age = 0.8 - f.life, sc = age < 0.1 ? 0.6 + age * 6 : 1.2 - Math.min(0.2, (age - 0.1) * 2);
+    const age = 0.8 - f.life, sc = (age < 0.1 ? 0.6 + age * 6 : 1.2 - Math.min(0.2, (age - 0.1) * 2)) * floatK();
     ctx.globalAlpha = clamp(f.life / 0.8, 0, 1);
     ctx.save();
     ctx.translate(f.x, f.y);
-    ctx.scale(sc * (smallUi ? 1.4 : 1), sc * (smallUi ? 1.4 : 1));
+    ctx.scale(sc, sc);
     ctx.strokeText(f.text, 0, 0);
     ctx.fillStyle = f.color.length === 7 ? ink(f.color) : f.color;
     ctx.fillText(f.text, 0, 0);
