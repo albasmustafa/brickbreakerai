@@ -309,7 +309,7 @@ html[dir=rtl] .panel .shop-card button:disabled { background: linear-gradient(to
 .help-card strong { display: block; margin-bottom: 5px; font-size: 14px; color: var(--accent-text); }
 .help-card p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--uitext); }
 .codex-count { font-size: 10px; color: #c77dff; color: color-mix(in srgb, #c77dff, var(--uitext) var(--inkmix, 0%)); }
-.codex-desc { font-size: 10px; color: var(--uidim); line-height: 1.35; }
+.codex-desc { font-size: 10px; color: var(--uidim); line-height: 1.35; white-space: pre-line; }
 
 /* Meydan okuma: günlük kart + bölüm ızgarası */
 #level-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; }
@@ -1185,7 +1185,7 @@ const I18N_KEYS = [
 "ZIRHLANMA", // 182
 "UFO BASKINI", // 183
 "{x} BİTTİ", // 184
-"UFO DÜŞTÜ! +750", // 185
+"UFO DÜŞTÜ! +{n}", // 185
 "Boss'u {n} sn içinde yen", // 186
 "{n} tuğla kır", // 187
 "Bu bölümü can kaybetmeden bitir", // 188
@@ -1482,7 +1482,7 @@ const I18N_KEYS = [
 "FİNAL ZİNCİRİ!", // 479
 "Congratulations", // 480
 "You win!", // 481
-"+3000 · en çok {n} top", // 482
+"en çok {n} top", // 482
 "Kapat (Esc)", // 483
 "Tüm oyun sesleri (arka plan medyası ayrı sürgüyle)", // 484
 "🔇 Sesler kapalı", // 485
@@ -2108,6 +2108,11 @@ const I18N_KEYS = [
 "Hayatta Kalma'da {n} sn dayan", // 1105
 "⏳ Yeni görevlere {t} kaldı", // 1106
 "Her gün üç yeni görev gelir, biten görev altın verir. Sakin modda da sayılır.", // 1107
+"Mermilerinden kaç: değerse raket sersemler.", // 1108
+"Kalkan açınca altına diktiği tuğlaları kır: kalkan düşer.", // 1109
+"Işının ineceği yer önce işaretlenir: oradan kaç.", // 1110
+"Öfkelenince tepeden mermi yağdırır.", // 1111
+"Öfkelenince altına yeni tuğlalar diker.", // 1112
 ];
 const I18N_DATA = {};
 
@@ -2156,7 +2161,7 @@ I18N_DATA.en = {
 166: "PULSE", 167: "ICY PADDLE", 168: "ICE", 169: "SPLIT PADDLE", 170: "SPLIT", 171: "FAKE BALLS", 172: "FAKE",
 173: "METEOR SHOWER", 174: "METEOR", 175: "CLOSING WALLS", 176: "WALLS", 177: "ROAMING BARRIERS", 178: "BARRIER",
 179: "CEILING COLLAPSE", 180: "BRICKS DESCENDING!", 181: "RESURRECTION", 182: "ARMOR UP", 183: "UFO RAID", 184: "{x} OVER",
-185: "UFO DOWN! +750", 186: "Defeat the boss within {n} s", 187: "Break {n} bricks", 188: "Finish this level without losing a life",
+185: "UFO DOWN! +{n}", 186: "Defeat the boss within {n} s", 187: "Break {n} bricks", 188: "Finish this level without losing a life",
 189: "Reach an 8 combo once", 190: "Break 2 gold bricks", 191: "Survive a curse", 192: "{x} — DONE", 193: "🎬 {x} DONE! +{n}",
 194: "{x} — missed", 195: "🎬 DIRECTOR: CATCH YOUR BREATH", 196: "A breather in a tough moment", 197: "🎬 SHOWTIME", 198: "Stage lights",
 199: "🏆 New personal best!", 200: "old record {n}", 201: "LEVEL {n}", 202: "🌀 TUNNEL STORM",
@@ -2211,7 +2216,7 @@ I18N_DATA.en = {
 460: "Valley", 461: "Shadow", 462: "Coral", 463: "Star", 464: "Smoke", 465: "City", 466: "Island", 467: "Glacier", 468: "Swamp",
 469: "Planet", 470: "Labyrinth", 471: "Temple", 472: "Canyon", 473: "Volcano",
 474: "CHAIN REACTION!", 475: "TUNNEL!", 476: "{n} BALLS", 477: "🌪 BALL STORM!", 478: "300 BALLS: MAXIMUM!", 479: "FINAL CHAIN!",
-480: "Congratulations", 481: "You win!", 482: "+3000 · up to {n} balls", 483: "Close (Esc)",
+480: "Congratulations", 481: "You win!", 482: "up to {n} balls", 483: "Close (Esc)",
 484: "All game sounds (background media has its own slider)", 485: "🔇 Sound off", 486: "🔊 Sound on", 487: "Next theme (T)",
 488: "🎲 Theme", 489: "Endless random theme (R)", 490: "🖌️ Theme studio", 491: "Browse, edit, save and share themes",
 492: "⚙️ Settings", 493: "Sound, difficulty, curses, appearance, music", 494: "Fullscreen (F)", 495: "Language",
@@ -2715,6 +2720,11 @@ I18N_DATA.en = {
 1105: "Last {n} s in Survival",
 1106: "⏳ New missions in {t}",
 1107: "Three new missions every day; each one you finish pays coins. Calm mode counts too.",
+1108: "Dodge its shots: a hit stuns the paddle.",
+1109: "Shield up? Break the bricks it plants below to drop it.",
+1110: "A mark shows where its beam will strike: get away from it.",
+1111: "When enraged, it rains shots from above.",
+1112: "When enraged, it plants new bricks below.",
 };
 
 // ======================================================================
@@ -2762,7 +2772,7 @@ I18N_DATA.de = {
 166: "PULS", 167: "EIS-SCHLÄGER", 168: "EIS", 169: "GESPALTENER SCHLÄGER", 170: "SPALT", 171: "FALSCHE BÄLLE", 172: "FALSCH",
 173: "METEORREGEN", 174: "METEOR", 175: "ENGE WÄNDE", 176: "WÄNDE", 177: "WANDERNDE BARRIEREN", 178: "BARRIERE",
 179: "DECKE STÜRZT EIN", 180: "STEINE SINKEN!", 181: "AUFERSTEHUNG", 182: "PANZERUNG", 183: "UFO-ANGRIFF", 184: "{x} VORBEI",
-185: "UFO ABGESCHOSSEN! +750", 186: "Besiege den Boss in {n} s", 187: "Zerstöre {n} Steine", 188: "Schaffe dieses Level ohne Lebensverlust",
+185: "UFO ABGESCHOSSEN! +{n}", 186: "Besiege den Boss in {n} s", 187: "Zerstöre {n} Steine", 188: "Schaffe dieses Level ohne Lebensverlust",
 189: "Schaffe einmal eine 8er-Combo", 190: "Zerstöre 2 Goldsteine", 191: "Überstehe einen Fluch", 192: "{x} — GESCHAFFT", 193: "🎬 {x} GESCHAFFT! +{n}",
 194: "{x} — verpasst", 195: "🎬 REGIE: DURCHATMEN", 196: "Eine Atempause im harten Moment", 197: "🎬 SHOWTIME", 198: "Bühnenlicht",
 199: "🏆 Neuer Rekord!", 200: "alter Rekord {n}", 201: "LEVEL {n}", 202: "🌀 TUNNELSTURM",
@@ -2817,7 +2827,7 @@ I18N_DATA.de = {
 460: "Tal", 461: "Schatten", 462: "Koralle", 463: "Stern", 464: "Rauch", 465: "Stadt", 466: "Insel", 467: "Gletscher", 468: "Sumpf",
 469: "Planet", 470: "Labyrinth", 471: "Tempel", 472: "Canyon", 473: "Vulkan",
 474: "KETTENREAKTION!", 475: "TUNNEL!", 476: "{n} BÄLLE", 477: "🌪 BALLSTURM!", 478: "300 BÄLLE: MAXIMUM!", 479: "FINALE KETTE!",
-480: "Glückwunsch", 481: "Du hast gewonnen!", 482: "+3000 · bis zu {n} Bälle", 483: "Schließen (Esc)",
+480: "Glückwunsch", 481: "Du hast gewonnen!", 482: "bis zu {n} Bälle", 483: "Schließen (Esc)",
 484: "Alle Spielgeräusche (Hintergrundmedien haben einen eigenen Regler)", 485: "🔇 Ton aus", 486: "🔊 Ton an", 487: "Nächstes Thema (T)",
 488: "🎲 Thema", 489: "Endloses Zufallsthema (R)", 490: "🖌️ Themenstudio", 491: "Themen durchsehen, bearbeiten, speichern, teilen",
 492: "⚙️ Einstellungen", 493: "Ton, Schwierigkeit, Flüche, Aussehen, Musik", 494: "Vollbild (F)", 495: "Sprache",
@@ -3321,6 +3331,11 @@ I18N_DATA.de = {
 1105: "Halte {n} s in Überleben durch",
 1106: "⏳ Neue Aufgaben in {t}",
 1107: "Jeden Tag drei neue Aufgaben; jede erledigte bringt Münzen. Der Modus Ruhig zählt auch.",
+1108: "Weiche seinen Schüssen aus: Ein Treffer betäubt den Schläger.",
+1109: "Schild aktiv? Zerstöre die neuen Steine darunter, dann fällt er.",
+1110: "Eine Markierung zeigt, wo sein Strahl einschlägt: Weg von dort!",
+1111: "Wird er wütend, regnet es Schüsse von oben.",
+1112: "Wird er wütend, setzt er neue Steine unter sich.",
 };
 
 // ======================================================================
@@ -3368,7 +3383,7 @@ I18N_DATA.fr = {
 166: "PULSATION", 167: "RAQUETTE GLACÉE", 168: "GLACE", 169: "RAQUETTE FENDUE", 170: "FENTE", 171: "FAUSSES BALLES", 172: "FAUX",
 173: "PLUIE DE MÉTÉORES", 174: "MÉTÉORE", 175: "MURS QUI SE RESSERRENT", 176: "MURS", 177: "BARRIÈRES MOBILES", 178: "BARRIÈRE",
 179: "LE PLAFOND S'EFFONDRE", 180: "LES BRIQUES DESCENDENT !", 181: "RÉSURRECTION", 182: "BLINDAGE", 183: "RAID D'OVNI", 184: "FIN : {x}",
-185: "OVNI ABATTU ! +750", 186: "Bats le boss en {n} s", 187: "Casse {n} briques", 188: "Termine ce niveau sans perdre de vie",
+185: "OVNI ABATTU ! +{n}", 186: "Bats le boss en {n} s", 187: "Casse {n} briques", 188: "Termine ce niveau sans perdre de vie",
 189: "Fais un combo de 8 une fois", 190: "Casse 2 briques en or", 191: "Surmonte une malédiction", 192: "{x} — RÉUSSI", 193: "🎬 {x} RÉUSSI ! +{n}",
 194: "{x} — raté", 195: "🎬 METTEUR EN SCÈNE : RESPIRE", 196: "Une pause dans un moment difficile", 197: "🎬 PLACE AU SPECTACLE", 198: "Lumières de scène",
 199: "🏆 Record battu !", 200: "ancien record {n}", 201: "NIVEAU {n}", 202: "🌀 TEMPÊTE DE TUNNELS",
@@ -3423,7 +3438,7 @@ I18N_DATA.fr = {
 460: "Vallée", 461: "Ombre", 462: "Corail", 463: "Étoile", 464: "Fumée", 465: "Ville", 466: "Île", 467: "Glacier", 468: "Marais",
 469: "Planète", 470: "Labyrinthe", 471: "Temple", 472: "Canyon", 473: "Volcan",
 474: "RÉACTION EN CHAÎNE !", 475: "TUNNEL !", 476: "{n} BALLES", 477: "🌪 TEMPÊTE DE BALLES !", 478: "300 BALLES : MAXIMUM !", 479: "CHAÎNE FINALE !",
-480: "Félicitations", 481: "Tu as gagné !", 482: "+3000 · jusqu'à {n} balles", 483: "Fermer (Échap)",
+480: "Félicitations", 481: "Tu as gagné !", 482: "jusqu'à {n} balles", 483: "Fermer (Échap)",
 484: "Tous les sons du jeu (le média de fond a son propre curseur)", 485: "🔇 Son coupé", 486: "🔊 Son activé", 487: "Thème suivant (T)",
 488: "🎲 Thème", 489: "Thème aléatoire infini (R)", 490: "🖌️ Studio de thèmes", 491: "Parcourir, modifier, enregistrer et partager des thèmes",
 492: "⚙️ Réglages", 493: "Son, difficulté, malédictions, apparence, musique", 494: "Plein écran (F)", 495: "Langue",
@@ -3927,6 +3942,11 @@ I18N_DATA.fr = {
 1105: "Tiens {n} s en Survie",
 1106: "⏳ Nouvelles missions dans {t}",
 1107: "Trois nouvelles missions chaque jour ; chaque mission terminée rapporte des pièces. Le mode Calme compte aussi.",
+1108: "Évite ses tirs : un impact étourdit la raquette.",
+1109: "Bouclier levé ? Casse les briques posées dessous : il tombe.",
+1110: "Une marque montre où son rayon va frapper : écarte-toi.",
+1111: "Enragé, il fait pleuvoir des tirs d'en haut.",
+1112: "Enragé, il pose de nouvelles briques sous lui.",
 };
 
 // ======================================================================
@@ -3974,7 +3994,7 @@ I18N_DATA.es = {
 166: "PULSO", 167: "PALA HELADA", 168: "HIELO", 169: "PALA DIVIDIDA", 170: "DIVIDIDA", 171: "BOLAS FALSAS", 172: "FALSAS",
 173: "LLUVIA DE METEOROS", 174: "METEORO", 175: "MUROS QUE SE CIERRAN", 176: "MUROS", 177: "BARRERAS ERRANTES", 178: "BARRERA",
 179: "EL TECHO SE DERRUMBA", 180: "¡LOS LADRILLOS BAJAN!", 181: "RESURRECCIÓN", 182: "BLINDAJE", 183: "INCURSIÓN OVNI", 184: "FIN DE {x}",
-185: "¡OVNI DERRIBADO! +750", 186: "Derrota al jefe en {n} s", 187: "Rompe {n} ladrillos", 188: "Termina este nivel sin perder vidas",
+185: "¡OVNI DERRIBADO! +{n}", 186: "Derrota al jefe en {n} s", 187: "Rompe {n} ladrillos", 188: "Termina este nivel sin perder vidas",
 189: "Consigue una vez un combo de 8", 190: "Rompe 2 ladrillos de oro", 191: "Supera una maldición", 192: "{x} — HECHO", 193: "🎬 ¡{x} HECHO! +{n}",
 194: "{x} — fallado", 195: "🎬 DIRECTOR: RESPIRA", 196: "Un respiro en un momento difícil", 197: "🎬 HORA DEL ESPECTÁCULO", 198: "Luces del escenario",
 199: "🏆 ¡Nuevo récord!", 200: "récord anterior {n}", 201: "NIVEL {n}", 202: "🌀 TORMENTA DE TÚNELES",
@@ -4029,7 +4049,7 @@ I18N_DATA.es = {
 460: "Valle", 461: "Sombra", 462: "Coral", 463: "Estrella", 464: "Humo", 465: "Ciudad", 466: "Isla", 467: "Glaciar", 468: "Pantano",
 469: "Planeta", 470: "Laberinto", 471: "Templo", 472: "Cañón", 473: "Volcán",
 474: "¡REACCIÓN EN CADENA!", 475: "¡TÚNEL!", 476: "{n} BOLAS", 477: "🌪 ¡TORMENTA DE BOLAS!", 478: "¡300 BOLAS: MÁXIMO!", 479: "¡CADENA FINAL!",
-480: "Enhorabuena", 481: "¡Has ganado!", 482: "+3000 · hasta {n} bolas", 483: "Cerrar (Esc)",
+480: "Enhorabuena", 481: "¡Has ganado!", 482: "hasta {n} bolas", 483: "Cerrar (Esc)",
 484: "Todos los sonidos del juego (el fondo tiene su propio control)", 485: "🔇 Sonido desactivado", 486: "🔊 Sonido activado", 487: "Tema siguiente (T)",
 488: "🎲 Tema", 489: "Tema aleatorio infinito (R)", 490: "🖌️ Estudio de temas", 491: "Explora, edita, guarda y comparte temas",
 492: "⚙️ Ajustes", 493: "Sonido, dificultad, maldiciones, apariencia, música", 494: "Pantalla completa (F)", 495: "Idioma",
@@ -4533,6 +4553,11 @@ I18N_DATA.es = {
 1105: "Aguanta {n} s en Supervivencia",
 1106: "⏳ Nuevas misiones en {t}",
 1107: "Tres misiones nuevas cada día; cada una que completes da monedas. El modo Calma también cuenta.",
+1108: "Esquiva sus disparos: si te dan, la pala queda aturdida.",
+1109: "¿Escudo activo? Rompe los ladrillos que pone debajo y caerá.",
+1110: "Una marca muestra dónde caerá su rayo: apártate de ahí.",
+1111: "Cuando se enfurece, llueven disparos desde arriba.",
+1112: "Cuando se enfurece, pone ladrillos nuevos debajo.",
 };
 
 // ======================================================================
@@ -4580,7 +4605,7 @@ I18N_DATA.it = {
 166: "PULSAZIONE", 167: "RACCHETTA GHIACCIATA", 168: "GHIACCIO", 169: "RACCHETTA SPACCATA", 170: "SPACCATA", 171: "PALLE FINTE", 172: "FINTE",
 173: "PIOGGIA DI METEORE", 174: "METEORA", 175: "MURI CHE SI STRINGONO", 176: "MURI", 177: "BARRIERE VAGANTI", 178: "BARRIERA",
 179: "IL SOFFITTO CROLLA", 180: "I MATTONI SCENDONO!", 181: "RESURREZIONE", 182: "CORAZZATURA", 183: "INCURSIONE UFO", 184: "FINE DI {x}",
-185: "UFO ABBATTUTO! +750", 186: "Sconfiggi il boss in {n} s", 187: "Rompi {n} mattoni", 188: "Completa questo livello senza perdere vite",
+185: "UFO ABBATTUTO! +{n}", 186: "Sconfiggi il boss in {n} s", 187: "Rompi {n} mattoni", 188: "Completa questo livello senza perdere vite",
 189: "Fai una combo da 8 almeno una volta", 190: "Rompi 2 mattoni d'oro", 191: "Supera una maledizione", 192: "{x} — FATTO", 193: "🎬 {x} FATTO! +{n}",
 194: "{x} — mancato", 195: "🎬 REGISTA: RIPRENDI FIATO", 196: "Una pausa in un momento difficile", 197: "🎬 SI VA IN SCENA", 198: "Luci di scena",
 199: "🏆 Nuovo record!", 200: "vecchio record {n}", 201: "LIVELLO {n}", 202: "🌀 TEMPESTA DI TUNNEL",
@@ -4635,7 +4660,7 @@ I18N_DATA.it = {
 460: "Valle", 461: "Ombra", 462: "Corallo", 463: "Stella", 464: "Fumo", 465: "Città", 466: "Isola", 467: "Ghiacciaio", 468: "Palude",
 469: "Pianeta", 470: "Labirinto", 471: "Tempio", 472: "Canyon", 473: "Vulcano",
 474: "REAZIONE A CATENA!", 475: "TUNNEL!", 476: "{n} PALLE", 477: "🌪 TEMPESTA DI PALLE!", 478: "300 PALLE: MASSIMO!", 479: "CATENA FINALE!",
-480: "Congratulazioni", 481: "Hai vinto!", 482: "+3000 · fino a {n} palle", 483: "Chiudi (Esc)",
+480: "Congratulazioni", 481: "Hai vinto!", 482: "fino a {n} palle", 483: "Chiudi (Esc)",
 484: "Tutti i suoni del gioco (i media di sfondo hanno un cursore a parte)", 485: "🔇 Audio spento", 486: "🔊 Audio attivo", 487: "Tema successivo (T)",
 488: "🎲 Tema", 489: "Tema casuale infinito (R)", 490: "🖌️ Studio temi", 491: "Sfoglia, modifica, salva e condividi temi",
 492: "⚙️ Impostazioni", 493: "Audio, difficoltà, maledizioni, aspetto, musica", 494: "Schermo intero (F)", 495: "Lingua",
@@ -5139,6 +5164,11 @@ I18N_DATA.it = {
 1105: "Resisti {n} s in Sopravvivenza",
 1106: "⏳ Nuove missioni tra {t}",
 1107: "Tre nuove missioni ogni giorno; ogni missione completata dà monete. Vale anche la modalità Calma.",
+1108: "Schiva i suoi colpi: se ti prendono, la racchetta resta stordita.",
+1109: "Scudo attivo? Rompi i mattoni che mette sotto e cadrà.",
+1110: "Un segno mostra dove colpirà il raggio: spostati da lì.",
+1111: "Quando si infuria, fa piovere colpi dall'alto.",
+1112: "Quando si infuria, mette nuovi mattoni sotto di sé.",
 };
 
 // ======================================================================
@@ -5186,7 +5216,7 @@ I18N_DATA.pt = {
 166: "PULSO", 167: "RAQUETE CONGELADA", 168: "GELO", 169: "RAQUETE RACHADA", 170: "RACHADA", 171: "BOLAS FALSAS", 172: "FALSAS",
 173: "CHUVA DE METEOROS", 174: "METEORO", 175: "PAREDES SE FECHANDO", 176: "PAREDES", 177: "BARREIRAS ERRANTES", 178: "BARREIRA",
 179: "O TETO DESABA", 180: "TIJOLOS DESCENDO!", 181: "RESSURREIÇÃO", 182: "BLINDAGEM", 183: "ATAQUE DE ÓVNI", 184: "FIM DE {x}",
-185: "ÓVNI ABATIDO! +750", 186: "Derrote o chefe em {n} s", 187: "Quebre {n} tijolos", 188: "Termine esta fase sem perder vida",
+185: "ÓVNI ABATIDO! +{n}", 186: "Derrote o chefe em {n} s", 187: "Quebre {n} tijolos", 188: "Termine esta fase sem perder vida",
 189: "Faça um combo de 8 uma vez", 190: "Quebre 2 tijolos de ouro", 191: "Supere uma maldição", 192: "{x} — FEITO", 193: "🎬 {x} FEITO! +{n}",
 194: "{x} — falhou", 195: "🎬 DIRETOR: RESPIRE", 196: "Um respiro num momento difícil", 197: "🎬 HORA DO SHOW", 198: "Luzes do palco",
 199: "🏆 Novo recorde!", 200: "recorde anterior {n}", 201: "FASE {n}", 202: "🌀 TEMPESTADE DE TÚNEIS",
@@ -5241,7 +5271,7 @@ I18N_DATA.pt = {
 460: "Vale", 461: "Sombra", 462: "Coral", 463: "Estrela", 464: "Fumaça", 465: "Cidade", 466: "Ilha", 467: "Geleira", 468: "Pântano",
 469: "Planeta", 470: "Labirinto", 471: "Templo", 472: "Cânion", 473: "Vulcão",
 474: "REAÇÃO EM CADEIA!", 475: "TÚNEL!", 476: "{n} BOLAS", 477: "🌪 TEMPESTADE DE BOLAS!", 478: "300 BOLAS: MÁXIMO!", 479: "CADEIA FINAL!",
-480: "Parabéns", 481: "Você venceu!", 482: "+3000 · até {n} bolas", 483: "Fechar (Esc)",
+480: "Parabéns", 481: "Você venceu!", 482: "até {n} bolas", 483: "Fechar (Esc)",
 484: "Todos os sons do jogo (a mídia de fundo tem controle próprio)", 485: "🔇 Som desligado", 486: "🔊 Som ligado", 487: "Próximo tema (T)",
 488: "🎲 Tema", 489: "Tema aleatório infinito (R)", 490: "🖌️ Estúdio de temas", 491: "Explore, edite, salve e compartilhe temas",
 492: "⚙️ Configurações", 493: "Som, dificuldade, maldições, aparência, música", 494: "Tela cheia (F)", 495: "Idioma",
@@ -5745,6 +5775,11 @@ I18N_DATA.pt = {
 1105: "Aguente {n} s em Sobrevivência",
 1106: "⏳ Novas missões em {t}",
 1107: "Três missões novas por dia; cada missão concluída dá moedas. O modo Calmo também conta.",
+1108: "Desvie dos tiros: se acertarem, a raquete fica atordoada.",
+1109: "Escudo ativo? Quebre os tijolos colocados embaixo e ele cai.",
+1110: "Uma marca mostra onde o raio vai cair: saia de lá.",
+1111: "Quando fica furioso, chovem tiros de cima.",
+1112: "Quando fica furioso, coloca tijolos novos embaixo.",
 };
 
 // ======================================================================
@@ -5792,7 +5827,7 @@ I18N_DATA.ru = {
 166: "ПУЛЬС", 167: "ЛЕДЯНАЯ РАКЕТКА", 168: "ЛЁД", 169: "РАСКОЛОТАЯ РАКЕТКА", 170: "РАСКОЛ", 171: "ЛОЖНЫЕ МЯЧИ", 172: "ЛОЖЬ",
 173: "МЕТЕОРНЫЙ ДОЖДЬ", 174: "МЕТЕОР", 175: "СЖИМАЮЩИЕСЯ СТЕНЫ", 176: "СТЕНЫ", 177: "БЛУЖДАЮЩИЕ БАРЬЕРЫ", 178: "БАРЬЕР",
 179: "ПОТОЛОК РУШИТСЯ", 180: "КИРПИЧИ ОПУСКАЮТСЯ!", 181: "ВОСКРЕШЕНИЕ", 182: "БРОНЯ", 183: "НАБЕГ НЛО", 184: "{x}: КОНЕЦ",
-185: "НЛО СБИТ! +750", 186: "Победи босса за {n} с", 187: "Разбей кирпичей: {n}", 188: "Пройди уровень, не потеряв жизни",
+185: "НЛО СБИТ! +{n}", 186: "Победи босса за {n} с", 187: "Разбей кирпичей: {n}", 188: "Пройди уровень, не потеряв жизни",
 189: "Сделай хотя бы раз комбо на 8", 190: "Разбей 2 золотых кирпича", 191: "Переживи проклятие", 192: "{x} — ГОТОВО", 193: "🎬 {x}: ГОТОВО! +{n}",
 194: "{x} — упущено", 195: "🎬 РЕЖИССЁР: ПЕРЕВЕДИ ДУХ", 196: "Передышка в трудную минуту", 197: "🎬 ВРЕМЯ ШОУ", 198: "Огни рампы",
 199: "🏆 Новый личный рекорд!", 200: "прежний рекорд {n}", 201: "УРОВЕНЬ {n}", 202: "🌀 ТУННЕЛЬНЫЙ ШТОРМ",
@@ -5847,7 +5882,7 @@ I18N_DATA.ru = {
 460: "Долина", 461: "Тень", 462: "Коралл", 463: "Звезда", 464: "Дым", 465: "Город", 466: "Остров", 467: "Ледник", 468: "Болото",
 469: "Планета", 470: "Лабиринт", 471: "Храм", 472: "Каньон", 473: "Вулкан",
 474: "ЦЕПНАЯ РЕАКЦИЯ!", 475: "ТУННЕЛЬ!", 476: "МЯЧЕЙ: {n}", 477: "🌪 ШТОРМ МЯЧЕЙ!", 478: "300 МЯЧЕЙ: МАКСИМУМ!", 479: "ФИНАЛЬНАЯ ЦЕПЬ!",
-480: "Поздравляем", 481: "Ты победил!", 482: "+3000 · максимум мячей: {n}", 483: "Закрыть (Esc)",
+480: "Поздравляем", 481: "Ты победил!", 482: "максимум мячей: {n}", 483: "Закрыть (Esc)",
 484: "Все звуки игры (у фонового медиа свой ползунок)", 485: "🔇 Звук выкл.", 486: "🔊 Звук вкл.", 487: "Следующая тема (T)",
 488: "🎲 Тема", 489: "Бесконечная случайная тема (R)", 490: "🖌️ Студия тем", 491: "Просматривай, правь, сохраняй и делись темами",
 492: "⚙️ Настройки", 493: "Звук, сложность, проклятия, внешний вид, музыка", 494: "Полный экран (F)", 495: "Язык",
@@ -6351,6 +6386,11 @@ I18N_DATA.ru = {
 1105: "Продержись {n} с в «Выживании»",
 1106: "⏳ Новые задания через {t}",
 1107: "Каждый день три новых задания, за каждое выполненное дают монеты. Режим «Спокойно» тоже считается.",
+1108: "Уклоняйся от выстрелов: попадание оглушает ракетку.",
+1109: "Поднял щит? Разбей новые кирпичи под боссом — щит пропадёт.",
+1110: "Метка показывает, куда ударит луч: уйди оттуда.",
+1111: "В ярости осыпает выстрелами сверху.",
+1112: "В ярости ставит под собой новые кирпичи.",
 };
 
 // ======================================================================
@@ -6398,7 +6438,7 @@ I18N_DATA.uk = {
 166: "ПУЛЬС", 167: "КРИЖАНА РАКЕТКА", 168: "ЛІД", 169: "РОЗКОЛОТА РАКЕТКА", 170: "РОЗКОЛ", 171: "ФАЛЬШИВІ М'ЯЧІ", 172: "ФАЛЬШ",
 173: "МЕТЕОРНИЙ ДОЩ", 174: "МЕТЕОР", 175: "СТІНИ СХОДЯТЬСЯ", 176: "СТІНИ", 177: "БЛУКАЮЧІ БАР'ЄРИ", 178: "БАР'ЄР",
 179: "СТЕЛЯ ОБВАЛЮЄТЬСЯ", 180: "ЦЕГЛИНИ ОПУСКАЮТЬСЯ!", 181: "ВОСКРЕСІННЯ", 182: "БРОНЯ", 183: "НАБІГ НЛО", 184: "{x}: КІНЕЦЬ",
-185: "НЛО ЗБИТО! +750", 186: "Переможи боса за {n} с", 187: "Розбий цеглин: {n}", 188: "Пройди рівень, не втративши життя",
+185: "НЛО ЗБИТО! +{n}", 186: "Переможи боса за {n} с", 187: "Розбий цеглин: {n}", 188: "Пройди рівень, не втративши життя",
 189: "Зроби хоч раз комбо на 8", 190: "Розбий 2 золоті цеглини", 191: "Переживи прокльон", 192: "{x} — ГОТОВО", 193: "🎬 {x}: ГОТОВО! +{n}",
 194: "{x} — упущено", 195: "🎬 РЕЖИСЕР: ПЕРЕВЕДИ ПОДИХ", 196: "Перепочинок у скрутну хвилину", 197: "🎬 ЧАС ШОУ", 198: "Вогні рампи",
 199: "🏆 Новий особистий рекорд!", 200: "попередній рекорд {n}", 201: "РІВЕНЬ {n}", 202: "🌀 ТУНЕЛЬНИЙ ШТОРМ",
@@ -6453,7 +6493,7 @@ I18N_DATA.uk = {
 460: "Долина", 461: "Тінь", 462: "Корал", 463: "Зоря", 464: "Дим", 465: "Місто", 466: "Острів", 467: "Льодовик", 468: "Болото",
 469: "Планета", 470: "Лабіринт", 471: "Храм", 472: "Каньйон", 473: "Вулкан",
 474: "ЛАНЦЮГОВА РЕАКЦІЯ!", 475: "ТУНЕЛЬ!", 476: "М'ЯЧІВ: {n}", 477: "🌪 ШТОРМ М'ЯЧІВ!", 478: "300 М'ЯЧІВ: МАКСИМУМ!", 479: "ФІНАЛЬНИЙ ЛАНЦЮГ!",
-480: "Вітаємо", 481: "Ти переміг!", 482: "+3000 · максимум м'ячів: {n}", 483: "Закрити (Esc)",
+480: "Вітаємо", 481: "Ти переміг!", 482: "максимум м'ячів: {n}", 483: "Закрити (Esc)",
 484: "Усі звуки гри (фонове медіа має свій повзунок)", 485: "🔇 Звук вимк.", 486: "🔊 Звук увімк.", 487: "Наступна тема (T)",
 488: "🎲 Тема", 489: "Нескінченна випадкова тема (R)", 490: "🖌️ Студія тем", 491: "Переглядай, редагуй, зберігай і поширюй теми",
 492: "⚙️ Налаштування", 493: "Звук, складність, прокльони, вигляд, музика", 494: "Повний екран (F)", 495: "Мова",
@@ -6957,6 +6997,11 @@ I18N_DATA.uk = {
 1105: "Протримайся {n} с у «Виживанні»",
 1106: "⏳ Нові завдання через {t}",
 1107: "Щодня три нові завдання, за кожне виконане дають монети. Режим «Спокійно» теж зараховується.",
+1108: "Ухиляйся від пострілів: влучання приголомшує ракетку.",
+1109: "Підняв щит? Розбий нові цеглини під босом — щит зникне.",
+1110: "Позначка показує, куди вдарить промінь: тікай звідти.",
+1111: "У люті засипає пострілами згори.",
+1112: "У люті ставить під собою нові цеглини.",
 };
 
 // ======================================================================
@@ -7004,7 +7049,7 @@ I18N_DATA.pl = {
 166: "PULS", 167: "LODOWA PALETKA", 168: "LÓD", 169: "PĘKNIĘTA PALETKA", 170: "PĘKNIĘCIE", 171: "FAŁSZYWE PIŁKI", 172: "FAŁSZ",
 173: "DESZCZ METEORÓW", 174: "METEOR", 175: "ŚCIANY NACIERAJĄ", 176: "ŚCIANY", 177: "WĘDRUJĄCE BARIERY", 178: "BARIERA",
 179: "SUFIT SIĘ WALI", 180: "CEGŁY OPADAJĄ!", 181: "ZMARTWYCHWSTANIE", 182: "OPANCERZENIE", 183: "NALOT UFO", 184: "{x}: KONIEC",
-185: "UFO ZESTRZELONE! +750", 186: "Pokonaj bossa w {n} s", 187: "Rozbij cegły: {n}", 188: "Ukończ ten poziom bez utraty życia",
+185: "UFO ZESTRZELONE! +{n}", 186: "Pokonaj bossa w {n} s", 187: "Rozbij cegły: {n}", 188: "Ukończ ten poziom bez utraty życia",
 189: "Zrób raz combo 8", 190: "Rozbij 2 złote cegły", 191: "Przetrwaj klątwę", 192: "{x} — ZROBIONE", 193: "🎬 {x}: ZROBIONE! +{n}",
 194: "{x} — przegapione", 195: "🎬 REŻYSER: ZŁAP ODDECH", 196: "Chwila oddechu w trudnym momencie", 197: "🎬 CZAS NA SHOW", 198: "Światła sceny",
 199: "🏆 Nowy rekord!", 200: "stary rekord {n}", 201: "POZIOM {n}", 202: "🌀 BURZA TUNELI",
@@ -7059,7 +7104,7 @@ I18N_DATA.pl = {
 460: "Dolina", 461: "Cień", 462: "Koral", 463: "Gwiazda", 464: "Dym", 465: "Miasto", 466: "Wyspa", 467: "Lodowiec", 468: "Bagno",
 469: "Planeta", 470: "Labirynt", 471: "Świątynia", 472: "Kanion", 473: "Wulkan",
 474: "REAKCJA ŁAŃCUCHOWA!", 475: "TUNEL!", 476: "PIŁKI: {n}", 477: "🌪 BURZA PIŁEK!", 478: "300 PIŁEK: MAKSIMUM!", 479: "FINAŁOWY ŁAŃCUCH!",
-480: "Gratulacje", 481: "Wygrywasz!", 482: "+3000 · maksymalnie piłek: {n}", 483: "Zamknij (Esc)",
+480: "Gratulacje", 481: "Wygrywasz!", 482: "maksymalnie piłek: {n}", 483: "Zamknij (Esc)",
 484: "Wszystkie dźwięki gry (media w tle mają własny suwak)", 485: "🔇 Dźwięk wył.", 486: "🔊 Dźwięk wł.", 487: "Następny motyw (T)",
 488: "🎲 Motyw", 489: "Nieskończony losowy motyw (R)", 490: "🖌️ Studio motywów", 491: "Przeglądaj, edytuj, zapisuj i udostępniaj motywy",
 492: "⚙️ Ustawienia", 493: "Dźwięk, trudność, klątwy, wygląd, muzyka", 494: "Pełny ekran (F)", 495: "Język",
@@ -7563,6 +7608,11 @@ I18N_DATA.pl = {
 1105: "Wytrzymaj {n} s w trybie Przetrwanie",
 1106: "⏳ Nowe zadania za {t}",
 1107: "Codziennie trzy nowe zadania, za każde ukończone dostajesz monety. Tryb Spokojny też się liczy.",
+1108: "Unikaj pocisków: trafienie ogłusza paletkę.",
+1109: "Podniósł tarczę? Rozbij nowe cegły pod bossem, a tarcza zniknie.",
+1110: "Znacznik pokazuje, gdzie uderzy promień: uciekaj stamtąd.",
+1111: "Gdy się wścieknie, z góry sypią się pociski.",
+1112: "Gdy się wścieknie, stawia pod sobą nowe cegły.",
 };
 
 // ======================================================================
@@ -7610,7 +7660,7 @@ I18N_DATA.nl = {
 166: "PULS", 167: "IJSBATJE", 168: "IJS", 169: "GESPLETEN BATJE", 170: "SPLEET", 171: "NEPBALLEN", 172: "NEP",
 173: "METEORENREGEN", 174: "METEOOR", 175: "KRIMPENDE MUREN", 176: "MUREN", 177: "ZWERVENDE BARRIÈRES", 178: "BARRIÈRE",
 179: "HET PLAFOND STORT IN", 180: "STENEN ZAKKEN!", 181: "WEDEROPSTANDING", 182: "PANTSERING", 183: "UFO-AANVAL", 184: "{x} VOORBIJ",
-185: "UFO NEERGEHAALD! +750", 186: "Versla de baas binnen {n} s", 187: "Breek {n} stenen", 188: "Haal dit level zonder een leven te verliezen",
+185: "UFO NEERGEHAALD! +{n}", 186: "Versla de baas binnen {n} s", 187: "Breek {n} stenen", 188: "Haal dit level zonder een leven te verliezen",
 189: "Haal één keer een combo van 8", 190: "Breek 2 gouden stenen", 191: "Overleef een vloek", 192: "{x} — GELUKT", 193: "🎬 {x} GELUKT! +{n}",
 194: "{x} — gemist", 195: "🎬 REGIE: EVEN ADEMHALEN", 196: "Een adempauze op een zwaar moment", 197: "🎬 SHOWTIME", 198: "Podiumlicht",
 199: "🏆 Nieuw record!", 200: "oud record {n}", 201: "LEVEL {n}", 202: "🌀 TUNNELSTORM",
@@ -7665,7 +7715,7 @@ I18N_DATA.nl = {
 460: "Vallei", 461: "Schaduw", 462: "Koraal", 463: "Ster", 464: "Rook", 465: "Stad", 466: "Eiland", 467: "Gletsjer", 468: "Moeras",
 469: "Planeet", 470: "Labyrint", 471: "Tempel", 472: "Kloof", 473: "Vulkaan",
 474: "KETTINGREACTIE!", 475: "TUNNEL!", 476: "{n} BALLEN", 477: "🌪 BALLENSTORM!", 478: "300 BALLEN: MAXIMUM!", 479: "FINALEKETTING!",
-480: "Gefeliciteerd", 481: "Je hebt gewonnen!", 482: "+3000 · tot {n} ballen", 483: "Sluiten (Esc)",
+480: "Gefeliciteerd", 481: "Je hebt gewonnen!", 482: "tot {n} ballen", 483: "Sluiten (Esc)",
 484: "Alle spelgeluiden (achtergrondmedia heeft een eigen schuif)", 485: "🔇 Geluid uit", 486: "🔊 Geluid aan", 487: "Volgend thema (T)",
 488: "🎲 Thema", 489: "Eindeloos willekeurig thema (R)", 490: "🖌️ Themastudio", 491: "Thema's bekijken, bewerken, opslaan en delen",
 492: "⚙️ Instellingen", 493: "Geluid, moeilijkheid, vloeken, uiterlijk, muziek", 494: "Volledig scherm (F)", 495: "Taal",
@@ -8169,6 +8219,11 @@ I18N_DATA.nl = {
 1105: "Houd {n} s vol in Overleven",
 1106: "⏳ Nieuwe opdrachten over {t}",
 1107: "Elke dag drie nieuwe opdrachten; elke voltooide opdracht levert munten op. De stand Rustig telt ook mee.",
+1108: "Ontwijk zijn schoten: een treffer verdooft het batje.",
+1109: "Schild actief? Breek de nieuwe stenen eronder, dan valt het weg.",
+1110: "Een markering toont waar zijn straal inslaat: ga daar weg.",
+1111: "Als hij woedend wordt, regent het schoten van boven.",
+1112: "Als hij woedend wordt, zet hij nieuwe stenen onder zich.",
 };
 
 // ======================================================================
@@ -8216,7 +8271,7 @@ I18N_DATA.sv = {
 166: "PULS", 167: "ISRACK", 168: "IS", 169: "KLUVET RACK", 170: "KLUVEN", 171: "FALSKA BOLLAR", 172: "FALSK",
 173: "METEORREGN", 174: "METEOR", 175: "KRYMPANDE VÄGGAR", 176: "VÄGGAR", 177: "VANDRANDE SPÄRRAR", 178: "SPÄRR",
 179: "TAKET RASAR", 180: "BLOCKEN SJUNKER!", 181: "ÅTERUPPSTÅNDELSE", 182: "PANSAR", 183: "UFO-RÄD", 184: "{x} SLUT",
-185: "UFO NEDSKJUTET! +750", 186: "Besegra bossen inom {n} s", 187: "Krossa {n} block", 188: "Klara nivån utan att förlora ett liv",
+185: "UFO NEDSKJUTET! +{n}", 186: "Besegra bossen inom {n} s", 187: "Krossa {n} block", 188: "Klara nivån utan att förlora ett liv",
 189: "Gör en kombo på 8 en gång", 190: "Krossa 2 guldblock", 191: "Överlev en förbannelse", 192: "{x} — KLART", 193: "🎬 {x} KLART! +{n}",
 194: "{x} — missat", 195: "🎬 REGI: ANDAS UT", 196: "En andningspaus i ett tufft läge", 197: "🎬 SHOWDAGS", 198: "Scenljus",
 199: "🏆 Nytt rekord!", 200: "gammalt rekord {n}", 201: "NIVÅ {n}", 202: "🌀 TUNNELSTORM",
@@ -8271,7 +8326,7 @@ I18N_DATA.sv = {
 460: "Dal", 461: "Skugga", 462: "Korall", 463: "Stjärna", 464: "Rök", 465: "Stad", 466: "Ö", 467: "Glaciär", 468: "Träsk",
 469: "Planet", 470: "Labyrint", 471: "Tempel", 472: "Kanjon", 473: "Vulkan",
 474: "KEDJEREAKTION!", 475: "TUNNEL!", 476: "{n} BOLLAR", 477: "🌪 BOLLSTORM!", 478: "300 BOLLAR: MAX!", 479: "SLUTKEDJA!",
-480: "Grattis", 481: "Du vann!", 482: "+3000 · upp till {n} bollar", 483: "Stäng (Esc)",
+480: "Grattis", 481: "Du vann!", 482: "upp till {n} bollar", 483: "Stäng (Esc)",
 484: "Alla spelljud (bakgrundsmedia har ett eget reglage)", 485: "🔇 Ljud av", 486: "🔊 Ljud på", 487: "Nästa tema (T)",
 488: "🎲 Tema", 489: "Oändligt slumptema (R)", 490: "🖌️ Temastudio", 491: "Bläddra bland, redigera, spara och dela teman",
 492: "⚙️ Inställningar", 493: "Ljud, svårighetsgrad, förbannelser, utseende, musik", 494: "Helskärm (F)", 495: "Språk",
@@ -8775,6 +8830,11 @@ I18N_DATA.sv = {
 1105: "Håll ut {n} s i Överlevnad",
 1106: "⏳ Nya uppdrag om {t}",
 1107: "Tre nya uppdrag varje dag; varje avklarat uppdrag ger mynt. Läget Lugn räknas också.",
+1108: "Undvik skotten: en träff bedövar racketen.",
+1109: "Skölden uppe? Krossa de nya tegelstenarna under bossen så faller den.",
+1110: "En markering visar var strålen slår ner: flytta dig därifrån.",
+1111: "När den blir rasande regnar det skott uppifrån.",
+1112: "När den blir rasande ställer den nya tegelstenar under sig.",
 };
 
 // ======================================================================
@@ -8822,7 +8882,7 @@ I18N_DATA.el = {
 166: "ΠΑΛΜΟΣ", 167: "ΠΑΓΩΜΕΝΗ ΡΑΚΕΤΑ", 168: "ΠΑΓΟΣ", 169: "ΣΧΙΣΜΕΝΗ ΡΑΚΕΤΑ", 170: "ΣΧΙΣΜΗ", 171: "ΨΕΥΤΙΚΕΣ ΜΠΑΛΕΣ", 172: "ΨΕΥΤΙΚΕΣ",
 173: "ΒΡΟΧΗ ΜΕΤΕΩΡΩΝ", 174: "ΜΕΤΕΩΡΟ", 175: "ΤΟΙΧΟΙ ΠΟΥ ΣΤΕΝΕΥΟΥΝ", 176: "ΤΟΙΧΟΙ", 177: "ΠΕΡΙΠΛΑΝΩΜΕΝΑ ΦΡΑΓΜΑΤΑ", 178: "ΦΡΑΓΜΑ",
 179: "ΤΟ ΤΑΒΑΝΙ ΚΑΤΑΡΡΕΕΙ", 180: "ΤΑ ΤΟΥΒΛΑ ΚΑΤΕΒΑΙΝΟΥΝ!", 181: "ΑΝΑΣΤΑΣΗ", 182: "ΘΩΡΑΚΙΣΗ", 183: "ΕΠΙΔΡΟΜΗ UFO", 184: "ΤΕΛΟΣ: {x}",
-185: "ΤΟ UFO ΕΠΕΣΕ! +750", 186: "Νίκησε τον αρχηγό σε {n} δ", 187: "Σπάσε {n} τούβλα", 188: "Τελείωσε το επίπεδο χωρίς να χάσεις ζωή",
+185: "ΤΟ UFO ΕΠΕΣΕ! +{n}", 186: "Νίκησε τον αρχηγό σε {n} δ", 187: "Σπάσε {n} τούβλα", 188: "Τελείωσε το επίπεδο χωρίς να χάσεις ζωή",
 189: "Κάνε μία φορά κόμπο 8", 190: "Σπάσε 2 χρυσά τούβλα", 191: "Ξεπέρασε μια κατάρα", 192: "{x} — ΕΓΙΝΕ", 193: "🎬 {x}: ΕΓΙΝΕ! +{n}",
 194: "{x} — χάθηκε", 195: "🎬 ΣΚΗΝΟΘΕΤΗΣ: ΠΑΡΕ ΑΝΑΣΑ", 196: "Μια ανάσα σε δύσκολη στιγμή", 197: "🎬 ΩΡΑ ΓΙΑ ΣΟΟΥ", 198: "Φώτα σκηνής",
 199: "🏆 Νέο προσωπικό ρεκόρ!", 200: "παλιό ρεκόρ {n}", 201: "ΕΠΙΠΕΔΟ {n}", 202: "🌀 ΚΑΤΑΙΓΙΔΑ ΤΟΥΝΕΛ",
@@ -8877,7 +8937,7 @@ I18N_DATA.el = {
 460: "Κοιλάδα", 461: "Σκιά", 462: "Κοράλλι", 463: "Αστέρι", 464: "Καπνός", 465: "Πόλη", 466: "Νησί", 467: "Παγετώνας", 468: "Βάλτος",
 469: "Πλανήτης", 470: "Λαβύρινθος", 471: "Ναός", 472: "Φαράγγι", 473: "Ηφαίστειο",
 474: "ΑΛΥΣΙΔΩΤΗ ΑΝΤΙΔΡΑΣΗ!", 475: "ΤΟΥΝΕΛ!", 476: "{n} ΜΠΑΛΕΣ", 477: "🌪 ΚΑΤΑΙΓΙΔΑ ΜΠΑΛΩΝ!", 478: "300 ΜΠΑΛΕΣ: ΜΕΓΙΣΤΟ!", 479: "ΤΕΛΙΚΗ ΑΛΥΣΙΔΑ!",
-480: "Συγχαρητήρια", 481: "Κέρδισες!", 482: "+3000 · έως {n} μπάλες", 483: "Κλείσιμο (Esc)",
+480: "Συγχαρητήρια", 481: "Κέρδισες!", 482: "έως {n} μπάλες", 483: "Κλείσιμο (Esc)",
 484: "Όλοι οι ήχοι του παιχνιδιού (τα μέσα φόντου έχουν δικό τους ρυθμιστή)", 485: "🔇 Ήχος κλειστός", 486: "🔊 Ήχος ανοιχτός", 487: "Επόμενο θέμα (T)",
 488: "🎲 Θέμα", 489: "Ατελείωτο τυχαίο θέμα (R)", 490: "🖌️ Στούντιο θεμάτων", 491: "Περιήγηση, επεξεργασία, αποθήκευση και κοινοποίηση θεμάτων",
 492: "⚙️ Ρυθμίσεις", 493: "Ήχος, δυσκολία, κατάρες, εμφάνιση, μουσική", 494: "Πλήρης οθόνη (F)", 495: "Γλώσσα",
@@ -9381,6 +9441,11 @@ I18N_DATA.el = {
 1105: "Άντεξε {n} δ στην Επιβίωση",
 1106: "⏳ Νέες αποστολές σε {t}",
 1107: "Τρεις νέες αποστολές κάθε μέρα· κάθε αποστολή που τελειώνεις δίνει νομίσματα. Μετράει και η λειτουργία Ήρεμη.",
+1108: "Απόφυγε τις βολές του: αν σε πετύχουν, η ρακέτα ζαλίζεται.",
+1109: "Σήκωσε ασπίδα; Σπάσε τα νέα τούβλα από κάτω και θα πέσει.",
+1110: "Ένα σημάδι δείχνει πού θα χτυπήσει η ακτίνα: φύγε από εκεί.",
+1111: "Όταν εξαγριωθεί, βρέχει βολές από ψηλά.",
+1112: "Όταν εξαγριωθεί, βάζει νέα τούβλα από κάτω του.",
 };
 
 // ======================================================================
@@ -9428,7 +9493,7 @@ I18N_DATA.cs = {
 166: "PULZ", 167: "LEDOVÁ PÁLKA", 168: "LED", 169: "ROZPOLCENÁ PÁLKA", 170: "TRHLINA", 171: "FALEŠNÉ MÍČKY", 172: "FALEŠ",
 173: "METEORICKÝ DÉŠŤ", 174: "METEOR", 175: "STAHUJÍCÍ SE ZDI", 176: "ZDI", 177: "TOULAVÉ BARIÉRY", 178: "BARIÉRA",
 179: "STROP SE BOŘÍ", 180: "CIHLY KLESAJÍ!", 181: "VZKŘÍŠENÍ", 182: "OPANCÉŘOVÁNÍ", 183: "NÁJEZD UFO", 184: "{x}: KONEC",
-185: "UFO SESTŘELENO! +750", 186: "Poraz bosse do {n} s", 187: "Rozbij cihly: {n}", 188: "Dokonči úroveň bez ztráty života",
+185: "UFO SESTŘELENO! +{n}", 186: "Poraz bosse do {n} s", 187: "Rozbij cihly: {n}", 188: "Dokonči úroveň bez ztráty života",
 189: "Udělej jednou kombo 8", 190: "Rozbij 2 zlaté cihly", 191: "Přežij kletbu", 192: "{x} — HOTOVO", 193: "🎬 {x}: HOTOVO! +{n}",
 194: "{x} — promeškáno", 195: "🎬 REŽISÉR: NADECHNI SE", 196: "Oddech v těžké chvíli", 197: "🎬 ČAS NA ŠOU", 198: "Světla rampy",
 199: "🏆 Nový osobní rekord!", 200: "starý rekord {n}", 201: "ÚROVEŇ {n}", 202: "🌀 TUNELOVÁ BOUŘE",
@@ -9483,7 +9548,7 @@ I18N_DATA.cs = {
 460: "Údolí", 461: "Stín", 462: "Korál", 463: "Hvězda", 464: "Kouř", 465: "Město", 466: "Ostrov", 467: "Ledovec", 468: "Bažina",
 469: "Planeta", 470: "Labyrint", 471: "Chrám", 472: "Kaňon", 473: "Sopka",
 474: "ŘETĚZOVÁ REAKCE!", 475: "TUNEL!", 476: "MÍČKŮ: {n}", 477: "🌪 MÍČKOVÁ BOUŘE!", 478: "300 MÍČKŮ: MAXIMUM!", 479: "FINÁLNÍ ŘETĚZ!",
-480: "Gratulujeme", 481: "Vyhrál jsi!", 482: "+3000 · nejvýš míčků: {n}", 483: "Zavřít (Esc)",
+480: "Gratulujeme", 481: "Vyhrál jsi!", 482: "nejvýš míčků: {n}", 483: "Zavřít (Esc)",
 484: "Všechny zvuky hry (média v pozadí mají vlastní posuvník)", 485: "🔇 Zvuk vyp.", 486: "🔊 Zvuk zap.", 487: "Další motiv (T)",
 488: "🎲 Motiv", 489: "Nekonečný náhodný motiv (R)", 490: "🖌️ Studio motivů", 491: "Procházej, upravuj, ukládej a sdílej motivy",
 492: "⚙️ Nastavení", 493: "Zvuk, obtížnost, kletby, vzhled, hudba", 494: "Celá obrazovka (F)", 495: "Jazyk",
@@ -9987,6 +10052,11 @@ I18N_DATA.cs = {
 1105: "Vydrž {n} s v Přežití",
 1106: "⏳ Nové úkoly za {t}",
 1107: "Každý den tři nové úkoly, za každý splněný dostaneš mince. Počítá se i režim Klidná.",
+1108: "Vyhýbej se střelám: zásah omráčí pálku.",
+1109: "Má štít? Rozbij nové cihly pod bossem a štít zmizí.",
+1110: "Značka ukazuje, kam dopadne paprsek: uteč odtamtud.",
+1111: "Když se rozzuří, shora prší střely.",
+1112: "Když se rozzuří, postaví pod sebe nové cihly.",
 };
 
 // ======================================================================
@@ -10034,7 +10104,7 @@ I18N_DATA.ro = {
 166: "PULS", 167: "PALETĂ ÎNGHEȚATĂ", 168: "GHEAȚĂ", 169: "PALETĂ CRĂPATĂ", 170: "CRĂPĂTURĂ", 171: "MINGI FALSE", 172: "FALS",
 173: "PLOAIE DE METEORIȚI", 174: "METEORIT", 175: "PEREȚI CARE SE STRÂNG", 176: "PEREȚI", 177: "BARIERE RĂTĂCITOARE", 178: "BARIERĂ",
 179: "TAVANUL SE PRĂBUȘEȘTE", 180: "CĂRĂMIZILE COBOARĂ!", 181: "ÎNVIERE", 182: "BLINDARE", 183: "RAID OZN", 184: "{x}: GATA",
-185: "OZN DOBORÂT! +750", 186: "Învinge șeful în {n} s", 187: "Sparge cărămizi: {n}", 188: "Termină nivelul fără să pierzi vreo viață",
+185: "OZN DOBORÂT! +{n}", 186: "Învinge șeful în {n} s", 187: "Sparge cărămizi: {n}", 188: "Termină nivelul fără să pierzi vreo viață",
 189: "Fă o dată un combo de 8", 190: "Sparge 2 cărămizi de aur", 191: "Depășește un blestem", 192: "{x} — REUȘIT", 193: "🎬 {x}: REUȘIT! +{n}",
 194: "{x} — ratat", 195: "🎬 REGIZOR: TRAGE-ȚI SUFLETUL", 196: "Un răgaz într-un moment greu", 197: "🎬 E VREMEA SPECTACOLULUI", 198: "Luminile scenei",
 199: "🏆 Record personal nou!", 200: "recordul vechi {n}", 201: "NIVELUL {n}", 202: "🌀 FURTUNĂ DE TUNELURI",
@@ -10089,7 +10159,7 @@ I18N_DATA.ro = {
 460: "Vale", 461: "Umbră", 462: "Coral", 463: "Stea", 464: "Fum", 465: "Oraș", 466: "Insulă", 467: "Ghețar", 468: "Mlaștină",
 469: "Planetă", 470: "Labirint", 471: "Templu", 472: "Canion", 473: "Vulcan",
 474: "REACȚIE ÎN LANȚ!", 475: "TUNEL!", 476: "MINGI: {n}", 477: "🌪 FURTUNĂ DE MINGI!", 478: "300 DE MINGI: MAXIM!", 479: "LANȚUL FINAL!",
-480: "Felicitări", 481: "Ai câștigat!", 482: "+3000 · maxim de mingi: {n}", 483: "Închide (Esc)",
+480: "Felicitări", 481: "Ai câștigat!", 482: "maxim de mingi: {n}", 483: "Închide (Esc)",
 484: "Toate sunetele jocului (media de fundal are glisor propriu)", 485: "🔇 Sunet oprit", 486: "🔊 Sunet pornit", 487: "Tema următoare (T)",
 488: "🎲 Temă", 489: "Temă aleatorie infinită (R)", 490: "🖌️ Studio de teme", 491: "Răsfoiește, editează, salvează și distribuie teme",
 492: "⚙️ Setări", 493: "Sunet, dificultate, blesteme, aspect, muzică", 494: "Ecran complet (F)", 495: "Limbă",
@@ -10593,6 +10663,11 @@ I18N_DATA.ro = {
 1105: "Rezistă {n} s în Supraviețuire",
 1106: "⏳ Misiuni noi în {t}",
 1107: "Trei misiuni noi în fiecare zi; fiecare misiune terminată aduce monede. Se pune la socoteală și modul Calm.",
+1108: "Ferește-te de proiectile: dacă te lovesc, paleta amețește.",
+1109: "Are scut? Sparge cărămizile noi de sub el și scutul cade.",
+1110: "Un semn arată unde va lovi raza: fugi de acolo.",
+1111: "Când se înfurie, plouă cu proiectile de sus.",
+1112: "Când se înfurie, pune cărămizi noi sub el.",
 };
 
 // ======================================================================
@@ -10640,7 +10715,7 @@ I18N_DATA.hu = {
 166: "PULZUS", 167: "JEGES ÜTŐ", 168: "JÉG", 169: "HASADT ÜTŐ", 170: "HASADÉK", 171: "HAMIS LABDÁK", 172: "HAMIS",
 173: "METEORZÁPOR", 174: "METEOR", 175: "SZŰKÜLŐ FALAK", 176: "FALAK", 177: "VÁNDORLÓ AKADÁLYOK", 178: "AKADÁLY",
 179: "LESZAKAD A MENNYEZET", 180: "SÜLLYEDNEK A TÉGLÁK!", 181: "FELTÁMADÁS", 182: "PÁNCÉLOZÁS", 183: "UFÓTÁMADÁS", 184: "{x} VÉGE",
-185: "UFÓ LELŐVE! +750", 186: "Győzd le a főellenséget {n} mp alatt", 187: "Törj össze {n} téglát", 188: "Teljesítsd a pályát életvesztés nélkül",
+185: "UFÓ LELŐVE! +{n}", 186: "Győzd le a főellenséget {n} mp alatt", 187: "Törj össze {n} téglát", 188: "Teljesítsd a pályát életvesztés nélkül",
 189: "Csinálj egyszer 8-as kombót", 190: "Törj össze 2 aranytéglát", 191: "Élj túl egy átkot", 192: "{x} — KÉSZ", 193: "🎬 {x} KÉSZ! +{n}",
 194: "{x} — elszalasztva", 195: "🎬 RENDEZŐ: FÚJD KI MAGAD", 196: "Szusszanás egy nehéz pillanatban", 197: "🎬 SHOWTIME", 198: "Színpadi fények",
 199: "🏆 Új egyéni csúcs!", 200: "régi csúcs {n}", 201: "{n}. PÁLYA", 202: "🌀 ALAGÚTVIHAR",
@@ -10695,7 +10770,7 @@ I18N_DATA.hu = {
 460: "Völgy", 461: "Árnyék", 462: "Korall", 463: "Csillag", 464: "Füst", 465: "Város", 466: "Sziget", 467: "Gleccser", 468: "Mocsár",
 469: "Bolygó", 470: "Labirintus", 471: "Templom", 472: "Kanyon", 473: "Vulkán",
 474: "LÁNCREAKCIÓ!", 475: "ALAGÚT!", 476: "{n} LABDA", 477: "🌪 LABDAVIHAR!", 478: "300 LABDA: MAXIMUM!", 479: "VÉGSŐ LÁNC!",
-480: "Gratulálunk", 481: "Nyertél!", 482: "+3000 · legfeljebb {n} labda", 483: "Bezárás (Esc)",
+480: "Gratulálunk", 481: "Nyertél!", 482: "legfeljebb {n} labda", 483: "Bezárás (Esc)",
 484: "Minden játékhang (a háttérmédiának saját csúszkája van)", 485: "🔇 Hang ki", 486: "🔊 Hang be", 487: "Következő téma (T)",
 488: "🎲 Téma", 489: "Végtelen véletlen téma (R)", 490: "🖌️ Témastúdió", 491: "Témák böngészése, szerkesztése, mentése és megosztása",
 492: "⚙️ Beállítások", 493: "Hang, nehézség, átkok, megjelenés, zene", 494: "Teljes képernyő (F)", 495: "Nyelv",
@@ -11199,6 +11274,11 @@ I18N_DATA.hu = {
 1105: "Bírd ki {n} mp-ig a Túlélésben",
 1106: "⏳ Új feladatok: {t} múlva",
 1107: "Minden nap három új feladat; minden teljesített feladat érmét ad. A Nyugodt mód is számít.",
+1108: "Kerüld a lövedékeit: a találat elkábítja az ütőt.",
+1109: "Pajzsot húzott? Törd szét az új téglákat alatta, és a pajzs eltűnik.",
+1110: "Jelzés mutatja, hová csap le a sugár: menj el onnan.",
+1111: "Ha feldühödik, felülről záporoznak a lövedékei.",
+1112: "Ha feldühödik, új téglákat rak maga alá.",
 };
 
 // ======================================================================
@@ -11246,7 +11326,7 @@ I18N_DATA.az = {
 166: "NƏBZ", 167: "BUZLU RAKET", 168: "BUZ", 169: "YARIQ RAKET", 170: "YARIQ", 171: "SAXTA TOPLAR", 172: "SAXTA",
 173: "METEOR YAĞIŞI", 174: "METEOR", 175: "DARALAN DİVARLAR", 176: "DİVAR", 177: "GƏZƏRGİ MANEƏLƏR", 178: "MANEƏ",
 179: "TAVAN UÇUR", 180: "KƏRPİCLƏR ENİR!", 181: "DİRİLİŞ", 182: "ZİREHLƏNMƏ", 183: "UFO BASQINI", 184: "{x} BİTDİ",
-185: "UFO DÜŞDÜ! +750", 186: "Boss-u {n} san ərzində məğlub et", 187: "{n} kərpic sındır", 188: "Bu mərhələni can itirmədən bitir",
+185: "UFO DÜŞDÜ! +{n}", 186: "Boss-u {n} san ərzində məğlub et", 187: "{n} kərpic sındır", 188: "Bu mərhələni can itirmədən bitir",
 189: "Bir dəfə 8 kombo yığ", 190: "2 qızıl kərpic sındır", 191: "Bir lənəti dəf et", 192: "{x} — TAMAM", 193: "🎬 {x} TAMAM! +{n}",
 194: "{x} — qaçırıldı", 195: "🎬 REJİSSOR: NƏFƏS AL", 196: "Çətin anda bir nəfəs", 197: "🎬 ŞOU VAXTI", 198: "Səhnə işıqları",
 199: "🏆 Rekordu keçdin!", 200: "köhnə rekord {n}", 201: "MƏRHƏLƏ {n}", 202: "🌀 TUNEL FIRTINASI",
@@ -11301,7 +11381,7 @@ I18N_DATA.az = {
 460: "Vadi", 461: "Kölgə", 462: "Mərcan", 463: "Ulduz", 464: "Tüstü", 465: "Şəhər", 466: "Ada", 467: "Buzlaq", 468: "Bataqlıq",
 469: "Planet", 470: "Labirint", 471: "Məbəd", 472: "Kanyon", 473: "Vulkan",
 474: "ZƏNCİRVARİ REAKSİYA!", 475: "TUNEL!", 476: "{n} TOP", 477: "🌪 TOP FIRTINASI!", 478: "300 TOP: MAKSİMUM!", 479: "FİNAL ZƏNCİRİ!",
-480: "Təbriklər", 481: "Qazandın!", 482: "+3000 · ən çox {n} top", 483: "Bağla (Esc)",
+480: "Təbriklər", 481: "Qazandın!", 482: "ən çox {n} top", 483: "Bağla (Esc)",
 484: "Bütün oyun səsləri (fon mediasının öz sürgüsü var)", 485: "🔇 Səs bağlı", 486: "🔊 Səs açıq", 487: "Növbəti tema (T)",
 488: "🎲 Tema", 489: "Sonsuz təsadüfi tema (R)", 490: "🖌️ Tema studiyası", 491: "Temalara bax, düzəlt, saxla, paylaş",
 492: "⚙️ Ayarlar", 493: "Səs, çətinlik, lənətlər, görünüş, musiqi", 494: "Tam ekran (F)", 495: "Dil",
@@ -11805,6 +11885,11 @@ I18N_DATA.az = {
 1105: "Sağ Qalmada {n} san dözüm göstər",
 1106: "⏳ Yeni tapşırıqlara {t} qalıb",
 1107: "Hər gün üç yeni tapşırıq gəlir, bitən tapşırıq qızıl verir. Sakit rejim də sayılır.",
+1108: "Güllələrindən qaç: dəysə, raket sərsəmləyir.",
+1109: "Qalxan açanda altına qoyduğu kərpicləri qır: qalxan düşər.",
+1110: "Şüanın düşəcəyi yer əvvəlcədən işarələnir: oradan qaç.",
+1111: "Qəzəblənəndə yuxarıdan güllə yağdırır.",
+1112: "Qəzəblənəndə altına yeni kərpiclər qoyur.",
 };
 
 // ======================================================================
@@ -11852,7 +11937,7 @@ I18N_DATA.ar = {
 166: "نبض", 167: "مضرب جليدي", 168: "جليد", 169: "مضرب مشقوق", 170: "شق", 171: "كرات مزيفة", 172: "مزيف",
 173: "مطر النيازك", 174: "نيزك", 175: "جدران تضيق", 176: "جدران", 177: "حواجز متجولة", 178: "حاجز",
 179: "السقف ينهار", 180: "الطوب ينزل!", 181: "البعث", 182: "تدريع", 183: "غارة الأطباق الطائرة", 184: "انتهى: {x}",
-185: "سقط الطبق الطائر! +750", 186: "اهزم الزعيم خلال {n} ث", 187: "حطّم {n} من الطوب", 188: "أنهِ هذه المرحلة دون أن تخسر حياة",
+185: "سقط الطبق الطائر! +{n}", 186: "اهزم الزعيم خلال {n} ث", 187: "حطّم {n} من الطوب", 188: "أنهِ هذه المرحلة دون أن تخسر حياة",
 189: "حقق كومبو 8 مرة واحدة", 190: "حطّم طوبتين ذهبيتين", 191: "تجاوز لعنة", 192: "{x} — تم", 193: "🎬 {x}: تم! +{n}",
 194: "{x} — فاتت", 195: "🎬 المخرج: خذ نفسًا", 196: "استراحة في لحظة صعبة", 197: "🎬 وقت العرض", 198: "أضواء المسرح",
 199: "🏆 حطمت رقمك القياسي!", 200: "الرقم السابق {n}", 201: "المرحلة {n}", 202: "🌀 عاصفة الأنفاق",
@@ -11907,7 +11992,7 @@ I18N_DATA.ar = {
 460: "وادي", 461: "ظل", 462: "مرجان", 463: "نجمة", 464: "دخان", 465: "مدينة", 466: "جزيرة", 467: "جليدية", 468: "مستنقع",
 469: "كوكب", 470: "متاهة", 471: "معبد", 472: "أخدود", 473: "بركان",
 474: "تفاعل متسلسل!", 475: "نفق!", 476: "كرات: {n}", 477: "🌪 عاصفة الكرات!", 478: "300 كرة: الحد الأقصى!", 479: "السلسلة الأخيرة!",
-480: "تهانينا", 481: "لقد فزت!", 482: "+3000 · حتى {n} من الكرات", 483: "إغلاق (Esc)",
+480: "تهانينا", 481: "لقد فزت!", 482: "حتى {n} من الكرات", 483: "إغلاق (Esc)",
 484: "كل أصوات اللعبة (لوسائط الخلفية شريط مستقل)", 485: "🔇 الصوت متوقف", 486: "🔊 الصوت يعمل", 487: "السمة التالية (T)",
 488: "🎲 سمة", 489: "سمة عشوائية لا تنتهي (R)", 490: "🖌️ استوديو السمات", 491: "تصفّح السمات وعدّلها واحفظها وشاركها",
 492: "⚙️ الإعدادات", 493: "الصوت، الصعوبة، اللعنات، المظهر، الموسيقى", 494: "ملء الشاشة (F)", 495: "اللغة",
@@ -12411,6 +12496,11 @@ I18N_DATA.ar = {
 1105: "اصمد {n} ث في البقاء",
 1106: "⏳ مهام جديدة بعد {t}",
 1107: "ثلاث مهام جديدة كل يوم، وكل مهمة تنجزها تمنحك عملات. وضع «هادئ» يُحتسب أيضًا.",
+1108: "تفادَ طلقاته: الإصابة تدوّخ المضرب.",
+1109: "رفع درعًا؟ اكسر الطوبات الجديدة تحته فيسقط الدرع.",
+1110: "تظهر علامة حيث سيضرب الشعاع: ابتعد عنها.",
+1111: "عندما يغضب يُمطر الطلقات من الأعلى.",
+1112: "عندما يغضب يضع طوبات جديدة تحته.",
 };
 
 // ======================================================================
@@ -12458,7 +12548,7 @@ I18N_DATA.fa = {
 166: "تپش", 167: "راکت یخی", 168: "یخ", 169: "راکت شکاف‌دار", 170: "شکاف", 171: "توپ‌های قلابی", 172: "قلابی",
 173: "باران شهاب", 174: "شهاب", 175: "دیوارهای تنگ‌شونده", 176: "دیوار", 177: "مانع‌های سرگردان", 178: "مانع",
 179: "سقف فرو می‌ریزد", 180: "آجرها پایین می‌آیند!", 181: "رستاخیز", 182: "زره‌پوشی", 183: "یورش بشقاب‌پرنده", 184: "پایان {x}",
-185: "بشقاب‌پرنده سقوط کرد! +۷۵۰", 186: "غول را در {n} ثانیه شکست بده", 187: "{n} آجر بشکن", 188: "این مرحله را بدون از دست دادن جان تمام کن",
+185: "بشقاب‌پرنده سقوط کرد! +{n}", 186: "غول را در {n} ثانیه شکست بده", 187: "{n} آجر بشکن", 188: "این مرحله را بدون از دست دادن جان تمام کن",
 189: "یک بار کمبوی ۸ بزن", 190: "۲ آجر طلایی بشکن", 191: "از یک نفرین جان سالم به در ببر", 192: "{x} — انجام شد", 193: "🎬 {x} انجام شد! +{n}",
 194: "{x} — از دست رفت", 195: "🎬 کارگردان: نفسی تازه کن", 196: "نفسی در لحظهٔ سخت", 197: "🎬 وقت نمایش", 198: "نورهای صحنه",
 199: "🏆 رکوردت را شکستی!", 200: "رکورد قبلی {n}", 201: "مرحلهٔ {n}", 202: "🌀 طوفان تونل",
@@ -12513,7 +12603,7 @@ I18N_DATA.fa = {
 460: "دره", 461: "سایه", 462: "مرجان", 463: "ستاره", 464: "دود", 465: "شهر", 466: "جزیره", 467: "یخچال طبیعی", 468: "مرداب",
 469: "سیاره", 470: "هزارتو", 471: "معبد", 472: "دره‌تنگ", 473: "آتشفشان",
 474: "واکنش زنجیره‌ای!", 475: "تونل!", 476: "{n} توپ", 477: "🌪 طوفان توپ!", 478: "۳۰۰ توپ: حداکثر!", 479: "زنجیرهٔ پایانی!",
-480: "تبریک", 481: "بردی!", 482: "+۳۰۰۰ · تا {n} توپ", 483: "بستن (Esc)",
+480: "تبریک", 481: "بردی!", 482: "تا {n} توپ", 483: "بستن (Esc)",
 484: "همهٔ صداهای بازی (رسانهٔ پس‌زمینه لغزندهٔ جدا دارد)", 485: "🔇 صدا خاموش", 486: "🔊 صدا روشن", 487: "پوستهٔ بعدی (T)",
 488: "🎲 پوسته", 489: "پوستهٔ تصادفی بی‌پایان (R)", 490: "🖌️ استودیوی پوسته", 491: "پوسته‌ها را مرور کن، ویرایش کن، ذخیره و هم‌رسانی کن",
 492: "⚙️ تنظیمات", 493: "صدا، سختی، نفرین‌ها، ظاهر، موسیقی", 494: "تمام‌صفحه (F)", 495: "زبان",
@@ -13017,6 +13107,11 @@ I18N_DATA.fa = {
 1105: "در بقا {n} ثانیه دوام بیاور",
 1106: "⏳ مأموریت‌های تازه تا {t} دیگر",
 1107: "هر روز سه مأموریت تازه می‌آید و هر مأموریتِ تمام‌شده سکه می‌دهد. حالت آرام هم حساب می‌شود.",
+1108: "از گلوله‌هایش فرار کن: اگر بخورند راکت گیج می‌شود.",
+1109: "سپر باز کرد؟ آجرهای تازهٔ زیرش را بشکن تا سپر بیفتد.",
+1110: "جایی که پرتو فرود می‌آید از قبل علامت می‌خورد: از آنجا دور شو.",
+1111: "وقتی خشمگین شود از بالا گلوله می‌باراند.",
+1112: "وقتی خشمگین شود زیر خودش آجرهای تازه می‌گذارد.",
 };
 
 // ======================================================================
@@ -13064,7 +13159,7 @@ I18N_DATA.hi = {
 166: "धड़कन", 167: "बर्फ़ीला पैडल", 168: "बर्फ़", 169: "फटा पैडल", 170: "दरार", 171: "नकली गेंदें", 172: "नकली",
 173: "उल्का वर्षा", 174: "उल्का", 175: "सिकुड़ती दीवारें", 176: "दीवारें", 177: "भटकते अवरोध", 178: "अवरोध",
 179: "छत गिर रही है", 180: "ईंटें नीचे आ रही हैं!", 181: "पुनर्जीवन", 182: "कवच", 183: "UFO हमला", 184: "{x} ख़त्म",
-185: "UFO गिराया! +750", 186: "बॉस को {n} सेकंड में हराओ", 187: "{n} ईंटें तोड़ो", 188: "बिना जान गँवाए यह लेवल पूरा करो",
+185: "UFO गिराया! +{n}", 186: "बॉस को {n} सेकंड में हराओ", 187: "{n} ईंटें तोड़ो", 188: "बिना जान गँवाए यह लेवल पूरा करो",
 189: "एक बार 8 का कॉम्बो बनाओ", 190: "2 सोने की ईंटें तोड़ो", 191: "एक श्राप झेलो", 192: "{x} — हो गया", 193: "🎬 {x} हो गया! +{n}",
 194: "{x} — छूट गया", 195: "🎬 निर्देशक: साँस लो", 196: "मुश्किल पल में एक साँस", 197: "🎬 शो का समय", 198: "मंच की रोशनी",
 199: "🏆 तुमने रिकॉर्ड तोड़ दिया!", 200: "पुराना रिकॉर्ड {n}", 201: "लेवल {n}", 202: "🌀 सुरंग तूफ़ान",
@@ -13119,7 +13214,7 @@ I18N_DATA.hi = {
 460: "घाटी", 461: "छाया", 462: "मूँगा", 463: "तारा", 464: "धुआँ", 465: "शहर", 466: "द्वीप", 467: "हिमनद", 468: "दलदल",
 469: "ग्रह", 470: "भूलभुलैया", 471: "मंदिर", 472: "खड्ड", 473: "ज्वालामुखी",
 474: "चेन रिएक्शन!", 475: "सुरंग!", 476: "{n} गेंदें", 477: "🌪 गेंदों का तूफ़ान!", 478: "300 गेंदें: अधिकतम!", 479: "अंतिम श्रृंखला!",
-480: "बधाई हो", 481: "तुम जीत गए!", 482: "+3000 · अधिकतम {n} गेंदें", 483: "बंद करो (Esc)",
+480: "बधाई हो", 481: "तुम जीत गए!", 482: "अधिकतम {n} गेंदें", 483: "बंद करो (Esc)",
 484: "खेल की सारी आवाज़ें (पृष्ठभूमि मीडिया का अलग स्लाइडर है)", 485: "🔇 आवाज़ बंद", 486: "🔊 आवाज़ चालू", 487: "अगली थीम (T)",
 488: "🎲 थीम", 489: "अनंत अनियत थीम (R)", 490: "🖌️ थीम स्टूडियो", 491: "थीम देखो, बदलो, सहेजो और साझा करो",
 492: "⚙️ सेटिंग्स", 493: "आवाज़, कठिनाई, श्राप, रूप, संगीत", 494: "फ़ुलस्क्रीन (F)", 495: "भाषा",
@@ -13623,6 +13718,11 @@ I18N_DATA.hi = {
 1105: "अस्तित्व में {n} सेकंड टिको",
 1106: "⏳ नए मिशन {t} में",
 1107: "हर दिन तीन नए मिशन आते हैं, पूरा करने पर सिक्के मिलते हैं। शांत मोड भी गिना जाता है।",
+1108: "इसकी गोलियों से बचो: लगने पर पैडल सुन्न हो जाता है।",
+1109: "ढाल उठाए तो नीचे लगी नई ईंटें तोड़ो: ढाल हट जाएगी।",
+1110: "किरण जहाँ गिरेगी, वहाँ पहले निशान दिखता है: वहाँ से हटो।",
+1111: "गुस्से में ऊपर से गोलियाँ बरसाता है।",
+1112: "गुस्से में अपने नीचे नई ईंटें लगाता है।",
 };
 
 // ======================================================================
@@ -13670,7 +13770,7 @@ I18N_DATA.id = {
 166: "DENYUT", 167: "PEMUKUL ES", 168: "ES", 169: "PEMUKUL TERBELAH", 170: "BELAH", 171: "BOLA PALSU", 172: "PALSU",
 173: "HUJAN METEOR", 174: "METEOR", 175: "DINDING MENYEMPIT", 176: "DINDING", 177: "PENGHALANG KELILING", 178: "PENGHALANG",
 179: "LANGIT-LANGIT RUNTUH", 180: "BATA TURUN!", 181: "KEBANGKITAN", 182: "BERLAPIS BAJA", 183: "SERBUAN UFO", 184: "{x} SELESAI",
-185: "UFO JATUH! +750", 186: "Kalahkan bos dalam {n} dtk", 187: "Hancurkan {n} bata", 188: "Selesaikan level ini tanpa kehilangan nyawa",
+185: "UFO JATUH! +{n}", 186: "Kalahkan bos dalam {n} dtk", 187: "Hancurkan {n} bata", 188: "Selesaikan level ini tanpa kehilangan nyawa",
 189: "Buat kombo 8 sekali", 190: "Hancurkan 2 bata emas", 191: "Lewati satu kutukan", 192: "{x} — BERHASIL", 193: "🎬 {x} BERHASIL! +{n}",
 194: "{x} — terlewat", 195: "🎬 SUTRADARA: TARIK NAPAS", 196: "Jeda napas di saat sulit", 197: "🎬 SAATNYA PERTUNJUKAN", 198: "Lampu panggung",
 199: "🏆 Rekor baru!", 200: "rekor lama {n}", 201: "LEVEL {n}", 202: "🌀 BADAI TEROWONGAN",
@@ -13725,7 +13825,7 @@ I18N_DATA.id = {
 460: "Lembah", 461: "Bayangan", 462: "Koral", 463: "Bintang", 464: "Asap", 465: "Kota", 466: "Pulau", 467: "Gletser", 468: "Rawa",
 469: "Planet", 470: "Labirin", 471: "Kuil", 472: "Ngarai", 473: "Gunung Api",
 474: "REAKSI BERANTAI!", 475: "TEROWONGAN!", 476: "{n} BOLA", 477: "🌪 BADAI BOLA!", 478: "300 BOLA: MAKSIMUM!", 479: "RANTAI TERAKHIR!",
-480: "Selamat", 481: "Kamu menang!", 482: "+3000 · hingga {n} bola", 483: "Tutup (Esc)",
+480: "Selamat", 481: "Kamu menang!", 482: "hingga {n} bola", 483: "Tutup (Esc)",
 484: "Semua suara permainan (media latar punya penggeser sendiri)", 485: "🔇 Suara mati", 486: "🔊 Suara nyala", 487: "Tema berikutnya (T)",
 488: "🎲 Tema", 489: "Tema acak tanpa akhir (R)", 490: "🖌️ Studio tema", 491: "Jelajahi, ubah, simpan, dan bagikan tema",
 492: "⚙️ Pengaturan", 493: "Suara, kesulitan, kutukan, tampilan, musik", 494: "Layar penuh (F)", 495: "Bahasa",
@@ -14229,6 +14329,11 @@ I18N_DATA.id = {
 1105: "Bertahan {n} dtk di mode Bertahan",
 1106: "⏳ Misi baru dalam {t}",
 1107: "Tiga misi baru setiap hari; setiap misi yang selesai memberi koin. Mode Santai juga dihitung.",
+1108: "Hindari tembakannya: jika kena, pemukul pusing.",
+1109: "Perisai aktif? Hancurkan bata baru di bawahnya, perisai pun hilang.",
+1110: "Tanda muncul di tempat sinar akan jatuh: menjauhlah dari sana.",
+1111: "Saat murka, ia menghujani tembakan dari atas.",
+1112: "Saat murka, ia memasang bata baru di bawahnya.",
 };
 
 // ======================================================================
@@ -14276,7 +14381,7 @@ I18N_DATA.vi = {
 166: "NHỊP ĐẬP", 167: "VỢT BĂNG", 168: "BĂNG", 169: "VỢT NỨT", 170: "NỨT", 171: "BÓNG GIẢ", 172: "GIẢ",
 173: "MƯA SAO BĂNG", 174: "SAO BĂNG", 175: "TƯỜNG THU HẸP", 176: "TƯỜNG", 177: "RÀO CHẮN LANG THANG", 178: "RÀO CHẮN",
 179: "TRẦN SẬP", 180: "GẠCH ĐANG HẠ XUỐNG!", 181: "HỒI SINH", 182: "BỌC GIÁP", 183: "UFO ĐỘT KÍCH", 184: "{x} KẾT THÚC",
-185: "HẠ UFO! +750", 186: "Hạ trùm trong {n} giây", 187: "Phá {n} viên gạch", 188: "Qua màn này mà không mất mạng",
+185: "HẠ UFO! +{n}", 186: "Hạ trùm trong {n} giây", 187: "Phá {n} viên gạch", 188: "Qua màn này mà không mất mạng",
 189: "Đạt combo 8 một lần", 190: "Phá 2 viên gạch vàng", 191: "Vượt qua một lời nguyền", 192: "{x} — XONG", 193: "🎬 {x} XONG! +{n}",
 194: "{x} — lỡ mất", 195: "🎬 ĐẠO DIỄN: HÍT THỞ ĐI", 196: "Một hơi thở lúc khó khăn", 197: "🎬 GIỜ BIỂU DIỄN", 198: "Đèn sân khấu",
 199: "🏆 Phá kỷ lục rồi!", 200: "kỷ lục cũ {n}", 201: "MÀN {n}", 202: "🌀 BÃO ĐƯỜNG HẦM",
@@ -14331,7 +14436,7 @@ I18N_DATA.vi = {
 460: "Thung lũng", 461: "Bóng tối", 462: "San hô", 463: "Ngôi sao", 464: "Khói", 465: "Thành phố", 466: "Hòn đảo", 467: "Sông băng", 468: "Đầm lầy",
 469: "Hành tinh", 470: "Mê cung", 471: "Đền thờ", 472: "Hẻm núi", 473: "Núi lửa",
 474: "PHẢN ỨNG DÂY CHUYỀN!", 475: "ĐƯỜNG HẦM!", 476: "{n} BÓNG", 477: "🌪 BÃO BÓNG!", 478: "300 BÓNG: TỐI ĐA!", 479: "CHUỖI CUỐI CÙNG!",
-480: "Chúc mừng", 481: "Bạn đã thắng!", 482: "+3000 · tối đa {n} bóng", 483: "Đóng (Esc)",
+480: "Chúc mừng", 481: "Bạn đã thắng!", 482: "tối đa {n} bóng", 483: "Đóng (Esc)",
 484: "Mọi âm thanh trò chơi (phương tiện nền có thanh trượt riêng)", 485: "🔇 Tắt tiếng", 486: "🔊 Bật tiếng", 487: "Giao diện tiếp theo (T)",
 488: "🎲 Giao diện", 489: "Giao diện ngẫu nhiên vô tận (R)", 490: "🖌️ Xưởng giao diện", 491: "Duyệt, chỉnh, lưu và chia sẻ giao diện",
 492: "⚙️ Cài đặt", 493: "Âm thanh, độ khó, lời nguyền, giao diện, âm nhạc", 494: "Toàn màn hình (F)", 495: "Ngôn ngữ",
@@ -14835,6 +14940,11 @@ I18N_DATA.vi = {
 1105: "Trụ {n} giây trong Sinh Tồn",
 1106: "⏳ Nhiệm vụ mới sau {t}",
 1107: "Mỗi ngày có ba nhiệm vụ mới, hoàn thành nhiệm vụ sẽ nhận xu. Chế độ Thư giãn cũng được tính.",
+1108: "Tránh đạn của nó: trúng đạn thì vợt choáng.",
+1109: "Bật khiên? Phá các viên gạch mới bên dưới, khiên sẽ mất.",
+1110: "Dấu hiệu cho biết tia sáng sắp giáng xuống đâu: tránh khỏi đó.",
+1111: "Khi nổi điên, nó trút mưa đạn từ trên xuống.",
+1112: "Khi nổi điên, nó dựng thêm gạch mới bên dưới.",
 };
 
 // ======================================================================
@@ -14882,7 +14992,7 @@ I18N_DATA.zh = {
 166: "脉冲", 167: "冰冻球拍", 168: "冰冻", 169: "裂开的球拍", 170: "裂缝", 171: "诱饵球", 172: "诱饵",
 173: "流星雨", 174: "流星", 175: "收缩的墙", 176: "墙壁", 177: "游走的屏障", 178: "屏障",
 179: "天花板塌落", 180: "砖块在下降！", 181: "复活", 182: "装甲化", 183: "UFO 突袭", 184: "{x}结束",
-185: "击落 UFO！+750", 186: "{n} 秒内击败首领", 187: "击碎 {n} 块砖", 188: "不丢命通过本关",
+185: "击落 UFO！+{n}", 186: "{n} 秒内击败首领", 187: "击碎 {n} 块砖", 188: "不丢命通过本关",
 189: "打出一次 8 连击", 190: "击碎 2 块黄金砖", 191: "挺过一个诅咒", 192: "{x}——完成", 193: "🎬 {x} 完成！+{n}",
 194: "{x}——错过", 195: "🎬 导演：喘口气", 196: "艰难时刻的喘息", 197: "🎬 表演时间", 198: "舞台灯光",
 199: "🏆 打破纪录！", 200: "旧纪录 {n}", 201: "第 {n} 关", 202: "🌀 隧道风暴",
@@ -14937,7 +15047,7 @@ I18N_DATA.zh = {
 460: "山谷", 461: "暗影", 462: "珊瑚", 463: "星辰", 464: "烟雾", 465: "城市", 466: "岛屿", 467: "冰川", 468: "沼泽",
 469: "行星", 470: "迷宫", 471: "神殿", 472: "峡谷", 473: "火山",
 474: "连锁反应！", 475: "隧道！", 476: "{n} 个球", 477: "🌪 球之风暴！", 478: "300 个球：已达上限！", 479: "最终连锁！",
-480: "恭喜", 481: "你赢了！", 482: "+3000 · 最多 {n} 个球", 483: "关闭（Esc）",
+480: "恭喜", 481: "你赢了！", 482: "最多 {n} 个球", 483: "关闭（Esc）",
 484: "所有游戏音效（背景媒体有单独的滑块）", 485: "🔇 声音已关", 486: "🔊 声音已开", 487: "下一个主题（T）",
 488: "🎲 主题", 489: "无限随机主题（R）", 490: "🖌️ 主题工作室", 491: "浏览、编辑、保存和分享主题",
 492: "⚙️ 设置", 493: "声音、难度、诅咒、外观、音乐", 494: "全屏（F）", 495: "语言",
@@ -15441,6 +15551,11 @@ I18N_DATA.zh = {
 1105: "在生存中坚持 {n} 秒",
 1106: "⏳ 距离新任务还有 {t}",
 1107: "每天三个新任务，完成即可获得金币。轻松模式也算。",
+1108: "躲开它的子弹：被击中球拍会眩晕。",
+1109: "开启护盾时，打碎下方新出现的砖，护盾就会消失。",
+1110: "光束落下前会先标出位置：快离开那里。",
+1111: "暴怒后会从上方降下弹雨。",
+1112: "暴怒后会在下方放置新的砖。",
 };
 
 // ======================================================================
@@ -15488,7 +15603,7 @@ I18N_DATA.ja = {
 166: "鼓動", 167: "凍ったパドル", 168: "氷", 169: "割れたパドル", 170: "割れ目", 171: "偽ボール", 172: "偽物",
 173: "流星群", 174: "流星", 175: "迫る壁", 176: "壁", 177: "さまよう障壁", 178: "障壁",
 179: "天井崩落", 180: "ブロックが降りてくる！", 181: "復活", 182: "装甲化", 183: "UFO襲来", 184: "{x} 終了",
-185: "UFO撃墜！+750", 186: "{n}秒以内にボスを倒す", 187: "ブロックを{n}個壊す", 188: "ミスなしでこのステージをクリア",
+185: "UFO撃墜！+{n}", 186: "{n}秒以内にボスを倒す", 187: "ブロックを{n}個壊す", 188: "ミスなしでこのステージをクリア",
 189: "8コンボを1回決める", 190: "金ブロックを2個壊す", 191: "呪いを乗り越える", 192: "{x} — 達成", 193: "🎬 {x} 達成！+{n}",
 194: "{x} — 失敗", 195: "🎬 ディレクター：ひと息つこう", 196: "苦しい場面でひと休み", 197: "🎬 ショータイム", 198: "スポットライト",
 199: "🏆 自己ベスト更新！", 200: "前の記録 {n}", 201: "ステージ {n}", 202: "🌀 トンネルストーム",
@@ -15543,7 +15658,7 @@ I18N_DATA.ja = {
 460: "谷", 461: "影", 462: "珊瑚", 463: "星", 464: "煙", 465: "街", 466: "島", 467: "氷河", 468: "沼",
 469: "惑星", 470: "迷宮", 471: "神殿", 472: "峡谷", 473: "火山",
 474: "連鎖反応！", 475: "トンネル！", 476: "ボール{n}個", 477: "🌪 ボールストーム！", 478: "ボール300個：最大！", 479: "ファイナルチェイン！",
-480: "おめでとう", 481: "あなたの勝ち！", 482: "+3000 · 最大{n}個のボール", 483: "閉じる（Esc）",
+480: "おめでとう", 481: "あなたの勝ち！", 482: "最大{n}個のボール", 483: "閉じる（Esc）",
 484: "ゲームの全サウンド（背景メディアは別のスライダー）", 485: "🔇 サウンドオフ", 486: "🔊 サウンドオン", 487: "次のテーマ（T）",
 488: "🎲 テーマ", 489: "無限ランダムテーマ（R）", 490: "🖌️ テーマスタジオ", 491: "テーマを見る・編集・保存・共有",
 492: "⚙️ 設定", 493: "サウンド、難易度、呪い、見た目、音楽", 494: "全画面（F）", 495: "言語",
@@ -16047,6 +16162,11 @@ I18N_DATA.ja = {
 1105: "サバイバルで{n}秒生き残る",
 1106: "⏳ 次のお題まで {t}",
 1107: "毎日新しいお題が3つ届き、達成するとコインがもらえる。のんびりモードでも数える。",
+1108: "弾をよけよう：当たるとパドルがしびれます。",
+1109: "シールドを張ったら、下に置いたブロックを壊そう：シールドが消えます。",
+1110: "ビームが落ちる場所には先に印が出ます：そこから離れよう。",
+1111: "激怒すると上から弾の雨を降らせます。",
+1112: "激怒すると下に新しいブロックを置きます。",
 };
 
 // ======================================================================
@@ -16094,7 +16214,7 @@ I18N_DATA.ko = {
 166: "맥박", 167: "얼음 패들", 168: "얼음", 169: "갈라진 패들", 170: "틈새", 171: "가짜 공", 172: "가짜",
 173: "유성우", 174: "유성", 175: "좁아지는 벽", 176: "벽", 177: "떠도는 장벽", 178: "장벽",
 179: "천장 붕괴", 180: "벽돌이 내려옵니다!", 181: "부활", 182: "장갑화", 183: "UFO 습격", 184: "{x} 종료",
-185: "UFO 격추! +750", 186: "{n}초 안에 보스를 쓰러뜨리세요", 187: "벽돌 {n}개 부수기", 188: "목숨을 잃지 않고 이 스테이지 클리어",
+185: "UFO 격추! +{n}", 186: "{n}초 안에 보스를 쓰러뜨리세요", 187: "벽돌 {n}개 부수기", 188: "목숨을 잃지 않고 이 스테이지 클리어",
 189: "8 콤보 한 번 달성", 190: "황금 벽돌 2개 부수기", 191: "저주 하나 이겨내기", 192: "{x} — 완료", 193: "🎬 {x} 완료! +{n}",
 194: "{x} — 실패", 195: "🎬 감독: 숨 돌리기", 196: "힘든 순간의 휴식", 197: "🎬 쇼타임", 198: "무대 조명",
 199: "🏆 개인 기록 경신!", 200: "이전 기록 {n}", 201: "스테이지 {n}", 202: "🌀 터널 폭풍",
@@ -16149,7 +16269,7 @@ I18N_DATA.ko = {
 460: "계곡", 461: "그림자", 462: "산호", 463: "별", 464: "연기", 465: "도시", 466: "섬", 467: "빙하", 468: "늪",
 469: "행성", 470: "미궁", 471: "신전", 472: "협곡", 473: "화산",
 474: "연쇄 반응!", 475: "터널!", 476: "공 {n}개", 477: "🌪 공 폭풍!", 478: "공 300개: 최대!", 479: "마지막 연쇄!",
-480: "축하합니다", 481: "승리했습니다!", 482: "+3000 · 최대 공 {n}개", 483: "닫기 (Esc)",
+480: "축하합니다", 481: "승리했습니다!", 482: "최대 공 {n}개", 483: "닫기 (Esc)",
 484: "모든 게임 소리 (배경 미디어는 별도 슬라이더)", 485: "🔇 소리 끔", 486: "🔊 소리 켬", 487: "다음 테마 (T)",
 488: "🎲 테마", 489: "끝없는 무작위 테마 (R)", 490: "🖌️ 테마 스튜디오", 491: "테마 둘러보기, 편집, 저장, 공유",
 492: "⚙️ 설정", 493: "소리, 난이도, 저주, 외형, 음악", 494: "전체 화면 (F)", 495: "언어",
@@ -16653,6 +16773,11 @@ I18N_DATA.ko = {
 1105: "생존에서 {n}초 버티세요",
 1106: "⏳ 새 미션까지 {t}",
 1107: "매일 새 미션 세 개가 나오고, 끝낼 때마다 코인을 받습니다. 편안 모드도 집계됩니다.",
+1108: "탄을 피하세요: 맞으면 패들이 기절합니다.",
+1109: "보호막을 펼치면 아래에 놓은 벽돌을 깨세요: 보호막이 사라집니다.",
+1110: "광선이 떨어질 곳이 미리 표시됩니다: 그 자리를 벗어나세요.",
+1111: "격노하면 위에서 탄을 비처럼 쏟아냅니다.",
+1112: "격노하면 아래에 새 벽돌을 놓습니다.",
 };
 
 // ======================================================================
@@ -17269,7 +17394,7 @@ const LEVELS = [
     "X22222222X",
     "XX.3333.XX",
   ],
-  { boss: { name: N_("TUĞLA KRAL"), hp: 40, speed: 110, shootEvery: 2.2 },            // 5: BOSS
+  { boss: { name: N_("TUĞLA KRAL"), hp: 40, speed: 110, shootEvery: 2.2, minions: true },            // 5: BOSS
     map: [...BOSS_ROOM, "2.+.22.+.2", "..X....X.."] },
   [ // 6: dama + kırılmaz bariyer; kalkanlılar ve göbekte şifacı
     "3.3.3.3.3.",
@@ -17301,7 +17426,7 @@ const LEVELS = [
     "X22+EE+22X",
     "X........X",
   ],
-  { boss: { name: N_("DEMİR İMPARATOR"), hp: 60, speed: 150, shootEvery: 1.7 },       // 10: BOSS — Kral'ın öfkeli abisi
+  { boss: { name: N_("DEMİR İMPARATOR"), hp: 60, speed: 150, shootEvery: 1.7, minions: true },       // 10: BOSS — Kral'ın öfkeli abisi
     map: [...BOSS_ROOM, "X.Z2EE2Z.X", "...+..+...>"] },
   [ // 11: siber labirent — yıldırım, altın ve patlayıcılar kırılmaz duvarların arasında; kalkan, ikiz, buz, yenilenen karışımı
     "Z2A2XX2A2Z",
@@ -17608,6 +17733,7 @@ liveLoad("bb_highscore", () => { state.high = parseInt(store.get("bb_highscore",
 const modeBest = k => (k === "hafta" ? weekly.best : k && k !== "klasik" ? (leaderboard[k][0] || { score: 0 }).score : state.high);
 const setRecordBase = () => { state.startHigh = modeBest(recordKey()); };          // mod bayrağı kurulduktan sonra çağrılır
 const shownRecord = () => { const k = recordKey(); return k && k !== "klasik" ? Math.max(state.startHigh, state.score) : state.high; };
+// Skora gerçekten eklenen puanı döndürür: uçan "+N" yazıları bunu gösterir (pakt, zorluk, mod ve yavaş oyun çarpanıyla)
 function addScore(n) {
   const got = Math.round(n * pactScoreMul() * (state.diffScoreMul ?? 1) * gameSpeed());   // mod puan çarpanı; yavaş oyunda puan da azalır
   state.score += got;
@@ -17621,6 +17747,7 @@ function addScore(n) {
     toast(tr("🏆 Rekoru geçtin!"), tr("eski rekor {n}", { n: fmtNum(state.startHigh) }), T().b2);
     sfx("achieve");
   }
+  return got;
 }
 
 // Yarıda bırakılan hayatta kalma / kampanya koşusu da tabloya girer (panelden başka mod başlatıldı)
@@ -17872,7 +17999,7 @@ function toMenu() {
 function serveBall() {
   state.mode = "serve";
   state.combo = 0;              // top yeniden rakette: geçen bölümün combosu yeni bölümün görevini ve yıldızını bedava vermesin
-  if (state.lvStart == null) state.lvGold = run.gold;       // bölüm sonu kartı bu bölümde kazanılan altını yazar
+  if (state.lvStart == null) { state.lvGold = run.gold; state.lvScore = state.score; }      // bölüm sonu kartı bu bölümde kazanılan puanı ve altını yazar
   balls = [newBall(true)];
   if (run.duo) { balls[0].p2 = !run.duoAi && (run.duoServe = !run.duoServe); duoLast = balls[0].p2 ? 0 : 1; }      // servis sırayla
   powerups = []; bullets = []; lasers = [];   // düşen kapsüller bölüm/can geçişinde taşınmaz
@@ -18112,7 +18239,8 @@ const canResume = () => !!savedRun && savedRun.lives > 0;
 const only = (o, ks) => Object.fromEntries(ks.map(k => [k, o[k]]));
 function saveRun() {
   if (!classicRun() || state.level <= run.from) return;       // ilk bölümde saklanacak bir şey yok
-  savedRun = { level: state.level, lives: state.lives, state: only(state, SAVED_STATE), run: only(run, RUN_FIELDS),
+  savedRun = { level: state.level, lives: state.lives, state: only(state, SAVED_STATE),
+               run: { ...only(run, RUN_FIELDS), ...(!pactBar.hidden && { pactOfferLevel: 0 }) },      // teklif hâlâ açıksa sürdürünce yeniden gelsin
                recordShown: !!state.recordShown, lastChanceUsed: run.lastChanceUsed, pacts: run.pacts.slice(), ghost: ghost.runRec.slice() };
   store.set("bb_run", savedRun);
 }
@@ -18432,9 +18560,8 @@ function dropPower(x, y, type, vy = 150) {
 }
 const dropPowerupAt = (x, y, goodOnly) => dropPower(x, y, pickPower(goodOnly));
 function applyPower(type) {
-  const P = POWERS[type];
-  if (type !== "Q") addFloater(paddle.x + paddle.w / 2, paddle.y - 16, P.label + (P.bad ? " +250" : "!"), P.bad ? "#ff4d6d" : P.color);
-  addScore(P.bad ? 250 : 50);
+  const P = POWERS[type], got = addScore(P.bad ? 250 : 50);
+  if (type !== "Q") addFloater(paddle.x + paddle.w / 2, paddle.y - 16, P.label + (P.bad ? " +" + got : "!"), P.bad ? "#ff4d6d" : P.color);
   if (P.timer) state[P.timer + "Until"] = state.time + FX_TIME[P.timer];
   if (P.fx) P.fx();
   if (P.sound) sfx(P.sound);
@@ -18495,12 +18622,12 @@ function destroyBrick(b) {
   if (run.campaign) campaign.bestCombo = Math.max(campaign.bestCombo, state.combo);   // kampanya yıldız ölçütü
   trackBest("bestCombo", state.combo);
   const pts = Math.round(10 * b.maxHp * Math.min(state.combo, 8) * (b.gold ? 10 * pactGoldMul() : 1) * (isFever() ? 2 : 1) * curseBonus());
-  addScore(pts);
+  const got = addScore(pts);
   const col = b.explosive || b.electric || b.gold || b.splitter || b.regen || b.armored || b.twin || b.ice || b.virus || b.healer ? brickColor(b) : undefined;
   const cx = b.x + BRICK.w / 2;
   spawnParticles(b.x, b.y, col);
   spawnFragments(b, col);
-  addFloater(cx, b.y, "+" + pts, isFever() ? T().b2 : T().text);
+  addFloater(cx, b.y, "+" + got, isFever() ? T().b2 : T().text);
   sfx("brick", state.combo, b.maxHp);
   if (b.maxHp >= 3) { state.hitstop = Math.max(state.hitstop, 0.03); addShake(3.5); }   // sert tuğla: mikro donma + biraz daha sarsıntı
   else addShake(2.5);
@@ -18509,8 +18636,7 @@ function destroyBrick(b) {
     if (!o.dead && o !== b && Math.abs(o.col - b.col) <= 1 && Math.abs(o.row - b.row) <= 1) o.wob = Math.max(o.wob || 0, 0.5);
   if (music.on && music.beat > 0.55) {   // RİTİM BONUSU: vuruşa denk gelen kırışta küçük ödül
     run.beats++;
-    addScore(15);
-    addFloater(cx, b.y - 14, tr("RİTİM!") + " +15", "#ffd166");
+    addFloater(cx, b.y - 14, tr("RİTİM!") + " +" + addScore(15), "#ffd166");
   }
   if (b.gold) { spawnCoins(cx, b.y + BRICK.h / 2, 26); sfx("coin"); dropPowerupAt(cx, b.y, true); earn(GOLD.brick, cx, b.y + 22); }   // altın: kesin iyi kapsül
   else if (gameRandom() < 0.16 * (state.diffDrop ?? 1)) dropPowerupAt(cx, b.y);   // mod: kapsül düşme oranı
@@ -19148,9 +19274,7 @@ function killBoss() {
   state.slowmo = 1.6;
   bullets = [];
   for (const br of bricks) if (!br.dead && !br.unbreakable) { br.dead = true; spawnFragments(br, brickColor(br)); }   // kalanlar puansız dağılır
-  const bonus = 5000 * Math.ceil(state.level / 5);
-  addScore(bonus);
-  addFloater(cx, cy, "+" + bonus, "#ffd166");
+  addFloater(cx, cy, "+" + addScore(5000 * Math.ceil(state.level / 5)), "#ffd166");
   earn(GOLD.boss, cx, cy + 26);
   callout(tr("{name} YENİLDİ!", { name: tr(bo.name) }), "#ffd166");
   if (!run.custom) codexBump("boss:" + bo.name);   // editörde boss seçip yenmek kartını açmaz
@@ -20107,8 +20231,7 @@ function pxCatch(q) {
     addFloater(paddle.x + paddle.w / 2, paddle.y - 18, "▲ " + tr("ATEŞ") + "!", cubeColor(q));
     sfx("fire");
   } else if (q.kind === "num") {
-    addScore(100 * (q.n || 5));
-    addFloater(paddle.x + paddle.w / 2, paddle.y - 18, "+" + 100 * (q.n || 5), cubeColor(q));
+    addFloater(paddle.x + paddle.w / 2, paddle.y - 18, "+" + addScore(100 * (q.n || 5)), cubeColor(q));
     sfx("coin");
   } else if (q.kind === "eksi" && !run.calm) {
     state.miniUntil = Math.max(state.miniUntil, state.time + FX_TIME.mini);
@@ -20116,7 +20239,7 @@ function pxCatch(q) {
     sfx("bad");
   } else if (q.kind === "yildiz" || q.kind === "kalp") {
     if (state.lives < MAX_LIVES) { state.lives++; addFloater(paddle.x + paddle.w / 2, paddle.y - 18, "♥ +1", cubeColor(q)); }
-    else { addScore(1000); addFloater(paddle.x + paddle.w / 2, paddle.y - 18, "+1000", cubeColor(q)); }
+    else addFloater(paddle.x + paddle.w / 2, paddle.y - 18, "+" + addScore(1000), cubeColor(q));
     sfx("heal");
   }
   if (pxWall.mode === "koridor" && typeof cr7Cheer === "function") cr7Cheer(1.6);
@@ -20459,7 +20582,7 @@ function drawPixelWin() {
     ctx.stroke();
     ctx.restore();
   }
-  text(tr("+3000 · en çok {n} top", { n: pxWall.peak }) + (run.gold > state.lvGold ? " · 💰 +" + (run.gold - state.lvGold) : ""), W / 2, H / 2 + 110, "bold 15px monospace", T().b2, "center", 500);
+  text(levelGain(" · ") + " · " + tr("en çok {n} top", { n: pxWall.peak }), W / 2, H / 2 + 110, "bold 15px monospace", T().b2, "center", 500);
 }
 
 // ======================================================================
@@ -20649,8 +20772,7 @@ function hitUfo() {
   spawnParticles(u.x, u.y, "#80ffdb", 30, u.w, u.h);
   spawnCoins(u.x + u.w / 2, u.y, 20);
   earn(GOLD.ufo, u.x + u.w / 2, u.y + 16);
-  addScore(750);
-  addFloater(u.x + u.w / 2, u.y - 10, tr("UFO DÜŞTÜ! +750"), "#80ffdb");
+  addFloater(u.x + u.w / 2, u.y - 10, tr("UFO DÜŞTÜ! +{n}", { n: addScore(750) }), "#80ffdb");
   dropPowerupAt(u.x + u.w / 2, u.y + u.h, true);
 }
 // DİRİLİŞ: kırılmış 3 tuğla bölüm başındaki haliyle geri gelir (içinde top olanlar hariç)
@@ -22421,7 +22543,7 @@ function drawHudChallenge(x, y, font, maxW) {      // iki kişilikte raketlerin 
   if (!dc) return;
   const [v, target] = directorProgress(dc);
   const missed = directorMissed(dc), left = dc.limit && Math.max(0, Math.ceil(dc.limit - (dc.clockOn ? state.time - dc.startTime : 0)));
-  const label = dc.done ? tr("🎬 TAMAM! +{n}", { n: dc.reward })
+  const label = dc.done ? tr("🎬 TAMAM! +{n}", { n: dc.got })
     : (missed ? "✗ " : "🎬 ") + dc.text + (target && !missed ? " (" + v + "/" + target + (dc.limit ? " ⏱ " + left : "") + ")" : "");
   ctx.globalAlpha = missed ? 0.55 : 1;
   text(label, x, y, font, dc.done ? T().b2 : T().dim, run.duo ? "center" : "right", maxW);
@@ -22647,24 +22769,33 @@ function drawPowerHint() {
   outlinedText(h.text, W / 2, paddle.y - 80, smallUi ? "bold 24px monospace" : "bold 15px monospace", h.bad ? "#ff4d6d" : "#ffffff");
   ctx.globalAlpha = 1;
 }
-// Bölüm başında: henüz hiç kırılmamış özel tuğla türleri, ne yaptıklarıyla (en çok 3, telefonda 2; bir kez kırılınca bir daha çıkmaz)
-function drawBrickIntro(up) {        // up: altındaki ipuçlarının üst kenarı (raketten yukarı)
+// Henüz yenilmemiş boss'un huyları; hiç boss yenmemiş oyuncuya önce mermiler. SAKİN'de boss saldırmaz, yalnız kalkanı vardır
+function bossIntro() {
+  const bo = state.boss;
+  if (!bo || codexCard("boss:" + bo.name).count) return [];
+  if (run.calm) return bossTricks({ guard: bo.guard });
+  return [...(CODEX_CARDS.some(c => c.type === "boss" && codexCard(c.id).count) ? [] : [BOSS_TRICKS.shot]), ...bossTricks(bo)];
+}
+// Bölüm başında: boss'un huyları ve henüz hiç kırılmamış özel tuğla türleri, ne yaptıklarıyla (tuğlayla birlikte en çok 3,
+// telefonda 2 satır; bir kez yenilen, kırılan bir daha çıkmaz)
+function drawIntro(up) {             // up: altındaki ipuçlarının üst kenarı (raketten yukarı)
   if (state.lvStart != null || battle.active || run.daily || !pactBar.hidden) return;
-  const fresh = [];
+  const tricks = bossIntro(), fresh = [];
   for (const c of CODEX_BRICKS) {
-    if (fresh.length === (smallUi ? 2 : 3) || "123".includes(c.key) || codexCard(c.id).count) continue;
+    if (tricks.length + fresh.length >= (smallUi ? 2 : 3) || "123".includes(c.key) || codexCard(c.id).count) continue;
     const b = bricks.find(q => !q.dead && brickCodexKey(q) === c.key);
     if (b) fresh.push([b, c]);
   }
-  if (!fresh.length) return;
+  if (!tricks.length && !fresh.length) return;
   const px = smallUi ? Math.round(10.2 * hudK) : 13, step = px * 1.2, bw = smallUi ? 60 : 34, maxT = W - 60 - bw - 34;
   const fit = t => { const font = fitFont(t, "bold " + px + "px monospace", maxT); ctx.font = font; return [t, font, ctx.measureText(t).width]; };
-  const halves = t => {         // uzun açıklama küçülmesin: ortasına en yakın boşluktan ikiye bölünür
+  const halves = t => {         // uzun açıklama küçülmesin: ortasına en yakın boşluktan (Çince ve Japoncada noktalamadan) ikiye bölünür
     ctx.font = "bold " + px + "px monospace";
-    const cut = [...t.matchAll(/ /g)].map(m => m.index).sort((a, b) => Math.abs(a - t.length / 2) - Math.abs(b - t.length / 2))[0];
-    return cut && ctx.measureText(t).width > maxT ? [t.slice(0, cut), t.slice(cut + 1)] : [t];
+    const cut = [...t.matchAll(/ |(?<=[、，：])/g)].map(m => m.index).sort((a, b) => Math.abs(a - t.length / 2) - Math.abs(b - t.length / 2))[0];
+    return cut && ctx.measureText(t).width > maxT ? [t.slice(0, cut), t.slice(cut).trim()] : [t];
   };
-  const rows = fresh.map(([b, c]) => [b, smallUi ? [c.name, ...halves(c.desc)].map(fit) : [fit(c.name + ": " + c.desc)]]);   // telefonda ad ve açıklama ayrı satırda
+  const rows = [...tricks.map(([icon, t]) => [icon, (smallUi ? halves(t) : [t]).map(fit)]),
+                ...fresh.map(([b, c]) => [b, smallUi ? [c.name, ...halves(c.desc)].map(fit) : [fit(c.name + ": " + c.desc)]])];   // telefonda ad ve açıklama ayrı satırda
   const high = rows.map(q => q[1].length * step + 8), w = Math.max(...rows.flatMap(q => q[1].map(l => l[2]))) + bw + 34, h = high.reduce((a, b) => a + b, 12), x = W / 2 - w / 2, y = paddle.y - Math.max(up, smallUi ? 132 : 110) - h;
   fillRR(x, y, w, h, 10, hexToRgba(T().board, 0.88));
   ctx.strokeStyle = hexToRgba(T().accent, 0.6);
@@ -22672,8 +22803,10 @@ function drawBrickIntro(up) {        // up: altındaki ipuçlarının üst kenar
   ctx.stroke();
   rows.forEach(([b, lines], i) => {
     const cy = y + 6 + high.slice(0, i).reduce((a, b) => a + b, high[i] / 2);
-    blitBrick(brickSprite(brickColor(b), brickKind(b)), x + 12, cy - BRICK.h * bw / BRICK.w / 2, bw / BRICK.w);
-    lines.forEach(([t, font], l) => text(t, x + 22 + bw, cy + px * 0.35 + (l - (lines.length - 1) / 2) * step, font, lines.length > 1 && !l ? T().b2 : T().text, "left", maxT));
+    const icon = typeof b === "string";
+    if (icon) text(b, x + 12 + bw / 2, cy + px * 0.4, Math.round(px * 1.15) + "px monospace", T().text, "center");
+    else blitBrick(brickSprite(brickColor(b), brickKind(b)), x + 12, cy - BRICK.h * bw / BRICK.w / 2, bw / BRICK.w);
+    lines.forEach(([t, font], l) => text(t, x + 22 + bw, cy + px * 0.35 + (l - (lines.length - 1) / 2) * step, font, !icon && lines.length > 1 && !l ? T().b2 : T().text, "left", maxT));
   });
   ctx.textAlign = "center";
 }
@@ -22692,6 +22825,11 @@ function serveHints() {
   list.forEach((q, i) => (q[3] = i ? list[i - 1][3] + q[2] * 1.5 : smallUi ? 94 : 82));
   return list;
 }
+// Bölüm sonu kartı: bu bölümde kazanılan puan (0.7 sn'de sayar) ve altın
+function levelGain(gap) {
+  const up = 1 - (1 - clamp((performance.now() - modeAt) / 700, 0, 1)) ** 3, gold = run.gold - state.lvGold;
+  return "+" + fmtNum(Math.round((state.score - state.lvScore) * up)) + (gold > 0 ? gap + "💰 +" + fmtNum(gold) : "");
+}
 function drawScreens() {
   drawPowerHint();
   const pulse = 0.65 + 0.35 * Math.sin(state.time * 4), m = state.mode;
@@ -22709,7 +22847,7 @@ function drawScreens() {
     drawCountdown();
   } else if (m === "serve") {
     const hints = serveHints();
-    drawBrickIntro(hints.length ? hints[hints.length - 1][3] + hints[hints.length - 1][2] + 14 : 0);
+    drawIntro(hints.length ? hints[hints.length - 1][3] + hints[hints.length - 1][2] + 14 : 0);
     ctx.globalAlpha = 0.5 + 0.5 * pulse;           // en soluk anında da okunur
     if (!run.auto) outlinedText(lastInputPad ? tr("topu fırlat: {k}", { k: "A" }) : lastInputTouch ? tr("topu fırlat: dokun") : tr("topu fırlat: tıkla / boşluk"), W / 2, paddle.y - 50, smallUi ? "bold 30px monospace" : "bold 17px monospace", T().text);
     ctx.globalAlpha = 1;
@@ -22731,7 +22869,7 @@ function drawScreens() {
     cardIn();
     drawCard(W / 2, H / 2, 440, 170);
     titleText(run.rush ? "👹 " + rushCount() : tr("BÖLÜM {n} TAMAM!", { n: levelNo() }), W / 2, H / 2 - 32, 32, T().b1, T().accent, 410);
-    text("+500" + (run.gold > state.lvGold ? "   💰 +" + (run.gold - state.lvGold) : ""), W / 2, H / 2 + 6, "bold 20px monospace", T().b2);
+    text(levelGain("   "), W / 2, H / 2 + 6, "bold 20px monospace", T().b2);
     const stats = ["⏱ " + fmtTime(Math.round(state.clearAt - 1.8 - (state.lvStart ?? state.time))), "🔥 ×" + state.lvCombo, "❤ " + livesText()];
     stats.forEach((t, i) => {     // süre, en iyi combo, kalan can: sırayla belirir
       const a = clamp((performance.now() - modeAt - 250 - i * 140) / 220, 0, 1);
@@ -24745,9 +24883,19 @@ const CODEX_CURSES = Object.keys(CURSES).map(id => ({
   desc: CURSE_DESC[id] + " " + (CURSES[id].dur ? tr("Süreli lanet · {n} sn", { n: CURSES[id].dur }) : tr("Anlık lanet")), hint: tr("Bir lanet atlat."),
 }));
 const CODEX_BRICKS = BRICK_CARDS.map(c => ({ id: "brick:" + c.key, type: "brick", key: c.key, name: c.name, icon: c.icon, desc: c.desc, hint: c.hint }));
+// Boss'un huyları: kartında ve ilk karşılaşmada servis ekranında yazar (bossIntro)
+const BOSS_TRICKS = {
+  shot: ["🟡", tr("Mermilerinden kaç: değerse raket sersemler.")],
+  guard: ["🛡️", tr("Kalkan açınca altına diktiği tuğlaları kır: kalkan düşer.")],
+  beam: ["🎯", tr("Işının ineceği yer önce işaretlenir: oradan kaç.")],
+  rain: ["☄️", tr("Öfkelenince tepeden mermi yağdırır.")],
+  minions: ["🧱", tr("Öfkelenince altına yeni tuğlalar diker.")],
+};
+const bossTricks = b => ["guard", "beam", "rain", "minions"].filter(k => b[k]).map(k => BOSS_TRICKS[k]);
+const bossNote = b => bossTricks(b).map(q => "\n" + q.join(" ")).join("");
 const CODEX_BOSSES = LEVELS.filter(l => l.boss).map(l => ({
   id: "boss:" + l.boss.name, type: "boss", key: l.boss.name, name: tr(l.boss.name), icon: "👹",
-  desc: tr("Bölüm {n} bossu · {hp} can", { n: LEVELS.indexOf(l) + 1, hp: l.boss.hp }), hint: tr("Boss'u yen."),
+  desc: tr("Bölüm {n} bossu · {hp} can", { n: LEVELS.indexOf(l) + 1, hp: l.boss.hp }) + bossNote(l.boss), hint: tr("Boss'u yen."),
 }));
 // Kapsül kartları açıklama içindir: yakalanmadan da okunur
 const CODEX_POWERS = [
@@ -25828,7 +25976,7 @@ function campaignFinish(final = true) {
 addCodexCards(CAMPAIGN.map((w, i) => {
   const b = w.levels[4].boss;
   return { id: "boss:" + b.name, type: "boss", key: b.name, name: tr(b.name), icon: "👹", hint: tr("Boss'u yen."),
-           desc: tr("Kampanya {n}-5 bossu · {hp} can", { n: "\u200e" + (i + 1), hp: Math.round(b.hp * (1 + CAMPAIGN_BOSS_GROW * i)) }) };
+           desc: tr("Kampanya {n}-5 bossu · {hp} can", { n: "\u200e" + (i + 1), hp: Math.round(b.hp * (1 + CAMPAIGN_BOSS_GROW * i)) }) + bossNote(b) };
 }));
 if (!(codexSaved && codexSaved.camp)) CAMPAIGN.forEach((w, i) => {      // yalnızca eski kayıtta: sıfırlanan koleksiyon geri gelmesin
   const id = "boss:" + w.levels[4].boss.name;
@@ -26115,10 +26263,10 @@ function completeDirectorChallenge(atEnd) {      // atEnd: bölüm bitti, kapsü
   c.done = true;
   director.completed++;
   director.story.push(tr("{x} — TAMAM", { x: c.text }));
-  addScore(c.reward);
+  c.got = addScore(c.reward);                      // göstergede ve duyuruda gerçek kazanç yazar
   earn(GOLD.mission);
   if (!atEnd) dropPowerupAt(paddle.x + paddle.w / 2, paddle.y - 150, true);
-  callout(tr("🎬 {x} TAMAM! +{n}", { x: c.text, n: c.reward }), "#ffd166");
+  callout(tr("🎬 {x} TAMAM! +{n}", { x: c.text, n: c.got }), "#ffd166");
   sfx("level");
   track("director");
   return true;
